@@ -16,7 +16,9 @@ suppressPackageStartupMessages({
 # with Quarto or running chunks interactively in RStudio.
 find_site_root <- function() {
   env <- Sys.getenv("QUARTO_PROJECT_DIR")
-  if (nzchar(env)) return(normalizePath(env, winslash = "/"))
+  if (nzchar(env) && file.exists(file.path(env, "_quarto.yml"))) {
+    return(normalizePath(env, winslash = "/"))
+  }
   d <- normalizePath(getwd(), winslash = "/")
   repeat {
     if (file.exists(file.path(d, "_quarto.yml"))) return(d)

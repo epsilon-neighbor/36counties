@@ -190,8 +190,8 @@ a.statement-card {
 
 // ---------- Report: "How to read this" ----------
 .how-to-read {
-  padding: .9rem 1.15rem .3rem;
-  margin: .25rem 0 2rem;
+  padding: .9rem 1.15rem;
+  margin: .5rem 0 1.75rem;
   background: #F4F4F5;
   border: 1px solid $c-border;
   border-radius: 6px;
@@ -205,6 +205,8 @@ a.statement-card {
     color: $c-ink;
     margin-bottom: .4rem;
   }
+
+  > p:last-child { margin-bottom: 0; }
 }
 
 // ---------- Changelog ----------

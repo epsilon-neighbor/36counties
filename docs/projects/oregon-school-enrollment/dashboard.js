@@ -222,7 +222,9 @@
       s.values.forEach((v, i) => {
         if (v == null || isNaN(v)) return;
         const tipTxt = s.tips ? s.tips[i] : `<b>${esc(s.name)} (${xLabels[i]})</b><br>${opts.isPct ? fmtSignedPct(v / 100) : fmtInt(v)}`;
-        svg += `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="4.2" fill="${s.color}" fill-opacity="${s.opacity || T.alpha}" stroke="#fff" stroke-width="1.2" data-tip="${esc(tipTxt)}" style="cursor:pointer"/>`;
+        const cx = xScale(i).toFixed(1), cy = yScale(v).toFixed(1);
+        svg += `<circle cx="${cx}" cy="${cy}" r="4.2" fill="${s.color}" fill-opacity="${s.opacity || T.alpha}" stroke="#fff" stroke-width="1.2" pointer-events="none"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="12" fill="transparent" data-tip="${esc(tipTxt)}" style="cursor:pointer"/>`;
       });
     });
     svg += `</svg>`;
@@ -236,7 +238,7 @@
       el.innerHTML = `<p style="color:${T.muted};font-size:0.86rem;padding:1rem 0;">No schools with baseline comparison data.</p>`;
       return;
     }
-    const rowH = 22, W = 620, m = { t: 14, r: 44, b: 32, l: 195 };
+    const rowH = rows.length <= 4 ? 30 : 22, W = 620, m = { t: 14, r: 44, b: 32, l: 195 };
     const H = m.t + m.b + rows.length * rowH;
     const pw = W - m.l - m.r;
 
@@ -259,10 +261,13 @@
     rows.forEach((r, i) => {
       const y = m.t + i * rowH;
       const xVal = xScale(r.val);
-      const bx = Math.min(x0, xVal), bw = Math.max(1.5, Math.abs(xVal - x0));
+      const bx = Math.min(x0, xVal), bw = Math.max(2, Math.abs(xVal - x0));
       const fill = r.val < 0 ? T.apricotBar : T.slateBar;
-      svg += `<text x="${m.l - 8}" y="${y + 14}" text-anchor="end" font-size="11" fill="${T.ink}">${esc(trunc(r.label, 30))}</text>`;
-      svg += `<rect x="${bx.toFixed(1)}" y="${y + 3}" width="${bw.toFixed(1)}" height="${rowH - 6}" rx="2" fill="${fill}" fill-opacity="${T.alpha}" data-tip="${esc(r.tip)}" style="cursor:pointer"/>`;
+      const barH = Math.min(18, rowH - 6);
+      const barY = y + (rowH - barH) / 2;
+      svg += `<text x="${m.l - 8}" y="${(y + rowH / 2 + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="${T.ink}" pointer-events="none">${esc(trunc(r.label, 30))}</text>`;
+      svg += `<rect x="${bx.toFixed(1)}" y="${barY.toFixed(1)}" width="${bw.toFixed(1)}" height="${barH}" rx="2" fill="${fill}" fill-opacity="${T.alpha}" pointer-events="none"/>`;
+      svg += `<rect class="ode-hit-row" x="0" y="${y}" width="${W}" height="${rowH}" data-tip="${esc(r.tip)}"/>`;
     });
     svg += `</svg>`;
     el.innerHTML = svg;
@@ -499,10 +504,11 @@
         const y = m.t + g * rowH;
         const fill = g <= 5 ? T.apricotBar : T.slateBar;
         const tipTxt = `<b>Grade ${gl}</b><br>${state.baselineYr}: ${fmtInt(gBase[g])}<br>2025–26: ${fmtInt(gCurr[g])}<br>Change: <b>${fmtSignedInt(gCurr[g] - gBase[g])}</b>`;
-        svg += `<text x="${m.l - 8}" y="${y + 17}" text-anchor="end" font-size="11.5" font-weight="600" fill="${T.ink}">Grade ${gl}</text>`;
-        svg += `<rect x="${m.l}" y="${y + 3}" width="${Math.max(0, xS(gBase[g]) - m.l).toFixed(1)}" height="10" rx="2" fill="${T.context}" data-tip="${esc(tipTxt)}"/>`;
-        svg += `<rect x="${m.l}" y="${y + 13}" width="${Math.max(0, xS(gCurr[g]) - m.l).toFixed(1)}" height="11" rx="2" fill="${fill}" fill-opacity="${T.alpha}" data-tip="${esc(tipTxt)}" style="cursor:pointer"/>`;
-        svg += `<text x="${(xS(gCurr[g]) + 6).toFixed(1)}" y="${y + 22}" font-size="10.5" fill="${T.muted}">${fmtInt(gCurr[g])}</text>`;
+        svg += `<text x="${m.l - 8}" y="${y + 17}" text-anchor="end" font-size="11.5" font-weight="600" fill="${T.ink}" pointer-events="none">Grade ${gl}</text>`;
+        svg += `<rect x="${m.l}" y="${y + 3}" width="${Math.max(0, xS(gBase[g]) - m.l).toFixed(1)}" height="10" rx="2" fill="${T.context}" pointer-events="none"/>`;
+        svg += `<rect x="${m.l}" y="${y + 13}" width="${Math.max(0, xS(gCurr[g]) - m.l).toFixed(1)}" height="11" rx="2" fill="${fill}" fill-opacity="${T.alpha}" pointer-events="none"/>`;
+        svg += `<text x="${(xS(gCurr[g]) + 6).toFixed(1)}" y="${y + 22}" font-size="10.5" fill="${T.muted}" pointer-events="none">${fmtInt(gCurr[g])}</text>`;
+        svg += `<rect class="ode-hit-row" x="0" y="${y}" width="${W}" height="${rowH}" data-tip="${esc(tipTxt)}"/>`;
       });
       svg += `</svg>`;
       elStair.innerHTML = svg;
@@ -799,7 +805,9 @@
         const isSel = d.id === state.districtId;
         const fill = d.pct < 0 ? T.apricotBar : T.slateBar;
         const tipTxt = `<b>${esc(d.name)}</b> (${esc(d.county)} County)<br>${state.baselineYr}: ${fmtInt(d.base)} · 2025–26: ${fmtInt(d.curr)}<br>Overall: <b>${fmtSignedInt(d.diff)} (${fmtSignedPct(d.pct)})</b><br>K–5 Change: ${fmtSignedPct(d.k5Pct)} · Active Schools: ${d.schools}`;
-        svg += `<circle cx="${xS(d.curr).toFixed(1)}" cy="${yS(d.pct * 100).toFixed(1)}" r="${isSel ? 7.5 : 5}" fill="${fill}" fill-opacity="${isSel ? 1 : T.alpha}" stroke="${isSel ? T.ink : "#fff"}" stroke-width="${isSel ? 2.2 : 1}" data-tip="${esc(tipTxt)}" style="cursor:pointer"/>`;
+        const cx = xS(d.curr).toFixed(1), cy = yS(d.pct * 100).toFixed(1);
+        svg += `<circle cx="${cx}" cy="${cy}" r="${isSel ? 7.5 : 5}" fill="${fill}" fill-opacity="${isSel ? 1 : T.alpha}" stroke="${isSel ? T.ink : "#fff"}" stroke-width="${isSel ? 2.2 : 1}" pointer-events="none"/>`;
+        svg += `<circle cx="${cx}" cy="${cy}" r="11" fill="transparent" data-tip="${esc(tipTxt)}" style="cursor:pointer"/>`;
       });
       svg += `</svg>`;
       elScat.innerHTML = svg;
@@ -922,6 +930,7 @@
   }
 
   function renderActive() {
+    tip.style.opacity = "0";
     if (state.activeTab === "v1") renderView1();
     if (state.activeTab === "v2") renderView2();
     if (state.activeTab === "v3") renderView3();
@@ -947,13 +956,21 @@
     document.getElementById("ode-inc-virtual").addEventListener("change", (e) => { state.incVirtual = e.target.checked; renderActive(); });
     document.getElementById("ode-inc-programs").addEventListener("change", (e) => { state.incPrograms = e.target.checked; renderActive(); });
 
+    function switchTab(tabId, scrollUp = false) {
+      state.activeTab = tabId;
+      document.querySelectorAll(".ode-tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-tab") === tabId));
+      document.querySelectorAll(".ode-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + tabId));
+      renderActive();
+      if (scrollUp) {
+        document.getElementById("ode-top")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
+
     document.querySelectorAll(".ode-tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        state.activeTab = btn.getAttribute("data-tab");
-        document.querySelectorAll(".ode-tab-btn").forEach(b => b.classList.toggle("active", b === btn));
-        document.querySelectorAll(".ode-panel").forEach(p => p.classList.toggle("active", p.id === "panel-" + state.activeTab));
-        renderActive();
-      });
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab"), false));
+    });
+    document.querySelectorAll(".ode-next-btn").forEach(btn => {
+      btn.addEventListener("click", () => switchTab(btn.getAttribute("data-goto"), true));
     });
 
     document.querySelectorAll('input[name="v1-trend-mode"]').forEach(r => {
