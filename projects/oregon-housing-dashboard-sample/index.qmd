@@ -1,0 +1,66 @@
+---
+title: "Housing at a Glance (Sample Dashboard)"
+date: 2026-12-09
+topic: "Housing · Sample Dashboard"
+so_what: "Deschutes County permitted homes at more than twice the pace of Multnomah County."
+highlight: "more than twice the pace"
+cta: "Open the dashboard →"
+format: dashboard
+---
+
+```{r}
+#| label: setup
+source("../../R/setup.R")
+dat <- read_csv("../oregon-housing-sample/housing_clean.csv", show_col_types = FALSE) |>
+  mutate(gap = permits_per_1k - needed_per_1k, kept_up = gap >= 0)
+```
+
+## Row {height=18%}
+
+```{r}
+#| content: valuebox
+#| title: "Counties that kept up"
+list(value = paste(sum(dat$kept_up), "of 36"), color = pal_36$card)
+```
+
+```{r}
+#| content: valuebox
+#| title: "County average, permits per 1,000"
+list(value = round(mean(dat$permits_per_1k), 1), color = pal_36$card)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Data"
+list(value = "Illustrative sample", color = pal_36$card)
+```
+
+## Row {height=82%}
+
+```{r}
+#| title: "Average permitting rate by region (per 1,000 residents)"
+reg <- dat |>
+  group_by(region) |>
+  summarise(rate = mean(permits_per_1k), needed = mean(needed_per_1k), .groups = "drop") |>
+  mutate(region = fct_reorder(region, rate),
+         status = if_else(rate >= needed, "focus", "compare"))
+
+p <- ggplot(reg, aes(x = rate, y = region)) +
+  geom_col_interactive(aes(fill = status, data_id = region,
+                           tooltip = sprintf("<b>%s</b><br>Permitted: %.1f<br>Needed: %.1f",
+                                             region, rate, needed)), width = 0.7) +
+  scale_fill_36(labels = c(focus = "Kept up", compare = "Fell behind")) +
+  labs(x = NULL, y = NULL) +
+  theme_36counties() +
+  theme(panel.grid.major.y = element_blank())
+
+girafe_36(p, width_svg = 7, height_svg = 4.5)
+```
+
+```{r}
+#| title: "Look up your county"
+dat |>
+  transmute(County = county, Region = region, Permitted = permits_per_1k,
+            Needed = needed_per_1k) |>
+  reactable_36(search_placeholder = "Type your county…", defaultPageSize = 10)
+```

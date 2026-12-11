@@ -1,0 +1,20 @@
+---
+title: "About 36 Counties"
+---
+
+Oregon has made real progress in publishing public data. Budgets, permits, school funding, health statistics, and environmental monitoring are all online. Usually, though, nobody explains that data for the communities it describes.
+
+**36 Counties** does that translation. Each project takes one public dataset and turns it into:
+
+- **A so-what statement.** One sentence on why it matters.
+- **Plain-English takeaways.** No jargon and no acronyms left unexplained.
+- **A way to find your community.** Look up your county, district, or city.
+- **"How to read this" notes** under any chart that needs them.
+- **Open data.** Every cleaned dataset and every line of R code is on GitHub.
+
+## Principles
+
+1. **Nonpartisan.** We report what the data shows. Our colors avoid red/blue political coding on purpose.
+2. **Show your work.** Every page lists its source, snapshot date, and a link to the code.
+3. **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
+4. **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.

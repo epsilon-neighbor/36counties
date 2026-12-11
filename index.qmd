@@ -1,0 +1,20 @@
+---
+pagetitle: "36 Counties: Oregon public data, translated"
+page-layout: full
+listing:
+  id: statement-cards
+  contents: "projects/*/index.qmd"
+  sort: "date desc"
+  template: styles/statement-cards.ejs
+  fields: [title, date, topic, so_what, highlight, cta, path, description]
+  sort-ui: false
+  filter-ui: false
+---
+
+::: {.hero}
+<p class="hero-title">Oregon public data, translated into plain English.</p>
+<p class="hero-sub">Oregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.</p>
+:::
+
+::: {#statement-cards}
+:::

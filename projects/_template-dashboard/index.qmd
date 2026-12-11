@@ -1,0 +1,43 @@
+---
+title: "Dashboard title"
+date: 2026-01-01
+topic: "Topic"
+so_what: "One bold sentence that says why this matters."
+highlight: "One bold sentence"
+cta: "Open the dashboard →"
+format: dashboard
+resources:
+  - clean_data.csv
+---
+
+```{r}
+#| label: setup
+source("../../R/setup.R")
+# dat <- read_csv("clean_data.csv", show_col_types = FALSE)
+```
+
+## Row {height=20%}
+
+```{r}
+#| content: valuebox
+#| title: "Headline number"
+list(value = "—", color = pal_36$card)
+```
+
+```{r}
+#| content: valuebox
+#| title: "Second number"
+list(value = "—", color = pal_36$card)
+```
+
+## Row {height=80%}
+
+```{r}
+#| title: Chart
+# girafe_36(p)
+```
+
+```{r}
+#| title: Look up your community
+# reactable_36(dat)
+```

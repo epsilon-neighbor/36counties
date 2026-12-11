@@ -1,0 +1,24 @@
+<%
+  // Escape text, then wrap the `highlight` phrase (if found) in an apricot span.
+  const esc = (s) => String(s ?? "")
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  const statement = (item) => {
+    const raw = item.so_what ?? item.description ?? item.title ?? "";
+    const text = esc(raw);
+    const hl = item.highlight ? esc(item.highlight) : "";
+    return hl && text.includes(hl)
+      ? text.replace(hl, `<span class="sc-hl">${hl}</span>`)
+      : text;
+  };
+%>
+<div class="statement-grid">
+<% for (const item of items) { %>
+  <a class="statement-card" href="<%- item.path %>" aria-label="<%= item.title %>">
+    <div>
+      <% if (item.topic) { %><div class="sc-topic"><%= item.topic %></div><% } %>
+      <p class="sc-statement"><%- statement(item) %></p>
+    </div>
+    <div class="sc-cta"><%= item.cta ?? "Explore the data →" %></div>
+  </a>
+<% } %>
+</div>

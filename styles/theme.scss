@@ -1,0 +1,195 @@
+/*-- scss:defaults --*/
+
+// =====================================================================
+//  36 COUNTIES PALETTE  —  THE ONE PLACE TO CHANGE COLORS
+//  R/theme_36counties.R reads the `$c-*` and `$bar-alpha` lines below,
+//  so ggplot2 charts stay in sync with the website automatically.
+//  Keep each on its own line in the form:  $name: value;
+// =====================================================================
+$c-ink:          #18181B;   // primary text
+$c-ink-muted:    #52525B;   // secondary text
+$c-canvas:       #FAFAFA;   // page background
+$c-card:         #FFFFFF;   // card / panel background
+$c-border:       #D4D4D8;   // hairlines
+$c-slate:        #475569;   // links, CTAs, card top rule
+$c-slate-bar:    #7A8B9E;   // comparison chart fills
+$c-apricot:      #C05621;   // highlighted phrase text (contrast-safe)
+$c-apricot-bar:  #E2875E;   // focal chart fills
+$c-context:      #D4D4D8;   // unselected / peer bars
+$bar-alpha:      0.9;       // chart fill transparency
+
+// Typography (Accessible Neutral = system sans-serif)
+$font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+$headings-font-family:   $font-family-sans-serif;
+$headings-font-weight:   800;
+
+// Bootstrap / Quarto mappings
+$body-bg:      $c-canvas;
+$body-color:   $c-ink;
+$link-color:   $c-slate;
+$navbar-bg:    $c-card;
+$navbar-fg:    $c-ink;
+$navbar-hl:    $c-apricot;
+$footer-bg:    $c-card;
+$footer-fg:    $c-ink-muted;
+$border-color: $c-border;
+
+
+/*-- scss:rules --*/
+
+:root {
+  --c-ink: #{$c-ink};
+  --c-ink-muted: #{$c-ink-muted};
+  --c-card: #{$c-card};
+  --c-border: #{$c-border};
+  --c-slate: #{$c-slate};
+  --c-apricot: #{$c-apricot};
+}
+
+.navbar { border-bottom: 1px solid $c-border; }
+.navbar-brand { font-weight: 800; letter-spacing: -0.01em; }
+h1, h2, h3 { letter-spacing: -0.015em; }
+
+// ---------- Homepage hero ----------
+.hero {
+  max-width: 46rem;
+  margin: 1rem 0 2rem;
+  .hero-title { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: .75rem; }
+  .hero-sub   { font-size: 1.1rem; color: $c-ink-muted; line-height: 1.6; }
+}
+
+// ---------- Style A: Pure Statement cards ----------
+.statement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+  gap: 1.5rem;
+  margin: 0 0 3rem;
+}
+
+a.statement-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 15rem;
+  padding: 1.5rem 1.6rem 1.35rem;
+  background: $c-card;
+  border: 1px solid $c-border;
+  border-top: 4px solid $c-slate;
+  border-radius: 8px;
+  color: $c-ink;
+  text-decoration: none;
+  transition: transform .15s ease, box-shadow .15s ease;
+
+  &:hover, &:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(24, 24, 27, .08);
+    .sc-cta { text-decoration: underline; }
+  }
+
+  .sc-topic {
+    font-family: $font-family-monospace;
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    color: #71717A;
+    margin-bottom: .75rem;
+  }
+  .sc-statement {
+    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+    font-weight: 800;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    margin: 0;
+  }
+  .sc-hl { color: $c-apricot; }
+  .sc-cta {
+    margin-top: 1.4rem;
+    font-size: .85rem;
+    font-weight: 600;
+    color: $c-slate;
+  }
+}
+
+// ---------- Report: source & snapshot banner ----------
+.source-banner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem 1.5rem;
+  padding: .85rem 1.1rem;
+  margin: .5rem 0 1.75rem;
+  background: $c-card;
+  border: 1px solid $c-border;
+  border-radius: 6px;
+  font-size: .85rem;
+  color: $c-ink-muted;
+
+  .sb-meta { display: flex; flex-direction: column; gap: .25rem; }
+  .sb-snapshot { font-family: $font-family-monospace; color: $c-ink; font-weight: 600; }
+  .sb-links { display: flex; gap: .5rem; flex-wrap: wrap; }
+  .sb-btn {
+    padding: .35rem .75rem;
+    border: 1px solid $c-border;
+    border-radius: 4px;
+    color: $c-ink;
+    text-decoration: none;
+    font-weight: 600;
+    white-space: nowrap;
+    &:hover { border-color: $c-slate; }
+    &.sb-primary { background: $c-ink; border-color: $c-ink; color: #fff; }
+  }
+}
+
+.sample-warning {
+  padding: .6rem 1rem;
+  margin-bottom: 1rem;
+  border: 1px dashed $c-apricot;
+  border-radius: 6px;
+  color: $c-apricot;
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+// ---------- Report: plain-English takeaways ----------
+.takeaways {
+  padding: 1.1rem 1.35rem .5rem;
+  margin: 0 0 2rem;
+  background: $c-card;
+  border: 1px solid $c-border;
+  border-left: 4px solid $c-slate;
+  border-radius: 6px;
+  font-size: 1.05rem;
+
+  > p:first-child, h3, h4 {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    font-weight: 700;
+    color: $c-slate;
+    margin-bottom: .6rem;
+  }
+  li { margin-bottom: .45rem; }
+}
+
+// ---------- Report: "How to read this" ----------
+.how-to-read {
+  padding: .9rem 1.15rem .3rem;
+  margin: .25rem 0 2rem;
+  background: #F4F4F5;
+  border: 1px solid $c-border;
+  border-radius: 6px;
+  font-size: .9rem;
+  color: $c-ink-muted;
+
+  &::before {
+    content: "How to read this";
+    display: block;
+    font-weight: 700;
+    color: $c-ink;
+    margin-bottom: .4rem;
+  }
+}
+
+// ---------- Changelog ----------
+.changelog { font-size: .85rem; color: $c-ink-muted; }

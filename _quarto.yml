@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: docs          # GitHub Pages serves this folder
+  resources:
+    - CNAME
+
+execute:
+  freeze: auto              # only re-run R for projects you changed
+  echo: false
+  warning: false
+  message: false
+
+website:
+  title: "36 Counties"
+  description: "Oregon public data, translated into plain English."
+  site-url: https://36counties.org
+  repo-url: https://github.com/YOUR-USERNAME/36counties   # <- set once you create the repo
+  open-graph: true
+  navbar:
+    left:
+      - href: index.qmd
+        text: All Topics
+      - href: about.qmd
+        text: About
+    right:
+      - icon: github
+        href: https://github.com/YOUR-USERNAME/36counties
+        aria-label: GitHub
+  page-footer:
+    left: "36counties.org · Oregon public data, translated"
+    right: "Built with Quarto & R · Data CC-BY 4.0"
+
+format:
+  html:
+    theme: [default, styles/theme.scss]
+    toc: false
+    smooth-scroll: true
+    link-external-newwindow: true
