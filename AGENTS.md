@@ -1,0 +1,19 @@
+# 36 Counties (`36counties.org`) — Workspace Guidelines for Antigravity
+
+Always read `implementation_plan.md` in the repository root before making structural, visual, or architectural changes, and treat it as the living source of truth for project decisions.
+
+## Core Mission & Editorial Rules
+- **Plain English first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-English takeaways before diving into technical details.
+- **Standard trust elements:** Every report page should include `source_banner()` (snapshot date, sources, cleaned CSV download, and GitHub folder link), a `::: {.takeaways}` block, and a `::: {.how-to-read}` explanation directly underneath any complex or potentially confusing chart.
+- **Evergreen URLs:** Update datasets in place with an updated snapshot date and changelog entry rather than creating dated duplicate URLs.
+- **Statewide scope:** "36 Counties" is the brand name; projects may cover counties, school districts, cities, watersheds, or statewide data.
+
+## Design & Styling Rules
+- **Single source of truth for colors:** All colors and `bar-alpha` live in `styles/theme.scss`. `R/theme_36counties.R` reads those exact values automatically—never hardcode competing hex colors in individual projects.
+- **Non-partisan palette:** Avoid red/blue partisan pairings on county maps and charts unless explicitly requested. Default palette is Accessible Neutral with Dusty Slate and Apricot (`alpha = 0.9` on chart fills).
+- **Homepage cards:** Keep Style A ("Pure Statement") cards clean and uncluttered via `styles/statement-cards.ejs` using front-matter fields (`topic`, `so_what`, `highlight`, `cta`). Do not add homepage search/filter bars unless asked.
+
+## Technical & Workflow Rules
+- **Serverless static Quarto + R:** Never introduce a live R Shiny server. Use `tidyverse`, `ggplot2` + `ggiraph` (`girafe_36()`), `reactable` (`reactable_36()`), and `flextable` (`flextable_36()`).
+- **Project structure:** Each dataset lives in its own folder under `projects/<slug>/` with `data_prep.R`, cleaned CSV(s), `README.md`, and `index.qmd` (either `format: html` or `format: dashboard`). Start new projects from `projects/_template-report/` or `projects/_template-dashboard/`.
+- **Publishing:** Keep `execute: freeze: auto` and `output-dir: docs` in `_quarto.yml` so GitHub Pages serves `docs/` cleanly without re-running untouched projects.

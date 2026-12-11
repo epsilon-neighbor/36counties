@@ -5,6 +5,7 @@ project:
     - "*.qmd"
     - "projects/*/index.qmd"
     - "!implementation_plan.md"
+    - "!AGENTS.md"
   resources:
     - CNAME
 
