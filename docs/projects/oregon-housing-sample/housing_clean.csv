@@ -1,0 +1,37 @@
+county,region,permits_per_1k,needed_per_1k
+Baker,Eastern Oregon,2.1,3.0
+Benton,Willamette Valley,4.8,5.6
+Clackamas,Portland Metro,4.9,5.3
+Clatsop,Coast,5.4,4.9
+Columbia,Portland Metro,3.6,4.4
+Coos,Coast,2.0,2.9
+Crook,Central Oregon,8.7,7.9
+Curry,Coast,3.1,3.4
+Deschutes,Central Oregon,9.4,8.6
+Douglas,Southern Oregon,1.9,2.6
+Gilliam,Columbia Gorge & North Central,0.9,1.8
+Grant,Eastern Oregon,1.1,1.9
+Harney,Eastern Oregon,1.7,2.4
+Hood River,Columbia Gorge & North Central,4.2,5.0
+Jackson,Southern Oregon,4.5,4.4
+Jefferson,Central Oregon,5.9,5.5
+Josephine,Southern Oregon,2.8,3.3
+Klamath,Central Oregon,2.6,3.1
+Lake,Central Oregon,1.2,2.0
+Lane,Willamette Valley,3.9,4.9
+Lincoln,Coast,3.3,3.8
+Linn,Willamette Valley,5.6,5.2
+Malheur,Eastern Oregon,1.8,2.7
+Marion,Willamette Valley,5.1,5.6
+Morrow,Eastern Oregon,4.4,4.1
+Multnomah,Portland Metro,3.8,5.4
+Polk,Willamette Valley,5.0,5.7
+Sherman,Columbia Gorge & North Central,0.8,1.5
+Tillamook,Coast,3.4,3.9
+Umatilla,Eastern Oregon,3.4,4.2
+Union,Eastern Oregon,2.2,2.8
+Wallowa,Eastern Oregon,1.5,2.1
+Wasco,Columbia Gorge & North Central,2.5,3.2
+Washington,Portland Metro,5.8,6.3
+Wheeler,Columbia Gorge & North Central,0.6,1.2
+Yamhill,Willamette Valley,4.6,5.2

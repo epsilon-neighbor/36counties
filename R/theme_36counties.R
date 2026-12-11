@@ -91,13 +91,14 @@ girafe_36 <- function(gg, width_svg = 8, height_svg = 5, ...) {
 }
 
 # reactable wrapper: searchable lookup tables -------------------------------
-reactable_36 <- function(data, searchable = TRUE, search_placeholder = "Search…", ...) {
+reactable_36 <- function(data, searchable = TRUE, search_placeholder = "Search…",
+                         defaultPageSize = 12, ...) {
   reactable(
     data,
     searchable = searchable,
     highlight = TRUE,
     compact = TRUE,
-    defaultPageSize = 12,
+    defaultPageSize = defaultPageSize,
     language = reactableLang(searchPlaceholder = search_placeholder),
     theme = reactableTheme(
       color = pal_36$ink,
