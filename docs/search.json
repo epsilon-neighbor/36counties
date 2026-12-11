@@ -32,41 +32,6 @@
     "href": "index.html",
     "title": "36 Counties",
     "section": "",
-    "text": "Oregon public data, translated into plain language and visualizations.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\n\nHousing · Sample Dashboard\nDeschutes County permitted homes at more than twice the pace of Multnomah County.\n\nOpen the dashboard →\n\n\n\n\nHousing · Sample\nOnly 7 of 36 counties built enough homes over the last decade to keep up with new residents.\n\nSee your county →\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "projects/oregon-housing-sample/index.html",
-    "href": "projects/oregon-housing-sample/index.html",
-    "title": "Are We Building Enough Homes for New Oregonians?",
-    "section": "",
-    "text": "Illustrative sample data, not real figures. Replace before publishing.\n\n\nSnapshot: Q3 2026\nSource: Illustrative sample modeled on U.S. Census Building Permits Survey and PSU Population Research Center\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
-  },
-  {
-    "objectID": "projects/oregon-housing-sample/index.html#look-up-your-county",
-    "href": "projects/oregon-housing-sample/index.html#look-up-your-county",
-    "title": "Are We Building Enough Homes for New Oregonians?",
-    "section": "Look up your county",
-    "text": "Look up your county\n\n\n\n\n\n\n\nEach bar is one county. Longer bars mean more homes were permitted for every 1,000 people who live there. Using a rate instead of a total lets you compare a small county like Wheeler with a large one like Multnomah.\nThe black tick is the target: the number of homes needed each year to keep up with new households. If the bar reaches past the tick, the county kept up. Apricot bars kept up and slate bars fell behind.\nWhat’s missing: A permit does not always become a finished home, and permit counts include vacation homes. Hover over or tap any bar to see its exact numbers."
-  },
-  {
-    "objectID": "projects/oregon-housing-sample/index.html#full-county-table",
-    "href": "projects/oregon-housing-sample/index.html#full-county-table",
-    "title": "Are We Building Enough Homes for New Oregonians?",
-    "section": "Full county table",
-    "text": "Full county table"
-  },
-  {
-    "objectID": "projects/oregon-housing-sample/index.html#by-region",
-    "href": "projects/oregon-housing-sample/index.html#by-region",
-    "title": "Are We Building Enough Homes for New Oregonians?",
-    "section": "By region",
-    "text": "By region\n\n\nRegionCountiesKept upAvg permittedAvg neededCentral Oregon535.65.4Willamette Valley614.85.4Portland Metro404.55.3Coast513.43.8Southern Oregon313.13.4Eastern Oregon812.32.9Columbia Gorge & North Central501.82.5"
-  },
-  {
-    "objectID": "projects/oregon-housing-sample/index.html#changelog",
-    "href": "projects/oregon-housing-sample/index.html#changelog",
-    "title": "Are We Building Enough Homes for New Oregonians?",
-    "section": "Changelog",
-    "text": "Changelog\n\n2026-12-10: Sample page created to demonstrate the layout."
+    "text": "See Oregon Clearly. Approachable visuals and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\nNo matching items"
   }
 ]

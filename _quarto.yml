@@ -4,6 +4,7 @@ project:
   render:
     - "*.qmd"
     - "projects/*/index.qmd"
+    - "!drafts/"
     - "!implementation_plan.md"
     - "!AGENTS.md"
   resources:
