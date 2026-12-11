@@ -1,6 +1,10 @@
 project:
   type: website
   output-dir: docs          # GitHub Pages serves this folder
+  render:
+    - "*.qmd"
+    - "projects/*/index.qmd"
+    - "!implementation_plan.md"
   resources:
     - CNAME
 
