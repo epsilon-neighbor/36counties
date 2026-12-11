@@ -43,7 +43,11 @@ $border-color: $c-border;
   --c-card: #{$c-card};
   --c-border: #{$c-border};
   --c-slate: #{$c-slate};
+  --c-slate-bar: #{$c-slate-bar};
   --c-apricot: #{$c-apricot};
+  --c-apricot-bar: #{$c-apricot-bar};
+  --c-context: #{$c-context};
+  --bar-alpha: #{$bar-alpha};
 }
 
 .navbar { border-bottom: 1px solid $c-border; }

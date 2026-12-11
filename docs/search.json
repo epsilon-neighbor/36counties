@@ -1,5 +1,40 @@
 [
   {
+    "objectID": "projects/oregon-school-enrollment/index.html",
+    "href": "projects/oregon-school-enrollment/index.html",
+    "title": "Oregon’s Neighborhood Schools Are Changing",
+    "section": "",
+    "text": "Snapshot: Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)\nSource: Oregon Department of Education (ODE) Fall Membership Reports (first school day of October, 2016–2025)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
+  },
+  {
+    "objectID": "projects/oregon-school-enrollment/index.html#changelog",
+    "href": "projects/oregon-school-enrollment/index.html#changelog",
+    "title": "Oregon’s Neighborhood Schools Are Changing",
+    "section": "Changelog",
+    "text": "Changelog\n\n2026-12-10: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About 36 Counties",
+    "section": "",
+    "text": "Oregon has made real progress in publishing public data. Budgets, permits, school funding, health statistics, and environmental monitoring are all online. Usually, though, nobody explains that data for the communities it describes.\n36 Counties does that translation. Each project takes one public dataset and turns it into:"
+  },
+  {
+    "objectID": "about.html#principles",
+    "href": "about.html#principles",
+    "title": "About 36 Counties",
+    "section": "Principles",
+    "text": "Principles\n\nShow your work. Every page lists its source, snapshot date, and a link to the code.\nSnapshots, honestly dated. Pages are updated in place when new data is released, and each page records the change.\nFast everywhere. Pages are static, so they load quickly on rural broadband and phones."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "36 Counties",
+    "section": "",
+    "text": "Oregon public data, translated into plain language and visualizations.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019—and smaller kindergarten classes mean the wave is still moving through local schools.\n\nLook up your district & schools →\n\n\n\n\nHousing · Sample Dashboard\nDeschutes County permitted homes at more than twice the pace of Multnomah County.\n\nOpen the dashboard →\n\n\n\n\nHousing · Sample\nOnly 7 of 36 counties built enough homes over the last decade to keep up with new residents.\n\nSee your county →\n\n\n\nNo matching items"
+  },
+  {
     "objectID": "projects/oregon-housing-sample/index.html",
     "href": "projects/oregon-housing-sample/index.html",
     "title": "Are We Building Enough Homes for New Oregonians?",
@@ -33,26 +68,5 @@
     "title": "Are We Building Enough Homes for New Oregonians?",
     "section": "Changelog",
     "text": "Changelog\n\n2026-12-10: Sample page created to demonstrate the layout."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "36 Counties",
-    "section": "",
-    "text": "Oregon public data, translated into plain English.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\nHousing · Sample\nOnly 7 of 36 counties built enough homes over the last decade to keep up with new residents.\n\nSee your county →\n\n\n\n\nHousing · Sample Dashboard\nDeschutes County permitted homes at more than twice the pace of Multnomah County.\n\nOpen the dashboard →\n\n\n\nNo matching items"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "Oregon has made real progress in publishing public data. Budgets, permits, school funding, health statistics, and environmental monitoring are all online. Usually, though, nobody explains that data for the communities it describes.\n36 Counties does that translation. Each project takes one public dataset and turns it into:"
-  },
-  {
-    "objectID": "about.html#principles",
-    "href": "about.html#principles",
-    "title": "About 36 Counties",
-    "section": "Principles",
-    "text": "Principles\n\nNonpartisan. We report what the data shows. Our colors avoid red/blue political coding on purpose.\nShow your work. Every page lists its source, snapshot date, and a link to the code.\nSnapshots, honestly dated. Pages are updated in place when new data is released, and each page records the change.\nFast everywhere. Pages are static, so they load quickly on rural broadband and phones."
   }
 ]

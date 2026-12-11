@@ -1,6 +1,6 @@
 ---
 title: "Are We Building Enough Homes for New Oregonians?"
-date: 2026-12-10
+date: 2026-12-08
 topic: "Housing · Sample"
 so_what: "Only 7 of 36 counties built enough homes over the last decade to keep up with new residents."
 highlight: "Only 7 of 36 counties"

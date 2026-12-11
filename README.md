@@ -1,6 +1,6 @@
 # 36 Counties
 
-Oregon public data, translated into plain English. Live at **https://36counties.org**.
+Oregon public data, translated into plain language. Live at **https://36counties.org**.
 
 This is a static [Quarto](https://quarto.org) website built with R. It needs no server. Each project lives in its own folder under `projects/`, and the homepage turns each one into a statement card automatically.
 

@@ -19,7 +19,7 @@ website:
   title: "36 Counties"
   description: "Oregon public data, translated into plain English."
   site-url: https://36counties.org
-  repo-url: https://github.com/YOUR-USERNAME/36counties   # <- set once you create the repo
+  repo-url: https://github.com/epsilon-neighbor/36counties
   open-graph: true
   navbar:
     left:
@@ -29,7 +29,7 @@ website:
         text: About
     right:
       - icon: github
-        href: https://github.com/YOUR-USERNAME/36counties
+        href: https://github.com/epsilon-neighbor/36counties
         aria-label: GitHub
   page-footer:
     left: "36counties.org · Oregon public data, translated"

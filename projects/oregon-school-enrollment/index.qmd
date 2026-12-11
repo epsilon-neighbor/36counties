@@ -1,0 +1,256 @@
+---
+title: "Oregon's Neighborhood Schools Are Changing"
+date: 2026-12-10
+topic: "Education · K–12 Enrollment"
+so_what: "Oregon public K–12 enrollment is down over 43,000 students since 2019—and smaller kindergarten classes mean the wave is still moving through local schools."
+highlight: "down over 43,000 students since 2019"
+cta: "Look up your district & schools →"
+page-layout: full
+resources:
+  - ode_school_enrollment_panel.csv
+  - enrollment_bundle.js
+  - dashboard.js
+  - dashboard.css
+---
+
+```{r}
+#| label: setup
+source("../../R/setup.R")
+source("build_data_bundle.R")
+
+# Rebuild the compact client-side data bundle whenever the RDS panel is newer
+if (!file.exists("enrollment_bundle.js") ||
+    file.mtime("ode_school_enrollment_panel.rds") > file.mtime("enrollment_bundle.js")) {
+  build_enrollment_bundle()
+}
+
+panel <- readRDS("ode_school_enrollment_panel.rds")
+sw_19 <- sum(panel$total_enrollment[panel$school_year == "2019-20"], na.rm = TRUE)
+sw_25 <- sum(panel$total_enrollment[panel$school_year == "2025-26"], na.rm = TRUE)
+sw_diff <- sw_25 - sw_19
+sw_pct  <- sw_diff / sw_19
+k_25    <- sum(panel$grade_k[panel$school_year == "2025-26"], na.rm = TRUE)
+g12_25  <- sum(panel$grade_12[panel$school_year == "2025-26"], na.rm = TRUE)
+```
+
+```{r}
+#| label: banner
+source_banner(
+  snapshot = "Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)",
+  sources  = 'Oregon Department of Education (ODE) <a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Fall Membership Reports</a> (first school day of October, 2016–2025)',
+  csv      = "ode_school_enrollment_panel.csv"
+)
+```
+
+::: {.takeaways}
+In plain English
+
+- **Over `r comma(abs(sw_diff))` fewer students statewide.** Official Oregon K–12 enrollment fell from `r comma(sw_19)` in 2019–20 to `r comma(sw_25)` in 2025–26 (`r percent(sw_pct, accuracy = 0.1)`).
+- **Smaller kindergarten classes lock in future declines.** Statewide, `r comma(k_25)` incoming Kindergarteners are replacing `r comma(g12_25)` graduating 12th graders—a gap of `r comma(abs(k_25 - g12_25))` students in a single year.
+- **Elementary buildings feel it first.** Because smaller birth cohorts enter at Kindergarten and step upward one grade per year, neighborhood elementary schools often face consolidation pressure years before local high schools shrink.
+:::
+
+```{=html}
+<link rel="stylesheet" href="dashboard.css" />
+
+<div class="ode-app">
+  <!-- Persistent Community Controls -->
+  <div class="ode-controls">
+    <div>
+      <label class="ode-ctrl-label" for="ode-district-select">1. Choose Your School District</label>
+      <input id="ode-district-search" class="ode-search-input" type="text" placeholder="Filter by district or county (e.g. Bend, Portland)…" />
+      <select id="ode-district-select" class="ode-select"></select>
+    </div>
+
+    <div>
+      <span class="ode-ctrl-label">2. Compare Fall 2025–26 Against</span>
+      <div class="ode-radio-group">
+        <label><input type="radio" name="ode-baseline" value="2019-20" checked /> 2019–20 (Pre-Pandemic Peak)</label>
+        <label><input type="radio" name="ode-baseline" value="2016-17" /> 2016–17 (10-Year Baseline)</label>
+      </div>
+    </div>
+
+    <div>
+      <span class="ode-ctrl-label">3. Which Schools to Count?</span>
+      <div class="ode-check-group">
+        <label><input type="checkbox" id="ode-inc-charter" /> Include Charter Schools</label>
+        <label><input type="checkbox" id="ode-inc-virtual" /> Include Virtual / Online Schools</label>
+        <label><input type="checkbox" id="ode-inc-programs" /> Include District &amp; Special Programs</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4 Navigation Tabs -->
+  <div class="ode-tabs" role="tablist">
+    <button type="button" class="ode-tab-btn active" data-tab="v1">1. My District</button>
+    <button type="button" class="ode-tab-btn" data-tab="v2">2. Cohort Wave</button>
+    <button type="button" class="ode-tab-btn" data-tab="v3">3. School &amp; Merger Check</button>
+    <button type="button" class="ode-tab-btn" data-tab="v4">4. Statewide &amp; Closures</button>
+  </div>
+
+  <!-- VIEW 1: MY DISTRICT -->
+  <section id="panel-v1" class="ode-panel active">
+    <div id="v1-story" class="ode-story"></div>
+    <div id="v1-kpis" class="ode-kpis"></div>
+
+    <div class="ode-grid-2">
+      <div class="ode-card">
+        <div class="ode-card-head">
+          <h3 class="ode-card-title">10-Year Enrollment by School Level</h3>
+          <div class="ode-inline-radios">
+            <label><input type="radio" name="v1-trend-mode" value="indexed" checked /> % Change</label>
+            <label><input type="radio" name="v1-trend-mode" value="headcount" /> Students</label>
+          </div>
+        </div>
+        <div id="v1-trend-legend" class="ode-legend"></div>
+        <div id="v1-chart-trend" class="ode-chart-wrap"></div>
+        <div class="how-to-read">
+          Students in multi-level schools (such as K–8, 6–12, or K–12 campuses) are separated into their exact Elementary (K–5), Middle (6–8), and High (9–12) grade levels. Switching to <strong>% Change</strong> shows why elementary grades often face consolidation pressure while high schools still appear stable.
+        </div>
+      </div>
+
+      <div class="ode-card">
+        <div class="ode-card-head">
+          <h3 id="v1-bar-title" class="ode-card-title">School-by-School Change</h3>
+        </div>
+        <div id="v1-chart-schools" class="ode-chart-wrap"></div>
+        <div class="how-to-read">
+          <strong>Apricot bars</strong> extending left of 0% lost students; <strong>slate bars</strong> extending right gained students. Hover over any bar for exact headcounts and average class size per grade.
+        </div>
+      </div>
+    </div>
+
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">Every School in Selected District — Side-by-Side Detail</h3>
+      </div>
+      <div id="v1-table"></div>
+    </div>
+  </section>
+
+  <!-- VIEW 2: COHORT WAVE -->
+  <section id="panel-v2" class="ode-panel">
+    <div id="v2-story" class="ode-story"></div>
+
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">The Replacement Gap: Incoming Kindergartners vs. Graduating 12th Graders</h3>
+        <div class="ode-inline-radios">
+          <label><input type="radio" name="v2-scope" value="STATEWIDE" checked /> Entire State of Oregon</label>
+          <label><input type="radio" name="v2-scope" value="DISTRICT" /> Selected District</label>
+        </div>
+      </div>
+      <div id="v2-gap-legend" class="ode-legend"></div>
+      <div id="v2-chart-gap" class="ode-chart-wrap"></div>
+      <div class="how-to-read">
+        When the <strong>apricot Kindergarten line</strong> sits below the <strong>slate Grade 12 line</strong>, total K–12 enrollment naturally shrinks each year as larger senior classes graduate and smaller kindergarten classes replace them.
+      </div>
+    </div>
+
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">The Grade Staircase: Enrollment from Kindergarten to Grade 12</h3>
+        <div class="ode-inline-radios">
+          <label><input type="radio" name="v2-stair-mode" value="headcount" checked /> Student Headcount</label>
+          <label><input type="radio" name="v2-stair-mode" value="pct" /> % Change vs. Baseline</label>
+        </div>
+      </div>
+      <div id="v2-stair-legend" class="ode-legend"></div>
+      <div id="v2-chart-stair" class="ode-chart-wrap"></div>
+      <div class="how-to-read">
+        Grades run from Kindergarten at the top down to Grade 12 at the bottom. Shorter bars in the younger grades show smaller incoming cohorts that will move through Middle and High School over the next 5 to 10 years.
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: SCHOOL & MERGER CHECK -->
+  <section id="panel-v3" class="ode-panel">
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">Choose 1 to 3 Schools in Your Selected District to Inspect or Compare</h3>
+        <label style="font-size:0.84rem;display:inline-flex;align-items:center;gap:0.4rem;cursor:pointer;margin:0;">
+          <input type="checkbox" id="v3-show-combined" checked /> Overlay "If Consolidated" Combined Totals
+        </label>
+      </div>
+      <input id="v3-school-search" class="ode-search-input" type="text" placeholder="Filter schools in this district…" style="max-width:22rem;" />
+      <div id="v3-picker" class="ode-school-picker"></div>
+    </div>
+
+    <div id="v3-story" class="ode-story"></div>
+
+    <div class="ode-grid-2">
+      <div class="ode-card">
+        <div class="ode-card-head">
+          <h3 class="ode-card-title">10-Year Enrollment History of Selected School(s)</h3>
+        </div>
+        <div id="v3-hist-legend" class="ode-legend"></div>
+        <div id="v3-chart-hist" class="ode-chart-wrap"></div>
+      </div>
+
+      <div class="ode-card">
+        <div class="ode-card-head">
+          <h3 class="ode-card-title">2025–26 Students per Grade Level</h3>
+        </div>
+        <div id="v3-chart-grades" class="ode-chart-wrap"></div>
+        <div class="how-to-read">
+          <strong>Why ~45 students/grade matters:</strong> At roughly 22–25 students per classroom, 45–50 students per grade supports two full classrooms without split-grade classes, plus more stable per-pupil specialist funding.
+        </div>
+      </div>
+    </div>
+
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">Student Demographic Composition (Selected Schools vs. District Overall, 2025–26)</h3>
+      </div>
+      <div id="v3-demo-legend" class="ode-legend"></div>
+      <div id="v3-chart-demo" class="ode-chart-wrap"></div>
+      <div class="how-to-read">
+        Shows how student racial and ethnic composition compares across neighboring buildings, a potential combined school, and the overall district average. Hover over any segment for exact percentages and headcounts.
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 4: STATEWIDE & CLOSURES -->
+  <section id="panel-v4" class="ode-panel">
+    <div class="ode-card" style="padding:0.85rem 1.15rem;">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+        <label for="v4-min-size" style="font-size:0.85rem;font-weight:700;margin:0;">Filter by District Size (Baseline Enrollment):</label>
+        <select id="v4-min-size" class="ode-select" style="width:auto;min-width:260px;">
+          <option value="10">All Reportable Districts (10+ students)</option>
+          <option value="500" selected>Mid &amp; Large Districts (500+ students)</option>
+          <option value="2500">Large Districts (2,500+ students)</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="v4-kpis" class="ode-kpis"></div>
+
+    <div class="ode-card">
+      <div class="ode-card-head">
+        <h3 class="ode-card-title">District Size vs. Enrollment Change Across Oregon</h3>
+      </div>
+      <p id="v4-scatter-note" style="font-size:0.82rem;color:var(--c-ink-muted);margin:0 0 0.5rem;"></p>
+      <div id="v4-chart-scatter" class="ode-chart-wrap"></div>
+      <div class="how-to-read">
+        Each dot is an Oregon school district. <strong>Apricot dots</strong> below 0% have fewer students in 2025–26 than in the baseline year; <strong>slate dots</strong> above 0% are stable or growing—showing that declining enrollment affects rural, coastal, suburban, and metro districts alike.
+      </div>
+    </div>
+
+    <div class="ode-card">
+      <div class="ode-subtabs">
+        <button type="button" class="ode-subtab-btn active" data-sub="districts">All Districts Comparison</button>
+        <button type="button" class="ode-subtab-btn" data-sub="closures">Official 10-Year School Closures &amp; Mergers Log</button>
+      </div>
+      <div id="v4-panel-districts"><div id="v4-table-districts"></div></div>
+      <div id="v4-panel-closures" style="display:none;"><div id="v4-table-closures"></div></div>
+    </div>
+  </section>
+</div>
+
+<script src="enrollment_bundle.js"></script>
+<script src="dashboard.js"></script>
+```
+
+## Changelog {.changelog}
+
+- **2026-12-10:** First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.

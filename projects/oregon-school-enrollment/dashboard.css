@@ -1,0 +1,385 @@
+/* Scoped styles for the serverless 4-view Oregon School Enrollment dashboard.
+   All colors reference CSS variables from styles/theme.scss so theme edits propagate automatically. */
+
+.ode-app {
+  margin-top: 1.25rem;
+  color: var(--c-ink);
+}
+
+.ode-controls {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) minmax(200px, 1fr) minmax(220px, 1.2fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .ode-controls { grid-template-columns: 1fr; }
+}
+
+.ode-ctrl-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.ode-search-input, .ode-select {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  color: var(--c-ink);
+  background: #fff;
+}
+
+.ode-search-input { margin-bottom: 0.4rem; font-size: 0.84rem; }
+
+.ode-radio-group, .ode-check-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+}
+
+.ode-radio-group label, .ode-check-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.ode-inline-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.ode-inline-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* 4 View Tabs */
+.ode-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--c-border);
+  padding-bottom: 0.75rem;
+}
+
+.ode-tab-btn {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  background: var(--c-card);
+  color: var(--c-ink);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.ode-tab-btn:hover { border-color: var(--c-slate); }
+.ode-tab-btn.active {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: #fff;
+}
+
+.ode-panel { display: none; }
+.ode-panel.active { display: block; }
+
+/* Narrative Banner */
+.ode-story {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-apricot);
+  border-radius: 6px;
+  padding: 0.95rem 1.2rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+.ode-story strong.hl { color: var(--c-apricot); }
+.ode-story strong.sl { color: var(--c-slate); }
+
+/* KPI Strip */
+.ode-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.ode-kpi {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-top: 3px solid var(--c-slate);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.ode-kpi.accent { border-top-color: var(--c-apricot); }
+
+.ode-kpi-lbl {
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-muted);
+  font-weight: 700;
+}
+
+.ode-kpi-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0.25rem 0 0.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.ode-kpi-val.neg { color: var(--c-apricot); }
+.ode-kpi-val.pos { color: var(--c-slate); }
+
+.ode-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--c-ink-muted);
+}
+
+/* Cards & Grids */
+.ode-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 900px) {
+  .ode-grid-2 { grid-template-columns: 1fr; }
+}
+
+.ode-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.ode-grid-2 .ode-card { margin-bottom: 0; }
+
+.ode-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #ECECEE;
+}
+
+.ode-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.ode-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--c-ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.ode-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.ode-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.ode-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ode-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.ode-card .how-to-read {
+  margin: 0.75rem 0 0;
+  font-size: 0.84rem;
+}
+
+/* School Picker Chips (View 3) */
+.ode-school-picker {
+  max-height: 185px;
+  overflow-y: auto;
+  border: 1px solid var(--c-border);
+  border-radius: 6px;
+  padding: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  background: #FAFAFA;
+  margin-bottom: 0.65rem;
+}
+
+.ode-chip {
+  padding: 0.3rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.8rem;
+  cursor: pointer;
+  color: var(--c-ink);
+}
+
+.ode-chip.selected {
+  background: var(--c-slate);
+  border-color: var(--c-slate);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Tables */
+.ode-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.ode-table-search {
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  font-size: 0.85rem;
+  width: 100%;
+  max-width: 20rem;
+}
+
+.ode-btn {
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  background: #fff;
+  color: var(--c-ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.ode-btn:hover { border-color: var(--c-slate); }
+
+.ode-table-scroll {
+  overflow-x: auto;
+  max-height: 460px;
+  overflow-y: auto;
+  border: 1px solid #ECECEE;
+  border-radius: 6px;
+}
+
+table.ode-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+  font-variant-numeric: tabular-nums;
+}
+
+table.ode-table th {
+  position: sticky;
+  top: 0;
+  background: #FAFAFA;
+  border-bottom: 2px solid var(--c-ink);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-ink-muted);
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+table.ode-table td {
+  padding: 0.45rem 0.65rem;
+  border-bottom: 1px solid #ECECEE;
+}
+
+table.ode-table tr:nth-child(even) td { background: #FAFAFA; }
+table.ode-table tr:hover td { background: #F1F5F9; }
+table.ode-table td.num, table.ode-table th.num { text-align: right; }
+
+/* Sub-tabs (View 4 tables) */
+.ode-subtabs {
+  display: flex;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.ode-subtab-btn {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  background: #FAFAFA;
+  color: var(--c-ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ode-subtab-btn.active {
+  background: var(--c-slate);
+  border-color: var(--c-slate);
+  color: #fff;
+}
+
+/* Floating SVG tooltip */
+.ode-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--c-ink);
+  color: #fff;
+  padding: 0.45rem 0.65rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 270px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}

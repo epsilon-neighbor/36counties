@@ -14,7 +14,6 @@ Oregon has made real progress in publishing public data. Budgets, permits, schoo
 
 ## Principles
 
-1. **Nonpartisan.** We report what the data shows. Our colors avoid red/blue political coding on purpose.
-2. **Show your work.** Every page lists its source, snapshot date, and a link to the code.
-3. **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
-4. **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.
+- **Show your work.** Every page lists its source, snapshot date, and a link to the code.
+- **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
+- **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.
