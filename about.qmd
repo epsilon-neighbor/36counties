@@ -2,24 +2,22 @@
 title: "About 36 Counties"
 ---
 
-Oregon has made real progress in publishing public data. Budgets, permits, school funding, health statistics, and environmental monitoring are all online. Usually, though, nobody explains that data for the communities it describes.
+Oregon's Open Data Program (ORS 276A.350-276A.374) was signed into law on August 15, 2017. Nearly 10 years later, Oregon has made real and measurable progress in publishing public data for public consumption. Budgets, permits, school funding, criminal records, assessment scores, health statistics and environmental monitoring are all online. And that's where it tends to stop. There is little translation into action and understanding after that. 
 
-**36 Counties** does that translation. Each project takes one public dataset and turns it into:
+**36 Counties** hopes to do that translation. Each project takes one public dataset and turns it into:
 
-- **A so-what statement.** One sentence on why it matters.
-- **Plain-language takeaways.** No jargon and no acronyms left unexplained.
-- **A way to find your community.** Look up your county, district, or city.
-- **"How to read this" notes** under any chart that needs them.
+- **A so-what statement.** One sentence on what is happening.
+- **Plain-language takeaways.** Statistical concepts and acronyms are defined and simply explained.
+- **A way to find your community.** Data briefs will always try to drill down as far as they can geographically, so you can look up your own county, district, or city.
+- **How to read this.** Notes under every graphic and chart that needs them.
 - **Open data.** Every cleaned dataset and every line of R code is on GitHub.
 
 ## Principles
 
-- **Show your work.** Every page lists its source, snapshot date, and a link to the code.
+- **Show your work.** Every page lists its source, snapshot date, and a link to the code used to produce the report.
 - **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
 - **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.
 
 ## Contact & Follow-Up
-
-Have a question about a dataset, spotted something that looks off in your community's numbers, or have an Oregon public dataset you would like translated next?
 
 Reach out at **[contact@36counties.org](mailto:contact@36counties.org)**.
