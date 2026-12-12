@@ -15,6 +15,7 @@ Always read `implementation_plan.md` in the repository root before making struct
 
 ## Technical & Workflow Rules
 - **Serverless static Quarto + R:** Never introduce a live R Shiny server. Use `tidyverse`, `ggplot2` + `ggiraph` (`girafe_36()`), `reactable` (`reactable_36()`), and `flextable` (`flextable_36()`).
+- **R-first auditability for dashboards:** Compute all derived metrics (`rate_per_1k`, `rri`, `pct_change`, `share`, `small_count_flag`) in R (e.g., `build_data_bundle.R`) rather than JavaScript so all statistical logic is auditable in R. Use pure R (`ggplot2` + `ggiraph` / `reactable_36()`) for static or fixed views, and keep any browser code (`{ojs}` or thin JS) for county-filtered views strictly as a display layer over R-computed values.
 - **Drafts-first workflow:** Always create new reports and dashboards in `drafts/<slug>/` first (`drafts/` is gitignored and never rendered or published). Only move a project from `drafts/<slug>/` into `projects/<slug>/` when the user says it is ready to publish.
 - **Project structure:** Each published dataset lives in its own folder under `projects/<slug>/` with `data_prep.R`, cleaned CSV(s), `README.md`, and `index.qmd` (either `format: html` or `format: dashboard`). Start new drafts from `projects/_template-report/` or `projects/_template-dashboard/`.
 - **Publishing:** Keep `execute: freeze: auto` and `output-dir: docs` in `_quarto.yml` so GitHub Pages serves `docs/` cleanly without re-running untouched projects.
