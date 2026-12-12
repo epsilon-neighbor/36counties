@@ -11,7 +11,7 @@
     "href": "projects/oregon-school-enrollment/index.html#changelog",
     "title": "Oregon’s Neighborhood Schools Are Changing",
     "section": "Changelog",
-    "text": "Changelog\n\n2026-12-10: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports."
+    "text": "Changelog\n\n2026-12-11: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports."
   },
   {
     "objectID": "about.html",
@@ -28,17 +28,17 @@
     "text": "Principles\n\nShow your work. Every page lists its source, snapshot date, and a link to the code.\nSnapshots, honestly dated. Pages are updated in place when new data is released, and each page records the change.\nFast everywhere. Pages are static, so they load quickly on rural broadband and phones."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "36 Counties",
-    "section": "",
-    "text": "See Oregon Clearly. Approachable visuals and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\nNo matching items"
-  },
-  {
     "objectID": "about.html#contact-follow-up",
     "href": "about.html#contact-follow-up",
     "title": "About 36 Counties",
     "section": "Contact & Follow-Up",
     "text": "Contact & Follow-Up\nHave a question about a dataset, spotted something that looks off in your community’s numbers, or have an Oregon public dataset you would like translated next?\nReach out at contact@36counties.org."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "36 Counties",
+    "section": "",
+    "text": "See Oregon Clearly. Visualizations and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\nNo matching items"
   }
 ]

@@ -7,7 +7,7 @@ Oregon has made real progress in publishing public data. Budgets, permits, schoo
 **36 Counties** does that translation. Each project takes one public dataset and turns it into:
 
 - **A so-what statement.** One sentence on why it matters.
-- **Plain-English takeaways.** No jargon and no acronyms left unexplained.
+- **Plain-language takeaways.** No jargon and no acronyms left unexplained.
 - **A way to find your community.** Look up your county, district, or city.
 - **"How to read this" notes** under any chart that needs them.
 - **Open data.** Every cleaned dataset and every line of R code is on GitHub.

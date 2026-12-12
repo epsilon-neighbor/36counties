@@ -1,6 +1,6 @@
 ---
 title: "Oregon's Neighborhood Schools Are Changing"
-date: 2026-12-10
+date: 2026-12-11
 topic: "Education · K–12 Enrollment"
 so_what: "Oregon public K–12 enrollment is down over 43,000 students since 2019-2020"
 highlight: "down over 43,000 students"
@@ -43,7 +43,7 @@ source_banner(
 ```
 
 ::: {.takeaways}
-In plain English
+In plain language
 
 - **Over `r comma(abs(sw_diff))` fewer students statewide.** Official Oregon K–12 enrollment fell from `r comma(sw_19)` in 2019–20 to `r comma(sw_25)` in 2025–26 (`r percent(sw_pct, accuracy = 0.1)`).
 - **Smaller kindergarten classes lock in future declines.** Statewide, `r comma(k_25)` incoming Kindergarteners are replacing `r comma(g12_25)` graduating 12th graders—a gap of `r comma(abs(k_25 - g12_25))` students in a single year.
@@ -278,4 +278,4 @@ In plain English
 
 ## Changelog {.changelog}
 
-- **2026-12-10:** First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.
+- **2026-12-11:** First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.
