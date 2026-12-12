@@ -35,7 +35,7 @@ This is a static [Quarto](https://quarto.org) website built with R. It needs no 
 | Want | Write |
 | --- | --- |
 | Source / snapshot / CSV / GitHub banner | `source_banner(snapshot = "...", sources = "...", csv = "file.csv")` |
-| Plain-English takeaways box | `::: {.takeaways}` … `:::` |
+| Plain-language takeaways box | `::: {.takeaways}` … `:::` |
 | "How to read this" box under a chart | `::: {.how-to-read}` … `:::` |
 | Interactive ggplot | Use `geom_*_interactive()` and wrap the plot with `girafe_36(p)` |
 | Searchable lookup table | `reactable_36(df, search_placeholder = "Type your county…")` |

@@ -8,9 +8,11 @@
 // =====================================================================
 $c-ink:          #18181B;   // primary text
 $c-ink-muted:    #52525B;   // secondary text
-$c-canvas:       #FAFAFA;   // page background
+$c-canvas:       #F8F7F4;   // warm archival paper background
 $c-card:         #FFFFFF;   // card / panel background
-$c-border:       #D4D4D8;   // hairlines
+$c-surface-alt:  #F2F0EB;   // secondary surface (banners, how-to-read, inactive tabs)
+$c-border:       #E4E1DA;   // warm hairlines
+$c-navy:         #1E293B;   // structural anchor (top rule, primary buttons, active focus)
 $c-slate:        #475569;   // links, CTAs, card top rule
 $c-slate-bar:    #7A8B9E;   // comparison chart fills
 $c-apricot:      #C05621;   // highlighted phrase text (contrast-safe)
@@ -18,10 +20,25 @@ $c-apricot-bar:  #E2875E;   // focal chart fills
 $c-context:      #D4D4D8;   // unselected / peer bars
 $bar-alpha:      0.9;       // chart fill transparency
 
-// Typography (Accessible Neutral = system sans-serif)
+// Optional Palette 2 (Pine, Sage & Ochre)
+$c-p2-anchor:      #1F3A3D;
+$c-p2-compare:     #52796F;
+$c-p2-compare-bar: #749C91;
+$c-p2-focal:       #9A651A;
+$c-p2-focal-bar:   #D49B4B;
+
+// Optional Palette 3 (Basalt, Coastal Teal & Dusty Plum)
+$c-p3-anchor:      #2A2E3B;
+$c-p3-compare:     #3D6B7E;
+$c-p3-compare-bar: #648FA1;
+$c-p3-focal:       #7C4D6B;
+$c-p3-focal-bar:   #9E6E8D;
+
+// Typography (System sans for UI/body, Editorial serif for headlines)
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-$headings-font-family:   $font-family-sans-serif;
-$headings-font-weight:   800;
+$font-family-serif:      Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+$headings-font-family:   $font-family-serif;
+$headings-font-weight:   700;
 
 // Bootstrap / Quarto mappings
 $body-bg:      $c-canvas;
@@ -40,26 +57,95 @@ $border-color: $c-border;
 :root {
   --c-ink: #{$c-ink};
   --c-ink-muted: #{$c-ink-muted};
+  --c-canvas: #{$c-canvas};
   --c-card: #{$c-card};
+  --c-surface-alt: #{$c-surface-alt};
   --c-border: #{$c-border};
+  --c-navy: #{$c-navy};
   --c-slate: #{$c-slate};
   --c-slate-bar: #{$c-slate-bar};
   --c-apricot: #{$c-apricot};
   --c-apricot-bar: #{$c-apricot-bar};
   --c-context: #{$c-context};
   --bar-alpha: #{$bar-alpha};
+  --c-p2-anchor: #{$c-p2-anchor};
+  --c-p2-compare: #{$c-p2-compare};
+  --c-p2-focal: #{$c-p2-focal};
+  --c-p3-anchor: #{$c-p3-anchor};
+  --c-p3-compare: #{$c-p3-compare};
+  --c-p3-focal: #{$c-p3-focal};
 }
 
-.navbar { border-bottom: 1px solid $c-border; }
-.navbar-brand { font-weight: 800; letter-spacing: -0.01em; }
+body {
+  border-top: 3px solid $c-navy;
+}
+
+.navbar {
+  border-bottom: 1px solid $c-border;
+}
+.navbar-brand {
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
 h1, h2, h3 { letter-spacing: -0.015em; }
 
 // ---------- Homepage hero ----------
+.hero-band {
+  background: $c-card;
+  border-bottom: 1px solid $c-border;
+  padding: 2.25rem 0 2rem;
+  margin-bottom: 2rem;
+}
+
 .hero {
-  max-width: 46rem;
-  margin: 1rem 0 2rem;
-  .hero-title { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 800; line-height: 1.15; margin-bottom: .75rem; }
-  .hero-sub   { font-size: 1.1rem; color: $c-ink-muted; line-height: 1.6; }
+  max-width: 48rem;
+  margin: 0;
+  .hero-kicker {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: $font-family-monospace;
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: $c-slate;
+    margin-bottom: .75rem;
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: $c-apricot;
+    }
+  }
+  .hero-title {
+    font-family: $font-family-serif;
+    font-size: clamp(1.85rem, 3.6vw, 2.65rem);
+    font-weight: 700;
+    line-height: 1.16;
+    letter-spacing: -0.015em;
+    margin-bottom: .85rem;
+    color: $c-ink;
+  }
+  .hero-sub { font-size: 1.05rem; color: $c-ink-muted; line-height: 1.65; margin-bottom: 0; }
+}
+
+.section-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding-bottom: .6rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid $c-border;
+  font-family: $font-family-monospace;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: $c-ink-muted;
+  font-weight: 600;
 }
 
 // ---------- Style A: Pure Statement cards ----------
@@ -83,46 +169,74 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 }
 
 a.statement-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  min-height: 15rem;
-  padding: 1.5rem 1.6rem 1.35rem;
+  min-height: 15.5rem;
+  padding: 1.5rem 1.55rem 1.25rem;
   background: $c-card;
   border: 1px solid $c-border;
-  border-top: 4px solid $c-slate;
-  border-radius: 8px;
+  border-top: 2px solid $c-navy;
+  border-radius: 5px;
   color: $c-ink;
   text-decoration: none;
-  transition: transform .15s ease, box-shadow .15s ease;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 
   &:hover, &:focus-visible {
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(24, 24, 27, .08);
-    .sc-cta { text-decoration: underline; }
+    box-shadow: 0 8px 22px rgba(24, 24, 27, .06);
+    border-top-color: $c-apricot;
+    .sc-cta { text-decoration: underline; color: $c-apricot; }
   }
 
   .sc-topic {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
     font-family: $font-family-monospace;
-    font-size: .75rem;
+    font-size: .72rem;
     text-transform: uppercase;
-    letter-spacing: .12em;
-    color: #71717A;
-    margin-bottom: .75rem;
+    letter-spacing: .11em;
+    color: $c-slate;
+    font-weight: 600;
+    margin-bottom: .85rem;
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $c-apricot;
+      flex-shrink: 0;
+    }
   }
   .sc-statement {
-    font-size: clamp(1.3rem, 2.2vw, 1.6rem);
-    font-weight: 800;
-    line-height: 1.28;
-    letter-spacing: -0.015em;
+    font-family: $font-family-serif;
+    font-size: clamp(1.22rem, 2vw, 1.42rem);
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: -0.012em;
     margin: 0;
   }
   .sc-hl { color: $c-apricot; }
+  .sc-footer {
+    margin-top: 1.35rem;
+    padding-top: .85rem;
+    border-top: 1px solid #F1EFEA;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .5rem;
+  }
+  .sc-date {
+    font-family: $font-family-monospace;
+    font-size: .72rem;
+    color: #71717A;
+  }
   .sc-cta {
-    margin-top: 1.4rem;
-    font-size: .85rem;
+    font-size: .84rem;
     font-weight: 600;
-    color: $c-slate;
+    color: $c-navy;
   }
 }
 
@@ -133,27 +247,42 @@ a.statement-card {
   justify-content: space-between;
   align-items: center;
   gap: .75rem 1.5rem;
-  padding: .85rem 1.1rem;
-  margin: .5rem 0 1.75rem;
-  background: $c-card;
+  padding: .85rem 1.15rem;
+  margin: .5rem 0 1.5rem;
+  background: $c-surface-alt;
   border: 1px solid $c-border;
-  border-radius: 6px;
-  font-size: .85rem;
+  border-radius: 5px;
+  font-size: .84rem;
   color: $c-ink-muted;
 
-  .sb-meta { display: flex; flex-direction: column; gap: .25rem; }
-  .sb-snapshot { font-family: $font-family-monospace; color: $c-ink; font-weight: 600; }
+  .sb-meta { display: flex; flex-direction: column; gap: .3rem; }
+  .sb-snapshot {
+    display: inline-block;
+    align-self: flex-start;
+    font-family: $font-family-monospace;
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    padding: .15rem .45rem;
+    background: $c-card;
+    border: 1px solid $c-border;
+    border-radius: 3px;
+    color: $c-ink;
+    font-weight: 600;
+  }
   .sb-links { display: flex; gap: .5rem; flex-wrap: wrap; }
   .sb-btn {
     padding: .35rem .75rem;
+    background: $c-card;
     border: 1px solid $c-border;
     border-radius: 4px;
     color: $c-ink;
     text-decoration: none;
     font-weight: 600;
+    font-size: .8rem;
     white-space: nowrap;
     &:hover { border-color: $c-slate; }
-    &.sb-primary { background: $c-ink; border-color: $c-ink; color: #fff; }
+    &.sb-primary { background: $c-navy; border-color: $c-navy; color: #fff; }
   }
 }
 
@@ -161,41 +290,70 @@ a.statement-card {
   padding: .6rem 1rem;
   margin-bottom: 1rem;
   border: 1px dashed $c-apricot;
-  border-radius: 6px;
+  border-radius: 5px;
   color: $c-apricot;
   font-size: .85rem;
   font-weight: 600;
 }
 
-// ---------- Report: plain-English takeaways ----------
+// ---------- Report: plain-language takeaways ----------
 .takeaways {
-  padding: 1.1rem 1.35rem .5rem;
-  margin: 0 0 2rem;
+  padding: 1.1rem 1.35rem .6rem;
+  margin: 0 0 1.25rem;
   background: $c-card;
   border: 1px solid $c-border;
-  border-left: 4px solid $c-slate;
-  border-radius: 6px;
-  font-size: 1.05rem;
+  border-left: 3px solid $c-apricot;
+  border-radius: 5px;
+  font-size: 1rem;
 
   > p:first-child, h3, h4 {
-    font-size: .75rem;
+    font-family: $font-family-monospace;
+    font-size: .72rem;
     text-transform: uppercase;
-    letter-spacing: .1em;
+    letter-spacing: .12em;
     font-weight: 700;
-    color: $c-slate;
-    margin-bottom: .6rem;
+    color: $c-apricot;
+    margin-bottom: .65rem;
   }
   li { margin-bottom: .45rem; }
 }
 
+// ---------- Report: quiet collapsible acronyms / notes ----------
+details.acronyms-box {
+  margin: 0 0 1.75rem;
+  padding: .65rem 1rem;
+  background: #FCFBF9;
+  border: 1px solid $c-border;
+  border-radius: 5px;
+  font-size: .84rem;
+  color: $c-ink-muted;
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: $c-slate;
+    user-select: none;
+  }
+  ul {
+    margin: .65rem 0 0;
+    padding-top: .65rem;
+    border-top: 1px solid #EAE7E0;
+    padding-left: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: .3rem 1.25rem;
+  }
+  li { margin: 0; }
+}
+
 // ---------- Report: "How to read this" ----------
 .how-to-read {
-  padding: .9rem 1.15rem;
-  margin: .5rem 0 1.75rem;
-  background: #F4F4F5;
+  padding: .85rem 1.15rem;
+  margin: .5rem 0 1.5rem;
+  background: $c-surface-alt;
   border: 1px solid $c-border;
-  border-radius: 6px;
-  font-size: .9rem;
+  border-radius: 5px;
+  font-size: .88rem;
   color: $c-ink-muted;
 
   &::before {
@@ -203,7 +361,7 @@ a.statement-card {
     display: block;
     font-weight: 700;
     color: $c-ink;
-    margin-bottom: .4rem;
+    margin-bottom: .35rem;
   }
 
   > p:last-child { margin-bottom: 0; }

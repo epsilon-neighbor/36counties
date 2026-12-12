@@ -74,18 +74,19 @@ In Plain Language
 - **`r comma(tot_25)` total juvenile referrals statewide in 2025 (`r percent(pct_chg, accuracy = 0.1)` since 2023).** Total referrals moved from `r comma(tot_23)` in 2023 to `r comma(tot_25)` in 2025 (`r round(rate_25, 1)` per 1,000 youth overall; `r round(crim_rate_25, 1)` per 1,000 for criminal offenses). Because not all counties enter non-criminal dependency status offenses (18.9% of 2025 referrals) into the Juvenile Justice Information System, use the **Criminal Only** filter for apples-to-apples county comparisons.
 :::
 
-::: {.takeaways}
-Abbreviations and Acronyms
+<details class="acronyms-box">
+<summary>Abbreviations &amp; Acronyms (AIAN, JJIS, OYA, PEP, RRI)</summary>
 
 - **AIAN** American Indian or Alaska Native
 - **Felo** Felony
 - **JJIS** Juvenile Justice Information System
-- **MIP** Minor in Possesion
+- **MIP** Minor in Possession
 - **Misd** Misdemeanor
 - **OYA** Oregon Youth Authority
 - **PEP** Population Estimates Program
 - **RRI** Relative Rate Index
-:::
+
+</details>
 
 
 

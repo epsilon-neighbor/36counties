@@ -3,7 +3,7 @@
 Always read `implementation_plan.md` in the repository root before making structural, visual, or architectural changes, and treat it as the living source of truth for project decisions.
 
 ## Core Mission & Editorial Rules
-- **Plain English first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-English takeaways before diving into technical details.
+- **Plain language first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-language takeaways before diving into technical details.
 - **Standard trust elements:** Every report page should include `source_banner()` (snapshot date, sources, cleaned CSV download, and GitHub folder link), a `::: {.takeaways}` block, and a `::: {.how-to-read}` explanation directly underneath any complex or potentially confusing chart.
 - **Evergreen URLs:** Update datasets in place with an updated snapshot date and changelog entry rather than creating dated duplicate URLs.
 - **Statewide scope:** "36 Counties" is the brand name; projects may cover counties, school districts, cities, watersheds, or statewide data.

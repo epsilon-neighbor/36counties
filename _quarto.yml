@@ -18,7 +18,7 @@ execute:
 
 website:
   title: "36 Counties"
-  description: "Oregon public data, translated into plain English."
+  description: "Oregon public data, translated into plain language."
   site-url: https://36counties.org
   repo-url: https://github.com/epsilon-neighbor/36counties
   open-graph: true

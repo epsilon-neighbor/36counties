@@ -18,7 +18,10 @@ const statement = (item) => {
 <% if (item.topic) { %><div class="sc-topic"><%- item.topic %></div><% } %>
 <p class="sc-statement"><%= statement(item) %></p>
 </div>
-<div class="sc-cta"><%- item.cta ?? "Explore the data →" %></div>
+<div class="sc-footer">
+<span class="sc-date"><%- item.date ?? "" %></span>
+<span class="sc-cta"><%- item.cta ?? "Explore the data →" %></span>
+</div>
 </a>
 <% } %>
 </div>

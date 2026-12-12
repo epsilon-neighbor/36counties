@@ -13,7 +13,7 @@ site_repo_url <- function() {
 #' Standard source & snapshot banner for the top of every project page
 #'
 #' @param snapshot   e.g. "Q3 2026" or "Fall 2026"
-#' @param sources    character; plain-English source description (HTML allowed)
+#' @param sources    character; plain-language source description (HTML allowed)
 #' @param csv        filename of the cleaned CSV in this folder (also list it under
 #'                   `resources:` in the page front matter so it gets published)
 #' @param slug       project folder name; defaults to the current folder
