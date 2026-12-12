@@ -18,28 +18,28 @@
     "href": "index.html",
     "title": "36 Counties",
     "section": "",
-    "text": "Oregon Open Data · Plain-Language Briefs\n\n\nSee Oregon Clearly. Visualizations and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\nPublished Data Briefs All 36 Oregon Counties\n\n\n\n\n\n\nJuvenile Justice · OYA JJIS\nIn 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals.\n\n\nDec 11, 2026\nExplore your county →\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\n\nDec 11, 2026\nLook up your district & schools →\n\n\n\n\nNo matching items"
+    "text": "Oregon Open Data · Plain-Language Briefs\n\n\nSee Oregon Clearly.  Visualizations and insights for publicly available data.\n\n\nOregon’s agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon’s 36 counties.\n\n\n\n\nPublished Data Briefs All 36 Oregon Counties\n\n\n\n\n\n\nJuvenile Justice · OYA JJIS\nIn 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals.\n\n\nDec 11, 2026\nExplore your county →\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\n\nDec 11, 2026\nLook up your district & schools →\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
     "href": "about.html",
     "title": "About 36 Counties",
     "section": "",
-    "text": "Oregon has made real progress in publishing public data. Budgets, permits, school funding, health statistics, and environmental monitoring are all online. Usually, though, nobody explains that data for the communities it describes.\n36 Counties does that translation. Each project takes one public dataset and turns it into:"
+    "text": "Oregon’s Open Data Program (ORS 276A.350-276A.374) was signed into law on August 15, 2017. Nearly 10 years later, Oregon has made real and measurable progress in publishing public data for public consumption. Budgets, permits, school funding, criminal records, assessment scores, health statistics and environmental monitoring are all online. And that’s where it tends to stop. There is little translation into action and understanding after that.\n36 Counties hopes to do that translation. Each project takes one public dataset and turns it into:"
   },
   {
     "objectID": "about.html#principles",
     "href": "about.html#principles",
     "title": "About 36 Counties",
     "section": "Principles",
-    "text": "Principles\n\nShow your work. Every page lists its source, snapshot date, and a link to the code.\nSnapshots, honestly dated. Pages are updated in place when new data is released, and each page records the change.\nFast everywhere. Pages are static, so they load quickly on rural broadband and phones."
+    "text": "Principles\n\nShow your work. Every page lists its source, snapshot date, and a link to the code used to produce the report.\nSnapshots, honestly dated. Pages are updated in place when new data is released, and each page records the change.\nFast everywhere. Pages are static, so they load quickly on rural broadband and phones."
   },
   {
     "objectID": "about.html#contact-follow-up",
     "href": "about.html#contact-follow-up",
     "title": "About 36 Counties",
     "section": "Contact & Follow-Up",
-    "text": "Contact & Follow-Up\nHave a question about a dataset, spotted something that looks off in your community’s numbers, or have an Oregon public dataset you would like translated next?\nReach out at contact@36counties.org."
+    "text": "Contact & Follow-Up\nReach out at contact@36counties.org."
   },
   {
     "objectID": "projects/juvenile-referrals/index.html",
