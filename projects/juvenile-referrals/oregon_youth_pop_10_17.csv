@@ -1,0 +1,973 @@
+year,county,demographic_group,demographic_value,youth_pop_10_17
+2023,Baker,Gender,Female,779
+2023,Baker,Gender,Male,847
+2023,Baker,Race/Ethnicity,African American,6.6
+2023,Baker,Race/Ethnicity,Asian,14
+2023,Baker,Race/Ethnicity,Hispanic,178.8
+2023,Baker,Race/Ethnicity,Native American,21.7
+2023,Baker,Race/Ethnicity,Other/Multiracial,103.3
+2023,Baker,Race/Ethnicity,White,1301.6
+2023,Baker,Total,Total,1626
+2023,Benton,Gender,Female,3756
+2023,Benton,Gender,Male,3884
+2023,Benton,Race/Ethnicity,African American,82.2
+2023,Benton,Race/Ethnicity,Asian,404.4
+2023,Benton,Race/Ethnicity,Hispanic,1139.3
+2023,Benton,Race/Ethnicity,Native American,49.9
+2023,Benton,Race/Ethnicity,Other/Multiracial,560.4
+2023,Benton,Race/Ethnicity,White,5403.8
+2023,Benton,Total,Total,7640
+2023,Clackamas,Gender,Female,20907
+2023,Clackamas,Gender,Male,22324
+2023,Clackamas,Race/Ethnicity,African American,602.3
+2023,Clackamas,Race/Ethnicity,Asian,2410.7
+2023,Clackamas,Race/Ethnicity,Hispanic,6826.1
+2023,Clackamas,Race/Ethnicity,Native American,205.8
+2023,Clackamas,Race/Ethnicity,Other/Multiracial,3962.5
+2023,Clackamas,Race/Ethnicity,White,29223.6
+2023,Clackamas,Total,Total,43231
+2023,Clatsop,Gender,Female,1720
+2023,Clatsop,Gender,Male,1901
+2023,Clatsop,Race/Ethnicity,African American,13.7
+2023,Clatsop,Race/Ethnicity,Asian,42.2
+2023,Clatsop,Race/Ethnicity,Hispanic,817.5
+2023,Clatsop,Race/Ethnicity,Native American,33.8
+2023,Clatsop,Race/Ethnicity,Other/Multiracial,224.9
+2023,Clatsop,Race/Ethnicity,White,2488.9
+2023,Clatsop,Total,Total,3621
+2023,Columbia,Gender,Female,2590
+2023,Columbia,Gender,Male,2642
+2023,Columbia,Race/Ethnicity,African American,41.2
+2023,Columbia,Race/Ethnicity,Asian,44.5
+2023,Columbia,Race/Ethnicity,Hispanic,600.4
+2023,Columbia,Race/Ethnicity,Native American,64.3
+2023,Columbia,Race/Ethnicity,Other/Multiracial,439.2
+2023,Columbia,Race/Ethnicity,White,4042.4
+2023,Columbia,Total,Total,5232
+2023,Coos,Gender,Female,2594
+2023,Coos,Gender,Male,2651
+2023,Coos,Race/Ethnicity,African American,28.7
+2023,Coos,Race/Ethnicity,Asian,71.2
+2023,Coos,Race/Ethnicity,Hispanic,681.8
+2023,Coos,Race/Ethnicity,Native American,131.4
+2023,Coos,Race/Ethnicity,Other/Multiracial,544.6
+2023,Coos,Race/Ethnicity,White,3787.3
+2023,Coos,Total,Total,5245
+2023,Crook,Gender,Female,1226
+2023,Crook,Gender,Male,1245
+2023,Crook,Race/Ethnicity,African American,8.6
+2023,Crook,Race/Ethnicity,Asian,15.6
+2023,Crook,Race/Ethnicity,Hispanic,364.6
+2023,Crook,Race/Ethnicity,Native American,38.2
+2023,Crook,Race/Ethnicity,Other/Multiracial,135.4
+2023,Crook,Race/Ethnicity,White,1908.7
+2023,Crook,Total,Total,2471
+2023,Curry,Gender,Female,767
+2023,Curry,Gender,Male,802
+2023,Curry,Race/Ethnicity,African American,6.9
+2023,Curry,Race/Ethnicity,Asian,7.9
+2023,Curry,Race/Ethnicity,Hispanic,247
+2023,Curry,Race/Ethnicity,Native American,60.6
+2023,Curry,Race/Ethnicity,Other/Multiracial,132.7
+2023,Curry,Race/Ethnicity,White,1113.8
+2023,Curry,Total,Total,1569
+2023,Deschutes,Gender,Female,9090
+2023,Deschutes,Gender,Male,9755
+2023,Deschutes,Race/Ethnicity,African American,123.2
+2023,Deschutes,Race/Ethnicity,Asian,228.2
+2023,Deschutes,Race/Ethnicity,Hispanic,2919
+2023,Deschutes,Race/Ethnicity,Native American,125.7
+2023,Deschutes,Race/Ethnicity,Other/Multiracial,1357.6
+2023,Deschutes,Race/Ethnicity,White,14091.3
+2023,Deschutes,Total,Total,18845
+2023,Douglas,Gender,Female,4908
+2023,Douglas,Gender,Male,5272
+2023,Douglas,Race/Ethnicity,African American,59.8
+2023,Douglas,Race/Ethnicity,Asian,114.3
+2023,Douglas,Race/Ethnicity,Hispanic,1192.9
+2023,Douglas,Race/Ethnicity,Native American,192.8
+2023,Douglas,Race/Ethnicity,Other/Multiracial,789.4
+2023,Douglas,Race/Ethnicity,White,7830.8
+2023,Douglas,Total,Total,10180
+2023,Gilliam,Gender,Female,95
+2023,Gilliam,Gender,Male,112
+2023,Gilliam,Race/Ethnicity,African American,0
+2023,Gilliam,Race/Ethnicity,Asian,2.7
+2023,Gilliam,Race/Ethnicity,Hispanic,19
+2023,Gilliam,Race/Ethnicity,Native American,5
+2023,Gilliam,Race/Ethnicity,Other/Multiracial,14
+2023,Gilliam,Race/Ethnicity,White,166.3
+2023,Gilliam,Total,Total,207
+2023,Grant,Gender,Female,281
+2023,Grant,Gender,Male,309
+2023,Grant,Race/Ethnicity,African American,3.3
+2023,Grant,Race/Ethnicity,Asian,3
+2023,Grant,Race/Ethnicity,Hispanic,44.7
+2023,Grant,Race/Ethnicity,Native American,4.9
+2023,Grant,Race/Ethnicity,Other/Multiracial,40.7
+2023,Grant,Race/Ethnicity,White,493.3
+2023,Grant,Total,Total,590
+2023,Harney,Gender,Female,376
+2023,Harney,Gender,Male,392
+2023,Harney,Race/Ethnicity,African American,2
+2023,Harney,Race/Ethnicity,Asian,2
+2023,Harney,Race/Ethnicity,Hispanic,79.3
+2023,Harney,Race/Ethnicity,Native American,37.6
+2023,Harney,Race/Ethnicity,Other/Multiracial,47.8
+2023,Harney,Race/Ethnicity,White,599.3
+2023,Harney,Total,Total,768
+2023,Hood River,Gender,Female,1287
+2023,Hood River,Gender,Male,1262
+2023,Hood River,Race/Ethnicity,African American,16.7
+2023,Hood River,Race/Ethnicity,Asian,29.2
+2023,Hood River,Race/Ethnicity,Hispanic,1112.2
+2023,Hood River,Race/Ethnicity,Native American,22
+2023,Hood River,Race/Ethnicity,Other/Multiracial,168.6
+2023,Hood River,Race/Ethnicity,White,1200.4
+2023,Hood River,Total,Total,2549
+2023,Jackson,Gender,Female,10328
+2023,Jackson,Gender,Male,11010
+2023,Jackson,Race/Ethnicity,African American,198.3
+2023,Jackson,Race/Ethnicity,Asian,286.7
+2023,Jackson,Race/Ethnicity,Hispanic,5152.4
+2023,Jackson,Race/Ethnicity,Native American,171
+2023,Jackson,Race/Ethnicity,Other/Multiracial,1644.3
+2023,Jackson,Race/Ethnicity,White,13885.3
+2023,Jackson,Total,Total,21338
+2023,Jefferson,Gender,Female,1229
+2023,Jefferson,Gender,Male,1352
+2023,Jefferson,Race/Ethnicity,African American,13.5
+2023,Jefferson,Race/Ethnicity,Asian,4.9
+2023,Jefferson,Race/Ethnicity,Hispanic,888.7
+2023,Jefferson,Race/Ethnicity,Native American,368.7
+2023,Jefferson,Race/Ethnicity,Other/Multiracial,171.9
+2023,Jefferson,Race/Ethnicity,White,1133.3
+2023,Jefferson,Total,Total,2581
+2023,Josephine,Gender,Female,3743
+2023,Josephine,Gender,Male,3994
+2023,Josephine,Race/Ethnicity,African American,41.8
+2023,Josephine,Race/Ethnicity,Asian,58.7
+2023,Josephine,Race/Ethnicity,Hispanic,1136.1
+2023,Josephine,Race/Ethnicity,Native American,101.7
+2023,Josephine,Race/Ethnicity,Other/Multiracial,678.7
+2023,Josephine,Race/Ethnicity,White,5719.9
+2023,Josephine,Total,Total,7737
+2023,Klamath,Gender,Female,3365
+2023,Klamath,Gender,Male,3438
+2023,Klamath,Race/Ethnicity,African American,47.7
+2023,Klamath,Race/Ethnicity,Asian,68.3
+2023,Klamath,Race/Ethnicity,Hispanic,1466.4
+2023,Klamath,Race/Ethnicity,Native American,319
+2023,Klamath,Race/Ethnicity,Other/Multiracial,575.7
+2023,Klamath,Race/Ethnicity,White,4325.8
+2023,Klamath,Total,Total,6803
+2023,Lake,Gender,Female,441
+2023,Lake,Gender,Male,378
+2023,Lake,Race/Ethnicity,African American,0.7
+2023,Lake,Race/Ethnicity,Asian,2.8
+2023,Lake,Race/Ethnicity,Hispanic,172.9
+2023,Lake,Race/Ethnicity,Native American,14.4
+2023,Lake,Race/Ethnicity,Other/Multiracial,80.4
+2023,Lake,Race/Ethnicity,White,547.7
+2023,Lake,Total,Total,819
+2023,Lane,Gender,Female,15470
+2023,Lane,Gender,Male,16427
+2023,Lane,Race/Ethnicity,African American,434.6
+2023,Lane,Race/Ethnicity,Asian,806.8
+2023,Lane,Race/Ethnicity,Hispanic,5575.8
+2023,Lane,Race/Ethnicity,Native American,313.3
+2023,Lane,Race/Ethnicity,Other/Multiracial,3094
+2023,Lane,Race/Ethnicity,White,21672.4
+2023,Lane,Total,Total,31897
+2023,Lincoln,Gender,Female,1867
+2023,Lincoln,Gender,Male,1952
+2023,Lincoln,Race/Ethnicity,African American,25.2
+2023,Lincoln,Race/Ethnicity,Asian,38.9
+2023,Lincoln,Race/Ethnicity,Hispanic,860.5
+2023,Lincoln,Race/Ethnicity,Native American,187.1
+2023,Lincoln,Race/Ethnicity,Other/Multiracial,361.6
+2023,Lincoln,Race/Ethnicity,White,2345.7
+2023,Lincoln,Total,Total,3819
+2023,Linn,Gender,Female,6434
+2023,Linn,Gender,Male,6814
+2023,Linn,Race/Ethnicity,African American,98.8
+2023,Linn,Race/Ethnicity,Asian,121.2
+2023,Linn,Race/Ethnicity,Hispanic,2296
+2023,Linn,Race/Ethnicity,Native American,122.6
+2023,Linn,Race/Ethnicity,Other/Multiracial,975.5
+2023,Linn,Race/Ethnicity,White,9633.9
+2023,Linn,Total,Total,13248
+2023,Malheur,Gender,Female,1757
+2023,Malheur,Gender,Male,1889
+2023,Malheur,Race/Ethnicity,African American,18.1
+2023,Malheur,Race/Ethnicity,Asian,20
+2023,Malheur,Race/Ethnicity,Hispanic,1786.9
+2023,Malheur,Race/Ethnicity,Native American,35
+2023,Malheur,Race/Ethnicity,Other/Multiracial,134
+2023,Malheur,Race/Ethnicity,White,1651.9
+2023,Malheur,Total,Total,3646
+2023,Marion,Gender,Female,18526
+2023,Marion,Gender,Male,19546
+2023,Marion,Race/Ethnicity,African American,466.7
+2023,Marion,Race/Ethnicity,Asian,751.5
+2023,Marion,Race/Ethnicity,Hispanic,16314.5
+2023,Marion,Race/Ethnicity,Native American,325.4
+2023,Marion,Race/Ethnicity,Other/Multiracial,2767.3
+2023,Marion,Race/Ethnicity,White,17446.5
+2023,Marion,Total,Total,38072
+2023,Morrow,Gender,Female,734
+2023,Morrow,Gender,Male,812
+2023,Morrow,Race/Ethnicity,African American,2
+2023,Morrow,Race/Ethnicity,Asian,2
+2023,Morrow,Race/Ethnicity,Hispanic,858.5
+2023,Morrow,Race/Ethnicity,Native American,12.6
+2023,Morrow,Race/Ethnicity,Other/Multiracial,55
+2023,Morrow,Race/Ethnicity,White,615.9
+2023,Morrow,Total,Total,1546
+2023,Multnomah,Gender,Female,31213
+2023,Multnomah,Gender,Male,32963
+2023,Multnomah,Race/Ethnicity,African American,4707.7
+2023,Multnomah,Race/Ethnicity,Asian,4653.8
+2023,Multnomah,Race/Ethnicity,Hispanic,14614.2
+2023,Multnomah,Race/Ethnicity,Native American,442.5
+2023,Multnomah,Race/Ethnicity,Other/Multiracial,7168.2
+2023,Multnomah,Race/Ethnicity,White,32589.7
+2023,Multnomah,Total,Total,64176
+2023,Polk,Gender,Female,4717
+2023,Polk,Gender,Male,4890
+2023,Polk,Race/Ethnicity,African American,110.6
+2023,Polk,Race/Ethnicity,Asian,183.3
+2023,Polk,Race/Ethnicity,Hispanic,2242
+2023,Polk,Race/Ethnicity,Native American,226.4
+2023,Polk,Race/Ethnicity,Other/Multiracial,777.7
+2023,Polk,Race/Ethnicity,White,6067
+2023,Polk,Total,Total,9607
+2023,Sherman,Gender,Female,82
+2023,Sherman,Gender,Male,101
+2023,Sherman,Race/Ethnicity,African American,0
+2023,Sherman,Race/Ethnicity,Asian,1.7
+2023,Sherman,Race/Ethnicity,Hispanic,20.7
+2023,Sherman,Race/Ethnicity,Native American,2.8
+2023,Sherman,Race/Ethnicity,Other/Multiracial,16
+2023,Sherman,Race/Ethnicity,White,141.9
+2023,Sherman,Total,Total,183
+2023,Tillamook,Gender,Female,1183
+2023,Tillamook,Gender,Male,1229
+2023,Tillamook,Race/Ethnicity,African American,13.4
+2023,Tillamook,Race/Ethnicity,Asian,17.8
+2023,Tillamook,Race/Ethnicity,Hispanic,560.3
+2023,Tillamook,Race/Ethnicity,Native American,21.2
+2023,Tillamook,Race/Ethnicity,Other/Multiracial,181.6
+2023,Tillamook,Race/Ethnicity,White,1617.8
+2023,Tillamook,Total,Total,2412
+2023,Umatilla,Gender,Female,4437
+2023,Umatilla,Gender,Male,4708
+2023,Umatilla,Race/Ethnicity,African American,52
+2023,Umatilla,Race/Ethnicity,Asian,65.3
+2023,Umatilla,Race/Ethnicity,Hispanic,4012.7
+2023,Umatilla,Race/Ethnicity,Native American,279.3
+2023,Umatilla,Race/Ethnicity,Other/Multiracial,448.4
+2023,Umatilla,Race/Ethnicity,White,4287.2
+2023,Umatilla,Total,Total,9145
+2023,Union,Gender,Female,1364
+2023,Union,Gender,Male,1418
+2023,Union,Race/Ethnicity,African American,21.5
+2023,Union,Race/Ethnicity,Asian,11.7
+2023,Union,Race/Ethnicity,Hispanic,229.5
+2023,Union,Race/Ethnicity,Native American,29
+2023,Union,Race/Ethnicity,Other/Multiracial,250.6
+2023,Union,Race/Ethnicity,White,2239.6
+2023,Union,Total,Total,2782
+2023,Wallowa,Gender,Female,345
+2023,Wallowa,Gender,Male,343
+2023,Wallowa,Race/Ethnicity,African American,2
+2023,Wallowa,Race/Ethnicity,Asian,1.7
+2023,Wallowa,Race/Ethnicity,Hispanic,51.7
+2023,Wallowa,Race/Ethnicity,Native American,6.4
+2023,Wallowa,Race/Ethnicity,Other/Multiracial,44.8
+2023,Wallowa,Race/Ethnicity,White,581.4
+2023,Wallowa,Total,Total,688
+2023,Wasco,Gender,Female,1266
+2023,Wasco,Gender,Male,1295
+2023,Wasco,Race/Ethnicity,African American,19.1
+2023,Wasco,Race/Ethnicity,Asian,17.5
+2023,Wasco,Race/Ethnicity,Hispanic,870.5
+2023,Wasco,Race/Ethnicity,Native American,114.9
+2023,Wasco,Race/Ethnicity,Other/Multiracial,152.4
+2023,Wasco,Race/Ethnicity,White,1386.6
+2023,Wasco,Total,Total,2561
+2023,Washington,Gender,Female,29611
+2023,Washington,Gender,Male,31432
+2023,Washington,Race/Ethnicity,African American,1591.8
+2023,Washington,Race/Ethnicity,Asian,6521.7
+2023,Washington,Race/Ethnicity,Hispanic,16951.5
+2023,Washington,Race/Ethnicity,Native American,236.4
+2023,Washington,Race/Ethnicity,Other/Multiracial,6044.5
+2023,Washington,Race/Ethnicity,White,29697.1
+2023,Washington,Total,Total,61043
+2023,Wheeler,Gender,Female,37
+2023,Wheeler,Gender,Male,47
+2023,Wheeler,Race/Ethnicity,African American,1.7
+2023,Wheeler,Race/Ethnicity,Asian,2.7
+2023,Wheeler,Race/Ethnicity,Hispanic,12.3
+2023,Wheeler,Race/Ethnicity,Native American,6
+2023,Wheeler,Race/Ethnicity,Other/Multiracial,3
+2023,Wheeler,Race/Ethnicity,White,58.3
+2023,Wheeler,Total,Total,84
+2023,Yamhill,Gender,Female,5244
+2023,Yamhill,Gender,Male,5534
+2023,Yamhill,Race/Ethnicity,African American,98.8
+2023,Yamhill,Race/Ethnicity,Asian,175.5
+2023,Yamhill,Race/Ethnicity,Hispanic,2988.1
+2023,Yamhill,Race/Ethnicity,Native American,131.2
+2023,Yamhill,Race/Ethnicity,Other/Multiracial,784.4
+2023,Yamhill,Race/Ethnicity,White,6600
+2023,Yamhill,Total,Total,10778
+2024,Baker,Gender,Female,789
+2024,Baker,Gender,Male,826
+2024,Baker,Race/Ethnicity,African American,7.8
+2024,Baker,Race/Ethnicity,Asian,12.1
+2024,Baker,Race/Ethnicity,Hispanic,171.1
+2024,Baker,Race/Ethnicity,Native American,18.3
+2024,Baker,Race/Ethnicity,Other/Multiracial,95.6
+2024,Baker,Race/Ethnicity,White,1310.2
+2024,Baker,Total,Total,1615
+2024,Benton,Gender,Female,3703
+2024,Benton,Gender,Male,3786
+2024,Benton,Race/Ethnicity,African American,86.8
+2024,Benton,Race/Ethnicity,Asian,401.8
+2024,Benton,Race/Ethnicity,Hispanic,1122.2
+2024,Benton,Race/Ethnicity,Native American,43.1
+2024,Benton,Race/Ethnicity,Other/Multiracial,530.5
+2024,Benton,Race/Ethnicity,White,5304.5
+2024,Benton,Total,Total,7489
+2024,Clackamas,Gender,Female,20819
+2024,Clackamas,Gender,Male,22341
+2024,Clackamas,Race/Ethnicity,African American,641.8
+2024,Clackamas,Race/Ethnicity,Asian,2435
+2024,Clackamas,Race/Ethnicity,Hispanic,6885.1
+2024,Clackamas,Race/Ethnicity,Native American,204.8
+2024,Clackamas,Race/Ethnicity,Other/Multiracial,4009.3
+2024,Clackamas,Race/Ethnicity,White,28984
+2024,Clackamas,Total,Total,43160
+2024,Clatsop,Gender,Female,1757
+2024,Clatsop,Gender,Male,1861
+2024,Clatsop,Race/Ethnicity,African American,14
+2024,Clatsop,Race/Ethnicity,Asian,44.8
+2024,Clatsop,Race/Ethnicity,Hispanic,867.4
+2024,Clatsop,Race/Ethnicity,Native American,39.4
+2024,Clatsop,Race/Ethnicity,Other/Multiracial,244.7
+2024,Clatsop,Race/Ethnicity,White,2407.8
+2024,Clatsop,Total,Total,3618
+2024,Columbia,Gender,Female,2653
+2024,Columbia,Gender,Male,2622
+2024,Columbia,Race/Ethnicity,African American,39.4
+2024,Columbia,Race/Ethnicity,Asian,44.4
+2024,Columbia,Race/Ethnicity,Hispanic,610.7
+2024,Columbia,Race/Ethnicity,Native American,56.8
+2024,Columbia,Race/Ethnicity,Other/Multiracial,461.5
+2024,Columbia,Race/Ethnicity,White,4062.1
+2024,Columbia,Total,Total,5275
+2024,Coos,Gender,Female,2592
+2024,Coos,Gender,Male,2615
+2024,Coos,Race/Ethnicity,African American,29.7
+2024,Coos,Race/Ethnicity,Asian,74.7
+2024,Coos,Race/Ethnicity,Hispanic,664
+2024,Coos,Race/Ethnicity,Native American,134.6
+2024,Coos,Race/Ethnicity,Other/Multiracial,515.2
+2024,Coos,Race/Ethnicity,White,3788.7
+2024,Coos,Total,Total,5207
+2024,Crook,Gender,Female,1207
+2024,Crook,Gender,Male,1280
+2024,Crook,Race/Ethnicity,African American,6.9
+2024,Crook,Race/Ethnicity,Asian,13.9
+2024,Crook,Race/Ethnicity,Hispanic,362.3
+2024,Crook,Race/Ethnicity,Native American,47.1
+2024,Crook,Race/Ethnicity,Other/Multiracial,141.3
+2024,Crook,Race/Ethnicity,White,1915.4
+2024,Crook,Total,Total,2487
+2024,Curry,Gender,Female,746
+2024,Curry,Gender,Male,788
+2024,Curry,Race/Ethnicity,African American,8.7
+2024,Curry,Race/Ethnicity,Asian,8.7
+2024,Curry,Race/Ethnicity,Hispanic,238.8
+2024,Curry,Race/Ethnicity,Native American,57.4
+2024,Curry,Race/Ethnicity,Other/Multiracial,127.4
+2024,Curry,Race/Ethnicity,White,1093.1
+2024,Curry,Total,Total,1534
+2024,Deschutes,Gender,Female,9048
+2024,Deschutes,Gender,Male,9759
+2024,Deschutes,Race/Ethnicity,African American,125.7
+2024,Deschutes,Race/Ethnicity,Asian,225.1
+2024,Deschutes,Race/Ethnicity,Hispanic,2968.8
+2024,Deschutes,Race/Ethnicity,Native American,113.9
+2024,Deschutes,Race/Ethnicity,Other/Multiracial,1366
+2024,Deschutes,Race/Ethnicity,White,14007.4
+2024,Deschutes,Total,Total,18807
+2024,Douglas,Gender,Female,4919
+2024,Douglas,Gender,Male,5346
+2024,Douglas,Race/Ethnicity,African American,67.9
+2024,Douglas,Race/Ethnicity,Asian,113.7
+2024,Douglas,Race/Ethnicity,Hispanic,1222.9
+2024,Douglas,Race/Ethnicity,Native American,203.4
+2024,Douglas,Race/Ethnicity,Other/Multiracial,795
+2024,Douglas,Race/Ethnicity,White,7862.2
+2024,Douglas,Total,Total,10265
+2024,Gilliam,Gender,Female,96
+2024,Gilliam,Gender,Male,101
+2024,Gilliam,Race/Ethnicity,African American,1
+2024,Gilliam,Race/Ethnicity,Asian,2.6
+2024,Gilliam,Race/Ethnicity,Hispanic,17.4
+2024,Gilliam,Race/Ethnicity,Native American,7.6
+2024,Gilliam,Race/Ethnicity,Other/Multiracial,15.2
+2024,Gilliam,Race/Ethnicity,White,153.2
+2024,Gilliam,Total,Total,197
+2024,Grant,Gender,Female,275
+2024,Grant,Gender,Male,319
+2024,Grant,Race/Ethnicity,African American,2.9
+2024,Grant,Race/Ethnicity,Asian,2.6
+2024,Grant,Race/Ethnicity,Hispanic,52.1
+2024,Grant,Race/Ethnicity,Native American,1.9
+2024,Grant,Race/Ethnicity,Other/Multiracial,46.1
+2024,Grant,Race/Ethnicity,White,488.4
+2024,Grant,Total,Total,594
+2024,Harney,Gender,Female,373
+2024,Harney,Gender,Male,394
+2024,Harney,Race/Ethnicity,African American,2
+2024,Harney,Race/Ethnicity,Asian,1.7
+2024,Harney,Race/Ethnicity,Hispanic,84.2
+2024,Harney,Race/Ethnicity,Native American,36.1
+2024,Harney,Race/Ethnicity,Other/Multiracial,50.4
+2024,Harney,Race/Ethnicity,White,592.6
+2024,Harney,Total,Total,767
+2024,Hood River,Gender,Female,1234
+2024,Hood River,Gender,Male,1222
+2024,Hood River,Race/Ethnicity,African American,13.4
+2024,Hood River,Race/Ethnicity,Asian,25
+2024,Hood River,Race/Ethnicity,Hispanic,1093.6
+2024,Hood River,Race/Ethnicity,Native American,19.2
+2024,Hood River,Race/Ethnicity,Other/Multiracial,157
+2024,Hood River,Race/Ethnicity,White,1147.8
+2024,Hood River,Total,Total,2456
+2024,Jackson,Gender,Female,10353
+2024,Jackson,Gender,Male,10991
+2024,Jackson,Race/Ethnicity,African American,203.4
+2024,Jackson,Race/Ethnicity,Asian,296.8
+2024,Jackson,Race/Ethnicity,Hispanic,5188.8
+2024,Jackson,Race/Ethnicity,Native American,174.5
+2024,Jackson,Race/Ethnicity,Other/Multiracial,1664.1
+2024,Jackson,Race/Ethnicity,White,13816.3
+2024,Jackson,Total,Total,21344
+2024,Jefferson,Gender,Female,1213
+2024,Jefferson,Gender,Male,1311
+2024,Jefferson,Race/Ethnicity,African American,14.1
+2024,Jefferson,Race/Ethnicity,Asian,5.3
+2024,Jefferson,Race/Ethnicity,Hispanic,853.9
+2024,Jefferson,Race/Ethnicity,Native American,376.1
+2024,Jefferson,Race/Ethnicity,Other/Multiracial,162.8
+2024,Jefferson,Race/Ethnicity,White,1111.8
+2024,Jefferson,Total,Total,2524
+2024,Josephine,Gender,Female,3769
+2024,Josephine,Gender,Male,3991
+2024,Josephine,Race/Ethnicity,African American,46.9
+2024,Josephine,Race/Ethnicity,Asian,65.2
+2024,Josephine,Race/Ethnicity,Hispanic,1129
+2024,Josephine,Race/Ethnicity,Native American,100.3
+2024,Josephine,Race/Ethnicity,Other/Multiracial,660.4
+2024,Josephine,Race/Ethnicity,White,5758.2
+2024,Josephine,Total,Total,7760
+2024,Klamath,Gender,Female,3424
+2024,Klamath,Gender,Male,3449
+2024,Klamath,Race/Ethnicity,African American,53.7
+2024,Klamath,Race/Ethnicity,Asian,77.6
+2024,Klamath,Race/Ethnicity,Hispanic,1472.4
+2024,Klamath,Race/Ethnicity,Native American,315.5
+2024,Klamath,Race/Ethnicity,Other/Multiracial,591.9
+2024,Klamath,Race/Ethnicity,White,4361.8
+2024,Klamath,Total,Total,6873
+2024,Lake,Gender,Female,423
+2024,Lake,Gender,Male,381
+2024,Lake,Race/Ethnicity,African American,0
+2024,Lake,Race/Ethnicity,Asian,3.9
+2024,Lake,Race/Ethnicity,Hispanic,172.6
+2024,Lake,Race/Ethnicity,Native American,16.4
+2024,Lake,Race/Ethnicity,Other/Multiracial,82.6
+2024,Lake,Race/Ethnicity,White,528.6
+2024,Lake,Total,Total,804
+2024,Lane,Gender,Female,15393
+2024,Lane,Gender,Male,16375
+2024,Lane,Race/Ethnicity,African American,402.3
+2024,Lane,Race/Ethnicity,Asian,809.6
+2024,Lane,Race/Ethnicity,Hispanic,5613.1
+2024,Lane,Race/Ethnicity,Native American,309.1
+2024,Lane,Race/Ethnicity,Other/Multiracial,3109.9
+2024,Lane,Race/Ethnicity,White,21524
+2024,Lane,Total,Total,31768
+2024,Lincoln,Gender,Female,1848
+2024,Lincoln,Gender,Male,1882
+2024,Lincoln,Race/Ethnicity,African American,27.7
+2024,Lincoln,Race/Ethnicity,Asian,31.6
+2024,Lincoln,Race/Ethnicity,Hispanic,824.3
+2024,Lincoln,Race/Ethnicity,Native American,183.5
+2024,Lincoln,Race/Ethnicity,Other/Multiracial,386.8
+2024,Lincoln,Race/Ethnicity,White,2276.1
+2024,Lincoln,Total,Total,3730
+2024,Linn,Gender,Female,6440
+2024,Linn,Gender,Male,6776
+2024,Linn,Race/Ethnicity,African American,108.9
+2024,Linn,Race/Ethnicity,Asian,112.6
+2024,Linn,Race/Ethnicity,Hispanic,2293.5
+2024,Linn,Race/Ethnicity,Native American,135.1
+2024,Linn,Race/Ethnicity,Other/Multiracial,961.7
+2024,Linn,Race/Ethnicity,White,9604.2
+2024,Linn,Total,Total,13216
+2024,Malheur,Gender,Female,1809
+2024,Malheur,Gender,Male,1882
+2024,Malheur,Race/Ethnicity,African American,15.6
+2024,Malheur,Race/Ethnicity,Asian,18.1
+2024,Malheur,Race/Ethnicity,Hispanic,1801.9
+2024,Malheur,Race/Ethnicity,Native American,31.9
+2024,Malheur,Race/Ethnicity,Other/Multiracial,167.1
+2024,Malheur,Race/Ethnicity,White,1656.3
+2024,Malheur,Total,Total,3691
+2024,Marion,Gender,Female,18391
+2024,Marion,Gender,Male,19590
+2024,Marion,Race/Ethnicity,African American,475
+2024,Marion,Race/Ethnicity,Asian,778.4
+2024,Marion,Race/Ethnicity,Hispanic,16373.6
+2024,Marion,Race/Ethnicity,Native American,316.2
+2024,Marion,Race/Ethnicity,Other/Multiracial,2786
+2024,Marion,Race/Ethnicity,White,17251.8
+2024,Marion,Total,Total,37981
+2024,Morrow,Gender,Female,722
+2024,Morrow,Gender,Male,789
+2024,Morrow,Race/Ethnicity,African American,2
+2024,Morrow,Race/Ethnicity,Asian,3.6
+2024,Morrow,Race/Ethnicity,Hispanic,848.9
+2024,Morrow,Race/Ethnicity,Native American,10.6
+2024,Morrow,Race/Ethnicity,Other/Multiracial,58.8
+2024,Morrow,Race/Ethnicity,White,587
+2024,Morrow,Total,Total,1511
+2024,Multnomah,Gender,Female,31133
+2024,Multnomah,Gender,Male,32630
+2024,Multnomah,Race/Ethnicity,African American,4767.5
+2024,Multnomah,Race/Ethnicity,Asian,4520.5
+2024,Multnomah,Race/Ethnicity,Hispanic,14866.1
+2024,Multnomah,Race/Ethnicity,Native American,433.8
+2024,Multnomah,Race/Ethnicity,Other/Multiracial,7096.7
+2024,Multnomah,Race/Ethnicity,White,32078.3
+2024,Multnomah,Total,Total,63763
+2024,Polk,Gender,Female,4619
+2024,Polk,Gender,Male,4743
+2024,Polk,Race/Ethnicity,African American,101.8
+2024,Polk,Race/Ethnicity,Asian,185.3
+2024,Polk,Race/Ethnicity,Hispanic,2195.5
+2024,Polk,Race/Ethnicity,Native American,194.4
+2024,Polk,Race/Ethnicity,Other/Multiracial,797.1
+2024,Polk,Race/Ethnicity,White,5888
+2024,Polk,Total,Total,9362
+2024,Sherman,Gender,Female,85
+2024,Sherman,Gender,Male,107
+2024,Sherman,Race/Ethnicity,African American,0
+2024,Sherman,Race/Ethnicity,Asian,1
+2024,Sherman,Race/Ethnicity,Hispanic,20.2
+2024,Sherman,Race/Ethnicity,Native American,2.7
+2024,Sherman,Race/Ethnicity,Other/Multiracial,15.9
+2024,Sherman,Race/Ethnicity,White,152.2
+2024,Sherman,Total,Total,192
+2024,Tillamook,Gender,Female,1188
+2024,Tillamook,Gender,Male,1210
+2024,Tillamook,Race/Ethnicity,African American,12.1
+2024,Tillamook,Race/Ethnicity,Asian,17.2
+2024,Tillamook,Race/Ethnicity,Hispanic,567.4
+2024,Tillamook,Race/Ethnicity,Native American,23.2
+2024,Tillamook,Race/Ethnicity,Other/Multiracial,194.2
+2024,Tillamook,Race/Ethnicity,White,1583.9
+2024,Tillamook,Total,Total,2398
+2024,Umatilla,Gender,Female,4519
+2024,Umatilla,Gender,Male,4731
+2024,Umatilla,Race/Ethnicity,African American,49.2
+2024,Umatilla,Race/Ethnicity,Asian,60.9
+2024,Umatilla,Race/Ethnicity,Hispanic,4097.1
+2024,Umatilla,Race/Ethnicity,Native American,269.5
+2024,Umatilla,Race/Ethnicity,Other/Multiracial,457.8
+2024,Umatilla,Race/Ethnicity,White,4315.4
+2024,Umatilla,Total,Total,9250
+2024,Union,Gender,Female,1380
+2024,Union,Gender,Male,1413
+2024,Union,Race/Ethnicity,African American,23.2
+2024,Union,Race/Ethnicity,Asian,8.8
+2024,Union,Race/Ethnicity,Hispanic,240.9
+2024,Union,Race/Ethnicity,Native American,30
+2024,Union,Race/Ethnicity,Other/Multiracial,244.3
+2024,Union,Race/Ethnicity,White,2245.8
+2024,Union,Total,Total,2793
+2024,Wallowa,Gender,Female,337
+2024,Wallowa,Gender,Male,340
+2024,Wallowa,Race/Ethnicity,African American,2.9
+2024,Wallowa,Race/Ethnicity,Asian,1.6
+2024,Wallowa,Race/Ethnicity,Hispanic,58.5
+2024,Wallowa,Race/Ethnicity,Native American,9.3
+2024,Wallowa,Race/Ethnicity,Other/Multiracial,42.7
+2024,Wallowa,Race/Ethnicity,White,562
+2024,Wallowa,Total,Total,677
+2024,Wasco,Gender,Female,1280
+2024,Wasco,Gender,Male,1270
+2024,Wasco,Race/Ethnicity,African American,19.5
+2024,Wasco,Race/Ethnicity,Asian,16.5
+2024,Wasco,Race/Ethnicity,Hispanic,889.9
+2024,Wasco,Race/Ethnicity,Native American,108.7
+2024,Wasco,Race/Ethnicity,Other/Multiracial,155.7
+2024,Wasco,Race/Ethnicity,White,1359.8
+2024,Wasco,Total,Total,2550
+2024,Washington,Gender,Female,29454
+2024,Washington,Gender,Male,31175
+2024,Washington,Race/Ethnicity,African American,1660.7
+2024,Washington,Race/Ethnicity,Asian,6637.6
+2024,Washington,Race/Ethnicity,Hispanic,16980.7
+2024,Washington,Race/Ethnicity,Native American,244.8
+2024,Washington,Race/Ethnicity,Other/Multiracial,6026
+2024,Washington,Race/Ethnicity,White,29079.2
+2024,Washington,Total,Total,60629
+2024,Wheeler,Gender,Female,34
+2024,Wheeler,Gender,Male,47
+2024,Wheeler,Race/Ethnicity,African American,2.3
+2024,Wheeler,Race/Ethnicity,Asian,2.5
+2024,Wheeler,Race/Ethnicity,Hispanic,16.3
+2024,Wheeler,Race/Ethnicity,Native American,5.2
+2024,Wheeler,Race/Ethnicity,Other/Multiracial,7
+2024,Wheeler,Race/Ethnicity,White,47.7
+2024,Wheeler,Total,Total,81
+2024,Yamhill,Gender,Female,5246
+2024,Yamhill,Gender,Male,5535
+2024,Yamhill,Race/Ethnicity,African American,96.8
+2024,Yamhill,Race/Ethnicity,Asian,169.9
+2024,Yamhill,Race/Ethnicity,Hispanic,2964.5
+2024,Yamhill,Race/Ethnicity,Native American,118.8
+2024,Yamhill,Race/Ethnicity,Other/Multiracial,801
+2024,Yamhill,Race/Ethnicity,White,6630
+2024,Yamhill,Total,Total,10781
+2025,Baker,Gender,Female,745
+2025,Baker,Gender,Male,803
+2025,Baker,Race/Ethnicity,African American,13.9
+2025,Baker,Race/Ethnicity,Asian,7.3
+2025,Baker,Race/Ethnicity,Hispanic,154.8
+2025,Baker,Race/Ethnicity,Native American,10.5
+2025,Baker,Race/Ethnicity,Other/Multiracial,84.4
+2025,Baker,Race/Ethnicity,White,1277.2
+2025,Baker,Total,Total,1548
+2025,Benton,Gender,Female,3645
+2025,Benton,Gender,Male,3666
+2025,Benton,Race/Ethnicity,African American,82.3
+2025,Benton,Race/Ethnicity,Asian,393.8
+2025,Benton,Race/Ethnicity,Hispanic,1128.1
+2025,Benton,Race/Ethnicity,Native American,40
+2025,Benton,Race/Ethnicity,Other/Multiracial,531.9
+2025,Benton,Race/Ethnicity,White,5134.9
+2025,Benton,Total,Total,7311
+2025,Clackamas,Gender,Female,20805
+2025,Clackamas,Gender,Male,22128
+2025,Clackamas,Race/Ethnicity,African American,666
+2025,Clackamas,Race/Ethnicity,Asian,2436.1
+2025,Clackamas,Race/Ethnicity,Hispanic,6878.8
+2025,Clackamas,Race/Ethnicity,Native American,200.8
+2025,Clackamas,Race/Ethnicity,Other/Multiracial,4085.8
+2025,Clackamas,Race/Ethnicity,White,28665.6
+2025,Clackamas,Total,Total,42933
+2025,Clatsop,Gender,Female,1738
+2025,Clatsop,Gender,Male,1785
+2025,Clatsop,Race/Ethnicity,African American,9.4
+2025,Clatsop,Race/Ethnicity,Asian,44.9
+2025,Clatsop,Race/Ethnicity,Hispanic,873.9
+2025,Clatsop,Race/Ethnicity,Native American,40.5
+2025,Clatsop,Race/Ethnicity,Other/Multiracial,263.7
+2025,Clatsop,Race/Ethnicity,White,2290.5
+2025,Clatsop,Total,Total,3523
+2025,Columbia,Gender,Female,2641
+2025,Columbia,Gender,Male,2639
+2025,Columbia,Race/Ethnicity,African American,39.6
+2025,Columbia,Race/Ethnicity,Asian,45.6
+2025,Columbia,Race/Ethnicity,Hispanic,626.6
+2025,Columbia,Race/Ethnicity,Native American,58.6
+2025,Columbia,Race/Ethnicity,Other/Multiracial,441.7
+2025,Columbia,Race/Ethnicity,White,4067.8
+2025,Columbia,Total,Total,5280
+2025,Coos,Gender,Female,2587
+2025,Coos,Gender,Male,2612
+2025,Coos,Race/Ethnicity,African American,30.2
+2025,Coos,Race/Ethnicity,Asian,69.3
+2025,Coos,Race/Ethnicity,Hispanic,693.2
+2025,Coos,Race/Ethnicity,Native American,122.1
+2025,Coos,Race/Ethnicity,Other/Multiracial,495.7
+2025,Coos,Race/Ethnicity,White,3788.6
+2025,Coos,Total,Total,5199
+2025,Crook,Gender,Female,1209
+2025,Crook,Gender,Male,1304
+2025,Crook,Race/Ethnicity,African American,7.7
+2025,Crook,Race/Ethnicity,Asian,15.4
+2025,Crook,Race/Ethnicity,Hispanic,361.2
+2025,Crook,Race/Ethnicity,Native American,42.6
+2025,Crook,Race/Ethnicity,Other/Multiracial,144.8
+2025,Crook,Race/Ethnicity,White,1941.3
+2025,Crook,Total,Total,2513
+2025,Curry,Gender,Female,720
+2025,Curry,Gender,Male,785
+2025,Curry,Race/Ethnicity,African American,8.3
+2025,Curry,Race/Ethnicity,Asian,12.3
+2025,Curry,Race/Ethnicity,Hispanic,224.7
+2025,Curry,Race/Ethnicity,Native American,43.2
+2025,Curry,Race/Ethnicity,Other/Multiracial,131.3
+2025,Curry,Race/Ethnicity,White,1085.3
+2025,Curry,Total,Total,1505
+2025,Deschutes,Gender,Female,8998
+2025,Deschutes,Gender,Male,9779
+2025,Deschutes,Race/Ethnicity,African American,136.9
+2025,Deschutes,Race/Ethnicity,Asian,219.6
+2025,Deschutes,Race/Ethnicity,Hispanic,3009.4
+2025,Deschutes,Race/Ethnicity,Native American,110.8
+2025,Deschutes,Race/Ethnicity,Other/Multiracial,1396
+2025,Deschutes,Race/Ethnicity,White,13904.4
+2025,Deschutes,Total,Total,18777
+2025,Douglas,Gender,Female,4851
+2025,Douglas,Gender,Male,5322
+2025,Douglas,Race/Ethnicity,African American,62.3
+2025,Douglas,Race/Ethnicity,Asian,116.5
+2025,Douglas,Race/Ethnicity,Hispanic,1236.9
+2025,Douglas,Race/Ethnicity,Native American,192.1
+2025,Douglas,Race/Ethnicity,Other/Multiracial,792.9
+2025,Douglas,Race/Ethnicity,White,7772.2
+2025,Douglas,Total,Total,10173
+2025,Gilliam,Gender,Female,90
+2025,Gilliam,Gender,Male,93
+2025,Gilliam,Race/Ethnicity,African American,1
+2025,Gilliam,Race/Ethnicity,Asian,2.3
+2025,Gilliam,Race/Ethnicity,Hispanic,19.2
+2025,Gilliam,Race/Ethnicity,Native American,5.7
+2025,Gilliam,Race/Ethnicity,Other/Multiracial,14.2
+2025,Gilliam,Race/Ethnicity,White,140.6
+2025,Gilliam,Total,Total,183
+2025,Grant,Gender,Female,262
+2025,Grant,Gender,Male,339
+2025,Grant,Race/Ethnicity,African American,2
+2025,Grant,Race/Ethnicity,Asian,2.7
+2025,Grant,Race/Ethnicity,Hispanic,55.3
+2025,Grant,Race/Ethnicity,Native American,0.7
+2025,Grant,Race/Ethnicity,Other/Multiracial,46.6
+2025,Grant,Race/Ethnicity,White,493.7
+2025,Grant,Total,Total,601
+2025,Harney,Gender,Female,375
+2025,Harney,Gender,Male,374
+2025,Harney,Race/Ethnicity,African American,1.7
+2025,Harney,Race/Ethnicity,Asian,3.3
+2025,Harney,Race/Ethnicity,Hispanic,86.3
+2025,Harney,Race/Ethnicity,Native American,32.3
+2025,Harney,Race/Ethnicity,Other/Multiracial,48.3
+2025,Harney,Race/Ethnicity,White,577
+2025,Harney,Total,Total,749
+2025,Hood River,Gender,Female,1189
+2025,Hood River,Gender,Male,1220
+2025,Hood River,Race/Ethnicity,African American,9.1
+2025,Hood River,Race/Ethnicity,Asian,28.7
+2025,Hood River,Race/Ethnicity,Hispanic,1070.4
+2025,Hood River,Race/Ethnicity,Native American,13.5
+2025,Hood River,Race/Ethnicity,Other/Multiracial,156.4
+2025,Hood River,Race/Ethnicity,White,1130.8
+2025,Hood River,Total,Total,2409
+2025,Jackson,Gender,Female,10270
+2025,Jackson,Gender,Male,10935
+2025,Jackson,Race/Ethnicity,African American,180.1
+2025,Jackson,Race/Ethnicity,Asian,276.6
+2025,Jackson,Race/Ethnicity,Hispanic,5208.4
+2025,Jackson,Race/Ethnicity,Native American,182.8
+2025,Jackson,Race/Ethnicity,Other/Multiracial,1674.2
+2025,Jackson,Race/Ethnicity,White,13682.9
+2025,Jackson,Total,Total,21205
+2025,Jefferson,Gender,Female,1246
+2025,Jefferson,Gender,Male,1333
+2025,Jefferson,Race/Ethnicity,African American,12.6
+2025,Jefferson,Race/Ethnicity,Asian,7.5
+2025,Jefferson,Race/Ethnicity,Hispanic,864.8
+2025,Jefferson,Race/Ethnicity,Native American,381.4
+2025,Jefferson,Race/Ethnicity,Other/Multiracial,173.4
+2025,Jefferson,Race/Ethnicity,White,1139.2
+2025,Jefferson,Total,Total,2579
+2025,Josephine,Gender,Female,3828
+2025,Josephine,Gender,Male,3974
+2025,Josephine,Race/Ethnicity,African American,51.5
+2025,Josephine,Race/Ethnicity,Asian,72.6
+2025,Josephine,Race/Ethnicity,Hispanic,1128.8
+2025,Josephine,Race/Ethnicity,Native American,91.2
+2025,Josephine,Race/Ethnicity,Other/Multiracial,658.1
+2025,Josephine,Race/Ethnicity,White,5799.8
+2025,Josephine,Total,Total,7802
+2025,Klamath,Gender,Female,3406
+2025,Klamath,Gender,Male,3485
+2025,Klamath,Race/Ethnicity,African American,63.3
+2025,Klamath,Race/Ethnicity,Asian,77.1
+2025,Klamath,Race/Ethnicity,Hispanic,1513.4
+2025,Klamath,Race/Ethnicity,Native American,307.4
+2025,Klamath,Race/Ethnicity,Other/Multiracial,569.3
+2025,Klamath,Race/Ethnicity,White,4360.6
+2025,Klamath,Total,Total,6891
+2025,Lake,Gender,Female,406
+2025,Lake,Gender,Male,378
+2025,Lake,Race/Ethnicity,African American,0
+2025,Lake,Race/Ethnicity,Asian,6.7
+2025,Lake,Race/Ethnicity,Hispanic,162
+2025,Lake,Race/Ethnicity,Native American,15.1
+2025,Lake,Race/Ethnicity,Other/Multiracial,80.8
+2025,Lake,Race/Ethnicity,White,519.3
+2025,Lake,Total,Total,784
+2025,Lane,Gender,Female,15279
+2025,Lane,Gender,Male,16295
+2025,Lane,Race/Ethnicity,African American,391.8
+2025,Lane,Race/Ethnicity,Asian,782.9
+2025,Lane,Race/Ethnicity,Hispanic,5669.1
+2025,Lane,Race/Ethnicity,Native American,297.4
+2025,Lane,Race/Ethnicity,Other/Multiracial,3131.8
+2025,Lane,Race/Ethnicity,White,21300.9
+2025,Lane,Total,Total,31574
+2025,Lincoln,Gender,Female,1874
+2025,Lincoln,Gender,Male,1843
+2025,Lincoln,Race/Ethnicity,African American,26.7
+2025,Lincoln,Race/Ethnicity,Asian,34
+2025,Lincoln,Race/Ethnicity,Hispanic,831.3
+2025,Lincoln,Race/Ethnicity,Native American,184.8
+2025,Lincoln,Race/Ethnicity,Other/Multiracial,374.8
+2025,Lincoln,Race/Ethnicity,White,2265.5
+2025,Lincoln,Total,Total,3717
+2025,Linn,Gender,Female,6464
+2025,Linn,Gender,Male,6707
+2025,Linn,Race/Ethnicity,African American,100.1
+2025,Linn,Race/Ethnicity,Asian,113.2
+2025,Linn,Race/Ethnicity,Hispanic,2318.8
+2025,Linn,Race/Ethnicity,Native American,129.2
+2025,Linn,Race/Ethnicity,Other/Multiracial,967
+2025,Linn,Race/Ethnicity,White,9542.7
+2025,Linn,Total,Total,13171
+2025,Malheur,Gender,Female,1815
+2025,Malheur,Gender,Male,1861
+2025,Malheur,Race/Ethnicity,African American,10.2
+2025,Malheur,Race/Ethnicity,Asian,17
+2025,Malheur,Race/Ethnicity,Hispanic,1798.1
+2025,Malheur,Race/Ethnicity,Native American,34.4
+2025,Malheur,Race/Ethnicity,Other/Multiracial,176.5
+2025,Malheur,Race/Ethnicity,White,1639.8
+2025,Malheur,Total,Total,3676
+2025,Marion,Gender,Female,18131
+2025,Marion,Gender,Male,19589
+2025,Marion,Race/Ethnicity,African American,503.2
+2025,Marion,Race/Ethnicity,Asian,755.8
+2025,Marion,Race/Ethnicity,Hispanic,16253.9
+2025,Marion,Race/Ethnicity,Native American,314.7
+2025,Marion,Race/Ethnicity,Other/Multiracial,2759.4
+2025,Marion,Race/Ethnicity,White,17132.9
+2025,Marion,Total,Total,37720
+2025,Morrow,Gender,Female,729
+2025,Morrow,Gender,Male,795
+2025,Morrow,Race/Ethnicity,African American,1.3
+2025,Morrow,Race/Ethnicity,Asian,3
+2025,Morrow,Race/Ethnicity,Hispanic,858.4
+2025,Morrow,Race/Ethnicity,Native American,11.9
+2025,Morrow,Race/Ethnicity,Other/Multiracial,66.6
+2025,Morrow,Race/Ethnicity,White,582.7
+2025,Morrow,Total,Total,1524
+2025,Multnomah,Gender,Female,30811
+2025,Multnomah,Gender,Male,32119
+2025,Multnomah,Race/Ethnicity,African American,4695.1
+2025,Multnomah,Race/Ethnicity,Asian,4452.2
+2025,Multnomah,Race/Ethnicity,Hispanic,14802.9
+2025,Multnomah,Race/Ethnicity,Native American,438.7
+2025,Multnomah,Race/Ethnicity,Other/Multiracial,7063.5
+2025,Multnomah,Race/Ethnicity,White,31477.5
+2025,Multnomah,Total,Total,62930
+2025,Polk,Gender,Female,4625
+2025,Polk,Gender,Male,4632
+2025,Polk,Race/Ethnicity,African American,100
+2025,Polk,Race/Ethnicity,Asian,183.1
+2025,Polk,Race/Ethnicity,Hispanic,2163
+2025,Polk,Race/Ethnicity,Native American,189.2
+2025,Polk,Race/Ethnicity,Other/Multiracial,813.5
+2025,Polk,Race/Ethnicity,White,5808.2
+2025,Polk,Total,Total,9257
+2025,Sherman,Gender,Female,88
+2025,Sherman,Gender,Male,111
+2025,Sherman,Race/Ethnicity,African American,0
+2025,Sherman,Race/Ethnicity,Asian,0.7
+2025,Sherman,Race/Ethnicity,Hispanic,24.5
+2025,Sherman,Race/Ethnicity,Native American,3.7
+2025,Sherman,Race/Ethnicity,Other/Multiracial,15.2
+2025,Sherman,Race/Ethnicity,White,154.9
+2025,Sherman,Total,Total,199
+2025,Tillamook,Gender,Female,1100
+2025,Tillamook,Gender,Male,1186
+2025,Tillamook,Race/Ethnicity,African American,11.4
+2025,Tillamook,Race/Ethnicity,Asian,23.2
+2025,Tillamook,Race/Ethnicity,Hispanic,556.8
+2025,Tillamook,Race/Ethnicity,Native American,24.5
+2025,Tillamook,Race/Ethnicity,Other/Multiracial,190.1
+2025,Tillamook,Race/Ethnicity,White,1480
+2025,Tillamook,Total,Total,2286
+2025,Umatilla,Gender,Female,4486
+2025,Umatilla,Gender,Male,4598
+2025,Umatilla,Race/Ethnicity,African American,47.2
+2025,Umatilla,Race/Ethnicity,Asian,57.1
+2025,Umatilla,Race/Ethnicity,Hispanic,4033.5
+2025,Umatilla,Race/Ethnicity,Native American,267.2
+2025,Umatilla,Race/Ethnicity,Other/Multiracial,433.1
+2025,Umatilla,Race/Ethnicity,White,4246
+2025,Umatilla,Total,Total,9084
+2025,Union,Gender,Female,1380
+2025,Union,Gender,Male,1406
+2025,Union,Race/Ethnicity,African American,26.5
+2025,Union,Race/Ethnicity,Asian,12.3
+2025,Union,Race/Ethnicity,Hispanic,251.5
+2025,Union,Race/Ethnicity,Native American,25.7
+2025,Union,Race/Ethnicity,Other/Multiracial,253.3
+2025,Union,Race/Ethnicity,White,2216.6
+2025,Union,Total,Total,2786
+2025,Wallowa,Gender,Female,348
+2025,Wallowa,Gender,Male,365
+2025,Wallowa,Race/Ethnicity,African American,2.6
+2025,Wallowa,Race/Ethnicity,Asian,2.3
+2025,Wallowa,Race/Ethnicity,Hispanic,62.3
+2025,Wallowa,Race/Ethnicity,Native American,8.3
+2025,Wallowa,Race/Ethnicity,Other/Multiracial,56.3
+2025,Wallowa,Race/Ethnicity,White,581.2
+2025,Wallowa,Total,Total,713
+2025,Wasco,Gender,Female,1296
+2025,Wasco,Gender,Male,1285
+2025,Wasco,Race/Ethnicity,African American,21.4
+2025,Wasco,Race/Ethnicity,Asian,20.5
+2025,Wasco,Race/Ethnicity,Hispanic,910.2
+2025,Wasco,Race/Ethnicity,Native American,106.1
+2025,Wasco,Race/Ethnicity,Other/Multiracial,160.3
+2025,Wasco,Race/Ethnicity,White,1362.5
+2025,Wasco,Total,Total,2581
+2025,Washington,Gender,Female,28901
+2025,Washington,Gender,Male,30783
+2025,Washington,Race/Ethnicity,African American,1745.1
+2025,Washington,Race/Ethnicity,Asian,6686
+2025,Washington,Race/Ethnicity,Hispanic,16746.3
+2025,Washington,Race/Ethnicity,Native American,241.9
+2025,Washington,Race/Ethnicity,Other/Multiracial,5902.9
+2025,Washington,Race/Ethnicity,White,28361.8
+2025,Washington,Total,Total,59684
+2025,Wheeler,Gender,Female,36
+2025,Wheeler,Gender,Male,47
+2025,Wheeler,Race/Ethnicity,African American,2.3
+2025,Wheeler,Race/Ethnicity,Asian,2.6
+2025,Wheeler,Race/Ethnicity,Hispanic,13.3
+2025,Wheeler,Race/Ethnicity,Native American,6.3
+2025,Wheeler,Race/Ethnicity,Other/Multiracial,10.7
+2025,Wheeler,Race/Ethnicity,White,47.8
+2025,Wheeler,Total,Total,83
+2025,Yamhill,Gender,Female,5136
+2025,Yamhill,Gender,Male,5407
+2025,Yamhill,Race/Ethnicity,African American,96.9
+2025,Yamhill,Race/Ethnicity,Asian,169
+2025,Yamhill,Race/Ethnicity,Hispanic,2873.8
+2025,Yamhill,Race/Ethnicity,Native American,113.1
+2025,Yamhill,Race/Ethnicity,Other/Multiracial,819.8
+2025,Yamhill,Race/Ethnicity,White,6470.4
+2025,Yamhill,Total,Total,10543

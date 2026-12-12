@@ -39,6 +39,27 @@
     "href": "index.html",
     "title": "36 Counties",
     "section": "",
-    "text": "See Oregon Clearly. Visualizations and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\nNo matching items"
+    "text": "See Oregon Clearly. Visualizations and insights for publicly available data.\n\n\nOregon agencies publish more data every year, but someone still has to explain what it means. Each card below covers one dataset: what it says, why it matters, and how to look up your own community.\n\n\n\n\n\n\n\n\n\n\n\nJuvenile Justice · OYA JJIS\nIn 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals.\n\nExplore your county →\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019-2020\n\nLook up your district & schools →\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/juvenile-referrals/index.html",
+    "href": "projects/juvenile-referrals/index.html",
+    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
+    "section": "",
+    "text": "Snapshot: 2023–2025 Annual Reports (2025 report published March 2026)\nSource: Oregon Youth Authority JJIS Youth and Referrals Reports (Referrals tables, 2023–2025); U.S. Census Bureau Population Estimates Program Vintage 2025 (ages 10–17)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
+  },
+  {
+    "objectID": "projects/juvenile-referrals/index.html#notes-methodology",
+    "href": "projects/juvenile-referrals/index.html#notes-methodology",
+    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
+    "section": "Notes & Methodology",
+    "text": "Notes & Methodology\n\nSource & scope: Counts come from OYA’s annual Youth and Referrals PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.\nCounty reconciliation: In 2023 and 2025, the sum of all 36 county reports matches OYA’s Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA’s published Statewide PDF (11,682).\nYouth population denominator: County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (cc-est2025-agesex-41.csv for exact ages 10–17 by sex; cc-est2025-alldata-41.csv for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year’s exact 15–17 / 15–19 ratio).\nDownloads: Cleaned Referrals CSV · Census Youth Population CSV"
+  },
+  {
+    "objectID": "projects/juvenile-referrals/index.html#changelog",
+    "href": "projects/juvenile-referrals/index.html#changelog",
+    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
+    "section": "Changelog",
+    "text": "Changelog\n\n2026-12-12: First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports."
   }
 ]

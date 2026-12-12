@@ -1,0 +1,449 @@
+/* Scoped styles for the serverless Oregon Juvenile Referrals dashboard.
+   All colors reference CSS variables from styles/theme.scss so theme edits propagate automatically. */
+
+.jjis-app {
+  margin-top: 1.25rem;
+  color: var(--c-ink);
+}
+
+.jjis-controls {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  display: grid;
+  grid-template-columns: minmax(240px, 1.4fr) minmax(170px, 0.9fr) minmax(240px, 1.3fr);
+  gap: 1rem 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .jjis-controls { grid-template-columns: 1fr; }
+}
+
+.jjis-ctrl-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-muted);
+  margin-bottom: 0.4rem;
+}
+
+.jjis-search-input, .jjis-select {
+  width: 100%;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  font-size: 0.9rem;
+  color: var(--c-ink);
+  background: var(--c-card);
+}
+
+.jjis-search-input { margin-bottom: 0.4rem; font-size: 0.84rem; }
+
+.jjis-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.86rem;
+}
+
+.jjis-radio-group label {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+.jjis-inline-radios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  align-items: center;
+  font-size: 0.84rem;
+}
+
+.jjis-inline-radios label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  margin: 0;
+}
+
+/* 3 View Navigation Cards (Large Cards + Subtitles, placed above filters) */
+.jjis-tabs-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--c-ink-muted, #52525B);
+  margin-bottom: 0.5rem;
+}
+
+.jjis-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 760px) {
+  .jjis-tabs { grid-template-columns: 1fr; }
+}
+
+.jjis-tab-btn {
+  text-align: left;
+  padding: 0.8rem 0.95rem;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 8px;
+  background: var(--c-card, #FFFFFF);
+  color: var(--c-ink, #18181B);
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04);
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.jjis-tab-btn:hover {
+  border-color: var(--c-apricot, #C05621);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+
+.jjis-tab-btn .tab-title {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.jjis-tab-btn .tab-sub {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: var(--c-ink-muted, #52525B);
+  margin-top: 0.2rem;
+  line-height: 1.3;
+}
+
+.jjis-tab-btn.active {
+  background: var(--c-apricot, #C05621);
+  border-color: var(--c-apricot, #C05621);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(192, 86, 33, 0.24);
+}
+
+.jjis-tab-btn.active .tab-sub {
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.jjis-next-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0.5rem 0 1.25rem;
+}
+
+.jjis-next-btn {
+  padding: 0.5rem 0.95rem;
+  border: 1px solid var(--c-border, #D4D4D8);
+  border-radius: 6px;
+  background: var(--c-card, #FFFFFF);
+  color: var(--c-slate, #475569);
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease;
+}
+
+.jjis-next-btn:hover {
+  border-color: var(--c-apricot, #C05621);
+  color: var(--c-apricot, #C05621);
+}
+
+.jjis-panel { display: none; }
+.jjis-panel.active { display: block; }
+
+/* Factual Summary Strip */
+.jjis-summary {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-left: 4px solid var(--c-apricot);
+  border-radius: 6px;
+  padding: 0.95rem 1.2rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+}
+
+/* KPI Grid */
+.jjis-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.25rem;
+}
+
+.jjis-kpi {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-top: 3px solid var(--c-slate);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.jjis-kpi.accent { border-top-color: var(--c-apricot); }
+
+.jjis-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-ink-muted);
+  margin-bottom: 0.3rem;
+}
+
+.jjis-kpi-val {
+  font-size: 1.55rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--c-ink);
+}
+
+.jjis-kpi-val.accent { color: var(--c-apricot); }
+
+.jjis-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--c-ink-muted);
+  margin-top: 0.25rem;
+}
+
+/* Cards & Grids */
+.jjis-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.15rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .jjis-grid-2 { grid-template-columns: 1fr; }
+}
+
+.jjis-card {
+  background: var(--c-card);
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.jjis-grid-2 .jjis-card { margin-bottom: 0; }
+
+.jjis-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid #ECECEE;
+}
+
+.jjis-card-title {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--c-ink);
+}
+
+.jjis-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  font-size: 0.8rem;
+  color: var(--c-ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.jjis-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.jjis-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.jjis-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.jjis-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.jjis-card .how-to-read {
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  background: #F4F4F5;
+  border: 1px solid var(--c-border, #D4D4D8);
+  border-radius: 6px;
+  color: var(--c-ink-muted, #52525B);
+}
+
+.jjis-card .how-to-read::before {
+  content: "How to read this";
+  display: block;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  margin-bottom: 0.35rem;
+}
+
+.jjis-card .how-to-read > p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tables */
+.jjis-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.jjis-table-search {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--c-border);
+  border-radius: 5px;
+  font-size: 0.86rem;
+  min-width: 220px;
+}
+
+.jjis-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table.jjis-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+table.jjis-table th {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  border-bottom: 2px solid var(--c-border);
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+table.jjis-table th.sortable { cursor: pointer; }
+table.jjis-table th.sortable:hover { color: var(--c-ink); }
+table.jjis-table th.num, table.jjis-table td.num { text-align: right; font-variant-numeric: tabular-nums; }
+
+table.jjis-table td {
+  padding: 0.5rem 0.65rem;
+  border-bottom: 1px solid var(--c-border);
+  vertical-align: middle;
+}
+
+table.jjis-table tbody tr:hover { background: #F4F4F5; }
+table.jjis-table tbody tr.is-selected { background: #FFF7ED; font-weight: 600; }
+table.jjis-table tbody tr.is-statewide { background: #F8FAFC; font-weight: 700; }
+table.jjis-table tbody tr.clickable { cursor: pointer; }
+
+.jjis-badge {
+  display: inline-block;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.jjis-badge-high { background: #FFEDD5; color: var(--c-apricot); }
+.jjis-badge-mid  { background: #F1F5F9; color: var(--c-slate); }
+.jjis-badge-low  { background: #F4F4F5; color: var(--c-ink-muted); }
+
+.jjis-note-small {
+  font-size: 0.78rem;
+  color: var(--c-ink-muted);
+  margin-top: 0.4rem;
+}
+
+/* Plain-language RRI explainer below filter bar */
+.jjis-rri-explainer {
+  background: #F8FAFC;
+  border: 1px solid var(--c-border, #D4D4D8);
+  border-left: 4px solid var(--c-slate, #475569);
+  border-radius: 6px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.15rem;
+  font-size: 0.89rem;
+  line-height: 1.5;
+  color: var(--c-ink, #18181B);
+}
+
+.jjis-rri-explainer-title {
+  font-weight: 700;
+  color: var(--c-slate, #475569);
+  margin-bottom: 0.25rem;
+  font-size: 0.92rem;
+}
+
+.jjis-rri-explainer p {
+  margin: 0.25rem 0;
+}
+
+/* Nested Gender & Age table rows */
+table.jjis-table tbody tr.jjis-row-group {
+  background: #F8FAFC;
+  font-weight: 700;
+}
+
+table.jjis-table tbody tr.jjis-row-child td:first-child {
+  padding-left: 1.65rem;
+  color: var(--c-ink-muted, #52525B);
+}
+
+/* Floating SVG Tooltip */
+.jjis-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  background: var(--c-ink);
+  color: #fff;
+  padding: 0.45rem 0.65rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 270px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.jjis-tooltip.visible { opacity: 0.96; }
