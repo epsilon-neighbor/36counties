@@ -17,3 +17,9 @@ Oregon has made real progress in publishing public data. Budgets, permits, schoo
 - **Show your work.** Every page lists its source, snapshot date, and a link to the code.
 - **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
 - **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.
+
+## Contact & Follow-Up
+
+Have a question about a dataset, spotted something that looks off in your community's numbers, or have an Oregon public dataset you would like translated next?
+
+Reach out at **[contact@36counties.org](mailto:contact@36counties.org)**.
