@@ -236,6 +236,22 @@ a.statement-card {
     margin: 0;
   }
   .sc-hl { color: $c-apricot; }
+  &.palette-2 {
+    .sc-hl { color: $c-p2-compare; }
+    .sc-topic::before { background: $c-p2-compare; }
+    &:hover, &:focus-visible {
+      border-top-color: $c-p2-compare;
+      .sc-cta { color: $c-p2-compare; }
+    }
+  }
+  &.palette-3 {
+    .sc-hl { color: $c-p3-focal; }
+    .sc-topic::before { background: $c-p3-focal; }
+    &:hover, &:focus-visible {
+      border-top-color: $c-p3-focal;
+      .sc-cta { color: $c-p3-focal; }
+    }
+  }
   .sc-footer {
     margin-top: 1.35rem;
     padding-top: .85rem;

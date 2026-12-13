@@ -12,8 +12,10 @@ const statement = (item) => {
 %>
 ```{=html}
 <div class="statement-grid">
-<% for (const item of items) { %>
-<a class="statement-card" href="<%= item.path %>" aria-label="<%- item.title %>">
+<% for (const item of items) {
+  const pal = item.palette ? ` palette-${String(item.palette).replace(/^p/i, "")}` : "";
+%>
+<a class="statement-card<%= pal %>" href="<%= item.path %>" aria-label="<%- item.title %>">
 <div>
 <% if (item.topic) { %><div class="sc-topic"><%- item.topic %></div><% } %>
 <p class="sc-statement"><%= statement(item) %></p>
