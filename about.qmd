@@ -13,13 +13,15 @@ On every data brief and dashboard you will find:
 - **Honest limitations:** Plain notes on what a dataset leaves out, where small populations may skew percentages, and how to read every chart.
 - **Transparency:** Cleaned CSV downloads and the full R code used to build every figure.
 
+<br>
+
 ## Data Literacy & Nuance
 
 While the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well.
 
 ## Accountability
 
-36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy: numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred.
+36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy. Numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred.
 
 ## Use This Data
 
