@@ -32,7 +32,7 @@
     "href": "about.html",
     "title": "About 36 Counties",
     "section": "",
-    "text": "Oregon’s Open Data Program (ORS 276A.350-276A.374) was signed into law on August 15, 2017. Nearly 10 years later, Oregon has made real and measurable progress in publishing public data for public consumption. Budgets, permits, school funding, criminal records, assessment scores, health statistics and environmental monitoring are all online. And that’s where it tends to stop. There is little translation into action and understanding after that.\n36 Counties hopes to do that translation. Each project takes one public dataset and turns it into:"
+    "text": "Decisions that impact Oregonians happen locally. They happen inside school board meetings, city halls, town halls, hearing rooms, and the state capitol. In order to make decisions, people need public data that they can actually understand. However, when agencies publish data, it is rarely packaged in a way that makes it accessible for a parent in Bend, a county commissioner in Klamath Falls, or a beat reporter in Medford.\nThe main goal of 36 Counties is to make our public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable.\nOn every data brief and dashboard you will find:"
   },
   {
     "objectID": "about.html#principles",
@@ -68,5 +68,26 @@
     "title": "Oregon’s Neighborhood Schools Are Changing",
     "section": "Changelog",
     "text": "Changelog\n\n2026-12-11: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports."
+  },
+  {
+    "objectID": "about.html#data-literacy-nuance",
+    "href": "about.html#data-literacy-nuance",
+    "title": "About 36 Counties",
+    "section": "Data Literacy & Nuance",
+    "text": "Data Literacy & Nuance\nWhile the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well."
+  },
+  {
+    "objectID": "about.html#accountability",
+    "href": "about.html#accountability",
+    "title": "About 36 Counties",
+    "section": "Accountability",
+    "text": "Accountability\n36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy: numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred."
+  },
+  {
+    "objectID": "about.html#use-this-data",
+    "href": "about.html#use-this-data",
+    "title": "About 36 Counties",
+    "section": "Use This Data",
+    "text": "Use This Data\nReporters, students, community groups, and residents are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to 36counties.org. If you spot a mistake or want to suggest a public dataset to cover, write to contact@36counties.org."
   }
 ]

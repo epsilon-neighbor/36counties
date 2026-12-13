@@ -2,22 +2,25 @@
 title: "About 36 Counties"
 ---
 
-Oregon's Open Data Program (ORS 276A.350-276A.374) was signed into law on August 15, 2017. Nearly 10 years later, Oregon has made real and measurable progress in publishing public data for public consumption. Budgets, permits, school funding, criminal records, assessment scores, health statistics and environmental monitoring are all online. And that's where it tends to stop. There is little translation into action and understanding after that. 
+Decisions that impact Oregonians happen locally. They happen inside school board meetings, city halls, town halls, hearing rooms, and the state capitol. In order to make decisions, people need public data that they can actually understand. However, when agencies publish data, it is rarely packaged in a way that makes it accessible for a parent in Bend, a county commissioner in Klamath Falls, or a beat reporter in Medford.
 
-**36 Counties** hopes to do that translation. Each project takes one public dataset and turns it into:
+The main goal of **36 Counties** is to make our public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable.
 
-- **A so-what statement.** One sentence on what is happening.
-- **Plain-language takeaways.** Statistical concepts and acronyms are defined and simply explained.
-- **A way to find your community.** Data briefs will always try to drill down as far as they can geographically, so you can look up your own county, district, or city.
-- **How to read this.** Notes under every graphic and chart that needs them.
-- **Open data.** Every cleaned dataset and every line of R code is on GitHub.
+On every data brief and dashboard you will find:
 
-## Principles
+- **One clear takeaway upfront:** What the numbers actually show, written without pretense.
+- **Your community, not just statewide averages:** Options to look up your own county, school district, or region when available.
+- **Honest limitations:** Plain notes on what a dataset leaves out, where small populations may skew percentages, and how to read every chart.
+- **Transparency:** Cleaned CSV downloads and the full R code used to build every figure.
 
-- **Show your work.** Every page lists its source, snapshot date, and a link to the code used to produce the report.
-- **Snapshots, honestly dated.** Pages are updated in place when new data is released, and each page records the change.
-- **Fast everywhere.** Pages are static, so they load quickly on rural broadband and phones.
+## Data Literacy & Nuance
 
-## Contact & Follow-Up
+While the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well.
 
-Reach out at **[contact@36counties.org](mailto:contact@36counties.org)**.
+## Accountability
+
+36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy: numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred.
+
+## Use This Data
+
+Reporters, students, community groups, and residents are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to `36counties.org`. If you spot a mistake or want to suggest a public dataset to cover, write to **[contact@36counties.org](mailto:contact@36counties.org)**.
