@@ -4,6 +4,7 @@ Always read `implementation_plan.md` in the repository root before making struct
 
 ## Core Mission & Editorial Rules
 - **Plain language first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-language takeaways before diving into technical details.
+- **Minimal parentheses in narrative prose:** In narrative body text (such as "In Plain Language" cards, background definitions, and section summaries), avoid parentheses other than acronym definitions, and avoid em-dashes. Move details inline with commas, semicolons, or separate sentences so narrative text stays easy to read; parentheses remain fine in methodology notes and `.how-to-read` chart guides.
 - **Standard trust elements:** Every report page should include `source_banner()` (snapshot date, sources, cleaned CSV download, and GitHub folder link), a `::: {.takeaways}` block, and a `::: {.how-to-read}` explanation directly underneath any complex or potentially confusing chart.
 - **Evergreen URLs:** Update datasets in place with an updated snapshot date and changelog entry rather than creating dated duplicate URLs.
 - **Statewide scope:** "36 Counties" is the brand name; projects may cover counties, school districts, cities, watersheds, or statewide data.

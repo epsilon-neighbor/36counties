@@ -1,0 +1,37 @@
+county,fips3,coc_number,coc_short,x,y,abbr,pop_2023,pop_2024
+Clatsop,007,OR-505,Balance of State (26 counties),1,6,Clat,41135,41206
+Columbia,009,OR-505,Balance of State (26 counties),2,6,Colu,53845,53965
+Tillamook,057,OR-505,Balance of State (26 counties),1,5,Till,27459,27422
+Washington,067,OR-506,Washington County,2,5,Wash,603856,608613
+Multnomah,051,OR-501,Multnomah County,3,5,Mult,793778,794472
+Hood River,027,OR-505,Balance of State (26 counties),4,5,Hood,23809,23733
+Wasco,065,OR-505,Balance of State (26 counties),5,5,Wasc,26327,26461
+Sherman,055,OR-505,Balance of State (26 counties),5,6,Sher,1964,2015
+Gilliam,021,OR-505,Balance of State (26 counties),6,6,Gill,2033,1984
+Morrow,049,OR-505,Balance of State (26 counties),6,5,Morr,12343,12454
+Umatilla,059,OR-505,Balance of State (26 counties),7,6,Umat,80157,80958
+Wallowa,063,OR-505,Balance of State (26 counties),8,6,Wall,7654,7598
+Yamhill,071,OR-505,Balance of State (26 counties),2,4,Yamh,108900,110065
+Clackamas,005,OR-507,Clackamas County,3,4,Clac,424076,425245
+Union,061,OR-505,Balance of State (26 counties),7,5,Unio,25934,25945
+Baker,001,OR-505,Balance of State (26 counties),8,5,Bake,16886,16757
+Lincoln,041,OR-505,Balance of State (26 counties),1,4,Linc,50811,50753
+Polk,053,OR-504,Marion & Polk Counties,2,3,Polk,90138,90205
+Marion,047,OR-504,Marion & Polk Counties,3,3,Mari,349966,353218
+Jefferson,031,OR-503,Central Oregon (3 counties),4,4,Jeff,25532,25685
+Wheeler,069,OR-505,Balance of State (26 counties),5,4,Whee,1439,1454
+Grant,023,OR-505,Balance of State (26 counties),6,4,Gran,7228,7104
+Benton,003,OR-505,Balance of State (26 counties),1,3,Bent,97964,97590
+Linn,043,OR-505,Balance of State (26 counties),4,3,Linn,131591,132584
+Crook,013,OR-503,Central Oregon (3 counties),5,3,Croo,26940,27320
+Lane,039,OR-500,Lane County,2,2,Lane,382091,382081
+Deschutes,017,OR-503,Central Oregon (3 counties),4,2,Desc,208648,211202
+Harney,025,OR-505,Balance of State (26 counties),6,3,Harn,7458,7423
+Malheur,045,OR-505,Balance of State (26 counties),8,4,Malh,32269,32371
+Coos,011,OR-505,Balance of State (26 counties),1,2,Coos,64578,64242
+Douglas,019,OR-505,Balance of State (26 counties),2,1,Doug,112442,112351
+Klamath,035,OR-505,Balance of State (26 counties),4,1,Klam,70332,70371
+Lake,037,OR-505,Balance of State (26 counties),5,1,Lake,8302,8167
+Curry,015,OR-505,Balance of State (26 counties),1,1,Curr,23282,22820
+Josephine,033,OR-505,Balance of State (26 counties),3,1,Jose,87949,88143
+Jackson,029,OR-502,Jackson County,3,2,Jack,221276,221347
