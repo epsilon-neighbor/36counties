@@ -1,6 +1,6 @@
 # Oregon Homelessness Across 8 Regions (HUD PIT & HIC, 2007–2024)
 
-**Status:** Draft (`drafts/shelter-beds/`)  
+**Status:** Published (`projects/shelter-beds/`)  
 **Sources:**
 - U.S. Department of Housing and Urban Development (HUD), *Annual Homelessness Assessment Report (AHAR)*:
   - `raw/2007-2024-PIT-Counts-by-CoC.xlsb` (Point-in-Time counts by CoC)
@@ -11,13 +11,13 @@
 ## Reproducing the Clean Data
 1. Extract Oregon CoC rows from the binary `.xlsb` PIT workbook:
    ```bash
-   python drafts/shelter-beds/extract_pit_xlsb.py
+   python projects/shelter-beds/extract_pit_xlsb.py
    ```
 2. Run the R preparation script to join PIT, HIC, project-level shelter utilization, sub-CoC geography, and Census county populations:
    ```bash
-   Rscript drafts/shelter-beds/data_prep.R
+   Rscript projects/shelter-beds/data_prep.R
    ```
 3. Render `index.qmd` with Quarto:
    ```bash
-   quarto render drafts/shelter-beds/index.qmd
+   quarto render projects/shelter-beds/index.qmd
    ```

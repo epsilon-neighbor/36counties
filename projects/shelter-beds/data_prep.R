@@ -7,7 +7,7 @@
 #   - raw/2024-HIC-Counts-by-State.csv (project-level 2024 HIC)
 #   - ../../projects/juvenile-referrals/raw/census/cc-est2025-agesex-41.csv
 #
-# Outputs (in drafts/shelter-beds/):
+# Outputs (in projects/shelter-beds/):
 #   - or_coc_homelessness_summary.csv
 #   - or_hic_subcoc_2024.csv
 #   - or_county_coc_crosswalk.csv
@@ -22,7 +22,7 @@ suppressPackageStartupMessages({
 PROJ_DIR <- if (file.exists("raw/or_pit_by_coc_2007_2024.csv")) {
   "."
 } else {
-  "drafts/shelter-beds"
+  "projects/shelter-beds"
 }
 
 SITE_ROOT <- normalizePath(file.path(PROJ_DIR, "../.."), winslash = "/")

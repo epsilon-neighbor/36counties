@@ -1,0 +1,143 @@
+coc_number,sub_geo_label,project_type,n_projects,total_beds,yr_beds,pit_count,shs_beds
+OR-500,Eugene (city geocode),ES,27,936,936,828,0
+OR-500,Eugene (city geocode),PSH,13,495,495,453,0
+OR-500,Eugene (city geocode),RRH,7,118,118,118,0
+OR-500,Eugene (city geocode),TH,8,113,113,65,0
+OR-500,Lane County,ES,7,82,82,54,0
+OR-500,Lane County,OPH,1,368,368,368,0
+OR-500,Lane County,PSH,2,450,450,420,0
+OR-500,Lane County,RRH,8,221,221,221,0
+OR-500,Lane County,TH,1,1,1,1,0
+OR-500,Other / Unassigned,ES,1,20,20,8,0
+OR-500,Springfield (city geocode),ES,4,50,50,32,0
+OR-500,Springfield (city geocode),PSH,1,31,31,29,0
+OR-500,Springfield (city geocode),RRH,3,68,68,68,0
+OR-500,Springfield (city geocode),TH,1,3,3,1,0
+OR-501,Gresham (city geocode),RRH,3,78,78,78,78
+OR-501,Gresham (city geocode),TH,1,64,64,64,0
+OR-501,Multnomah County,ES,3,155,155,175,0
+OR-501,Multnomah County,PSH,2,63,63,63,0
+OR-501,Multnomah County,RRH,5,294,294,294,294
+OR-501,Multnomah County,TH,1,39,39,32,0
+OR-501,Other / Unassigned,RRH,5,179,179,179,0
+OR-501,Portland (city geocode),ES,47,2615,2560,2316,18305
+OR-501,Portland (city geocode),OPH,18,887,887,887,10644
+OR-501,Portland (city geocode),PSH,134,5932,5932,5164,172028
+OR-501,Portland (city geocode),RRH,77,1879,1879,1879,37580
+OR-501,Portland (city geocode),TH,28,722,722,546,0
+OR-501,San Francisco (city geocode),ES,3,280,280,307,0
+OR-502,Jackson County,ES,19,493,493,333,0
+OR-502,Jackson County,OPH,2,29,29,29,0
+OR-502,Jackson County,PSH,8,133,133,137,0
+OR-502,Jackson County,RRH,11,478,478,517,0
+OR-502,Jackson County,TH,14,338,338,274,0
+OR-503,Bend (city geocode),ES,6,181,181,135,0
+OR-503,Bend (city geocode),TH,3,32,32,29,0
+OR-503,Crook County,ES,2,36,36,24,0
+OR-503,Deschutes County,ES,11,280,260,201,0
+OR-503,Deschutes County,OPH,5,102,102,102,0
+OR-503,Deschutes County,PSH,5,131,131,134,0
+OR-503,Deschutes County,RRH,4,70,70,70,0
+OR-503,Deschutes County,TH,2,13,13,13,0
+OR-503,Jefferson County,ES,1,29,29,18,0
+OR-503,Jefferson County,PSH,1,11,11,9,0
+OR-503,Redmond (city geocode),ES,3,122,122,102,0
+OR-503,Redmond (city geocode),TH,2,46,46,33,0
+OR-503,Salem (city geocode),OPH,1,48,48,48,0
+OR-504,Marion County,ES,5,39,34,32,0
+OR-504,Marion County,PSH,1,27,27,27,0
+OR-504,Marion County,RRH,4,201,201,201,0
+OR-504,Polk County,ES,4,68,68,66,0
+OR-504,Polk County,OPH,1,45,45,45,0
+OR-504,Polk County,PSH,1,18,18,18,0
+OR-504,Polk County,RRH,2,183,183,183,0
+OR-504,Polk County,TH,2,11,11,10,0
+OR-504,Salem (city geocode),ES,16,1093,753,589,0
+OR-504,Salem (city geocode),OPH,4,101,101,100,0
+OR-504,Salem (city geocode),PSH,5,228,228,222,0
+OR-504,Salem (city geocode),RRH,6,110,110,110,0
+OR-504,Salem (city geocode),SH,1,5,5,5,0
+OR-504,Salem (city geocode),TH,13,275,275,175,0
+OR-505,Benton County,ES,2,27,27,26,0
+OR-505,Benton County,TH,2,48,48,37,0
+OR-505,Clatsop County,ES,3,143,143,131,0
+OR-505,Clatsop County,PSH,1,10,10,9,0
+OR-505,Clatsop County,RRH,5,49,49,49,0
+OR-505,Columbia County,ES,1,18,18,18,0
+OR-505,Columbia County,PSH,2,26,26,26,0
+OR-505,Columbia County,RRH,4,54,54,54,0
+OR-505,Columbia County,TH,3,37,37,29,0
+OR-505,Coos County,ES,1,24,24,30,0
+OR-505,Coos County,RRH,4,31,31,31,0
+OR-505,Coos County,TH,5,24,24,22,0
+OR-505,Corvallis (city geocode),ES,3,84,84,49,0
+OR-505,Curry County,ES,3,42,42,45,0
+OR-505,Curry County,RRH,1,7,7,7,0
+OR-505,Douglas County,ES,5,92,91,56,0
+OR-505,Douglas County,PSH,1,8,8,8,0
+OR-505,Douglas County,RRH,1,3,3,3,0
+OR-505,Douglas County,TH,1,48,48,48,0
+OR-505,Gilliam County,RRH,1,18,18,18,0
+OR-505,Grants Pass (city geocode),TH,1,17,17,16,0
+OR-505,Hood River County,ES,1,26,26,19,0
+OR-505,Josephine County,ES,2,22,22,10,0
+OR-505,Josephine County,PSH,1,8,8,8,0
+OR-505,Josephine County,RRH,2,50,50,50,0
+OR-505,Josephine County,TH,1,4,4,6,0
+OR-505,Klamath County,ES,3,39,39,35,0
+OR-505,Klamath County,RRH,2,37,37,37,0
+OR-505,Lincoln County,TH,2,43,43,43,0
+OR-505,Linn County,ES,13,443,432,384,0
+OR-505,Linn County,OPH,2,28,28,28,0
+OR-505,Linn County,PSH,1,5,5,5,0
+OR-505,Linn County,RRH,6,84,84,84,0
+OR-505,Linn County,TH,7,86,86,72,0
+OR-505,Malheur County,ES,3,22,22,22,0
+OR-505,Malheur County,PSH,1,2,2,2,0
+OR-505,Malheur County,RRH,4,28,28,28,0
+OR-505,Malheur County,TH,1,2,2,2,0
+OR-505,Morrow County,ES,1,30,30,22,0
+OR-505,Roseburg (city geocode),RRH,2,20,20,20,0
+OR-505,Tillamook County,ES,4,56,56,37,0
+OR-505,Tillamook County,PSH,1,6,6,5,0
+OR-505,Tillamook County,RRH,3,6,6,6,0
+OR-505,Umatilla County,ES,2,58,58,33,0
+OR-505,Umatilla County,PSH,1,6,6,9,0
+OR-505,Umatilla County,RRH,2,33,33,33,0
+OR-505,Union County,ES,2,27,27,21,0
+OR-505,Union County,RRH,4,23,23,23,0
+OR-505,Wallowa County,RRH,1,9,9,9,0
+OR-505,Wasco County,ES,2,12,12,12,0
+OR-505,Wasco County,RRH,1,23,23,23,0
+OR-505,Wasco County,TH,3,73,73,71,0
+OR-505,Yamhill County,ES,9,113,113,89,0
+OR-505,Yamhill County,PSH,3,15,15,15,0
+OR-505,Yamhill County,RRH,3,6,6,6,0
+OR-505,Yamhill County,TH,2,38,38,12,0
+OR-506,Beaverton (city geocode),ES,1,40,40,36,40
+OR-506,Beaverton (city geocode),PSH,2,60,60,36,60
+OR-506,Beaverton (city geocode),TH,1,77,77,53,0
+OR-506,Cornelius (city geocode),ES,2,116,116,92,232
+OR-506,Cornelius (city geocode),OPH,1,201,201,181,201
+OR-506,Cornelius (city geocode),RRH,1,141,141,141,141
+OR-506,Hillsboro (city geocode),ES,2,72,72,71,72
+OR-506,Hillsboro (city geocode),OPH,2,264,264,157,528
+OR-506,Hillsboro (city geocode),PSH,1,6,6,2,0
+OR-506,Hillsboro (city geocode),RRH,3,140,140,140,420
+OR-506,Portland (city geocode),ES,4,44,44,37,88
+OR-506,Portland (city geocode),OPH,2,133,133,95,266
+OR-506,Portland (city geocode),PSH,1,8,8,6,0
+OR-506,Portland (city geocode),RRH,2,24,24,24,48
+OR-506,Portland (city geocode),TH,1,17,17,11,0
+OR-506,Tigard (city geocode),OPH,1,77,77,74,77
+OR-506,Tigard (city geocode),RRH,1,10,10,10,10
+OR-506,Washington County,ES,8,433,433,331,2598
+OR-506,Washington County,OPH,17,1707,1707,1191,27312
+OR-506,Washington County,PSH,13,526,526,459,0
+OR-506,Washington County,RRH,18,596,596,596,7152
+OR-506,Washington County,TH,2,18,18,13,0
+OR-507,Clackamas County,ES,7,198,198,156,0
+OR-507,Clackamas County,OPH,2,113,113,112,0
+OR-507,Clackamas County,PSH,17,969,969,943,969
+OR-507,Clackamas County,RRH,18,365,365,365,0
+OR-507,Clackamas County,TH,5,37,37,19,37

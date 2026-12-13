@@ -1,0 +1,251 @@
+/* Scoped styles for Oregon 8-CoC Homelessness Report.
+   Mirrors projects/juvenile-referrals/dashboard.css & oregon-school-enrollment/dashboard.css
+   so typography, cards, tables, and tooltips match the rest of 36 Counties. */
+
+.aha-report {
+  margin-top: 1.25rem;
+  color: var(--c-ink, #18181B);
+}
+
+/* 5 View Navigation Tabs (matching jjis-tabs) */
+.aha-tabs-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--c-ink-muted, #52525B);
+  margin-bottom: 0.5rem;
+}
+
+.aha-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+.aha-tab-btn {
+  text-align: left;
+  padding: 0.78rem 0.9rem;
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-radius: 5px;
+  background: var(--c-surface-alt, #F2F0EB);
+  color: var(--c-ink-muted, #52525B);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.aha-tab-btn:hover {
+  border-color: var(--c-p2-focal, #9A651A);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+
+.aha-tab-btn .tab-title {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  line-height: 1.25;
+}
+
+.aha-tab-btn .tab-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--c-ink-muted, #52525B);
+  margin-top: 0.25rem;
+  line-height: 1.32;
+}
+
+.aha-tab-btn.active {
+  background: var(--c-card, #FFFFFF);
+  border-color: var(--c-p2-anchor, #1F3A3D);
+  border-top: 3px solid var(--c-p2-focal, #9A651A);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+}
+
+.aha-tab-btn.active .tab-title {
+  color: var(--c-p2-focal, #9A651A);
+}
+
+.aha-panel {
+  display: none;
+}
+
+.aha-panel.active {
+  display: block;
+}
+
+/* Background definition cards (2x2 grid, no bullets) */
+.aha-def-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .aha-def-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.aha-def-card {
+  background: var(--c-card, #FFFFFF);
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-top: 3px solid var(--c-p2-compare, #52796F);
+  border-radius: 7px;
+  padding: 0.95rem 1.1rem;
+}
+
+.aha-def-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  margin: 0 0 0.25rem;
+}
+
+.aha-def-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--c-p2-focal, #9A651A);
+  margin: 0 0 0.55rem;
+  line-height: 1.4;
+}
+
+.aha-def-body {
+  font-size: 0.87rem;
+  color: var(--c-ink-muted, #52525B);
+  line-height: 1.52;
+  margin: 0;
+}
+
+/* Cards */
+.aha-card {
+  background: var(--c-card, #FFFFFF);
+  border: 1px solid var(--c-border, #D4D4D8);
+  border-radius: 8px;
+  padding: 1rem 1.15rem;
+  margin: 1rem 0 1.35rem;
+}
+
+.aha-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1rem;
+  padding-bottom: 0.6rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 1px solid #ECECEE;
+}
+
+.aha-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--c-ink, #18181B);
+}
+
+.aha-card-sub {
+  font-size: 0.82rem;
+  color: var(--c-ink-muted, #52525B);
+  margin: 0.15rem 0 0;
+  width: 100%;
+}
+
+.aha-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.95rem;
+  font-size: 0.8rem;
+  color: var(--c-ink-muted, #52525B);
+  margin-bottom: 0.55rem;
+}
+
+.aha-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+}
+
+.aha-swatch {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.aha-swatch-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.aha-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.aha-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: inherit;
+}
+
+.aha-chart-wrap [data-tip] {
+  cursor: pointer;
+}
+
+.aha-card .how-to-read {
+  padding: 0.85rem 1.1rem;
+  margin: 0.85rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  background: var(--c-surface-alt, #F2F0EB);
+  border: 1px solid var(--c-border, #D4D4D8);
+  border-radius: 6px;
+  color: var(--c-ink-muted, #52525B);
+}
+
+.aha-card .how-to-read::before {
+  content: "How to read this";
+  display: block;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  margin-bottom: 0.3rem;
+}
+
+.aha-card .how-to-read > p:last-child {
+  margin-bottom: 0;
+}
+
+.aha-source-note {
+  font-size: 0.78rem;
+  color: var(--c-ink-muted, #52525B);
+  margin-top: 0.5rem;
+}
+
+/* Floating SVG Tooltip */
+.aha-tooltip {
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  background: var(--c-ink, #18181B);
+  color: #fff;
+  padding: 0.45rem 0.65rem;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  max-width: 275px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.aha-tooltip.visible {
+  opacity: 0.96;
+}
