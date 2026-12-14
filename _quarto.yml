@@ -8,6 +8,9 @@ project:
     - "!AGENTS.md"
   resources:
     - CNAME
+    - assets/deep-link.js
+    - assets/favicon.svg
+    - assets/og/*.png
 
 execute:
   freeze: auto              # only re-run R for projects you changed
@@ -18,9 +21,12 @@ execute:
 website:
   title: "36 Counties"
   description: "Oregon public data, translated into plain language."
-  site-url: https://36counties.org
+  site-url: "https://36counties.org"
   repo-url: https://github.com/epsilon-neighbor/36counties
+  favicon: assets/favicon.svg
   open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   navbar:
     left:
       - href: index.qmd
@@ -41,3 +47,5 @@ format:
     toc: false
     smooth-scroll: true
     link-external-newwindow: true
+    include-after-body:
+      text: '<script src="/assets/deep-link.js"></script>'

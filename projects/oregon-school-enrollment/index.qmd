@@ -3,6 +3,8 @@ title: "Oregon's Neighborhood Schools Are Changing"
 date: 2026-12-11
 topic: "Education · K–12 Enrollment"
 so_what: "Oregon public K–12 enrollment is down over 43,000 students since 2019-2020"
+description: "Oregon public K–12 enrollment is down over 43,000 students since 2019-2020"
+image: ../../assets/og/oregon-school-enrollment.png
 highlight: "down over 43,000 students"
 cta: "Look up your district & schools →"
 page-layout: full

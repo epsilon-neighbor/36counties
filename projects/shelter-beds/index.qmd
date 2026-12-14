@@ -3,6 +3,8 @@ title: "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homeles
 date: 2026-12-13
 topic: "Housing & Homelessness · HUD PIT & HIC"
 so_what: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
+description: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
+image: ../../assets/og/shelter-beds.png
 highlight: "a shortfall of 12,400 beds"
 palette: 2
 cta: "Explore Oregon's shelter gap →"
