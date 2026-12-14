@@ -168,17 +168,76 @@ In Plain Language
   <!-- TAB: Continuum of Care Boundaries and County Alignment -->
   <section id="panel-cocs" class="aha-panel" role="tabpanel">
     <h2>Continuum of Care Boundaries and County Alignment</h2>
-    <p>Oregon's 36 counties are grouped into <strong>8 Continuums of Care (CoCs)</strong>: five single-county CoCs, each shown in its own shade of <strong>brown</strong>; two multi-county CoCs, each shown in its own shade of <strong>green</strong>; and the 26-county <strong>Oregon Balance of State</strong>, shown in <strong>grey</strong>. Each CoC administers its own shelter system and conducts its own annual PIT count.</p>
+    <p>Oregon's 36 counties are grouped into <strong>8 Continuums of Care (CoCs)</strong>: five single-county CoCs, two multi-county CoCs, and the 26-county <strong>Oregon Balance of State</strong> in grey. Each region is shown in its own distinct color on the map below and administers its own shelter system and annual PIT count.</p>
 
     <div class="aha-card">
       <div class="aha-card-head">
         <h2 class="aha-card-title">Oregon's 36 Counties by Continuum of Care</h2>
-        <p class="aha-card-sub">Single-county CoCs are shaded in brown, multi-county CoCs in green, and Balance of State in grey. Hover any county tile for population, PIT, and shelter bed details.</p>
+        <p class="aha-card-sub">Each of Oregon's 8 CoCs has its own distinct color, with the 26-county Balance of State in grey. Hover any county tile for population, PIT, and shelter bed details.</p>
+      </div>
+      <div class="aha-legend">
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-anchor, #1F3A3D);"></span> OR-501 Multnomah</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-focal-bar, #D49B4B);"></span> OR-506 Washington</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-apricot, #C05621);"></span> OR-507 Clackamas</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-compare, #52796F);"></span> OR-504 Marion &amp; Polk</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p3-compare, #3D6B7E);"></span> OR-500 Lane</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p3-focal, #7C4D6B);"></span> OR-503 Central Oregon</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-indigo, #6B7294);"></span> OR-502 Jackson</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-context, #D4D4D8);"></span> OR-505 Balance of State</span>
       </div>
       <div id="aha-chart-map" class="aha-chart-wrap"></div>
       <div class="how-to-read">
         Each tile represents one of Oregon's 36 counties, arranged roughly west-to-east and north-to-south. Five counties operate as standalone single-county CoCs (<code>OR-500</code> Lane, <code>OR-501</code> Multnomah, <code>OR-502</code> Jackson, <code>OR-506</code> Washington, <code>OR-507</code> Clackamas), two CoCs span 2–3 counties (<code>OR-503</code> Central Oregon; <code>OR-504</code> Marion &amp; Polk), and <code>OR-505</code> covers all 26 remaining rural and coastal counties.
       </div>
+    </div>
+
+    <div class="aha-card">
+      <div class="aha-card-head">
+        <h2 class="aha-card-title">Oregon Continuums of Care and Member Counties</h2>
+        <p class="aha-card-sub">Each CoC district code on the left corresponds to the county or counties it serves on the right.</p>
+      </div>
+      <table class="aha-coc-table">
+        <thead>
+          <tr>
+            <th>District (CoC)</th>
+            <th>Counties</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p3-compare, #3D6B7E);"></span><code>OR-500</code><span class="coc-name">Lane County</span></td>
+            <td>Lane</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-anchor, #1F3A3D);"></span><code>OR-501</code><span class="coc-name">Multnomah County</span></td>
+            <td>Multnomah</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-indigo, #6B7294);"></span><code>OR-502</code><span class="coc-name">Jackson County</span></td>
+            <td>Jackson</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p3-focal, #7C4D6B);"></span><code>OR-503</code><span class="coc-name">Central Oregon</span></td>
+            <td>Crook, Deschutes, Jefferson</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-compare, #52796F);"></span><code>OR-504</code><span class="coc-name">Marion &amp; Polk</span></td>
+            <td>Marion, Polk</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-context, #D4D4D8);"></span><code>OR-505</code><span class="coc-name">Balance of State</span></td>
+            <td>Baker, Benton, Clatsop, Columbia, Coos, Curry, Douglas, Gilliam, Grant, Harney, Hood River, Josephine, Klamath, Lake, Lincoln, Linn, Malheur, Morrow, Sherman, Tillamook, Umatilla, Union, Wallowa, Wasco, Wheeler, Yamhill</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-focal-bar, #D49B4B);"></span><code>OR-506</code><span class="coc-name">Washington County</span></td>
+            <td>Washington</td>
+          </tr>
+          <tr>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-apricot, #C05621);"></span><code>OR-507</code><span class="coc-name">Clackamas County</span></td>
+            <td>Clackamas</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

@@ -77,23 +77,22 @@
     });
   }
 
-  // 1. 36-County Oregon CoC Tile Map (No Legend) -------------------------------
-  // Single-county CoCs = 5 distinct shades of Ochre (Palette 2 focal)
-  // Multi-county CoCs  = 2 distinct shades of Sage (Palette 2 compare)
-  // Balance of State   = Grey
+  // 1. 36-County Oregon CoC Tile Map -----------------------------------------
+  // 8 distinct colors from styles/theme.scss (one per CoC; Grey = Balance of State)
   function renderMap() {
     const el = document.getElementById("aha-chart-map");
     if (!el) return;
 
+    const getVar = (name, fb) => cs.getPropertyValue(name).trim() || fb;
     const cocStyles = {
-      "OR-501": { fill: "#7A4F12", text: "#FFFFFF", sub: "#F5EAD8" },
-      "OR-500": { fill: "#9A651A", text: "#FFFFFF", sub: "#F7EFE2" },
-      "OR-502": { fill: "#D49B4B", text: "#18181B", sub: "#3F3F46" },
-      "OR-506": { fill: "#E2BA7D", text: "#18181B", sub: "#3F3F46" },
-      "OR-507": { fill: "#EED5AC", text: "#18181B", sub: "#52525B" },
-      "OR-503": { fill: "#52796F", text: "#FFFFFF", sub: "#E6F0ED" },
-      "OR-504": { fill: "#749C91", text: "#18181B", sub: "#27272A" },
-      "OR-505": { fill: "#D4D4D8", text: "#18181B", sub: "#52525B" }
+      "OR-501": { fill: getVar("--c-p2-anchor", "#1F3A3D"),    text: "#FFFFFF", sub: "#E2ECEC" },
+      "OR-506": { fill: getVar("--c-p2-focal-bar", "#D49B4B"), text: "#18181B", sub: "#3F3F46" },
+      "OR-507": { fill: getVar("--c-apricot", "#C05621"),      text: "#FFFFFF", sub: "#FCEEE6" },
+      "OR-504": { fill: getVar("--c-p2-compare", "#52796F"),   text: "#FFFFFF", sub: "#E6F0ED" },
+      "OR-500": { fill: getVar("--c-p3-compare", "#3D6B7E"),   text: "#FFFFFF", sub: "#E2EFF4" },
+      "OR-503": { fill: getVar("--c-p3-focal", "#7C4D6B"),     text: "#FFFFFF", sub: "#F3E8EF" },
+      "OR-502": { fill: getVar("--c-cat-indigo", "#6B7294"),   text: "#FFFFFF", sub: "#EBEEF5" },
+      "OR-505": { fill: getVar("--c-context", "#D4D4D8"),      text: "#18181B", sub: "#52525B" }
     };
 
     const tileW = 68, tileH = 54, gap = 5;

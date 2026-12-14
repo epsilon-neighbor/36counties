@@ -34,6 +34,9 @@ $c-p3-compare-bar: #648FA1;
 $c-p3-focal:       #7C4D6B;
 $c-p3-focal-bar:   #9E6E8D;
 
+// Categorical map / multi-region accent (Slate Indigo)
+$c-cat-indigo:     #6B7294;
+
 // Typography (System sans for UI/body, Editorial serif for headlines)
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 $font-family-serif:      Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
@@ -78,6 +81,7 @@ $border-color: $c-border;
   --c-p3-compare-bar: #{$c-p3-compare-bar};
   --c-p3-focal: #{$c-p3-focal};
   --c-p3-focal-bar: #{$c-p3-focal-bar};
+  --c-cat-indigo: #{$c-cat-indigo};
 }
 
 body {

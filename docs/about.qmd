@@ -1,0 +1,30 @@
+---
+title: "About 36 Counties"
+---
+
+Decisions that impact Oregonians happen locally. They happen inside school board meetings, city halls, town halls, hearing rooms, and the state capitol. In order to make decisions, people need public data that they can actually understand. However, when agencies publish data, it is rarely packaged in a way that makes it accessible for a parent in Bend, a county commissioner in Klamath Falls, or a beat reporter in Medford.
+
+::: {.takeaways}
+The main goal of **36 Counties** is to make our public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable.
+
+On every data brief and dashboard you will find:
+
+- **One clear takeaway upfront:** What the numbers actually show, written without pretense.
+- **Your community, not just statewide averages:** Options to look up your own county, school district, or region when available.
+- **Honest limitations:** Plain notes on what a dataset leaves out, where small populations may skew percentages, and how to read every chart.
+- **Transparency:** Cleaned CSV downloads and the full R code used to build every figure.
+:::
+
+<br>
+
+## Data Literacy & Nuance
+
+While the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well.
+
+## Accountability
+
+36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy. Numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred.
+
+## Use This Data
+
+Reporters, students, community groups, and residents are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to `36counties.org`. If you spot a mistake or want to suggest a public dataset to cover, write to **[contact@36counties.org](mailto:contact@36counties.org)**.

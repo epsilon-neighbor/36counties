@@ -184,6 +184,64 @@
   display: inline-block;
 }
 
+/* CoC-to-county reference table */
+.aha-coc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  margin-top: 0.35rem;
+}
+
+.aha-coc-table th {
+  text-align: left;
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--c-ink-muted, #52525B);
+  padding: 0.5rem 0.75rem;
+  border-bottom: 2px solid var(--c-border, #E4E1DA);
+}
+
+.aha-coc-table td {
+  padding: 0.58rem 0.75rem;
+  border-bottom: 1px solid var(--c-border, #E4E1DA);
+  vertical-align: top;
+  color: var(--c-ink, #18181B);
+}
+
+.aha-coc-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.aha-coc-table th:first-child,
+.aha-coc-table .coc-col {
+  white-space: nowrap;
+  min-width: 16.5rem;
+  width: 16.5rem;
+  padding-right: 1.5rem;
+}
+
+.aha-coc-table .coc-col {
+  font-weight: 600;
+}
+
+.aha-coc-table .coc-swatch {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  margin-right: 0.45rem;
+  vertical-align: -1px;
+}
+
+.aha-coc-table .coc-name {
+  font-weight: 400;
+  color: var(--c-ink-muted, #52525B);
+  margin-left: 0.35rem;
+}
+
 .aha-chart-wrap {
   width: 100%;
   overflow-x: auto;
