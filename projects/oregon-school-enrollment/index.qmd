@@ -141,7 +141,7 @@ In Plain Language
         </div>
         <div id="v1-chart-schools" class="ode-chart-wrap"></div>
         <div class="how-to-read">
-          <strong>Apricot bars</strong> extending left of 0% lost students; <strong>slate bars</strong> extending right gained students. Hover over any bar for exact headcounts and average class size per grade.
+          <strong>Orange bars</strong> extending left of 0% lost students; <strong>dark grey bars</strong> extending right gained students. Hover over any bar for exact headcounts and average class size per grade.
         </div>
       </div>
     </div>
@@ -173,7 +173,7 @@ In Plain Language
       <div id="v2-gap-legend" class="ode-legend"></div>
       <div id="v2-chart-gap" class="ode-chart-wrap"></div>
       <div class="how-to-read">
-        When the <strong>apricot Kindergarten line</strong> sits below the <strong>slate Grade 12 line</strong>, total K–12 enrollment naturally shrinks each year as larger senior classes graduate and smaller kindergarten classes replace them.
+        When the <strong>orange Kindergarten line</strong> sits below the <strong>dark grey Grade 12 line</strong>, total K–12 enrollment naturally shrinks each year as larger senior classes graduate and smaller kindergarten classes replace them.
       </div>
     </div>
 
@@ -270,7 +270,7 @@ In Plain Language
       <p id="v4-scatter-note" style="font-size:0.82rem;color:var(--c-ink-muted);margin:0 0 0.5rem;"></p>
       <div id="v4-chart-scatter" class="ode-chart-wrap"></div>
       <div class="how-to-read">
-        Each dot is an Oregon school district. <strong>Apricot dots</strong> below 0% have fewer students in 2025–26 than in the baseline year; <strong>slate dots</strong> above 0% are stable or growing—showing that declining enrollment affects rural, coastal, suburban, and metro districts alike.
+        Each dot is an Oregon school district. <strong>Orange dots</strong> below 0% have fewer students in 2025–26 than in the baseline year; <strong>dark grey dots</strong> above 0% are stable or growing—showing that declining enrollment affects rural, coastal, suburban, and metro districts alike.
       </div>
     </div>
 

@@ -195,7 +195,7 @@ In Plain Language
       <div id="v1-scatter-summary" class="jjis-legend" style="margin-bottom: 0.45rem;"></div>
       <div id="v1-chart-scatter" class="jjis-chart-wrap"></div>
       <div class="how-to-read">
-        Each point plots a county's <strong>Black (African American) RRI</strong> (horizontal) against its <strong>AIAN (Native American) RRI</strong> (vertical) for the selected year and scope. Dashed slate lines and the <strong>Statewide ◆</strong> marker show Oregon's statewide RRIs; counties in the upper-right exceed statewide disparity ratios for both groups. Click any county point to inspect it.
+        Each point plots a county's <strong>Black (African American) RRI</strong> (horizontal) against its <strong>AIAN (Native American) RRI</strong> (vertical) for the selected year and scope. Dashed dark grey lines and the <strong>Statewide ◆</strong> marker show Oregon's statewide RRIs; counties in the upper-right exceed statewide disparity ratios for both groups. Click any county point to inspect it.
       </div>
     </div>
 
