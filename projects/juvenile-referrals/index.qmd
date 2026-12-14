@@ -69,9 +69,22 @@ source_banner(
 ::: {.takeaways}
 In Plain Language
 
-- **Black and Native American youth are referred at higher rates than White youth statewide.** In 2025, Oregon's statewide referral rate was **`r sprintf("%.2f×", black_rri_25)`** the White rate for Black youth (`120.1` vs. `26.7` per 1,000 youth ages 10–17) and **`r sprintf("%.2f×", aian_rri_25)`** the White rate for Native American youth (`77.4` vs. `26.7` per 1,000).
-- **Disparities appear across most counties, though small populations affect local ratios.** In 2025, **24 of 36** counties recorded a Black Relative Rate Index (RRI) of `2.00×` or higher (**16** with at least 5 Black youth referrals), and **10 of 36** counties recorded an Native American RRI of `2.00×` or higher (**7** with at least 5 Native American youth referrals). However, counties with `0` referrals in a group or very small youth populations can shift sharply from a single case.
-- **`r comma(tot_25)` total juvenile referrals statewide in 2025 (`r percent(pct_chg, accuracy = 0.1)` since 2023).** Total referrals moved from `r comma(tot_23)` in 2023 to `r comma(tot_25)` in 2025 (`r round(rate_25, 1)` per 1,000 youth overall; `r round(crim_rate_25, 1)` per 1,000 for criminal offenses). Because not all counties enter non-criminal dependency status offenses (18.9% of 2025 referrals) into the Juvenile Justice Information System, use the **Criminal Only** filter for apples-to-apples county comparisons.
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="tk-title">Black and Native American youth are referred at higher rates than White youth statewide.</div>
+<p class="tk-detail">In 2025, Oregon's statewide referral rate was <strong>`r sprintf("%.2f×", black_rri_25)`</strong> the White rate for Black youth (`120.1` vs. `26.7` per 1,000 youth ages 10–17) and <strong>`r sprintf("%.2f×", aian_rri_25)`</strong> the White rate for Native American youth (`77.4` vs. `26.7` per 1,000).</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Disparities appear across most counties, though small populations affect local ratios.</div>
+<p class="tk-detail">In 2025, <strong>24 of 36</strong> counties recorded a Black Relative Rate Index (RRI) of `2.00×` or higher (<strong>16</strong> with at least 5 Black youth referrals), and <strong>10 of 36</strong> counties recorded a Native American RRI of `2.00×` or higher (<strong>7</strong> with at least 5 Native American youth referrals). However, counties with `0` referrals in a group or very small youth populations can shift sharply from a single case.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">`r comma(tot_25)` total juvenile referrals statewide in 2025 (`r percent(pct_chg, accuracy = 0.1)` since 2023).</div>
+<p class="tk-detail">Total referrals moved from `r comma(tot_23)` in 2023 to `r comma(tot_25)` in 2025 (`r round(rate_25, 1)` per 1,000 youth overall; `r round(crim_rate_25, 1)` per 1,000 for criminal offenses). Because not all counties enter non-criminal dependency status offenses (18.9% of 2025 referrals) into the Juvenile Justice Information System, use the <strong>Criminal Only</strong> filter for apples-to-apples county comparisons.</p>
+</div>
+</div>
 :::
 
 <details class="acronyms-box">
@@ -258,14 +271,18 @@ In Plain Language
 <script src="dashboard.js"></script>
 ```
 
-## Notes & Methodology
+#### Notes &amp; Methodology
 
-- **Source & scope:** Counts come from OYA's annual *Youth and Referrals* PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.
+::: {style="font-size: 0.85em;"}
+- **Source &amp; scope:** Counts come from OYA's annual *Youth and Referrals* PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.
 - **County reconciliation:** In 2023 and 2025, the sum of all 36 county reports matches OYA's Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA's published Statewide PDF (11,682).
 - **Youth population denominator:** County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (`cc-est2025-agesex-41.csv` for exact ages 10–17 by sex; `cc-est2025-alldata-41.csv` for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year's exact `15–17 / 15–19` ratio).
 - **Downloads:** [Cleaned Referrals CSV](jjis_referrals_tidy.csv) · [Census Youth Population CSV](oregon_youth_pop_10_17.csv)
+:::
 
-## Changelog {.changelog}
+#### Changelog {.changelog}
 
+::: {style="font-size: 0.85em;"}
 - **2026-12-12:** First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.
+:::
 

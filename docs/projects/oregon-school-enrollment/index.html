@@ -168,12 +168,33 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <div class="takeaways">
-<p>In plain language</p>
-<ul>
-<li><strong>Over 43,017 fewer students statewide.</strong> Official Oregon K–12 enrollment fell from 582,661 in 2019–20 to 539,644 in 2025–26 (-7.4%).</li>
-<li><strong>Smaller kindergarten classes lock in future declines.</strong> Statewide, 34,586 incoming Kindergarteners are replacing 47,481 graduating 12th graders—a gap of 12,895 students in a single year.</li>
-<li><strong>Elementary buildings feel it first.</strong> Because smaller birth cohorts enter at Kindergarten and step upward one grade per year, neighborhood elementary schools often face consolidation pressure years before local high schools shrink.</li>
-</ul>
+<p>In Plain Language</p>
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="tk-title">
+Over 43,017 fewer students statewide.
+</div>
+<p class="tk-detail">
+Official Oregon K–12 enrollment fell from 582,661 in 2019–20 to 539,644 in 2025–26 (-7.4%).
+</p>
+</div>
+<div class="takeaway-card">
+<div class="tk-title">
+Smaller kindergarten classes lock in future declines.
+</div>
+<p class="tk-detail">
+Statewide, 34,586 incoming Kindergarteners are replacing 47,481 graduating 12th graders, a gap of 12,895 students in a single year.
+</p>
+</div>
+<div class="takeaway-card">
+<div class="tk-title">
+Elementary buildings feel it first.
+</div>
+<p class="tk-detail">
+Because smaller birth cohorts enter at Kindergarten and step upward one grade per year, neighborhood elementary schools often face consolidation pressure years before local high schools shrink.
+</p>
+</div>
+</div>
 </div>
 <link rel="stylesheet" href="dashboard.css">
 
@@ -398,11 +419,24 @@ ul.task-list li input[type="checkbox"] {
 
 <script src="enrollment_bundle.js"></script>
 <script src="dashboard.js"></script>
-<section id="changelog" class="level2 changelog">
-<h2 class="changelog anchored" data-anchor-id="changelog">Changelog</h2>
+<section id="notes-methodology" class="level4">
+<h4 class="anchored" data-anchor-id="notes-methodology">Notes &amp; Methodology</h4>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>Source &amp; scope:</strong> Enrollment counts come from the Oregon Department of Education (ODE) <em>Fall Membership Reports</em> (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.</li>
+<li><strong>School type filters:</strong> By default, the dashboard shows traditional neighborhood public schools. Use the checkboxes in the control bar to include Charter Schools, Virtual / Online Schools, or District &amp; Special Programs in district totals and comparisons.</li>
+<li><strong>School closures &amp; mergers:</strong> The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.</li>
+<li><strong>Downloads:</strong> <a href="ode_school_enrollment_panel.csv">Cleaned Enrollment Panel CSV</a></li>
+</ul>
+</div>
+</section>
+<section id="changelog" class="level4 changelog">
+<h4 class="changelog anchored" data-anchor-id="changelog">Changelog</h4>
+<div style="font-size: 0.85em;">
 <ul>
 <li><strong>2026-12-11:</strong> First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.</li>
 </ul>
+</div>
 
 
 </section>
