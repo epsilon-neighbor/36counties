@@ -6,6 +6,8 @@ project:
     - "projects/*/index.qmd"
     - "!drafts/"
     - "!AGENTS.md"
+  post-render:
+    - python scripts/style_rss.py
   resources:
     - CNAME
     - robots.txt
@@ -13,6 +15,7 @@ project:
     - assets/export-helpers.js
     - assets/favicon.svg
     - assets/favicon-180.png
+    - assets/rss.xsl
     - assets/og/*.png
 
 execute:
