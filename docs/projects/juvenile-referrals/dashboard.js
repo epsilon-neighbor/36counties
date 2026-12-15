@@ -110,6 +110,7 @@
     if (list.length > 0 && !list.includes(state.geo)) {
       state.geo = list[0];
       selectEl.value = state.geo;
+      selectEl.dispatchEvent(new Event("change", { bubbles: true }));
     }
   }
 
@@ -836,6 +837,7 @@
         searchEl.value = "";
         populateSelect("");
         selectEl.value = countyName;
+        selectEl.dispatchEvent(new Event("change", { bubbles: true }));
         renderAll();
       });
     });
@@ -1032,6 +1034,7 @@
     searchEl.value = "";
     populateSelect("");
     selectEl.value = countyName;
+    selectEl.dispatchEvent(new Event("change", { bubbles: true }));
     state.tab = "v2";
     document.querySelectorAll(".jjis-tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === "v2"));
     document.querySelectorAll(".jjis-panel").forEach((p) => p.classList.toggle("active", p.id === "panel-v2"));

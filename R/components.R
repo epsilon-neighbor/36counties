@@ -42,7 +42,10 @@ source_banner <- function(snapshot, sources, csv = NULL,
     div(class = "source-banner",
         `data-source-short` = short_source,
       div(class = "sb-meta",
-        span(class = "sb-snapshot", paste("Snapshot:", snapshot)),
+        div(class = "sb-top-row",
+          span(class = "sb-snapshot", paste("Snapshot:", snapshot)),
+          span(class = "sb-byline", HTML('By <a href="/about.html">Brian Lee</a> &middot; <a href="mailto:contact@36counties.org">contact@36counties.org</a>'))
+        ),
         span(HTML(paste("<strong>Source:</strong>", sources)))
       ),
       div(class = "sb-links",

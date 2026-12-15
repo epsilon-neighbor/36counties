@@ -155,7 +155,36 @@ def render_card(slug: str, meta: dict) -> Path:
     return out_path
 
 
+def render_favicon_180() -> Path:
+    size = 180
+    img = Image.new("RGB", (size, size), NAVY)
+    draw = ImageDraw.Draw(img)
+    # Subtle apricot top accent bar
+    draw.rectangle([0, 0, size, 12], fill=APRICOT)
+    font_num = load_font(FONT_BOLD, 96)
+    txt = "36"
+    tb = draw.textbbox((0, 0), txt, font=font_num)
+    tw, th = tb[2] - tb[0], tb[3] - tb[1]
+    draw.text(((size - tw) // 2 - tb[0], (size - th) // 2 - tb[1] + 4), txt, font=font_num, fill=BG_COLOR)
+    out_path = ROOT / "assets" / "favicon-180.png"
+    img.save(out_path, format="PNG", optimize=True)
+    return out_path
+
+
 def main() -> None:
+    site_card = render_card(
+        "site-default",
+        {
+            "topic": "OREGON PUBLIC DATA · 36 COUNTIES",
+            "title": "Oregon Public Data, Translated Into Plain Language",
+            "so_what": "Independent, reproducible data briefs and interactive county lookups built from official Oregon agency datasets.",
+        },
+    )
+    print(f"Generated {site_card.relative_to(ROOT)}")
+
+    fav = render_favicon_180()
+    print(f"Generated {fav.relative_to(ROOT)}")
+
     qmd_files = sorted(PROJECTS_DIR.glob("*/index.qmd"))
     generated = []
     for qmd in qmd_files:

@@ -179,6 +179,20 @@
       opt = selectEl.options[i];
       if (opt.textContent.trim().toLowerCase() === lower) return opt.value;
     }
+    // Fuzzy prefix/substring match (e.g. ?district=Bend-La Pine or ?district=Portland)
+    var normNeedle = lower.replace(/[^a-z0-9]/g, "");
+    if (normNeedle.length >= 3) {
+      for (i = 0; i < selectEl.options.length; i++) {
+        opt = selectEl.options[i];
+        var optText = opt.textContent.trim().toLowerCase();
+        if (optText.indexOf(lower) === 0) return opt.value;
+      }
+      for (i = 0; i < selectEl.options.length; i++) {
+        opt = selectEl.options[i];
+        var normText = opt.textContent.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (normText.indexOf(normNeedle) !== -1) return opt.value;
+      }
+    }
     return null;
   }
 
@@ -303,10 +317,140 @@
     }
   }
 
+  // ---------------------------------------------------------------------------
+  // 3. RADIOS & CHECKBOXES (year, scope, baseline, school type toggles)
+  // ---------------------------------------------------------------------------
+  var RADIO_PARAM_MAP = {
+    "jjis-year": "year",
+    "jjis-scope": "scope",
+    "ode-baseline": "baseline"
+  };
+
+  var CHECKBOX_PARAM_MAP = {
+    "ode-inc-charter": "charter",
+    "ode-inc-virtual": "virtual",
+    "ode-inc-programs": "programs"
+  };
+
+  function initRadiosAndCheckboxes() {
+    var urlParams = new URLSearchParams(window.location.search);
+
+    Object.keys(RADIO_PARAM_MAP).forEach(function (groupName) {
+      var param = RADIO_PARAM_MAP[groupName];
+      var radios = document.querySelectorAll('input[type="radio"][name="' + cssEscape(groupName) + '"]');
+      if (!radios || radios.length === 0) return;
+
+      if (urlParams.has(param)) {
+        var target = (urlParams.get(param) || "").trim().toLowerCase();
+        for (var i = 0; i < radios.length; i++) {
+          if (radios[i].value.toLowerCase() === target && !radios[i].checked) {
+            radios[i].checked = true;
+            radios[i].dispatchEvent(new Event("change", { bubbles: true }));
+            break;
+          }
+        }
+      }
+
+      for (var j = 0; j < radios.length; j++) {
+        radios[j].addEventListener("change", function (e) {
+          if (e.target.checked) {
+            setQueryParam(param, e.target.value);
+          }
+        });
+      }
+    });
+
+    Object.keys(CHECKBOX_PARAM_MAP).forEach(function (elId) {
+      var param = CHECKBOX_PARAM_MAP[elId];
+      var cb = document.getElementById(elId);
+      if (!cb) return;
+
+      if (urlParams.has(param)) {
+        var raw = (urlParams.get(param) || "").trim().toLowerCase();
+        var desired = raw === "1" || raw === "true" || raw === "yes";
+        if (cb.checked !== desired) {
+          cb.checked = desired;
+          cb.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+      }
+
+      cb.addEventListener("change", function () {
+        setQueryParam(param, cb.checked ? "1" : "");
+      });
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 4. "COPY LINK TO THIS VIEW" BUTTON ON INTERACTIVE DASHBOARDS
+  // ---------------------------------------------------------------------------
+  function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function (resolve, reject) {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve();
+        else reject(new Error("Copy failed"));
+      } catch (err) {
+        reject(err);
+      }
+    });
+  }
+
+  function initCopyLinkButtons() {
+    var controls = document.querySelectorAll(".jjis-controls, .ode-controls, [data-deep-link-controls]");
+    if (!controls || controls.length === 0) return;
+
+    for (var i = 0; i < controls.length; i++) {
+      var ctrl = controls[i];
+      if (ctrl.dataset.copyLinkBound === "1") continue;
+      ctrl.dataset.copyLinkBound = "1";
+
+      var bar = document.createElement("div");
+      bar.className = "dl-share-bar";
+
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "export-btn dl-copy-btn";
+      btn.setAttribute("aria-label", "Copy direct link to this view");
+      btn.textContent = "\uD83D\uDD17 Copy link to this view";
+
+      (function (button) {
+        var timer = null;
+        button.addEventListener("click", function () {
+          var orig = "\uD83D\uDD17 Copy link to this view";
+          copyText(window.location.href).then(function () {
+            button.textContent = "\u2713 Link copied";
+            button.classList.add("is-copied");
+            if (timer) clearTimeout(timer);
+            timer = setTimeout(function () {
+              button.textContent = orig;
+              button.classList.remove("is-copied");
+            }, 2200);
+          });
+        });
+      })(btn);
+
+      bar.appendChild(btn);
+      ctrl.insertAdjacentElement("afterend", bar);
+    }
+  }
+
   function boot() {
     try {
       initTabs();
       initFilters();
+      initRadiosAndCheckboxes();
+      initCopyLinkButtons();
     } catch (_) {
       // Fail silently
     }

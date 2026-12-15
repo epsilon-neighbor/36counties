@@ -9,12 +9,20 @@
 <link>https://36counties.org/</link>
 <atom:link href="https://36counties.org/index.xml" rel="self" type="application/rss+xml"/>
 <description>Oregon public data, translated into plain language.</description>
+<image>
+<url>https://36counties.org/assets/og/site-default.png</url>
+<title>36 Counties — Oregon Public Data Briefs</title>
+<link>https://36counties.org/</link>
+<height>76</height>
+<width>144</width>
+</image>
 <generator>quarto-1.10.19</generator>
 <lastBuildDate>Sun, 13 Dec 2026 08:00:00 GMT</lastBuildDate>
 <item>
   <title>Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon</title>
   <link>https://36counties.org/projects/shelter-beds/</link>
   <description><![CDATA[ Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds. ]]></description>
+  <category>Housing &amp; Homelessness</category>
   <guid>https://36counties.org/projects/shelter-beds/</guid>
   <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
   <media:content url="https://36counties.org/assets/og/shelter-beds.png" medium="image" type="image/png" height="76" width="144"/>
@@ -23,14 +31,16 @@
   <title>Demographic Breakdown of Oregon’s Juvenile Referrals by County</title>
   <link>https://36counties.org/projects/juvenile-referrals/</link>
   <description><![CDATA[ In 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals. ]]></description>
+  <category>Juvenile Justice</category>
   <guid>https://36counties.org/projects/juvenile-referrals/</guid>
-  <pubDate>Fri, 11 Dec 2026 08:00:00 GMT</pubDate>
+  <pubDate>Sat, 12 Dec 2026 08:00:00 GMT</pubDate>
   <media:content url="https://36counties.org/assets/og/juvenile-referrals.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 <item>
   <title>Oregon’s Neighborhood Schools Are Changing</title>
   <link>https://36counties.org/projects/oregon-school-enrollment/</link>
-  <description><![CDATA[ Oregon public K–12 enrollment is down over 43,000 students since 2019-2020 ]]></description>
+  <description><![CDATA[ Oregon public K–12 enrollment is down over 43,000 students since 2019–20. ]]></description>
+  <category>Education</category>
   <guid>https://36counties.org/projects/oregon-school-enrollment/</guid>
   <pubDate>Fri, 11 Dec 2026 08:00:00 GMT</pubDate>
   <media:content url="https://36counties.org/assets/og/oregon-school-enrollment.png" medium="image" type="image/png" height="76" width="144"/>

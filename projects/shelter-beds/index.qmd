@@ -1,6 +1,8 @@
 ---
 title: "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon"
 date: 2026-12-13
+categories:
+  - Housing & Homelessness
 topic: "Housing & Homelessness · HUD PIT & HIC"
 so_what: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
 description: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
@@ -365,6 +367,7 @@ In Plain Language
 ::: {style="font-size: 0.85em;"}
 - **Sources &amp; preparation:** PIT counts (2007–2024) come from HUD's AHAR CoC workbook. Shelter bed inventories come from HUD's CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, `Inventory Type = C`, excluding 73 Under Development beds in `OR-504` so project-level and CoC totals match at `10,459` year-round shelter beds). The project-level CSV provides Emergency Shelter vs. Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC's exact county boundaries.
 - **HMIS participation context:** Year-round shelter HMIS participation in 2024 ranges from **97%** in Lane (`OR-500`) and Washington (`OR-506`) down to **62.6%** in Marion/Polk (`OR-504`) and **69.6%** in Balance of State (`OR-505`).
+- **Downloads:** [CoC Summary CSV](or_coc_homelessness_summary.csv) · [2024 Shelter Utilization CSV](or_shelter_utilization_2024.csv) · [2024 Sub-CoC County HIC CSV](or_hic_subcoc_2024.csv) · [County–CoC Crosswalk CSV](or_county_coc_crosswalk.csv)
 :::
 
 #### Changelog

@@ -1,5 +1,7 @@
 ---
 pagetitle: "36 Counties: Oregon public data, translated"
+description: "Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups."
+image: assets/og/site-default.png
 page-layout: full
 listing:
   id: statement-cards

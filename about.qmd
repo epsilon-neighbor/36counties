@@ -1,5 +1,7 @@
 ---
 title: "About 36 Counties"
+description: "About 36 Counties: independent Oregon public data briefs by Brian Lee, methodology and verification standards, corrections policy, and journalist reuse terms."
+image: assets/og/site-default.png
 ---
 
 Decisions that impact Oregonians happen locally. They happen inside school board meetings, city halls, town halls, hearing rooms, and the state capitol. In order to make decisions, people need public data that they can actually understand. However, when agencies publish data, it is rarely packaged in a way that makes it accessible for a parent in Bend, a county commissioner in Klamath Falls, or a beat reporter in Medford.
@@ -17,10 +19,24 @@ On every data brief and dashboard you will find:
 
 While the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well.
 
-## Accountability
+## Accountability & Independence
 
-36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy. Numbers are cross-checked against official agency publications, limitations are stated plainly, and corrections are logged publicly on the page where they occurred.
+36 Counties is built and maintained independently by **Brian Lee**, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy.
 
-## Use This Data
+## Methodology & Verification {#methodology}
 
-Reporters, students, community groups, and residents are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to `36counties.org`. If you spot a mistake or want to suggest a public dataset to cover, write to **[contact@36counties.org](mailto:contact@36counties.org)**.
+Every number on 36 Counties is derived from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile totals back to official published agency summaries, document any excluded or suppressed records on the page, and place all code and cleaned CSVs in the public GitHub repository for independent inspection.
+
+## Corrections Policy {#corrections}
+
+If an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the **Changelog** at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email **[contact@36counties.org](mailto:contact@36counties.org)**.
+
+## For Journalists & Custom Cuts {#journalists}
+
+Reporters, editors, researchers, students, and community groups are encouraged to reuse and cite any chart or cleaned dataset under **CC-BY 4.0** with credit to `36counties.org`. Every chart includes a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief includes a one-click citation block.
+
+If you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walkthrough on deadline, email **[contact@36counties.org](mailto:contact@36counties.org)**.
+
+## Privacy {#privacy}
+
+36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional email alerts are powered by Buttondown solely to notify subscribers when a new brief is published.

@@ -1,6 +1,8 @@
 ---
 title: "Demographic Breakdown of Oregon's Juvenile Referrals by County"
-date: 2026-12-11
+date: 2026-12-12
+categories:
+  - Juvenile Justice
 topic: "Juvenile Justice · OYA JJIS"
 so_what: "In 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals."
 description: "In 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals."
@@ -295,7 +297,7 @@ tagList(
   citation_box(
     title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
     sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
-    date    = "2026-12-11"
+    date    = "2026-12-12"
   ),
   email_signup_box()
 )

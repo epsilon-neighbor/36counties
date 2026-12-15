@@ -8,9 +8,11 @@ project:
     - "!AGENTS.md"
   resources:
     - CNAME
+    - robots.txt
     - assets/deep-link.js
     - assets/export-helpers.js
     - assets/favicon.svg
+    - assets/favicon-180.png
     - assets/og/*.png
 
 execute:
@@ -43,6 +45,15 @@ website:
         aria-label: GitHub
   page-footer:
     left: "36counties.org · Oregon public data, translated"
+    center:
+      - text: About
+        href: about.qmd
+      - text: Corrections
+        href: about.qmd#corrections
+      - text: RSS
+        href: index.xml
+      - text: Contact
+        href: mailto:contact@36counties.org
     right: "Built with Quarto & R · Data CC-BY 4.0"
 
 format:
@@ -52,6 +63,8 @@ format:
     toc: false
     smooth-scroll: true
     link-external-newwindow: true
+    include-in-header:
+      text: '<link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">'
     include-after-body:
       text: |
         <script src="/assets/deep-link.js"></script>

@@ -293,6 +293,18 @@ a.statement-card {
   color: $c-ink-muted;
 
   .sb-meta { display: flex; flex-direction: column; gap: .3rem; }
+  .sb-top-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .4rem .85rem;
+  }
+  .sb-byline {
+    font-size: .78rem;
+    color: $c-ink-muted;
+    a { color: $c-slate; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; color: $c-navy; }
+  }
   .sb-snapshot {
     display: inline-block;
     align-self: flex-start;
@@ -474,13 +486,19 @@ details.acronyms-box {
 }
 
 // ---------- Chart PNG & Table CSV export controls ----------
-.export-bar {
+.export-bar,
+.dl-share-bar {
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: .45rem;
   margin-top: .45rem;
   margin-bottom: .15rem;
+}
+
+.dl-share-bar {
+  margin-top: -.45rem;
+  margin-bottom: .85rem;
 }
 
 .export-btn {
