@@ -89,3 +89,38 @@ citation_box <- function(title, sources, date = NULL,
       "Charts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.")
   )
 }
+
+#' Lightweight, cookie-free Buttondown email alert signup box
+#'
+#' @param username Buttondown username (default: "36counties")
+email_signup_box <- function(username = "36counties") {
+  action_url <- paste0("https://buttondown.com/api/emails/embed-subscribe/", username)
+  input_id   <- paste0("bd-email-", username)
+
+  div(class = "email-signup",
+    div(class = "es-copy",
+      div(class = "es-kicker", "Email Alerts"),
+      p(class = "es-headline", "Get one plain-language email when a new Oregon data brief drops."),
+      p(class = "es-note", "No spam, no ad trackers, unsubscribe anytime. Also available via ",
+        a(href = "/index.xml", "RSS"), ".")
+    ),
+    tags$form(
+      action = action_url,
+      method = "post",
+      target = "_blank",
+      class  = "es-form",
+      tags$label(`for` = input_id, class = "visually-hidden", "Email address"),
+      tags$input(
+        type        = "email",
+        name        = "email",
+        id          = input_id,
+        class       = "es-input",
+        placeholder = "you@example.com",
+        required    = NA,
+        autocomplete = "email"
+      ),
+      tags$input(type = "hidden", value = "1", name = "embed"),
+      tags$button(type = "submit", class = "es-submit", "Subscribe")
+    )
+  )
+}

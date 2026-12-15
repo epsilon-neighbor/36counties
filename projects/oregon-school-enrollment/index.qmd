@@ -303,10 +303,13 @@ In Plain Language
 
 ```{r}
 #| label: citation
-citation_box(
-  title   = "Oregon's Neighborhood Schools Are Changing",
-  sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
-  date    = "2026-12-11"
+tagList(
+  citation_box(
+    title   = "Oregon's Neighborhood Schools Are Changing",
+    sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
+    date    = "2026-12-11"
+  ),
+  email_signup_box()
 )
 ```
 

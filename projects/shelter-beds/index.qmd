@@ -368,10 +368,13 @@ In Plain Language
 
 ```{r}
 #| label: citation
-citation_box(
-  title   = "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon",
-  sources = "U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024), 2024 Project-Level HIC, and U.S. Census Bureau Population Estimates Program Vintage 2025",
-  date    = "2026-12-13"
+tagList(
+  citation_box(
+    title   = "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon",
+    sources = "U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024), 2024 Project-Level HIC, and U.S. Census Bureau Population Estimates Program Vintage 2025",
+    date    = "2026-12-13"
+  ),
+  email_signup_box()
 )
 ```
 

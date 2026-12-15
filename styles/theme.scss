@@ -558,3 +558,101 @@ details.acronyms-box {
     color: $c-ink-muted;
   }
 }
+
+// ---------- Cookie-free Email Alert Signup (Buttondown) ----------
+.email-signup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.75rem;
+  margin: 1.5rem 0 1.75rem;
+  padding: 1.15rem 1.35rem;
+  background: $c-card;
+  border: 1px solid $c-border;
+  border-top: 2px solid $c-navy;
+  border-radius: 5px;
+
+  .es-copy {
+    flex: 1 1 260px;
+  }
+
+  .es-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    font-family: $font-family-monospace;
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .12em;
+    font-weight: 700;
+    color: $c-slate;
+    margin-bottom: .3rem;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: $c-apricot;
+    }
+  }
+
+  .es-headline {
+    font-family: $font-family-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: $c-ink;
+    line-height: 1.32;
+    margin: 0 0 .25rem;
+  }
+
+  .es-note {
+    margin: 0;
+    font-size: .8rem;
+    color: $c-ink-muted;
+  }
+
+  .es-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    align-items: center;
+    flex: 0 1 340px;
+  }
+
+  .es-input {
+    flex: 1 1 190px;
+    min-width: 0;
+    padding: .46rem .75rem;
+    background: $c-canvas;
+    border: 1px solid $c-border;
+    border-radius: 4px;
+    font-size: .86rem;
+    color: $c-ink;
+
+    &:focus {
+      outline: 2px solid rgba(30, 41, 59, .2);
+      border-color: $c-navy;
+      background: $c-card;
+    }
+  }
+
+  .es-submit {
+    padding: .46rem 1rem;
+    background: $c-navy;
+    border: 1px solid $c-navy;
+    border-radius: 4px;
+    color: #fff;
+    font-size: .84rem;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color .15s ease, border-color .15s ease;
+
+    &:hover, &:focus-visible {
+      background: $c-apricot;
+      border-color: $c-apricot;
+    }
+  }
+}
