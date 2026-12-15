@@ -301,20 +301,20 @@ In Plain Language
 - **Downloads:** [Cleaned Enrollment Panel CSV](ode_school_enrollment_panel.csv)
 :::
 
-```{r}
-#| label: citation
-tagList(
-  citation_box(
-    title   = "Oregon's Neighborhood Schools Are Changing",
-    sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
-    date    = "2026-12-11"
-  ),
-  email_signup_box()
-)
-```
-
 #### Changelog {.changelog}
 
 ::: {style="font-size: 0.85em;"}
 - **2026-12-11:** First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.
 :::
+
+```{r}
+#| label: citation
+tagList(
+  email_signup_box(),
+  citation_box(
+    title   = "Oregon's Neighborhood Schools Are Changing",
+    sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
+    date    = "2026-12-11"
+  )
+)
+```

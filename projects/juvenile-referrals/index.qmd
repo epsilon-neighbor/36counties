@@ -283,21 +283,21 @@ In Plain Language
 - **Downloads:** [Cleaned Referrals CSV](jjis_referrals_tidy.csv) · [Census Youth Population CSV](oregon_youth_pop_10_17.csv)
 :::
 
-```{r}
-#| label: citation
-tagList(
-  citation_box(
-    title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
-    sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
-    date    = "2026-12-11"
-  ),
-  email_signup_box()
-)
-```
-
 #### Changelog {.changelog}
 
 ::: {style="font-size: 0.85em;"}
 - **2026-12-12:** First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.
 :::
+
+```{r}
+#| label: citation
+tagList(
+  email_signup_box(),
+  citation_box(
+    title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
+    sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
+    date    = "2026-12-11"
+  )
+)
+```
 

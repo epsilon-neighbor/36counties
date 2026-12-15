@@ -48,6 +48,7 @@ website:
 format:
   html:
     theme: [default, styles/theme.scss]
+    html-math-method: plain
     toc: false
     smooth-scroll: true
     link-external-newwindow: true
