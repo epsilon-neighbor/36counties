@@ -105,7 +105,7 @@ email_signup_box <- function(username = "36counties") {
       div(class = "es-kicker", "Email Alerts"),
       p(class = "es-headline", "Get one plain-language email when a new Oregon data brief drops."),
       p(class = "es-note", "No spam, no ad trackers, unsubscribe anytime. Also available via ",
-        a(href = "/index.xml", "RSS"), ".")
+        a(href = "/rss.html", "RSS"), ".")
     ),
     tags$form(
       action = action_url,

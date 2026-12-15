@@ -1,23 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://36counties.org/projects/shelter-beds/index.html</loc>
-    <lastmod>2026-12-15T04:42:15.871Z</lastmod>
+    <loc>https://36counties.org/rss.html</loc>
+    <lastmod>2026-12-15T05:07:06.194Z</lastmod>
   </url>
   <url>
-    <loc>https://36counties.org/projects/juvenile-referrals/index.html</loc>
-    <lastmod>2026-12-15T04:42:15.751Z</lastmod>
+    <loc>https://36counties.org/projects/oregon-school-enrollment/index.html</loc>
+    <lastmod>2026-12-15T04:42:15.797Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/index.html</loc>
+    <lastmod>2026-12-15T05:07:06.400Z</lastmod>
   </url>
   <url>
     <loc>https://36counties.org/about.html</loc>
     <lastmod>2026-12-15T04:42:15.506Z</lastmod>
   </url>
   <url>
-    <loc>https://36counties.org/index.html</loc>
-    <lastmod>2026-12-15T04:41:59.701Z</lastmod>
+    <loc>https://36counties.org/projects/juvenile-referrals/index.html</loc>
+    <lastmod>2026-12-15T04:42:15.751Z</lastmod>
   </url>
   <url>
-    <loc>https://36counties.org/projects/oregon-school-enrollment/index.html</loc>
-    <lastmod>2026-12-15T04:42:15.797Z</lastmod>
+    <loc>https://36counties.org/projects/shelter-beds/index.html</loc>
+    <lastmod>2026-12-15T04:42:15.871Z</lastmod>
   </url>
 </urlset>

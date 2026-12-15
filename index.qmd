@@ -39,7 +39,7 @@ Visualizations and insights for publicly available data.</p>
   <div class="es-copy">
     <div class="es-kicker">Email Alerts</div>
     <p class="es-headline">Get one plain-language email when a new Oregon data brief drops.</p>
-    <p class="es-note">No spam, no ad trackers, unsubscribe anytime. Also available via <a href="/index.xml">RSS</a>.</p>
+    <p class="es-note">No spam, no ad trackers, unsubscribe anytime. Also available via <a href="/rss.html">RSS</a>.</p>
   </div>
   <form action="https://buttondown.com/api/emails/embed-subscribe/36counties" method="post" target="_blank" class="es-form">
     <label for="bd-email-home" class="visually-hidden">Email address</label>
