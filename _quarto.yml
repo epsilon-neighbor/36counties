@@ -9,6 +9,7 @@ project:
   resources:
     - CNAME
     - assets/deep-link.js
+    - assets/export-helpers.js
     - assets/favicon.svg
     - assets/og/*.png
 
@@ -48,4 +49,6 @@ format:
     smooth-scroll: true
     link-external-newwindow: true
     include-after-body:
-      text: '<script src="/assets/deep-link.js"></script>'
+      text: |
+        <script src="/assets/deep-link.js"></script>
+        <script src="/assets/export-helpers.js"></script>

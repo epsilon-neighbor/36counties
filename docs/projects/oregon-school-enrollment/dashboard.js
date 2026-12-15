@@ -878,7 +878,7 @@
       host.innerHTML = `
         <div class="ode-table-tools">
           <input type="text" class="ode-table-search" placeholder="Search table…" value="${esc(state.search[stateKey])}"/>
-          <button type="button" class="ode-btn ode-dl-btn">⬇ Download Table (CSV)</button>
+          <button type="button" class="ode-btn ode-dl-btn">⬇ Download CSV</button>
         </div>
         <div class="ode-table-scroll">
           <table class="ode-table">

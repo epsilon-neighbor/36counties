@@ -10,16 +10,27 @@ site_repo_url <- function() {
   sub("repo-url:\\s*", "", hit[1])
 }
 
+# Read site-url from _quarto.yml so canonical citation URLs stay in one place
+site_base_url <- function() {
+  y <- readLines(file.path(SITE_ROOT, "_quarto.yml"), warn = FALSE)
+  hit <- regmatches(y, regexpr('site-url:\\s*"?([^"\\s]+)"?', y))
+  if (length(hit) == 0) return("https://36counties.org")
+  sub('/+$', "", gsub('"', "", sub("site-url:\\s*", "", hit[1])))
+}
+
 #' Standard source & snapshot banner for the top of every project page
 #'
-#' @param snapshot   e.g. "Q3 2026" or "Fall 2026"
-#' @param sources    character; plain-language source description (HTML allowed)
-#' @param csv        filename of the cleaned CSV in this folder (also list it under
-#'                   `resources:` in the page front matter so it gets published)
-#' @param slug       project folder name; defaults to the current folder
-#' @param branch     git branch for the GitHub link
-#' @param sample     TRUE to show an "illustrative data" warning
+#' @param snapshot     e.g. "Q3 2026" or "Fall 2026"
+#' @param sources      character; plain-language source description (HTML allowed)
+#' @param csv          filename of the cleaned CSV in this folder (also list it under
+#'                     `resources:` in the page front matter so it gets published)
+#' @param short_source optional concise plain-text source line used in chart PNG export
+#'                     footers (`Source: <short_source> | 36counties.org`)
+#' @param slug         project folder name; defaults to the current folder
+#' @param branch       git branch for the GitHub link
+#' @param sample       TRUE to show an "illustrative data" warning
 source_banner <- function(snapshot, sources, csv = NULL,
+                          short_source = NULL,
                           slug = basename(getwd()), branch = "main",
                           sample = FALSE) {
   repo <- site_repo_url()
@@ -29,6 +40,7 @@ source_banner <- function(snapshot, sources, csv = NULL,
     if (sample) div(class = "sample-warning",
       "Illustrative sample data, not real figures. Replace before publishing."),
     div(class = "source-banner",
+        `data-source-short` = short_source,
       div(class = "sb-meta",
         span(class = "sb-snapshot", paste("Snapshot:", snapshot)),
         span(HTML(paste("<strong>Source:</strong>", sources)))
@@ -39,5 +51,41 @@ source_banner <- function(snapshot, sources, csv = NULL,
                              "Data & R code on GitHub \u2197")
       )
     )
+  )
+}
+
+#' One-click citation box for the bottom of every report or dashboard
+#'
+#' @param title   brief title
+#' @param sources concise plain-text source description (no HTML tags)
+#' @param date    publication or update date (YYYY-MM-DD or Date); defaults to current year
+#' @param slug    project folder name; defaults to the current folder
+citation_box <- function(title, sources, date = NULL,
+                         slug = basename(getwd())) {
+  yr <- if (!is.null(date)) {
+    substr(as.character(date), 1, 4)
+  } else {
+    format(Sys.Date(), "%Y")
+  }
+  url <- paste0(site_base_url(), "/projects/", slug, "/")
+
+  div(class = "citation-box",
+    div(class = "cite-head",
+      span(class = "cite-label", "Cite this brief"),
+      tags$button(
+        type = "button",
+        class = "export-btn cite-copy-btn",
+        `data-copy-citation` = "1",
+        "Copy citation"
+      )
+    ),
+    p(class = "cite-text",
+      paste0(
+        "36 Counties (", yr, "). \"", title, ".\" Based on ", sources, ". ", url
+      ),
+      span(`data-access-date` = "1", ".")
+    ),
+    p(class = "cite-license",
+      "Charts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.")
   )
 }

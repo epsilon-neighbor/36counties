@@ -5,12 +5,19 @@
 
 suppressPackageStartupMessages({
   library(tidyverse)
-  library(ggiraph)
-  library(reactable)
-  library(flextable)
   library(htmltools)
   library(scales)
 })
+
+# Load optional interactive/table packages safely so a blocked or missing
+# native DLL (e.g. gdtools.dll via ggiraph) does not break briefs that don't use them.
+for (.pkg in c("ggiraph", "reactable", "flextable")) {
+  tryCatch(
+    suppressPackageStartupMessages(library(.pkg, character.only = TRUE)),
+    error = function(e) invisible(NULL)
+  )
+}
+rm(.pkg)
 
 # Find the site root (folder containing _quarto.yml), whether rendering
 # with Quarto or running chunks interactively in RStudio.

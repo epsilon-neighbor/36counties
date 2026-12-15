@@ -38,9 +38,10 @@ g12_25  <- sum(panel$grade_12[panel$school_year == "2025-26"], na.rm = TRUE)
 ```{r}
 #| label: banner
 source_banner(
-  snapshot = "Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)",
-  sources  = 'Oregon Department of Education (ODE) <a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Fall Membership Reports</a> (first school day of October, 2016–2025)',
-  csv      = "ode_school_enrollment_panel.csv"
+  snapshot     = "Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)",
+  sources      = 'Oregon Department of Education (ODE) <a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Fall Membership Reports</a> (first school day of October, 2016–2025)',
+  csv          = "ode_school_enrollment_panel.csv",
+  short_source = "Oregon Dept. of Education Fall Membership Reports (2016–17 to 2025–26)"
 )
 ```
 
@@ -299,6 +300,15 @@ In Plain Language
 - **School closures &amp; mergers:** The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.
 - **Downloads:** [Cleaned Enrollment Panel CSV](ode_school_enrollment_panel.csv)
 :::
+
+```{r}
+#| label: citation
+citation_box(
+  title   = "Oregon's Neighborhood Schools Are Changing",
+  sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
+  date    = "2026-12-11"
+)
+```
 
 #### Changelog {.changelog}
 

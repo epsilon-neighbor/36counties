@@ -62,9 +62,10 @@ aian_rri_25  <- race_25$rate[race_25$demographic_value == "Native American"] / w
 ```{r}
 #| label: banner
 source_banner(
-  snapshot = "2023–2025 Annual Reports (2025 report published March 2026)",
-  sources  = 'Oregon Youth Authority <a href="https://www.oregon.gov/oya/jjis/pages/reports.aspx" target="_blank">JJIS Youth and Referrals Reports</a> (Referrals tables, 2023–2025); U.S. Census Bureau <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/" target="_blank">Population Estimates Program Vintage 2025</a> (ages 10–17)',
-  csv      = "jjis_referrals_tidy.csv"
+  snapshot     = "2023–2025 Annual Reports (2025 report published March 2026)",
+  sources      = 'Oregon Youth Authority <a href="https://www.oregon.gov/oya/jjis/pages/reports.aspx" target="_blank">JJIS Youth and Referrals Reports</a> (Referrals tables, 2023–2025); U.S. Census Bureau <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/" target="_blank">Population Estimates Program Vintage 2025</a> (ages 10–17)',
+  csv          = "jjis_referrals_tidy.csv",
+  short_source = "OYA JJIS Youth and Referrals Reports (2023–2025) & U.S. Census Bureau PEP Vintage 2025"
 )
 ```
 
@@ -281,6 +282,15 @@ In Plain Language
 - **Youth population denominator:** County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (`cc-est2025-agesex-41.csv` for exact ages 10–17 by sex; `cc-est2025-alldata-41.csv` for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year's exact `15–17 / 15–19` ratio).
 - **Downloads:** [Cleaned Referrals CSV](jjis_referrals_tidy.csv) · [Census Youth Population CSV](oregon_youth_pop_10_17.csv)
 :::
+
+```{r}
+#| label: citation
+citation_box(
+  title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
+  sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
+  date    = "2026-12-11"
+)
+```
 
 #### Changelog {.changelog}
 
