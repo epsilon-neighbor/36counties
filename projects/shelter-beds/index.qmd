@@ -359,6 +359,7 @@ In Plain Language
 <script src="report.js"></script>
 ```
 
+
 #### Methodology &amp; Data Limitations
 
 ::: {style="font-size: 0.85em;"}
@@ -366,21 +367,22 @@ In Plain Language
 - **HMIS participation context:** Year-round shelter HMIS participation in 2024 ranges from **97%** in Lane (`OR-500`) and Washington (`OR-506`) down to **62.6%** in Marion/Polk (`OR-504`) and **69.6%** in Balance of State (`OR-505`).
 :::
 
-#### Changelog {.changelog}
+#### Changelog
 
 ::: {style="font-size: 0.85em;"}
 - **2026-12-13**  First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT & HIC Data (2007–2024), & 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025
 :::
 
+
 ```{r}
 #| label: citation
 tagList(
-  email_signup_box(),
   citation_box(
     title   = "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon",
     sources = "U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024), 2024 Project-Level HIC, and U.S. Census Bureau Population Estimates Program Vintage 2025",
     date    = "2026-12-13"
-  )
+  ),
+  email_signup_box()
 )
 ```
 

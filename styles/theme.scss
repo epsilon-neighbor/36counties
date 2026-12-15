@@ -467,7 +467,11 @@ details.acronyms-box {
 }
 
 // ---------- Changelog ----------
-.changelog { font-size: .85rem; color: $c-ink-muted; }
+// Scope to body content only so a {.changelog} section class never shrinks its heading
+.changelog > :not(h1):not(h2):not(h3):not(h4):not(h5):not(h6) {
+  font-size: .85rem;
+  color: $c-ink-muted;
+}
 
 // ---------- Chart PNG & Table CSV export controls ----------
 .export-bar {
@@ -570,7 +574,7 @@ details.acronyms-box {
   padding: 1.15rem 1.35rem;
   background: $c-card;
   border: 1px solid $c-border;
-  border-top: 2px solid $c-navy;
+  border-left: 3px solid $c-navy;
   border-radius: 5px;
 
   .es-copy {
