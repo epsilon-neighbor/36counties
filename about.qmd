@@ -1,5 +1,5 @@
 ---
-title: "About 36 Counties"
+pagetitle: "About 36 Counties"
 description: "About 36 Counties: independent Oregon public data briefs by Brian Lee, methodology and verification standards, corrections policy, and journalist reuse terms."
 image: assets/og/site-default.png
 ---
