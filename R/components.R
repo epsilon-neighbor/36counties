@@ -102,9 +102,7 @@ email_signup_box <- function(username = "36counties") {
   div(class = "email-signup",
     div(class = "es-copy",
       div(class = "es-kicker", "Publication Alerts"),
-      p(class = "es-headline", "Subscribe to receive an email alert when a new data brief is published."),
-      p(class = "es-note", "No promotional content. Unsubscribe anytime. Also available via ",
-        a(href = "/rss.html", "RSS"), ".")
+      p(class = "es-headline", "Subscribe to receive an email alert when a new data brief is published.")
     ),
     tags$form(
       action = action_url,

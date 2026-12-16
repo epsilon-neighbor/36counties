@@ -52,7 +52,7 @@ website:
       - text: About
         href: about.qmd
       - text: Corrections
-        href: about.qmd#corrections
+        href: about.qmd#corrections-policy
       - text: RSS
         href: rss.qmd
       - text: Contact

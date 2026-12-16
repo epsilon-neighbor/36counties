@@ -627,6 +627,10 @@ details.acronyms-box {
     color: $c-ink;
     line-height: 1.32;
     margin: 0 0 .25rem;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
   }
 
   .es-note {
@@ -675,6 +679,62 @@ details.acronyms-box {
     &:hover, &:focus-visible {
       background: $c-apricot;
       border-color: $c-apricot;
+    }
+  }
+}
+
+// ---------- About page editorial layout ----------
+body.about-page {
+  main.content {
+    max-width: 44rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.5rem;
+  }
+
+  #title-block-header.quarto-title-block {
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid $c-border;
+
+    h1.title {
+      margin-bottom: 0;
+    }
+
+    .description,
+    .quarto-title-meta {
+      display: none;
+    }
+  }
+
+  main.content p {
+    line-height: 1.68;
+    margin-bottom: 1.05rem;
+  }
+
+  main.content ul {
+    margin-top: .5rem;
+    margin-bottom: 1.5rem;
+    padding-left: 1.25rem;
+
+    li {
+      line-height: 1.62;
+      margin-bottom: .5rem;
+    }
+  }
+
+  main.content section.level2 {
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid $c-border;
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: .65rem;
+      font-size: 1.35rem;
+    }
+
+    p:last-child {
+      margin-bottom: 0;
     }
   }
 }

@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="About 36 Counties: independent Oregon public data briefs by Brian Lee, methodology and verification standards, corrections policy, and journalist reuse terms.">
+<meta name="description" content="About 36 Counties: independent Oregon public data briefs and cleaned datasets by Brian Lee, methodology and verification standards, corrections policy, and CC-BY 4.0 reuse terms.">
 
 <title>About 36 Counties – 36 Counties</title>
 <style>
@@ -48,7 +48,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-6edb1443f7072f0208b972b0f2e74a68.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-35533d61eacf5d3cd4a1f455a95d22f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -80,21 +80,21 @@ ul.task-list li input[type="checkbox"] {
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon-180.png">
 
 
-<meta property="og:title" content="About 36 Counties">
-<meta property="og:description" content="About 36 Counties: independent Oregon public data briefs by Brian Lee, methodology and verification standards, corrections policy, and journalist reuse terms.">
+<meta property="og:title" content="About 36 Counties – 36 Counties">
+<meta property="og:description" content="About 36 Counties: independent Oregon public data briefs and cleaned datasets by Brian Lee, methodology and verification standards, corrections policy, and CC-BY 4.0 reuse terms.">
 <meta property="og:image" content="https://36counties.org/assets/og/site-default.png">
 <meta property="og:site_name" content="36 Counties">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="About 36 Counties">
-<meta name="twitter:description" content="About 36 Counties: independent Oregon public data briefs by Brian Lee, methodology and verification standards, corrections policy, and journalist reuse terms.">
+<meta name="twitter:title" content="About 36 Counties – 36 Counties">
+<meta name="twitter:description" content="About 36 Counties: independent Oregon public data briefs and cleaned datasets by Brian Lee, methodology and verification standards, corrections policy, and CC-BY 4.0 reuse terms.">
 <meta name="twitter:image" content="https://36counties.org/assets/og/site-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light">
+<body class="nav-fixed about-page fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -144,49 +144,67 @@ ul.task-list li input[type="checkbox"] {
 <!-- margin-sidebar -->
     
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">About 36 Counties</h1>
+</div>
+
+<div>
+  <div class="description">
+    About 36 Counties: independent Oregon public data briefs and cleaned datasets by Brian Lee, methodology and verification standards, corrections policy, and CC-BY 4.0 reuse terms.
+  </div>
+</div>
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
-<section id="about-36-counties" class="level1">
-<h1>About 36 Counties</h1>
-<p>The mission of 36 Counties is to make Oregon’s public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable. Sometimes that means getting it into the hands of journalists who are skilled at direct investigative reporting, sometimes that means assisting researchers in speeding up their data wrangling pipelines, and sometimes that means presenting data in an easy-to-understand visual format that is searchable by the individuals of each county and community.</p>
-<p>On every data brief and dashboard you will find:</p>
+</header>
+
+
+<p>The mission of 36 Counties is to make Oregon’s public data genuinely public. Public records should not sit in raw downloads merely to satisfy a reporting requirement; they should be understandable, accessible, and ready to use. Depending on who is reading, that takes different forms. For journalists, it means putting vetted figures and local lookups directly into reporting workflows. For researchers and policy analysts, it means sharing cleaned datasets and open code to eliminate repetitive data wrangling. For residents across Oregon, it means presenting public information in clear visual formats that let anyone look up their own county, school district, or community.</p>
+<p>Every data brief and dashboard includes:</p>
 <ul>
-<li><strong>A Clear Takeaway, Upfront:</strong> What the numbers show, written plainly and without judgment.</li>
-<li><strong>Your Community:</strong> When the data allow, the data briefs will have options to look and see that data for your own county, school district, or region.</li>
-<li><strong>Honest Limitations and Methods:</strong> There are notes on cleaning issues, data decisions, and where small populations may skew percentages and interpretation.</li>
-<li><strong>Interpretation Help:</strong> Every chart and graphic has plain-language instructions on how to read the information presented.</li>
-<li><strong>Transparency:</strong> Cleaned CSV downloads and the full R code used to clean and prepare the data from its verified source.</li>
+<li><strong>A clear takeaway upfront:</strong> What the numbers show, stated plainly and without editorializing.</li>
+<li><strong>Local context:</strong> Tools to look up your own county, school district, or region whenever the underlying data support local breakdowns.</li>
+<li><strong>Documented limitations and methods:</strong> Transparent notes on cleaning decisions, missing or suppressed records, and small-population effects that can skew percentages and rates.</li>
+<li><strong>Guidance on reading the visuals:</strong> Plain-language instructions beneath complex charts explaining how to interpret the axes, metrics, and comparisons.</li>
+<li><strong>Full transparency:</strong> Cleaned CSV downloads alongside the complete R and Python scripts used to build them from verified agency sources.</li>
 </ul>
 <section id="data-literacy-nuance" class="level2">
 <h2 class="anchored" data-anchor-id="data-literacy-nuance">Data Literacy &amp; Nuance</h2>
-<p>The goal of 36 Counties is to make data accessible and understandable. It is not to oversimplify arguments or disregard the nuance of complex social and environmental issues. To this extent, some visualizations and reports remain complicated. 36 Counties does its best to present data plainly, but oftentimes the data are just not that plain. Many issues that Oregonians face are multifaceted and the reports and dashboards will reflect that as well.</p>
+<p>Making public data accessible does not mean oversimplifying complicated issues. Many challenges facing Oregon communities are multifaceted, and the underlying records reflect that complexity. Rather than flattening nuance to force a simple headline, 36 Counties keeps the necessary detail intact and pairs it with clear context so readers can interpret the findings accurately.</p>
 </section>
 <section id="accountability-independence" class="level2">
 <h2 class="anchored" data-anchor-id="accountability-independence">Accountability &amp; Independence</h2>
-<p>36 Counties is built and maintained independently by <strong>Brian Lee</strong>, a Data Analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy.</p>
+<p>36 Counties is built and maintained independently by <strong>Brian Lee</strong>, a data analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy.</p>
 </section>
 <section id="methodology-verification" class="level2">
 <h2 class="anchored" data-anchor-id="methodology-verification">Methodology &amp; Verification</h2>
-<p>Every number on 36 Counties is derived from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile totals back to official published agency summaries, document any excluded or suppressed records on the page, and place all code and cleaned CSVs in the public GitHub repository for independent inspection.</p>
+<p>Every figure on 36 Counties comes from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile calculated totals back to official agency summaries, and any excluded or suppressed records are documented directly on the page. All processing scripts and cleaned CSV files are published in the public GitHub repository for independent inspection.</p>
 </section>
 <section id="corrections-policy" class="level2">
 <h2 class="anchored" data-anchor-id="corrections-policy">Corrections Policy</h2>
-<p>If an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the <strong>Changelog</strong> at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email <a href="mailto:contact@36counties.org"><strong>contact@36counties.org</strong></a>.</p>
+<p>If an error appears in any number, chart, calculation, or written summary, it is corrected promptly and logged publicly in the <strong>Changelog</strong> at the bottom of that brief with the date and a clear note on what changed. To flag a potential error or an agency data caveat, email <a href="mailto:contact@36counties.org"><strong>contact@36counties.org</strong></a>.</p>
 </section>
 <section id="for-researchers-journalists-custom-cuts" class="level2">
 <h2 class="anchored" data-anchor-id="for-researchers-journalists-custom-cuts">For Researchers, Journalists &amp; Custom Cuts</h2>
-<p>Reporters, editors, researchers, students, and community groups are encouraged to reuse and cite any chart or cleaned dataset under <strong>CC-BY 4.0</strong> with credit to <code>36counties.org</code>. Every chart includes a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief includes a one-click citation block.</p>
-<p>If you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walk-through, email <a href="mailto:contact@36counties.org"><strong>contact@36counties.org</strong></a>.</p>
+<p>Researchers, journalists, students, policymakers, and community organizations are welcome to reuse and cite any chart or cleaned dataset under <strong>CC-BY 4.0</strong> with credit to <code>36counties.org</code>. Every chart offers a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief provides a one-click citation block.</p>
+<p>If you are reporting on or researching a specific Oregon county, school district, or region and need a custom data cut or methodology walk-through, email <a href="mailto:contact@36counties.org"><strong>contact@36counties.org</strong></a>.</p>
 </section>
 <section id="privacy" class="level2">
 <h2 class="anchored" data-anchor-id="privacy">Privacy</h2>
-<p>36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional email alerts are powered by Buttondown solely to notify subscribers when a new brief is published.</p>
+<p>36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional publication alerts are sent through Buttondown solely to notify subscribers when a new brief is published.</p>
 
 
-</section>
 </section>
 
 </main> <!-- /main -->
@@ -609,7 +627,7 @@ ul.task-list li input[type="checkbox"] {
 </a>
   </li>  
     <li class="nav-item">
-    <a class="nav-link" href="./about.html#corrections">
+    <a class="nav-link" href="./about.html#corrections-policy">
 <p>Corrections</p>
 </a>
   </li>  

@@ -1,101 +1,10 @@
 [
   {
-    "objectID": "rss.html",
-    "href": "rss.html",
-    "title": "RSS Feed",
+    "objectID": "subscribe.html",
+    "href": "subscribe.html",
+    "title": "Publication Alerts",
     "section": "",
-    "text": "Every new data brief published on 36 Counties is available via our standard RSS 2.0 feed. Copy the feed URL below and paste it into your feed reader or newsroom Slack channel."
-  },
-  {
-    "objectID": "rss.html#feed-readers-integrations",
-    "href": "rss.html#feed-readers-integrations",
-    "title": "RSS Feed",
-    "section": "Feed Readers & Integrations",
-    "text": "Feed Readers & Integrations\n\nNewsroom Slack: In any Slack channel, run /feed subscribe https://36counties.org/index.xml to post new Oregon data briefs automatically.\nFeedly, Inoreader, or NetNewsWire: Click Add Feed and paste https://36counties.org/index.xml.\nPrefer email instead? Use the form below to get one plain-language email when a new brief is published.\n\n\n  \n    Publication Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n    No promotional content. Unsubscribe anytime. Also available via RSS.\n  \n  \n    Email address\n    \n    \n    Notify Me"
-  },
-  {
-    "objectID": "projects/oregon-school-enrollment/index.html",
-    "href": "projects/oregon-school-enrollment/index.html",
-    "title": "Oregon’s Neighborhood Schools Are Changing",
-    "section": "",
-    "text": "Snapshot: Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)\n\nSource: Oregon Department of Education (ODE) Fall Membership Reports (first school day of October, 2016–2025)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
-  },
-  {
-    "objectID": "projects/oregon-school-enrollment/index.html#notes-and-data-limitations",
-    "href": "projects/oregon-school-enrollment/index.html#notes-and-data-limitations",
-    "title": "Oregon’s Neighborhood Schools Are Changing",
-    "section": "Notes and Data Limitations",
-    "text": "Notes and Data Limitations\n\n\nSource & scope: Enrollment counts come from the Oregon Department of Education (ODE) Fall Membership Reports (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.\nSchool type filters: By default, the dashboard shows traditional neighborhood public schools. Use the checkboxes in the control bar to include Charter Schools, Virtual / Online Schools, or District & Special Programs in district totals and comparisons.\nSchool closures & mergers: The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.\nDownloads: Cleaned Enrollment Panel CSV\n\n\n\nChangelog\n\n\n2026-12-11: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Oregon's Neighborhood Schools Are Changing.\" Based on Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26). http/projects/oregon-school-enrollment/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Get new Oregon data briefs by email: Subscribe for free alerts · No ads, no spam, unsubscribe anytime."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "36 Counties",
-    "section": "",
-    "text": "Oregon Open Data · Plain-Language Briefs\n\n\nOregon public data, translated into plain language.\n\n\nOregon’s agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon’s 36 counties.\n\n\n\n\nPublished Data Briefs All 36 Oregon Counties\n\n\n\n\n\n\nHousing & Homelessness · HUD PIT & HIC\nOregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds.\n\n\nDec 13, 2026\nExplore Oregon's shelter gap →\n\n\n\n\n\nJuvenile Justice · OYA JJIS\nIn 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals.\n\n\nDec 12, 2026\nExplore your county →\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019–20.\n\n\nDec 11, 2026\nLook up your district & schools →\n\n\n\n\nNo matching items\n\n\n  \n    Publication Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n    No promotional content. Unsubscribe anytime. Also available via RSS.\n  \n  \n    Email address\n    \n    \n    Notify Me"
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "The mission of 36 Counties is to make Oregon’s public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable. Sometimes that means getting it into the hands of journalists who are skilled at direct investigative reporting, sometimes that means assisting researchers in speeding up their data wrangling pipelines, and sometimes that means presenting data in an easy-to-understand visual format that is searchable by the individuals of each county and community.\nOn every data brief and dashboard you will find:\n\nA Clear Takeaway, Upfront: What the numbers show, written plainly and without judgment.\nYour Community: When the data allow, the data briefs will have options to look and see that data for your own county, school district, or region.\nHonest Limitations and Methods: There are notes on cleaning issues, data decisions, and where small populations may skew percentages and interpretation.\nInterpretation Help: Every chart and graphic has plain-language instructions on how to read the information presented.\nTransparency: Cleaned CSV downloads and the full R code used to clean and prepare the data from its verified source.\n\n\n\nThe goal of 36 Counties is to make data accessible and understandable. It is not to oversimplify arguments or disregard the nuance of complex social and environmental issues. To this extent, some visualizations and reports remain complicated. 36 Counties does its best to present data plainly, but oftentimes the data are just not that plain. Many issues that Oregonians face are multifaceted and the reports and dashboards will reflect that as well.\n\n\n\n36 Counties is built and maintained independently by Brian Lee, a Data Analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy.\n\n\n\nEvery number on 36 Counties is derived from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile totals back to official published agency summaries, document any excluded or suppressed records on the page, and place all code and cleaned CSVs in the public GitHub repository for independent inspection.\n\n\n\nIf an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the Changelog at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email contact@36counties.org.\n\n\n\nReporters, editors, researchers, students, and community groups are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to 36counties.org. Every chart includes a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief includes a one-click citation block.\nIf you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walk-through, email contact@36counties.org.\n\n\n\n36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional email alerts are powered by Buttondown solely to notify subscribers when a new brief is published."
-  },
-  {
-    "objectID": "about.html#data-literacy-nuance",
-    "href": "about.html#data-literacy-nuance",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "The goal of 36 Counties is to make data accessible and understandable. It is not to oversimplify arguments or disregard the nuance of complex social and environmental issues. To this extent, some visualizations and reports remain complicated. 36 Counties does its best to present data plainly, but oftentimes the data are just not that plain. Many issues that Oregonians face are multifaceted and the reports and dashboards will reflect that as well."
-  },
-  {
-    "objectID": "about.html#accountability-independence",
-    "href": "about.html#accountability-independence",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "36 Counties is built and maintained independently by Brian Lee, a Data Analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy."
-  },
-  {
-    "objectID": "about.html#methodology-verification",
-    "href": "about.html#methodology-verification",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "Every number on 36 Counties is derived from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile totals back to official published agency summaries, document any excluded or suppressed records on the page, and place all code and cleaned CSVs in the public GitHub repository for independent inspection."
-  },
-  {
-    "objectID": "about.html#corrections-policy",
-    "href": "about.html#corrections-policy",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "If an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the Changelog at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email contact@36counties.org."
-  },
-  {
-    "objectID": "about.html#for-researchers-journalists-custom-cuts",
-    "href": "about.html#for-researchers-journalists-custom-cuts",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "Reporters, editors, researchers, students, and community groups are encouraged to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to 36counties.org. Every chart includes a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief includes a one-click citation block.\nIf you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walk-through, email contact@36counties.org."
-  },
-  {
-    "objectID": "about.html#privacy",
-    "href": "about.html#privacy",
-    "title": "About 36 Counties",
-    "section": "",
-    "text": "36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional email alerts are powered by Buttondown solely to notify subscribers when a new brief is published."
-  },
-  {
-    "objectID": "projects/juvenile-referrals/index.html",
-    "href": "projects/juvenile-referrals/index.html",
-    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
-    "section": "",
-    "text": "Snapshot: 2023–2025 Annual Reports (2025 report published March 2026)\n\nSource: Oregon Youth Authority JJIS Youth and Referrals Reports (Referrals tables, 2023–2025); U.S. Census Bureau Population Estimates Program Vintage 2025 (ages 10–17)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
-  },
-  {
-    "objectID": "projects/juvenile-referrals/index.html#notes-and-data-limitations",
-    "href": "projects/juvenile-referrals/index.html#notes-and-data-limitations",
-    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
-    "section": "Notes and Data Limitations",
-    "text": "Notes and Data Limitations\n\n\nSource & scope: Counts come from OYA’s annual Youth and Referrals PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.\nCounty reconciliation: In 2023 and 2025, the sum of all 36 county reports matches OYA’s Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA’s published Statewide PDF (11,682).\nYouth population denominator: County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (cc-est2025-agesex-41.csv for exact ages 10–17 by sex; cc-est2025-alldata-41.csv for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year’s exact 15–17 / 15–19 ratio).\nDownloads: Cleaned Referrals CSV · Census Youth Population CSV\n\n\n\nChangelog\n\n\n2026-12-12: First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Demographic Breakdown of Oregon's Juvenile Referrals by County.\" Based on Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025. http/projects/juvenile-referrals/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Get new Oregon data briefs by email: Subscribe for free alerts · No ads, no spam, unsubscribe anytime."
+    "text": "Email Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n  \n  \n    Email address\n    \n    \n    Notify Me\n  \n\nAlerts are sent only when a new data brief is published. No promotional content, no third-party ad trackers, and you can unsubscribe at any time.\nPrefer a feed reader? Follow updates via RSS."
   },
   {
     "objectID": "projects/shelter-beds/index.html",
@@ -109,6 +18,104 @@
     "href": "projects/shelter-beds/index.html#notes-and-data-limitations",
     "title": "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon",
     "section": "Notes and Data Limitations",
-    "text": "Notes and Data Limitations\n\n\nSources & preparation: PIT counts (2007–2024) come from HUD’s AHAR CoC workbook. Shelter bed inventories come from HUD’s CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, Inventory Type = C, excluding 73 Under Development beds in OR-504 so project-level and CoC totals match at 10,459 year-round shelter beds). The project-level CSV provides Emergency Shelter vs. Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC’s exact county boundaries.\nHMIS participation context: Year-round shelter HMIS participation in 2024 ranges from 97% in Lane (OR-500) and Washington (OR-506) down to 62.6% in Marion/Polk (OR-504) and 69.6% in Balance of State (OR-505).\nDownloads: CoC Summary CSV · 2024 Shelter Utilization CSV · 2024 Sub-CoC County HIC CSV · County–CoC Crosswalk CSV\n\n\n\nChangelog\n\n\n2026-12-13 First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT & HIC Data (2007–2024), & 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon.\" Based on U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024), 2024 Project-Level HIC, and U.S. Census Bureau Population Estimates Program Vintage 2025. http/projects/shelter-beds/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Get new Oregon data briefs by email: Subscribe for free alerts · No ads, no spam, unsubscribe anytime."
+    "text": "Notes and Data Limitations\n\n\nSources & preparation: PIT counts (2007–2024) come from HUD’s AHAR CoC workbook. Shelter bed inventories come from HUD’s CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, Inventory Type = C, excluding 73 Under Development beds in OR-504 so project-level and CoC totals match at 10,459 year-round shelter beds). The project-level CSV provides Emergency Shelter vs. Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC’s exact county boundaries.\nHMIS participation context: Year-round shelter HMIS participation in 2024 ranges from 97% in Lane (OR-500) and Washington (OR-506) down to 62.6% in Marion/Polk (OR-504) and 69.6% in Balance of State (OR-505).\nDownloads: CoC Summary CSV · 2024 Shelter Utilization CSV · 2024 Sub-CoC County HIC CSV · County–CoC Crosswalk CSV\n\n\n\nChangelog\n\n\n2026-12-13 First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT & HIC Data (2007–2024), & 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon.\" Based on U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024), 2024 Project-Level HIC, and U.S. Census Bureau Population Estimates Program Vintage 2025. http/projects/shelter-beds/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Subscribe to receive an email alert when a new data brief is published."
+  },
+  {
+    "objectID": "projects/juvenile-referrals/index.html",
+    "href": "projects/juvenile-referrals/index.html",
+    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
+    "section": "",
+    "text": "Snapshot: 2023–2025 Annual Reports (2025 report published March 2026)\n\nSource: Oregon Youth Authority JJIS Youth and Referrals Reports (Referrals tables, 2023–2025); U.S. Census Bureau Population Estimates Program Vintage 2025 (ages 10–17)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
+  },
+  {
+    "objectID": "projects/juvenile-referrals/index.html#notes-and-data-limitations",
+    "href": "projects/juvenile-referrals/index.html#notes-and-data-limitations",
+    "title": "Demographic Breakdown of Oregon’s Juvenile Referrals by County",
+    "section": "Notes and Data Limitations",
+    "text": "Notes and Data Limitations\n\n\nSource & scope: Counts come from OYA’s annual Youth and Referrals PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.\nCounty reconciliation: In 2023 and 2025, the sum of all 36 county reports matches OYA’s Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA’s published Statewide PDF (11,682).\nYouth population denominator: County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (cc-est2025-agesex-41.csv for exact ages 10–17 by sex; cc-est2025-alldata-41.csv for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year’s exact 15–17 / 15–19 ratio).\nDownloads: Cleaned Referrals CSV · Census Youth Population CSV\n\n\n\nChangelog\n\n\n2026-12-12: First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Demographic Breakdown of Oregon's Juvenile Referrals by County.\" Based on Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025. http/projects/juvenile-referrals/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Subscribe to receive an email alert when a new data brief is published."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About 36 Counties",
+    "section": "",
+    "text": "The mission of 36 Counties is to make Oregon’s public data genuinely public. Public records should not sit in raw downloads merely to satisfy a reporting requirement; they should be understandable, accessible, and ready to use. Depending on who is reading, that takes different forms. For journalists, it means putting vetted figures and local lookups directly into reporting workflows. For researchers and policy analysts, it means sharing cleaned datasets and open code to eliminate repetitive data wrangling. For residents across Oregon, it means presenting public information in clear visual formats that let anyone look up their own county, school district, or community.\nEvery data brief and dashboard includes:"
+  },
+  {
+    "objectID": "about.html#data-literacy-nuance",
+    "href": "about.html#data-literacy-nuance",
+    "title": "About 36 Counties",
+    "section": "Data Literacy & Nuance",
+    "text": "Data Literacy & Nuance\nMaking public data accessible does not mean oversimplifying complicated issues. Many challenges facing Oregon communities are multifaceted, and the underlying records reflect that complexity. Rather than flattening nuance to force a simple headline, 36 Counties keeps the necessary detail intact and pairs it with clear context so readers can interpret the findings accurately."
+  },
+  {
+    "objectID": "about.html#accountability-independence",
+    "href": "about.html#accountability-independence",
+    "title": "About 36 Counties",
+    "section": "Accountability & Independence",
+    "text": "Accountability & Independence\n36 Counties is built and maintained independently by Brian Lee, a data analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy."
+  },
+  {
+    "objectID": "about.html#methodology-verification",
+    "href": "about.html#methodology-verification",
+    "title": "About 36 Counties",
+    "section": "Methodology & Verification",
+    "text": "Methodology & Verification\nEvery figure on 36 Counties comes from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile calculated totals back to official agency summaries, and any excluded or suppressed records are documented directly on the page. All processing scripts and cleaned CSV files are published in the public GitHub repository for independent inspection."
+  },
+  {
+    "objectID": "about.html#corrections-policy",
+    "href": "about.html#corrections-policy",
+    "title": "About 36 Counties",
+    "section": "Corrections Policy",
+    "text": "Corrections Policy\nIf an error appears in any number, chart, calculation, or written summary, it is corrected promptly and logged publicly in the Changelog at the bottom of that brief with the date and a clear note on what changed. To flag a potential error or an agency data caveat, email contact@36counties.org."
+  },
+  {
+    "objectID": "about.html#for-researchers-journalists-custom-cuts",
+    "href": "about.html#for-researchers-journalists-custom-cuts",
+    "title": "About 36 Counties",
+    "section": "For Researchers, Journalists & Custom Cuts",
+    "text": "For Researchers, Journalists & Custom Cuts\nResearchers, journalists, students, policymakers, and community organizations are welcome to reuse and cite any chart or cleaned dataset under CC-BY 4.0 with credit to 36counties.org. Every chart offers a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief provides a one-click citation block.\nIf you are reporting on or researching a specific Oregon county, school district, or region and need a custom data cut or methodology walk-through, email contact@36counties.org."
+  },
+  {
+    "objectID": "about.html#privacy",
+    "href": "about.html#privacy",
+    "title": "About 36 Counties",
+    "section": "Privacy",
+    "text": "Privacy\n36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional publication alerts are sent through Buttondown solely to notify subscribers when a new brief is published."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "36 Counties",
+    "section": "",
+    "text": "Oregon Open Data · Plain-Language Briefs\n\n\nOregon public data, translated into plain language.\n\n\nOregon’s agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon’s 36 counties.\n\n\n\n\nPublished Data Briefs All 36 Oregon Counties\n\n\n\n\n\n\nHousing & Homelessness · HUD PIT & HIC\nOregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds.\n\n\nDec 13, 2026\nExplore Oregon's shelter gap →\n\n\n\n\n\nJuvenile Justice · OYA JJIS\nIn 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals.\n\n\nDec 12, 2026\nExplore your county →\n\n\n\n\n\nEducation · K–12 Enrollment\nOregon public K–12 enrollment is down over 43,000 students since 2019–20.\n\n\nDec 11, 2026\nLook up your district & schools →\n\n\n\n\nNo matching items\n\n\n  \n    Publication Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n  \n  \n    Email address\n    \n    \n    Notify Me"
+  },
+  {
+    "objectID": "projects/oregon-school-enrollment/index.html",
+    "href": "projects/oregon-school-enrollment/index.html",
+    "title": "Oregon’s Neighborhood Schools Are Changing",
+    "section": "",
+    "text": "Snapshot: Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)\n\nSource: Oregon Department of Education (ODE) Fall Membership Reports (first school day of October, 2016–2025)\n\n\n⬇ Download CSV\nData & R code on GitHub ↗"
+  },
+  {
+    "objectID": "projects/oregon-school-enrollment/index.html#notes-and-data-limitations",
+    "href": "projects/oregon-school-enrollment/index.html#notes-and-data-limitations",
+    "title": "Oregon’s Neighborhood Schools Are Changing",
+    "section": "Notes and Data Limitations",
+    "text": "Notes and Data Limitations\n\n\nSource & scope: Enrollment counts come from the Oregon Department of Education (ODE) Fall Membership Reports (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.\nSchool type filters: By default, the dashboard shows traditional neighborhood public schools. Use the checkboxes in the control bar to include Charter Schools, Virtual / Online Schools, or District & Special Programs in district totals and comparisons.\nSchool closures & mergers: The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.\nDownloads: Cleaned Enrollment Panel CSV\n\n\n\nChangelog\n\n\n2026-12-11: First published on 36 Counties using 10 school years (2016–17 through 2025–26) of official ODE Fall Membership reports.\n\n\n\n\n\n\nCite this brief\nCopy citation\n\n\n36 Counties (2026). \"Oregon's Neighborhood Schools Are Changing.\" Based on Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26). http/projects/oregon-school-enrollment/\n.\n\nCharts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.\n\n\n\n\n\n\n  Subscribe to receive an email alert when a new data brief is published."
+  },
+  {
+    "objectID": "rss.html",
+    "href": "rss.html",
+    "title": "RSS Feed",
+    "section": "",
+    "text": "Every new data brief published on 36 Counties is available via our standard RSS 2.0 feed. Copy the feed URL below and paste it into your feed reader or newsroom Slack channel."
+  },
+  {
+    "objectID": "rss.html#feed-readers-integrations",
+    "href": "rss.html#feed-readers-integrations",
+    "title": "RSS Feed",
+    "section": "Feed Readers & Integrations",
+    "text": "Feed Readers & Integrations\n\nNewsroom Slack: In any Slack channel, run /feed subscribe https://36counties.org/index.xml to post new Oregon data briefs automatically.\nFeedly, Inoreader, or NetNewsWire: Click Add Feed and paste https://36counties.org/index.xml.\nPrefer email instead? Use the form below to get one plain-language email when a new brief is published.\n\n\n  \n    Publication Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n  \n  \n    Email address\n    \n    \n    Notify Me"
   }
 ]

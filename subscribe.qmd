@@ -1,0 +1,25 @@
+---
+title: "Publication Alerts"
+description: "Receive an email alert when 36 Counties publishes a new Oregon public data brief."
+image: assets/og/site-default.png
+body-classes: about-page
+---
+
+```{=html}
+<div class="email-signup" style="margin-top: 1.5rem;">
+  <div class="es-copy">
+    <div class="es-kicker">Email Alerts</div>
+    <p class="es-headline">Subscribe to receive an email alert when a new data brief is published.</p>
+  </div>
+  <form action="https://buttondown.com/api/emails/embed-subscribe/36counties" method="post" target="_blank" class="es-form">
+    <label for="bd-email-subscribe" class="visually-hidden">Email address</label>
+    <input type="email" name="email" id="bd-email-subscribe" class="es-input" placeholder="you@example.com" required autocomplete="email" />
+    <input type="hidden" value="1" name="embed" />
+    <button type="submit" class="es-submit">Notify Me</button>
+  </form>
+</div>
+```
+
+Alerts are sent only when a new data brief is published. No promotional content, no third-party ad trackers, and you can unsubscribe at any time.
+
+Prefer a feed reader? Follow updates via [RSS](/rss.html).

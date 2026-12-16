@@ -30,7 +30,6 @@ Every new data brief published on **36 Counties** is available via our standard 
   <div class="es-copy">
     <div class="es-kicker">Publication Alerts</div>
     <p class="es-headline">Subscribe to receive an email alert when a new data brief is published.</p>
-    <p class="es-note">No promotional content. Unsubscribe anytime. Also available via <a href="/index.xml">RSS</a>.</p>
   </div>
   <form action="https://buttondown.com/api/emails/embed-subscribe/36counties" method="post" target="_blank" class="es-form">
     <label for="bd-email-rss" class="visually-hidden">Email address</label>
