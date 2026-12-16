@@ -43,8 +43,7 @@ source_banner <- function(snapshot, sources, csv = NULL,
         `data-source-short` = short_source,
       div(class = "sb-meta",
         div(class = "sb-top-row",
-          span(class = "sb-snapshot", paste("Snapshot:", snapshot)),
-          span(class = "sb-byline", HTML('By <a href="/about.html">Brian Lee</a> &middot; <a href="mailto:contact@36counties.org">contact@36counties.org</a>'))
+          span(class = "sb-snapshot", paste("Snapshot:", snapshot))
         ),
         span(HTML(paste("<strong>Source:</strong>", sources)))
       ),
@@ -102,9 +101,9 @@ email_signup_box <- function(username = "36counties") {
 
   div(class = "email-signup",
     div(class = "es-copy",
-      div(class = "es-kicker", "Email Alerts"),
-      p(class = "es-headline", "Get one plain-language email when a new Oregon data brief drops."),
-      p(class = "es-note", "No spam, no ad trackers, unsubscribe anytime. Also available via ",
+      div(class = "es-kicker", "Publication Alerts"),
+      p(class = "es-headline", "Subscribe to receive an email alert when a new data brief is published."),
+      p(class = "es-note", "No promotional content. Unsubscribe anytime. Also available via ",
         a(href = "/rss.html", "RSS"), ".")
     ),
     tags$form(
@@ -123,7 +122,7 @@ email_signup_box <- function(username = "36counties") {
         autocomplete = "email"
       ),
       tags$input(type = "hidden", value = "1", name = "embed"),
-      tags$button(type = "submit", class = "es-submit", "Subscribe")
+      tags$button(type = "submit", class = "es-submit", "Notify Me")
     )
   )
 }

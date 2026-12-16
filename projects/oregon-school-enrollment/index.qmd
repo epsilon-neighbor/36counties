@@ -294,7 +294,7 @@ In Plain Language
 <script src="dashboard.js"></script>
 ```
 
-#### Notes &amp; Methodology
+## Notes and Data Limitations
 
 ::: {style="font-size: 0.85em;"}
 - **Source &amp; scope:** Enrollment counts come from the Oregon Department of Education (ODE) *Fall Membership Reports* (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.
@@ -311,12 +311,9 @@ In Plain Language
 
 ```{r}
 #| label: citation
-tagList(
-  citation_box(
-    title   = "Oregon's Neighborhood Schools Are Changing",
-    sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
-    date    = "2026-12-11"
-  ),
-  email_signup_box()
+citation_box(
+  title   = "Oregon's Neighborhood Schools Are Changing",
+  sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
+  date    = "2026-12-11"
 )
 ```

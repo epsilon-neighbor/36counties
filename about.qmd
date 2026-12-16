@@ -4,39 +4,40 @@ description: "About 36 Counties: independent Oregon public data briefs by Brian 
 image: assets/og/site-default.png
 ---
 
-Decisions that impact Oregonians happen locally. They happen inside school board meetings, city halls, town halls, hearing rooms, and the state capitol. In order to make decisions, people need public data that they can actually understand. However, when agencies publish data, it is rarely packaged in a way that makes it accessible for a parent in Bend, a county commissioner in Klamath Falls, or a beat reporter in Medford.
+# About 36 Counties
 
-The main goal of **36 Counties** is to make our public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable.
+The mission of 36 Counties is to make Oregon's public data genuinely public. Not just downloadable to check off a requirement, but understandable, accessible, and usable. Sometimes that means getting it into the hands of journalists who are skilled at direct investigative reporting, sometimes that means assisting researchers in speeding up their data wrangling pipelines, and sometimes that means presenting data in an easy-to-understand visual format that is searchable by the individuals of each county and community.
 
 On every data brief and dashboard you will find:
 
-- **One clear takeaway upfront:** What the numbers actually show, written without pretense.
-- **Your community, not just statewide averages:** Options to look up your own county, school district, or region when available.
-- **Honest limitations:** Plain notes on what a dataset leaves out, where small populations may skew percentages, and how to read every chart.
-- **Transparency:** Cleaned CSV downloads and the full R code used to build every figure.
+- **A Clear Takeaway, Upfront:** What the numbers show, written plainly and without judgment.
+- **Your Community:** When the data allow, the data briefs will have options to look and see that data for your own county, school district, or region.
+- **Honest Limitations and Methods:** There are notes on cleaning issues, data decisions, and where small populations may skew percentages and interpretation.
+- **Interpretation Help:** Every chart and graphic has plain-language instructions on how to read the information presented.
+- **Transparency:** Cleaned CSV downloads and the full R code used to clean and prepare the data from its verified source.
 
 ## Data Literacy & Nuance
 
-While the goal is to make data accessible and understandable, there is no oversimplification of arguments, disregard of nuance, or avoiding detailed visualizations. Instead, the aim is to provide context and explanation. Many issues that Oregonians face are complicated and multi-faceted, and the data will naturally reflect that as well.
+The goal of 36 Counties is to make data accessible and understandable. It is not to oversimplify arguments or disregard the nuance of complex social and environmental issues. To this extent, some visualizations and reports remain complicated. 36 Counties does its best to present data plainly, but oftentimes the data are just not that plain. Many issues that Oregonians face are multifaceted and the reports and dashboards will reflect that as well.
 
 ## Accountability & Independence
 
-36 Counties is built and maintained independently by **Brian Lee**, a data analyst in Oregon. The project has no outside funders, no advertisers, and no political affiliation. Its only editorial standard is accuracy.
+36 Counties is built and maintained independently by **Brian Lee**, a Data Analyst in Oregon. The project has no outside funding, no advertisers, and no political affiliation. Its only editorial standard is accuracy.
 
-## Methodology & Verification {#methodology}
+## Methodology & Verification
 
 Every number on 36 Counties is derived from official public datasets published by Oregon state agencies, federal agencies, or the U.S. Census Bureau. Before a brief is published, raw-to-clean R and Python scripts reconcile totals back to official published agency summaries, document any excluded or suppressed records on the page, and place all code and cleaned CSVs in the public GitHub repository for independent inspection.
 
-## Corrections Policy {#corrections}
+## Corrections Policy
 
-If an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the **Changelog** at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email **[contact@36counties.org](mailto:contact@36counties.org)**.
+If an error appears in any number, chart, calculation, or plain-language summary, it is corrected promptly and logged publicly in the **Changelog** at the bottom of that brief with the date and a clear description of what changed. To flag a potential error or agency data caveat, email [**contact\@36counties.org**](mailto:contact@36counties.org).
 
-## For Journalists & Custom Cuts {#journalists}
+## For Researchers, Journalists & Custom Cuts
 
 Reporters, editors, researchers, students, and community groups are encouraged to reuse and cite any chart or cleaned dataset under **CC-BY 4.0** with credit to `36counties.org`. Every chart includes a high-resolution PNG export with source attribution, every table includes a CSV export, and every brief includes a one-click citation block.
 
-If you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walkthrough on deadline, email **[contact@36counties.org](mailto:contact@36counties.org)**.
+If you are covering a specific Oregon county, school district, or region and need a quick custom cut or methodology walk-through, email [**contact\@36counties.org**](mailto:contact@36counties.org).
 
-## Privacy {#privacy}
+## Privacy
 
 36 Counties uses no advertising trackers, no third-party cookies, and no behavioral profiling. Site traffic is measured with cookieless, privacy-first analytics, and optional email alerts are powered by Buttondown solely to notify subscribers when a new brief is published.

@@ -41,7 +41,7 @@ website:
         text: About
     right:
       - icon: rss
-        href: rss.qmd
+        href: /rss.html
         aria-label: RSS Feed
       - icon: github
         href: https://github.com/epsilon-neighbor/36counties

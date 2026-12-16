@@ -1,5 +1,5 @@
 ---
-title: "Subscribe via RSS"
+title: "RSS Feed"
 description: "Subscribe to 36 Counties Oregon public data briefs using any RSS reader, Feedly, NetNewsWire, or newsroom Slack."
 image: assets/og/site-default.png
 ---
@@ -19,24 +19,24 @@ Every new data brief published on **36 Counties** is available via our standard 
 </div>
 ```
 
-## How to Subscribe
+## Feed Readers & Integrations
 
 - **Newsroom Slack:** In any Slack channel, run `/feed subscribe https://36counties.org/index.xml` to post new Oregon data briefs automatically.
 - **Feedly, Inoreader, or NetNewsWire:** Click **Add Feed** and paste `https://36counties.org/index.xml`.
-- **Prefer email instead?** Use the form below to get one plain-language email when a new brief drops.
+- **Prefer email instead?** Use the form below to get one plain-language email when a new brief is published.
 
 ```{=html}
 <div class="email-signup">
   <div class="es-copy">
-    <div class="es-kicker">Email Alerts</div>
-    <p class="es-headline">Get one plain-language email when a new Oregon data brief drops.</p>
-    <p class="es-note">No spam, no ad trackers, unsubscribe anytime.</p>
+    <div class="es-kicker">Publication Alerts</div>
+    <p class="es-headline">Subscribe to receive an email alert when a new data brief is published.</p>
+    <p class="es-note">No promotional content. Unsubscribe anytime. Also available via <a href="/index.xml">RSS</a>.</p>
   </div>
   <form action="https://buttondown.com/api/emails/embed-subscribe/36counties" method="post" target="_blank" class="es-form">
     <label for="bd-email-rss" class="visually-hidden">Email address</label>
     <input type="email" name="email" id="bd-email-rss" class="es-input" placeholder="you@example.com" required autocomplete="email" />
     <input type="hidden" value="1" name="embed" />
-    <button type="submit" class="es-submit">Subscribe</button>
+    <button type="submit" class="es-submit">Notify Me</button>
   </form>
 </div>
 ```

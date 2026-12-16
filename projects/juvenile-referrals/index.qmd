@@ -276,7 +276,7 @@ In Plain Language
 <script src="dashboard.js"></script>
 ```
 
-#### Notes &amp; Methodology
+## Notes and Data Limitations
 
 ::: {style="font-size: 0.85em;"}
 - **Source &amp; scope:** Counts come from OYA's annual *Youth and Referrals* PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.
@@ -293,13 +293,10 @@ In Plain Language
 
 ```{r}
 #| label: citation
-tagList(
-  citation_box(
-    title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
-    sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
-    date    = "2026-12-12"
-  ),
-  email_signup_box()
+citation_box(
+  title   = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
+  sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025) and U.S. Census Bureau Population Estimates Program Vintage 2025",
+  date    = "2026-12-12"
 )
 ```
 

@@ -20,8 +20,7 @@ listing:
 ::: {.hero-band}
 ::: {.hero}
 <p class="hero-kicker">Oregon Open Data · Plain-Language Briefs</p>
-<p class="hero-title">See Oregon Clearly. <br>
-Visualizations and insights for publicly available data.</p>
+<p class="hero-title">Oregon public data, translated into plain language.</p>
 <p class="hero-sub">Oregon's agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon's 36 counties.  </p>
 :::
 :::
@@ -37,15 +36,15 @@ Visualizations and insights for publicly available data.</p>
 ```{=html}
 <div class="email-signup">
   <div class="es-copy">
-    <div class="es-kicker">Email Alerts</div>
-    <p class="es-headline">Get one plain-language email when a new Oregon data brief drops.</p>
-    <p class="es-note">No spam, no ad trackers, unsubscribe anytime. Also available via <a href="/rss.html">RSS</a>.</p>
+    <div class="es-kicker">Publication Alerts</div>
+    <p class="es-headline">Subscribe to receive an email alert when a new data brief is published.</p>
+    <p class="es-note">No promotional content. Unsubscribe anytime. Also available via <a href="/rss.html">RSS</a>.</p>
   </div>
   <form action="https://buttondown.com/api/emails/embed-subscribe/36counties" method="post" target="_blank" class="es-form">
     <label for="bd-email-home" class="visually-hidden">Email address</label>
     <input type="email" name="email" id="bd-email-home" class="es-input" placeholder="you@example.com" required autocomplete="email" />
     <input type="hidden" value="1" name="embed" />
-    <button type="submit" class="es-submit">Subscribe</button>
+    <button type="submit" class="es-submit">Notify Me</button>
   </form>
 </div>
 ```
