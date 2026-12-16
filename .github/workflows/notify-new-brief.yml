@@ -1,0 +1,116 @@
+name: Create Buttondown Draft for New Brief
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'projects/**'
+
+permissions:
+  contents: read
+
+jobs:
+  create-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect candidate brief files
+        id: detect
+        shell: bash
+        run: |
+          BEFORE="${{ github.event.before }}"
+          AFTER="${{ github.sha }}"
+
+          if [ -z "$BEFORE" ] || [ "$BEFORE" = "0000000000000000000000000000000000000000" ]; then
+            if git rev-parse "${AFTER}~1" >/dev/null 2>&1; then
+              BEFORE="$(git rev-parse "${AFTER}~1")"
+            else
+              BEFORE=""
+            fi
+          fi
+
+          NOTIFY="false"
+          if [ -n "$BEFORE" ]; then
+            COMMIT_MSGS="$(git log --format=%B "${BEFORE}..${AFTER}")"
+          else
+            COMMIT_MSGS="$(git log -1 --format=%B "$AFTER")"
+          fi
+          if echo "$COMMIT_MSGS" | grep -qi '\[notify\]'; then
+            NOTIFY="true"
+          fi
+
+          if [ -n "$BEFORE" ]; then
+            ADDED_FILES="$(git diff --find-renames --diff-filter=A --name-only "$BEFORE" "$AFTER" -- projects/ | grep -E '^projects/([^/_][^/]*/index|[^/_][^/]*)\.qmd$' || true)"
+            if [ "$NOTIFY" = "true" ]; then
+              MODIFIED_FILES="$(git diff --find-renames --diff-filter=M --name-only "$BEFORE" "$AFTER" -- projects/ | grep -E '^projects/([^/_][^/]*/index|[^/_][^/]*)\.qmd$' || true)"
+            else
+              MODIFIED_FILES=""
+            fi
+          else
+            ADDED_FILES="$(git ls-files projects/ | grep -E '^projects/([^/_][^/]*/index|[^/_][^/]*)\.qmd$' || true)"
+            MODIFIED_FILES=""
+          fi
+
+          HAS_CANDIDATES="false"
+          if [ -n "$ADDED_FILES" ] || [ -n "$MODIFIED_FILES" ]; then
+            HAS_CANDIDATES="true"
+          fi
+
+          {
+            echo "notify=$NOTIFY"
+            echo "has_candidates=$HAS_CANDIDATES"
+            echo "added_files<<EOF_ADDED"
+            echo "$ADDED_FILES"
+            echo "EOF_ADDED"
+            echo "modified_files<<EOF_MODIFIED"
+            echo "$MODIFIED_FILES"
+            echo "EOF_MODIFIED"
+          } >> "$GITHUB_OUTPUT"
+
+          if [ "$HAS_CANDIDATES" = "false" ]; then
+            {
+              echo "### Buttondown Draft Check"
+              echo "- No newly added brief files (or \`[notify]\`-flagged brief updates) in this push. Skipping Buttondown draft creation."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Set up Python
+        if: steps.detect.outputs.has_candidates == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install PyYAML
+        if: steps.detect.outputs.has_candidates == 'true'
+        run: pip install --quiet pyyaml
+
+      - name: Create Buttondown draft(s)
+        if: steps.detect.outputs.has_candidates == 'true'
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+          ADDED_FILES: ${{ steps.detect.outputs.added_files }}
+          MODIFIED_FILES: ${{ steps.detect.outputs.modified_files }}
+          NOTIFY_FLAG: ${{ steps.detect.outputs.notify }}
+        run: |
+          ARGS=()
+          if [ -n "$ADDED_FILES" ]; then
+            ARGS+=(--added)
+            while IFS= read -r file; do
+              [ -n "$file" ] && ARGS+=("$file")
+            done <<< "$ADDED_FILES"
+          fi
+          if [ -n "$MODIFIED_FILES" ]; then
+            ARGS+=(--modified)
+            while IFS= read -r file; do
+              [ -n "$file" ] && ARGS+=("$file")
+            done <<< "$MODIFIED_FILES"
+          fi
+          if [ "$NOTIFY_FLAG" = "true" ]; then
+            ARGS+=(--notify)
+          fi
+          python .github/scripts/buttondown_draft.py "${ARGS[@]}"
