@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-35533d61eacf5d3cd4a1f455a95d22f3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-42f8f18e0b4a72c68fcb2ab2371fbea3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -116,6 +116,10 @@ ul.task-list li input[type="checkbox"] {
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
 <span class="menu-text">All Topics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../data/index.html"> 
+<span class="menu-text">Datasets</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../about.html"> 
@@ -191,7 +195,8 @@ ul.task-list li input[type="checkbox"] {
 <span><strong>Source:</strong> Oregon Department of Education (ODE) <a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Fall Membership Reports</a> (first school day of October, 2016–2025)</span>
 </div>
 <div class="sb-links">
-<a class="sb-btn" href="ode_school_enrollment_panel.csv" download="">⬇ Download CSV</a>
+<a class="sb-btn" href="../../data/oregon-school-enrollment/oregon-school-enrollment.csv" download="">⬇ Download CSV</a>
+<a class="sb-btn" href="../../data/oregon-school-enrollment/">Dataset &amp; Dictionary</a>
 <a class="sb-btn sb-primary" href="https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-school-enrollment" target="_blank">Data &amp; R code on GitHub ↗</a>
 </div>
 </div>
@@ -451,12 +456,32 @@ Because smaller birth cohorts enter at Kindergarten and step upward one grade pe
 <script src="dashboard.js"></script>
 <section id="notes-and-data-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="notes-and-data-limitations">Notes and Data Limitations</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-repo-box">
+<div class="drb-copy">
+<div class="drb-kicker">Open Data Repository</div>
+<div class="drb-title">Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)</div>
+<p class="drb-desc">Full 10-year enrollment panel with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets.</p>
+<div class="drb-meta">
+<span class="drb-pill">Grain: School &amp; District (36 counties)</span>
+<span class="drb-pill">Coverage: 2016–17 to 2025–26</span>
+<span class="drb-pill">License: CC-BY 4.0</span>
+</div>
+</div>
+<div class="drb-actions">
+<a class="sb-btn" href="../../data/oregon-school-enrollment/">View dataset &amp; dictionary →</a>
+<a class="sb-btn sb-primary" href="../../data/oregon-school-enrollment/oregon-school-enrollment.csv" download="">⬇ Download CSV</a>
+</div>
+</div>
+</div>
+</div>
 <div style="font-size: 0.85em;">
 <ul>
 <li><strong>Source &amp; scope:</strong> Enrollment counts come from the Oregon Department of Education (ODE) <em>Fall Membership Reports</em> (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.</li>
 <li><strong>School type filters:</strong> By default, the dashboard shows traditional neighborhood public schools. Use the checkboxes in the control bar to include Charter Schools, Virtual / Online Schools, or District &amp; Special Programs in district totals and comparisons.</li>
 <li><strong>School closures &amp; mergers:</strong> The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.</li>
-<li><strong>Downloads:</strong> <a href="ode_school_enrollment_panel.csv">Cleaned Enrollment Panel CSV</a></li>
+<li><strong>Downloads:</strong> <a href="../../data/oregon-school-enrollment/oregon-school-enrollment.csv">Cleaned Enrollment Panel CSV</a></li>
 </ul>
 </div>
 <section id="changelog" class="level4">

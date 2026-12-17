@@ -1,0 +1,109 @@
+---
+title: "<Dataset Title>"
+date: 2026-12-16
+topic: "<Topic>"
+agency: "<Source Agency>"
+grain: "<County | School District | Statewide>"
+coverage: "<YYYY–YYYY>"
+categories:
+  - "<Topic>"
+  - "<Source Agency>"
+  - "<Geographic Grain>"
+description: "<One-sentence plain-language summary of the dataset.>"
+page-layout: full
+resources:
+  - <dataset-slug>.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "<dataset-slug>.csv",
+  agency       = "<Source Agency>",
+  coverage     = "<YYYY–YYYY>",
+  grain        = "<Geographic Grain>",
+  updated      = "2026-12-16",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(title = "<Brief Title>", url = "/projects/<project-slug>/")
+  ),
+  # Pass a single path or a character vector c("...", "...") for multi-script pipelines
+  script_path  = "projects/<project-slug>/data_prep.R",
+  source_url   = "https://example.gov/source-dataset",
+  source_label = "<Original Public Agency Source>",
+  source_date  = "Released Month YYYY"
+)
+```
+
+## Overview
+
+Write two to three short plain-language sentences explaining what this dataset measures, who publishes the raw records, and what cleaning steps were applied. If this dataset uses the standard Oregon county spine (`fips`, `county_name`), note that readers can join it directly with other county datasets on `36counties.org`.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+df <- read_csv(
+  "https://36counties.org/data/<dataset-slug>/<dataset-slug>.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+df = pd.read_csv(
+    "https://36counties.org/data/<dataset-slug>/<dataset-slug>.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **Reporting scope:** Document any agency-specific inclusion/exclusion rules, suppression thresholds, or mid-series definition changes.
+- **Missing values:** Explain what `NA` or `0` means in this dataset.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-16:** Initial cleaned dataset published on `36counties.org/data/`.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "<Dataset Title>",
+  sources = "<Concise Source Agency & Report Name>",
+  date    = "2026-12-16"
+)
+```

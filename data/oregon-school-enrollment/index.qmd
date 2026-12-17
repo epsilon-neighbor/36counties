@@ -1,0 +1,120 @@
+---
+title: "Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)"
+date: 2026-12-11
+topic: "Education"
+agency: "Oregon Department of Education (ODE)"
+grain: "School / District"
+coverage: "2016–17 to 2025–26"
+categories:
+  - "Education"
+  - "Oregon Department of Education"
+  - "School / District"
+description: "Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts."
+page-layout: full
+resources:
+  - oregon-school-enrollment.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-school-enrollment.csv",
+  agency       = "Oregon Department of Education (ODE)",
+  coverage     = "2016–17 to 2025–26",
+  grain        = "School & District (36 counties)",
+  updated      = "2026-12-11",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Oregon's Neighborhood Schools Are Changing",
+      url   = "/projects/oregon-school-enrollment/"
+    )
+  ),
+  script_path  = c(
+    "projects/oregon-school-enrollment/scripts/01_download_ode_enrollment.R",
+    "projects/oregon-school-enrollment/scripts/02_clean_ode_enrollment.R"
+  ),
+  source_url   = "https://www.oregon.gov/ode/transparency/Pages/default.aspx",
+  source_label = "Oregon Department of Education Fall Membership Reports",
+  source_date  = "Fall 2025–26 release"
+)
+```
+
+## Overview
+
+This dataset is a 10-year panel of official Oregon Department of Education Fall Membership K–12 headcounts from 2016–17 through 2025–26 across all 36 Oregon counties and 197 school districts. Each row represents one school or district program in one school year, including grade-by-grade counts, race and ethnicity breakdowns, charter and virtual school flags, and year-over-year enrollment changes.
+
+Annual totals reconcile to zero students against official Oregon Department of Education statewide totals in every year of the panel. This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join county-level summaries directly to other datasets on the site.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+enrollment <- read_csv(
+  "https://36counties.org/data/oregon-school-enrollment/oregon-school-enrollment.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+enrollment = pd.read_csv(
+    "https://36counties.org/data/oregon-school-enrollment/oregon-school-enrollment.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **October 1st headcount snapshot:** Fall Membership records public K–12 student headcounts on the first school day of October each year rather than average daily membership across the full school year.
+- **School buildings vs. district programs:** Rows where `is_district_program` is `TRUE` represent district-wide placements, Education Service Districts, JDEP/YCEP facilities, hospital programs, or private placements rather than physical neighborhood school buildings. Filter `is_district_program == FALSE` to analyze brick-and-mortar school buildings alone.
+- **Charter and virtual schools:** Use `is_charter` and `is_virtual` to separate traditional neighborhood schools from charter or statewide online programs when comparing local district trends.
+- **Legacy gender columns:** ODE stopped reporting binary gender columns in Fall Membership tables after 2017–18, so `n_male`, `pct_male`, `n_female`, and `pct_female` are `NA` from 2018–19 onward.
+- **Statewide reconciliation:** Cleaned `total_enrollment` sums match official ODE statewide totals to 0 students in all 10 school years.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-16:** Standardized county join keys (`fips` and `county_name`) and published to the `36counties.org` Public Data Repository.
+- **2026-12-11:** Initial 10-year panel (2016–17 through 2025–26) compiled from official ODE Fall Membership workbooks.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)",
+  sources = "Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26)",
+  date    = "2026-12-11"
+)
+```

@@ -16,7 +16,7 @@ YEARS <- c(2023, 2024, 2025)
 
 PROJECT_DIR <- "projects/juvenile-referrals"
 RAW_DIR     <- file.path(PROJECT_DIR, "raw")
-OUT_CSV     <- file.path(PROJECT_DIR, "jjis_referrals_tidy.csv")
+OUT_CSV     <- file.path("data", "oregon-juvenile-referrals", "oregon-juvenile-referrals.csv")
 
 BASE_URL    <- "https://www.oregon.gov/oya/jjis/Reports"
 
@@ -36,7 +36,8 @@ OREGON_COUNTIES <- tibble(
     "Linn", "Malheur", "Marion", "Morrow", "Multnomah", "Polk", "Sherman",
     "Tillamook", "Umatilla", "Union", "Wallowa", "Wasco", "Washington",
     "Wheeler", "Yamhill"
-  )
+  ),
+  fips = sprintf("41%03d", seq(1, 71, by = 2))
 )
 
 # ==============================================================================
@@ -754,7 +755,13 @@ for (yr in YEARS) {
 
 final_tidy <- bind_rows(all_county_data) |>
   filter(demographic_group != "Total") |>
-  arrange(year, county, offense_group, severity_class, crime_category, offense, demographic_group, demographic_value)
+  left_join(OREGON_COUNTIES |> select(county, fips), by = "county") |>
+  rename(county_name = county) |>
+  select(year, fips, county_name, offense_group, severity_class, crime_category,
+         offense, demographic_group, demographic_value, referrals) |>
+  arrange(year, county_name, offense_group, severity_class, crime_category,
+          offense, demographic_group, demographic_value)
 
+dir.create(dirname(OUT_CSV), recursive = TRUE, showWarnings = FALSE)
 write_csv(final_tidy, OUT_CSV)
 message("Wrote ", format(nrow(final_tidy), big.mark = ","), " rows to ", OUT_CSV)

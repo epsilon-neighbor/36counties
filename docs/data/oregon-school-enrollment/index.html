@@ -1,0 +1,1221 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-11">
+<meta name="description" content="Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts.">
+
+<title>Oregon Public K–12 School Enrollment Panel (ODE Fall Membership) – 36 Counties</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-42f8f18e0b4a72c68fcb2ab2371fbea3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon-180.png">
+
+
+<meta property="og:title" content="Oregon Public K–12 School Enrollment Panel (ODE Fall Membership) – 36 Counties">
+<meta property="og:description" content="Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts.">
+<meta property="og:site_name" content="36 Counties">
+<meta name="twitter:title" content="Oregon Public K–12 School Enrollment Panel (ODE Fall Membership) – 36 Counties">
+<meta name="twitter:description" content="Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://36counties.org/data/oregon-school-enrollment/">
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../index.html">
+    <span class="navbar-title">36 Counties</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../index.html"> 
+<span class="menu-text">All Topics</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../data/index.html"> 
+<span class="menu-text">Datasets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../rss.html"> <i class="bi bi-rss" role="img" aria-label="RSS Feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/epsilon-neighbor/36counties"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Education</div>
+    <div class="quarto-category">Oregon Department of Education</div>
+    <div class="quarto-category">School / District</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 11, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-meta-bar">
+<div class="dm-cell">
+<div class="dm-label">Source Agency</div>
+<div class="dm-value">Oregon Department of Education (ODE)</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Time Coverage</div>
+<div class="dm-value">2016–17 to 2025–26</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Geographic Grain</div>
+<div class="dm-value">School &amp; District (36 counties)</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Last Updated</div>
+<div class="dm-value">2026-12-11</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Dimensions</div>
+<div class="dm-value">14,618 rows × 65 cols</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">File Size</div>
+<div class="dm-value">5.32 MB</div>
+</div>
+</div>
+<div class="data-download-row">
+<a href="oregon-school-enrollment.csv" download="" class="btn btn-primary data-dl-btn">⬇ Download CSV</a>
+<span class="data-spine-badge">Standard Oregon County Spine: <code>fips</code>, <code>county_name</code></span>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-links-box">
+<div class="dl-head">Provenance &amp; Linked Briefs</div>
+<ul class="dl-list">
+<li>
+<strong>Used in 36 Counties brief(s): </strong>
+<a href="../../projects/oregon-school-enrollment/">Oregon's Neighborhood Schools Are Changing</a>
+
+</li>
+<li>
+<strong>Cleaning scripts: </strong>
+<a href="https://github.com/epsilon-neighbor/36counties/blob/main/projects/oregon-school-enrollment/scripts/01_download_ode_enrollment.R" target="_blank">
+<code>projects/oregon-school-enrollment/scripts/01_download_ode_enrollment.R</code>
+ ↗
+</a>
+ · 
+<a href="https://github.com/epsilon-neighbor/36counties/blob/main/projects/oregon-school-enrollment/scripts/02_clean_ode_enrollment.R" target="_blank">
+<code>projects/oregon-school-enrollment/scripts/02_clean_ode_enrollment.R</code>
+ ↗
+</a>
+
+</li>
+<li>
+<strong>Original agency source: </strong>
+<a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Oregon Department of Education Fall Membership Reports ↗</a>
+<span class="dl-muted"> (Fall 2025–26 release)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>This dataset is a 10-year panel of official Oregon Department of Education Fall Membership K–12 headcounts from 2016–17 through 2025–26 across all 36 Oregon counties and 197 school districts. Each row represents one school or district program in one school year, including grade-by-grade counts, race and ethnicity breakdowns, charter and virtual school flags, and year-over-year enrollment changes.</p>
+<p>Annual totals reconcile to zero students against official Oregon Department of Education statewide totals in every year of the panel. This file uses the standard <code>36counties.org</code> Oregon county spine (<code>fips</code> and <code>county_name</code>) so you can join county-level summaries directly to other datasets on the site.</p>
+</section>
+<section id="load-directly-in-r-or-python" class="level2">
+<h2 class="anchored" data-anchor-id="load-directly-in-r-or-python">Load Directly in R or Python</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>enrollment <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://36counties.org/data/oregon-school-enrollment/oregon-school-enrollment.csv"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">fips =</span> <span class="fu">col_character</span>())</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>enrollment <span class="op">=</span> pd.read_csv(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://36counties.org/data/oregon-school-enrollment/oregon-school-enrollment.csv"</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"fips"</span>: <span class="bu">str</span>},</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">Data Dictionary</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-dict-wrap">
+
+<table class="data-dict-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Column Name</th>
+<th data-quarto-table-cell-role="th">Type</th>
+<th data-quarto-table-cell-role="th">Plain-Language Description</th>
+<th data-quarto-table-cell-role="th">Notes or Caveats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="dd-col"><code>school_year</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">School year label (for example 2025-26)</td>
+<td class="dd-notes">Ten school years from 2016-17 through 2025-26.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>fall_year</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Calendar year of the October Fall Membership snapshot</td>
+<td class="dd-notes">2016 through 2025.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>spring_year</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Calendar year of the end of the school year</td>
+<td class="dd-notes">2017 through 2026.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>fips</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">5-digit Oregon county FIPS code</td>
+<td class="dd-notes">Zero-padded string from 41001 (Baker) through 41071 (Yamhill). Read as text.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>county_name</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Oregon county name</td>
+<td class="dd-notes">Title Case county name across all 36 Oregon counties.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>district_id</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">ODE institutional identifier for the school district</td>
+<td class="dd-notes">Unique numeric district ID assigned by the Oregon Department of Education.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>district_name</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Official ODE district name</td>
+<td class="dd-notes">As printed in the source Fall Membership workbook for that year.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>district_name_clean</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Standardized district name</td>
+<td class="dd-notes">Normalized across years so longitudinal district lookups match consistently.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>district_type</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">District governance category</td>
+<td class="dd-notes">For example School District or Education Service District.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>school_id</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">ODE institutional identifier for the school or program</td>
+<td class="dd-notes">Unique numeric institution ID assigned by ODE.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>school_name</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Official ODE school or program name</td>
+<td class="dd-notes">As printed in the source Fall Membership workbook for that year.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>school_name_clean</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Standardized school or program name</td>
+<td class="dd-notes">Normalized across years for consistent longitudinal tracking.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>institution_level</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Broad institution classification</td>
+<td class="dd-notes">Distinguishes School buildings from District or special programs.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>is_district_program</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Whether row represents a district or special program rather than a school building</td>
+<td class="dd-notes">TRUE for district-level programs, ESDs, private placements, JDEP/YCEP, or hospital programs.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>school_level</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Detailed grade-configuration level</td>
+<td class="dd-notes">For example Elementary, Middle, High, K-8, K-12, 6-12, or District / Program.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>school_level_simple</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Simplified school level grouping</td>
+<td class="dd-notes">Groups multi-grade configurations into Elementary, Middle, High, Combined / Multi-Level, or District / Program.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>lowest_grade</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Lowest grade served at the institution</td>
+<td class="dd-notes">For example K, 1, 6, or 9.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>highest_grade</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Highest grade served at the institution</td>
+<td class="dd-notes">For example 5, 8, or 12.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_span</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Grade range served (for example K-5 or 9-12)</td>
+<td class="dd-notes">Derived from lowest_grade and highest_grade.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>school_type</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">School type reported by ODE</td>
+<td class="dd-notes">For example Regular School, Charter School, Alternative School, or Not Reported (Pre-2025).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>is_charter</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Whether the school is a public charter school</td>
+<td class="dd-notes">TRUE for charter schools.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>is_virtual</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Whether the school is a virtual or online school</td>
+<td class="dd-notes">TRUE for virtual or online schools.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>is_active_enrollment</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Whether the institution reported active enrollment that year</td>
+<td class="dd-notes">TRUE when total_enrollment is reported and active.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>enrollment_status_note</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Enrollment reporting status note</td>
+<td class="dd-notes">Reported or note from ODE (such as No enrollment data submitted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>prior_year_status_note</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Prior-year enrollment reporting status note</td>
+<td class="dd-notes">Reported or No prior-year data.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>total_enrollment</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Total K-12 headcount on the first school day of October</td>
+<td class="dd-notes">Primary official ODE Fall Membership enrollment count.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>prior_year_total_enrollment</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Total enrollment in the prior school year</td>
+<td class="dd-notes">Backfilled from ODE prior-year column where available.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>yoy_enrollment_change</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Year-over-year change in total enrollment</td>
+<td class="dd-notes">total_enrollment minus prior_year_total_enrollment.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>yoy_enrollment_pct_change</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Year-over-year percentage change in total enrollment</td>
+<td class="dd-notes">Stored as a decimal proportion (for example -0.05 equals -5.0%).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>enrollment_k_05</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Combined enrollment in Kindergarten through Grade 5</td>
+<td class="dd-notes">Sum of grade_k through grade_05.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>enrollment_06_08</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Combined enrollment in Grades 6 through 8</td>
+<td class="dd-notes">Sum of grade_06 through grade_08.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>enrollment_09_12</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Combined enrollment in Grades 9 through 12</td>
+<td class="dd-notes">Sum of grade_09 through grade_12.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_k</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Kindergarten enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_01</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 1 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_02</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 2 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_03</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 3 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_04</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 4 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_05</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 5 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_06</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 6 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_07</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 7 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_08</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 8 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_09</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 9 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_10</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 10 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>grade_11</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 11 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>grade_12</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Grade 12 enrollment</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_aian</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">American Indian or Alaska Native student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_aian</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">American Indian or Alaska Native student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_asian</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Asian student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_asian</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Asian student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_nhpi</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Native Hawaiian or Pacific Islander student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_nhpi</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Native Hawaiian or Pacific Islander student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_black</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Black or African American student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_black</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Black or African American student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_hispanic</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Hispanic or Latino student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_hispanic</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Hispanic or Latino student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_white</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">White student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_white</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">White student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_multiracial</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Multiracial student count</td>
+<td class="dd-notes">October headcount.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_multiracial</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Multiracial student share</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_students_of_color</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Combined count of students of color</td>
+<td class="dd-notes">Sum of all race/ethnicity groups other than White.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_students_of_color</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Combined share of students of color</td>
+<td class="dd-notes">Decimal proportion of total_enrollment.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_male</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Male student count (2016-17 and 2017-18 only)</td>
+<td class="dd-notes">NA from 2018-19 onward because ODE stopped reporting binary gender in Fall Membership tables.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_male</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Male student share (2016-17 and 2017-18 only)</td>
+<td class="dd-notes">NA from 2018-19 onward.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>n_female</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Female student count (2016-17 and 2017-18 only)</td>
+<td class="dd-notes">NA from 2018-19 onward because ODE stopped reporting binary gender in Fall Membership tables.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pct_female</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Female student share (2016-17 and 2017-18 only)</td>
+<td class="dd-notes">NA from 2018-19 onward.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Known Limitations and Caveats
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>October 1st headcount snapshot:</strong> Fall Membership records public K–12 student headcounts on the first school day of October each year rather than average daily membership across the full school year.</li>
+<li><strong>School buildings vs.&nbsp;district programs:</strong> Rows where <code>is_district_program</code> is <code>TRUE</code> represent district-wide placements, Education Service Districts, JDEP/YCEP facilities, hospital programs, or private placements rather than physical neighborhood school buildings. Filter <code>is_district_program == FALSE</code> to analyze brick-and-mortar school buildings alone.</li>
+<li><strong>Charter and virtual schools:</strong> Use <code>is_charter</code> and <code>is_virtual</code> to separate traditional neighborhood schools from charter or statewide online programs when comparing local district trends.</li>
+<li><strong>Legacy gender columns:</strong> ODE stopped reporting binary gender columns in Fall Membership tables after 2017–18, so <code>n_male</code>, <code>pct_male</code>, <code>n_female</code>, and <code>pct_female</code> are <code>NA</code> from 2018–19 onward.</li>
+<li><strong>Statewide reconciliation:</strong> Cleaned <code>total_enrollment</code> sums match official ODE statewide totals to 0 students in all 10 school years.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="changelog" class="level2">
+<h2 class="anchored" data-anchor-id="changelog">Changelog</h2>
+<div class="changelog">
+<ul>
+<li><strong>2026-12-16:</strong> Standardized county join keys (<code>fips</code> and <code>county_name</code>) and published to the <code>36counties.org</code> Public Data Repository.</li>
+<li><strong>2026-12-11:</strong> Initial 10-year panel (2016–17 through 2025–26) compiled from official ODE Fall Membership workbooks.</li>
+</ul>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="citation-box">
+<div class="cite-head">
+<span class="cite-label">Cite this dataset</span>
+<button type="button" class="export-btn cite-copy-btn" data-copy-citation="1">Copy citation</button>
+</div>
+<p class="cite-text">
+36 Counties (2026). "Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)" [Dataset]. Cleaned from Oregon Department of Education Fall Membership Reports (2016–17 through 2025–26). http/data/oregon-school-enrollment/
+<span data-access-date="1">.</span>
+</p>
+<p class="cite-license">Cleaned datasets and documentation are licensed under CC-BY 4.0 with attribution to 36counties.org.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/36counties\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>36counties.org · Oregon public data, translated</p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html#corrections-policy">
+<p>Corrections</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../rss.html">
+<p>RSS</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:contact@36counties.org">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto &amp; R · Data CC-BY 4.0</p>
+</div>
+  </div>
+</footer>
+<script src="../../assets/deep-link.js"></script>
+<script src="../../assets/export-helpers.js"></script>
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -4,7 +4,7 @@
 # Referrals dashboard runs instantaneously in the browser with zero R server.
 
 build_referrals_bundle <- function(
-  ref_csv = "jjis_referrals_tidy.csv",
+  ref_csv = "../../data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv",
   pop_csv = "oregon_youth_pop_10_17.csv",
   out_js  = "referrals_bundle.js"
 ) {
@@ -16,6 +16,9 @@ build_referrals_bundle <- function(
   })
 
   ref <- read_csv(ref_csv, show_col_types = FALSE)
+  if ("county_name" %in% names(ref) && !"county" %in% names(ref)) {
+    ref <- rename(ref, county = county_name)
+  }
   pop <- read_csv(pop_csv, show_col_types = FALSE)
 
   years <- sort(unique(ref$year))

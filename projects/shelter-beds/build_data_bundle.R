@@ -4,7 +4,7 @@
 # ==============================================================================
 
 build_aha_bundle <- function(
-    summary_csv = "or_coc_homelessness_summary.csv",
+    summary_csv = "../../data/oregon-shelter-beds/oregon-shelter-beds.csv",
     xwalk_csv   = "or_county_coc_crosswalk.csv",
     util_csv    = "or_shelter_utilization_2024.csv",
     subcoc_csv  = "or_hic_subcoc_2024.csv",

@@ -1,0 +1,5 @@
+column_name,type,plain_language_description,notes_or_caveats
+year,integer,Calendar or reporting year,Four-digit year.
+fips,character,5-digit Oregon county FIPS code,Zero-padded string from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve leading zeros if applicable.
+county_name,character,Oregon county name,Title Case county name matching the standard 36counties.org county spine (e.g. Hood River).
+metric_value,numeric,Primary observed count or rate,Replace with dataset-specific columns and suppression/missing-value notes.

@@ -1,0 +1,117 @@
+---
+title: "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)"
+date: 2026-12-13
+topic: "Housing & Homelessness"
+agency: "U.S. Dept. of Housing and Urban Development (HUD)"
+grain: "Continuum of Care (8 Regions)"
+coverage: "2007–2024"
+categories:
+  - "Housing & Homelessness"
+  - "HUD"
+  - "Continuum of Care"
+description: "Annual Point-in-Time homelessness counts and Housing Inventory Count shelter bed totals across Oregon's 8 Continuums of Care."
+page-layout: full
+resources:
+  - oregon-shelter-beds.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-shelter-beds.csv",
+  agency       = "HUD AHAR & U.S. Census Bureau PEP",
+  coverage     = "2007–2024",
+  grain        = "Continuum of Care (8 regions)",
+  updated      = "2026-12-13",
+  county_spine = FALSE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon",
+      url   = "/projects/shelter-beds/"
+    )
+  ),
+  script_path  = c(
+    "projects/shelter-beds/extract_pit_xlsb.py",
+    "projects/shelter-beds/data_prep.R"
+  ),
+  source_url   = "https://www.hudexchange.info/resource/3031/pit-and-hic-data-since-2007/",
+  source_label = "HUD Annual Homelessness Assessment Report (AHAR) PIT & HIC Data",
+  source_date  = "January 2024 PIT & HIC release"
+)
+```
+
+## Overview
+
+This dataset combines annual Point-in-Time homelessness counts from 2007 through 2024 and Housing Inventory Count shelter and permanent housing bed totals across Oregon's 8 Continuums of Care, joined to U.S. Census Bureau Vintage 2025 population estimates for 2020 through 2024.
+
+Because HUD reports Point-in-Time homelessness totals at the Continuum of Care level rather than for all 36 individual counties, this table uses `coc_number` (`OR-500` through `OR-507`) as its geographic key. Companion files in the [Shelter Beds project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/shelter-beds) on GitHub include `or_county_coc_crosswalk.csv` (mapping all 36 Oregon counties to their CoC), `or_shelter_utilization_2024.csv`, and `or_hic_subcoc_2024.csv`.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+shelter <- read_csv(
+  "https://36counties.org/data/oregon-shelter-beds/oregon-shelter-beds.csv"
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+shelter = pd.read_csv(
+    "https://36counties.org/data/oregon-shelter-beds/oregon-shelter-beds.csv"
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **2020 CoC boundary split:** `OR-504` (Marion & Polk Counties) split out of `OR-505` (Balance of State) in 2020. Longitudinal comparisons spanning 2019 and 2020 for `OR-504` and `OR-505` are not apples-to-apples.
+- **COVID-19 sheltered-only counts:** Several Oregon CoCs did not conduct unsheltered street counts in 2021 (and `OR-504` in 2020), so `is_full_count` is `FALSE` for those rows and `overall_homeless` reflects sheltered counts only.
+- **Historical `NA` values:** HUD's CoC HIC bed series begins in 2014, Census PEP Vintage 2025 regional populations cover 2020 through 2024, and several age, gender, and race subcategories were added in later AHAR years.
+- **HMIS participation variance:** Year-round shelter HMIS participation in 2024 ranges from 97% in Lane (`OR-500`) and Washington (`OR-506`) down to 62.6% in Marion/Polk (`OR-504`) and 69.6% in Balance of State (`OR-505`).
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-16:** Published canonical CoC summary CSV to the `36counties.org` Public Data Repository.
+- **2026-12-13:** Initial 2007–2024 regional PIT & HIC dataset compiled for the Oregon Shelter Beds brief.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)",
+  sources = "U.S. Department of Housing and Urban Development (HUD) AHAR PIT & HIC Data (2007–2024) and U.S. Census Bureau Population Estimates Program Vintage 2025",
+  date    = "2026-12-13"
+)
+```

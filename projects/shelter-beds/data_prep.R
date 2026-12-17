@@ -197,7 +197,9 @@ summary_df <- pit |>
   ) |>
   arrange(year, coc_number)
 
-write_csv(summary_df, file.path(PROJ_DIR, "or_coc_homelessness_summary.csv"))
+OUT_SUMMARY <- file.path("data", "oregon-shelter-beds", "oregon-shelter-beds.csv")
+dir.create(dirname(OUT_SUMMARY), recursive = TRUE, showWarnings = FALSE)
+write_csv(summary_df, OUT_SUMMARY)
 
 # 6. 2024 Project-Level HIC Sub-CoC Breakdown ----------------------------------
 # Filter to active current inventory ("C") to exclude Under Development ("U") beds
@@ -282,7 +284,7 @@ write_csv(hic_util_2024, file.path(PROJ_DIR, "or_shelter_utilization_2024.csv"))
 
 message(
   "Done! Wrote:\n  - or_county_coc_crosswalk.csv (", nrow(crosswalk_out), " rows)\n",
-  "  - or_coc_homelessness_summary.csv (", nrow(summary_df), " rows)\n",
+  "  - data/oregon-shelter-beds/oregon-shelter-beds.csv (", nrow(summary_df), " rows)\n",
   "  - or_hic_subcoc_2024.csv (", nrow(hic_subcoc), " rows)\n",
   "  - or_shelter_utilization_2024.csv (", nrow(hic_util_2024), " rows)"
 )

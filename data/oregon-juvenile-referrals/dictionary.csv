@@ -1,0 +1,11 @@
+column_name,type,plain_language_description,notes_or_caveats
+year,integer,Calendar reporting year,Covers 2023, 2024, and 2025. Earlier years are excluded because OYA JJIS separated criminal referrals into Felony and Misdemeanor tiers starting in 2023.
+fips,character,5-digit Oregon county FIPS code,Zero-padded string from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve standard formatting.
+county_name,character,Oregon county responsible for handling the referral,Title Case county name across all 36 Oregon counties. Counties with zero referrals in a given year have no offense rows.
+offense_group,character,Top-level referral grouping,One of: Criminal, Non-Criminal, Dependency Status, or Not Applicable.
+severity_class,character,Offense severity tier,One of: Felony, Misdemeanor, Violation, Dependency Status, or Not Applicable.
+crime_category,character,Broad offense category,Includes Person, Property, Public Order, Substance/Alcohol, Criminal Other, Marijuana Offenses, Violation, Dependency Status, or Not Applicable.
+offense,character,Specific leaf-level allegation,Most severe original allegation on the referral (for example Assault, Theft, Runaway, or Alcohol/MIP).
+demographic_group,character,Demographic breakdown dimension,One of: Gender, Age at Referral, or Race/Ethnicity. Filter to a single demographic_group before summing referrals to avoid triple-counting.
+demographic_value,character,Category within demographic_group,For example Female, Male, 12 and Under, 13-15, 16 and Older, African American, Asian, Hispanic, Native American, White, or Other/Unknown.
+referrals,integer,Count of juvenile referrals,Retains 0 counts for observed offense rows within each county and year.

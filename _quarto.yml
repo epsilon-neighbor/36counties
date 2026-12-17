@@ -4,7 +4,12 @@ project:
   render:
     - "*.qmd"
     - "projects/*/index.qmd"
+    - "data/index.qmd"
+    - "data/*/index.qmd"
     - "!drafts/"
+    - "!data/_template/"
+    - "!data/CONTRIBUTING_DATA.md"
+    - "!_includes/"
     - "!AGENTS.md"
   post-render:
     - python scripts/style_rss.py
@@ -38,6 +43,8 @@ website:
     left:
       - href: index.qmd
         text: All Topics
+      - href: data/index.qmd
+        text: Datasets
       - href: about.qmd
         text: About
     right:

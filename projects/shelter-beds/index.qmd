@@ -12,7 +12,6 @@ palette: 2
 cta: "Explore Oregon's shelter gap →"
 page-layout: full
 resources:
-  - or_coc_homelessness_summary.csv
   - or_shelter_utilization_2024.csv
   - or_hic_subcoc_2024.csv
   - or_county_coc_crosswalk.csv
@@ -27,8 +26,10 @@ resources:
 source("../../R/setup.R")
 source("build_data_bundle.R")
 
+summary_csv <- "../../data/oregon-shelter-beds/oregon-shelter-beds.csv"
+
 if (!file.exists("homelessness_bundle.js") ||
-    file.mtime("or_coc_homelessness_summary.csv") > file.mtime("homelessness_bundle.js") ||
+    file.mtime(summary_csv) > file.mtime("homelessness_bundle.js") ||
     file.mtime("or_shelter_utilization_2024.csv") > file.mtime("homelessness_bundle.js") ||
     file.mtime("or_hic_subcoc_2024.csv") > file.mtime("homelessness_bundle.js") ||
     file.mtime("or_county_coc_crosswalk.csv") > file.mtime("homelessness_bundle.js") ||
@@ -36,7 +37,7 @@ if (!file.exists("homelessness_bundle.js") ||
   build_aha_bundle()
 }
 
-df <- read_csv("or_coc_homelessness_summary.csv", show_col_types = FALSE)
+df <- read_csv(summary_csv, show_col_types = FALSE)
 ut <- read_csv("or_shelter_utilization_2024.csv", show_col_types = FALSE)
 
 d24 <- df |> filter(year == 2024)
@@ -59,7 +60,8 @@ ut_pct_tot_24  <- ut_pit_24 / ut_tot_beds_24 * 100
 source_banner(
   snapshot     = "January 2024 PIT & HIC (2007–2024 series)",
   sources      = 'U.S. Department of Housing and Urban Development (HUD) <a href="https://www.hudexchange.info/resource/3031/pit-and-hic-data-since-2007/" target="_blank">Annual Homelessness Assessment Report (AHAR) PIT &amp; HIC Data</a> (2007–2024) &amp; 2024 Project-Level HIC; U.S. Census Bureau <a href="https://www2.census.gov/programs-surveys/popest/datasets/2020-2025/counties/asrh/" target="_blank">Population Estimates Program Vintage 2025</a>',
-  csv          = "or_coc_homelessness_summary.csv",
+  csv          = "/data/oregon-shelter-beds/oregon-shelter-beds.csv",
+  data_slug    = "oregon-shelter-beds",
   short_source = "HUD AHAR PIT & HIC (2007–2024) & U.S. Census Bureau PEP Vintage 2025"
 )
 ```
@@ -364,10 +366,21 @@ In Plain Language
 
 ## Notes and Data Limitations
 
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-shelter-beds",
+  title       = "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)",
+  grain       = "Continuum of Care (8 regions)",
+  coverage    = "2007–2024",
+  description = "Full 2007–2024 regional PIT and HIC dataset with data dictionary, caveats, and R/Python load snippets."
+)
+```
+
 ::: {style="font-size: 0.85em;"}
 - **Sources &amp; preparation:** PIT counts (2007–2024) come from HUD's AHAR CoC workbook. Shelter bed inventories come from HUD's CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, `Inventory Type = C`, excluding 73 Under Development beds in `OR-504` so project-level and CoC totals match at `10,459` year-round shelter beds). The project-level CSV provides Emergency Shelter vs. Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC's exact county boundaries.
 - **HMIS participation context:** Year-round shelter HMIS participation in 2024 ranges from **97%** in Lane (`OR-500`) and Washington (`OR-506`) down to **62.6%** in Marion/Polk (`OR-504`) and **69.6%** in Balance of State (`OR-505`).
-- **Downloads:** [CoC Summary CSV](or_coc_homelessness_summary.csv) · [2024 Shelter Utilization CSV](or_shelter_utilization_2024.csv) · [2024 Sub-CoC County HIC CSV](or_hic_subcoc_2024.csv) · [County–CoC Crosswalk CSV](or_county_coc_crosswalk.csv)
+- **Downloads:** [CoC Summary CSV](/data/oregon-shelter-beds/oregon-shelter-beds.csv) · [2024 Shelter Utilization CSV](or_shelter_utilization_2024.csv) · [2024 Sub-CoC County HIC CSV](or_hic_subcoc_2024.csv) · [County–CoC Crosswalk CSV](or_county_coc_crosswalk.csv)
 :::
 
 #### Changelog

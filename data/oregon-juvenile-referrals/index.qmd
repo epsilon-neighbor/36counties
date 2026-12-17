@@ -1,0 +1,117 @@
+---
+title: "Oregon Juvenile Referrals by County (OYA JJIS)"
+date: 2026-12-12
+topic: "Juvenile Justice"
+agency: "Oregon Youth Authority (OYA)"
+grain: "County"
+coverage: "2023–2025"
+categories:
+  - "Juvenile Justice"
+  - "Oregon Youth Authority"
+  - "County"
+description: "Tidy county-level counts of juvenile referrals across Oregon's 36 counties by most severe original allegation and youth demographics."
+page-layout: full
+resources:
+  - oregon-juvenile-referrals.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-juvenile-referrals.csv",
+  agency       = "Oregon Youth Authority (OYA JJIS)",
+  coverage     = "2023–2025",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-12",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Demographic Breakdown of Oregon's Juvenile Referrals by County",
+      url   = "/projects/juvenile-referrals/"
+    )
+  ),
+  script_path  = "projects/juvenile-referrals/data_prep.R",
+  source_url   = "https://www.oregon.gov/oya/jjis/pages/reports.aspx",
+  source_label = "Oregon Youth Authority JJIS Youth and Referrals Reports",
+  source_date  = "2025 annual report published March 2026"
+)
+```
+
+## Overview
+
+This dataset contains tidy, leaf-level counts of juvenile referrals received by Oregon's 36 county juvenile departments from 2023 through 2025, parsed from the Oregon Youth Authority Juvenile Justice Information System annual *Youth and Referrals* PDF reports. Each row records the most severe original allegation alongside youth demographic breakdowns for gender, age at referral, and race or ethnicity.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly to other county-level datasets on the site. A companion U.S. Census Bureau youth population denominator file (`oregon_youth_pop_10_17.csv`, ages 10 to 17) used to compute referral rates and Relative Rate Index values is available in the [Juvenile Referrals project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/juvenile-referrals) on GitHub.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+referrals <- read_csv(
+  "https://36counties.org/data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+referrals = pd.read_csv(
+    "https://36counties.org/data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **Filter to one `demographic_group` before summing:** Every offense row is repeated across three `demographic_group` views (`Gender`, `Age at Referral`, and `Race/Ethnicity`). Filter to a single `demographic_group` (for example `demographic_group == "Gender"` or `"Race/Ethnicity"`) before summing `referrals` to avoid triple-counting.
+- **Dependency status reporting varies by county:** Per OYA JJIS methodology, not all Oregon counties enter Dependency status offenses (such as Runaway) into JJIS. Use `offense_group == "Criminal"` for apples-to-apples county comparisons.
+- **Unknown age counts:** A small number of referrals statewide have missing or unknown age at referral, so `Age at Referral` categories can sum to slightly less than `Gender` or `Race/Ethnicity` totals.
+- **2024 county-sum reconciliation:** In 2023 and 2025, the sum of all 36 county reports matches OYA's Statewide PDF report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA's published Statewide PDF (11,682).
+- **Duplicate source labels:** Where JJIS prints two separate rows with the same label under the same parent category (such as `Tobacco` under `Violation`), counts are summed so every row key is unique.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-16:** Standardized county join keys (`fips` and `county_name`) and published to the `36counties.org` Public Data Repository.
+- **2026-12-12:** Initial 2023–2025 tidy dataset compiled from OYA JJIS Youth and Referrals PDF reports.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Juvenile Referrals by County (OYA JJIS)",
+  sources = "Oregon Youth Authority JJIS Youth and Referrals Reports (2023–2025)",
+  date    = "2026-12-12"
+)
+```

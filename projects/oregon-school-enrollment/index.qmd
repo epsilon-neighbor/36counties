@@ -11,7 +11,6 @@ highlight: "down over 43,000 students"
 cta: "Look up your district & schools →"
 page-layout: full
 resources:
-  - ode_school_enrollment_panel.csv
   - enrollment_bundle.js
   - dashboard.js
   - dashboard.css
@@ -42,7 +41,8 @@ g12_25  <- sum(panel$grade_12[panel$school_year == "2025-26"], na.rm = TRUE)
 source_banner(
   snapshot     = "Fall 2025–26 (10-Year Panel: 2016–17 to 2025–26)",
   sources      = 'Oregon Department of Education (ODE) <a href="https://www.oregon.gov/ode/transparency/Pages/default.aspx" target="_blank">Fall Membership Reports</a> (first school day of October, 2016–2025)',
-  csv          = "ode_school_enrollment_panel.csv",
+  csv          = "/data/oregon-school-enrollment/oregon-school-enrollment.csv",
+  data_slug    = "oregon-school-enrollment",
   short_source = "Oregon Dept. of Education Fall Membership Reports (2016–17 to 2025–26)"
 )
 ```
@@ -296,11 +296,22 @@ In Plain Language
 
 ## Notes and Data Limitations
 
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-school-enrollment",
+  title       = "Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)",
+  grain       = "School & District (36 counties)",
+  coverage    = "2016–17 to 2025–26",
+  description = "Full 10-year enrollment panel with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
+
 ::: {style="font-size: 0.85em;"}
 - **Source &amp; scope:** Enrollment counts come from the Oregon Department of Education (ODE) *Fall Membership Reports* (2016–17 through 2025–26), which record public K–12 student headcounts on the first school day of October each year.
 - **School type filters:** By default, the dashboard shows traditional neighborhood public schools. Use the checkboxes in the control bar to include Charter Schools, Virtual / Online Schools, or District &amp; Special Programs in district totals and comparisons.
 - **School closures &amp; mergers:** The 10-year closures and mergers log tracks buildings that ceased operating or consolidated into another school during the 2016–17 to 2025–26 panel.
-- **Downloads:** [Cleaned Enrollment Panel CSV](ode_school_enrollment_panel.csv)
+- **Downloads:** [Cleaned Enrollment Panel CSV](/data/oregon-school-enrollment/oregon-school-enrollment.csv)
 :::
 
 #### Changelog

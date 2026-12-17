@@ -1,0 +1,23 @@
+<!--
+Reusable data repository callout template for plain-Markdown briefs.
+For R-backed briefs, you can also call `data_repo_box()` from `R/components.R` directly.
+Copy this block into a brief's `## Notes and Data Limitations` section and replace
+`<dataset-slug>`, `<Dataset Title>`, `<Geographic Grain>`, `<Time Coverage>`, and `<Description>`.
+-->
+
+::: {.data-repo-box}
+::: {.drb-copy}
+<div class="drb-kicker">Open Data Repository</div>
+<div class="drb-title">&lt;Dataset Title&gt;</div>
+<p class="drb-desc">&lt;Plain-language description of the cleaned CSV and how it links to this brief.&gt;</p>
+<div class="drb-meta">
+  <span class="drb-pill">Grain: &lt;Geographic Grain&gt;</span>
+  <span class="drb-pill">Coverage: &lt;Time Coverage&gt;</span>
+  <span class="drb-pill">License: CC-BY 4.0</span>
+</div>
+:::
+::: {.drb-actions}
+<a class="sb-btn" href="/data/<dataset-slug>/">View dataset &amp; dictionary →</a>
+<a class="sb-btn sb-primary" href="/data/<dataset-slug>/<dataset-slug>.csv" download>⬇ Download CSV</a>
+:::
+:::

@@ -1,0 +1,46 @@
+---
+title: "Public Data Repository"
+pagetitle: "Data Repository — 36 Counties"
+description: "Cleaned, analysis-ready Oregon public datasets licensed under CC-BY 4.0."
+page-layout: full
+body-classes: data-repo-page
+listing:
+  id: data-listing
+  contents:
+    - "*/index.qmd"
+    - "!_template/index.qmd"
+  type: table
+  sort: "date desc"
+  sort-ui: true
+  filter-ui: true
+  categories: true
+  fields: [title, topic, agency, grain, coverage, date]
+  field-display-names:
+    title: "Dataset"
+    topic: "Topic"
+    agency: "Source Agency"
+    grain: "Geographic Grain"
+    coverage: "Time Coverage"
+    date: "Last Updated"
+---
+
+::: {.hero-band}
+::: {.hero}
+<p class="hero-kicker">Oregon Open Data · CC-BY 4.0</p>
+<p class="hero-title">Cleaned, analysis-ready Oregon public datasets.</p>
+<p class="hero-sub">Every dataset here is extracted from official Oregon or federal public records, tidied into UTF-8 CSV format, and paired with reproducible cleaning code and a plain-language data dictionary. All cleaned datasets and documentation are free to reuse under CC-BY 4.0 with credit to 36counties.org.</p>
+:::
+:::
+
+::: {.callout-note appearance="simple"}
+### Joining Datasets Together: Standard Oregon County Spine
+Where a dataset is reported at the county level, it uses our standard Oregon county spine: `fips` as a 5-digit text code from `41001` through `41071`, and `county_name` in Title Case such as `Baker` or `Hood River`. You can join multiple `36counties.org` CSVs directly on `fips` or `county_name` without manual name cleanup.
+:::
+
+<div class="section-eyebrow">
+  <span class="eyebrow-title">Available Datasets</span>
+  <span class="eyebrow-meta">Search, Sort &amp; Filter</span>
+</div>
+
+::: {#data-listing}
+:::
