@@ -8,6 +8,7 @@ project:
     - "!AGENTS.md"
   post-render:
     - python scripts/style_rss.py
+    - python scripts/normalize_urls.py
   resources:
     - CNAME
     - robots.txt
@@ -61,6 +62,7 @@ website:
 
 format:
   html:
+    canonical-url: true
     theme: [default, styles/theme.scss]
     html-math-method: plain
     toc: false
