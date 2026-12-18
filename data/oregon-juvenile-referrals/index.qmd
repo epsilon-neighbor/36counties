@@ -1,5 +1,5 @@
 ---
-title: "Oregon Juvenile Referrals by County (OYA JJIS)"
+title: "Oregon Juvenile Referrals by County"
 date: 2026-12-12
 topic: "Juvenile Justice"
 agency: "Oregon Youth Authority (OYA)"

@@ -1,5 +1,5 @@
 ---
-title: "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)"
+title: "Oregon Homelessness & Shelter Bed Inventory by Region"
 date: 2026-12-13
 topic: "Housing & Homelessness"
 agency: "U.S. Dept. of Housing and Urban Development (HUD)"

@@ -4,10 +4,10 @@ date: 2026-12-17
 categories:
   - Families & Early Learning
 topic: "Early Learning · OSU OCCRP / DELC / ACS"
-so_what: "Public funding has increased the availability of preschool child care throughout Oregon. However, 34 out of 36 counties are infant-and-toddler care deserts and no counties meet the federal affordability benchmark."
-description: "Public funding has increased the availability of preschool child care throughout Oregon. However, 34 out of 36 counties are infant-and-toddler care deserts and no counties meet the federal affordability benchmark."
+so_what: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
+description: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
 image: ../../assets/og/oregon-child-care.png
-highlight: "no counties meet the federal affordability benchmark"
+highlight: "34 of 36 Oregon counties"
 cta: "Explore your county & region →"
 page-layout: full
 execute:

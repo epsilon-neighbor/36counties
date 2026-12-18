@@ -1,5 +1,5 @@
 ---
-title: "Oregon Public K–12 School Enrollment Panel (ODE Fall Membership)"
+title: "Oregon Public K–12 School Enrollment Panel"
 date: 2026-12-11
 topic: "Education"
 agency: "Oregon Department of Education (ODE)"

@@ -1,5 +1,5 @@
 ---
-title: "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)"
+title: "Oregon Child Care Supply, Deserts & Affordability by County"
 date: 2026-12-17
 topic: "Families & Early Learning"
 agency: "OSU OCCRP, Oregon DELC & U.S. Census Bureau (ACS)"
