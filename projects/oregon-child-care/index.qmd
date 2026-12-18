@@ -1,5 +1,6 @@
 ---
 title: "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties"
+subtitle: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
 date: 2026-12-17
 categories:
   - Families & Early Learning
@@ -66,7 +67,7 @@ render_svg_36 <- function(gg, width = 9.0, height = 6.0, title = "36 Counties Ch
   on.exit(unlink(tf), add = TRUE)
   grDevices::svg(tf, width = width, height = height, bg = "transparent")
   print(gg)
-  grDevices::dev.off()
+  invisible(grDevices::dev.off())
   raw_svg <- paste(readLines(tf, warn = FALSE), collapse = "\n")
   raw_svg <- sub("^<\\?xml[^>]+\\?>\\s*", "", raw_svg)
   raw_svg <- gsub('id="([^"]+)"', paste0('id="', id_prefix, '\\1"'), raw_svg, perl = TRUE)
@@ -235,6 +236,51 @@ In Plain Language
   color: var(--c-apricot, #c05621);
   font-weight: 600;
 }
+.cc-table td.is-desert-start {
+  border-left: 3px solid var(--c-apricot, #c05621);
+}
+.cc-desert-badge {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.28rem;
+  border-radius: 3px;
+  border: 1px solid var(--c-apricot, #c05621);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+.cc-small-n {
+  color: var(--c-apricot, #c05621);
+  font-weight: 700;
+  margin-left: 0.15rem;
+  cursor: help;
+}
+.cc-scroll-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--c-ink-muted, #52525b);
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 768px) {
+  .cc-scroll-hint { display: block; }
+  .cc-table th:first-child,
+  .cc-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--c-card, #ffffff);
+    box-shadow: 2px 0 4px rgba(24, 24, 27, 0.06);
+  }
+  .cc-table tr.hub-head td:first-child {
+    position: static;
+    background: var(--c-surface-alt, #f2f0eb);
+    box-shadow: none;
+  }
+  .cc-table tr.state-row td:first-child {
+    background: var(--c-surface-alt, #f2f0eb);
+  }
+}
 .cc-table tr.state-row td {
   background: var(--c-surface-alt, #f2f0eb);
   font-weight: 700;
@@ -393,7 +439,7 @@ p_dumb <- ggplot(dumb_df, aes(y = county_ord)) +
   ) +
   geom_point(
     data = pts_long,
-    aes(x = access_pct, y = county_ord, colour = age_label),
+    aes(x = access_pct, y = county_ord, colour = age_label, shape = age_label),
     size = 3.1,
     alpha = 0.95
   ) +
@@ -418,6 +464,12 @@ p_dumb <- ggplot(dumb_df, aes(y = county_ord)) +
     values = c(
       "Infant & Toddler (0–2)" = pal_36$apricot,
       "Preschool (3–5)"        = pal_36$slate
+    )
+  ) +
+  scale_shape_manual(
+    values = c(
+      "Infant & Toddler (0–2)" = 16,
+      "Preschool (3–5)"        = 15
     )
   ) +
   scale_x_continuous(
@@ -460,7 +512,7 @@ render_svg_36(
 ```
 
 ::: {.how-to-read}
-Each row is one county, grouped into Urban, Micropolitan, and Rural-Frontier population density groups and sorted from largest to smallest preschool-to-infant access gap within each group. The orange dot shows the share of infants and toddlers (ages 0–2) with access to a regulated slot; the blue-gray dot shows preschool access (ages 3–5); and the connecting line measures the age gap. Counties to the left of the dashed 33.3% line have three or more children per regulated slot and are classified as child care deserts.
+Each row is one county, grouped into Urban, Micropolitan, and Rural-Frontier population density groups and sorted from largest to smallest preschool-to-infant access gap within each group. The orange circle shows the share of infants and toddlers (ages 0–2) with access to a regulated slot; the blue-gray square shows preschool access (ages 3–5); and the connecting line measures the age gap. Counties to the left of the dashed 33.3% line have three or more children per regulated slot and are classified as child care deserts.
 :::
 
 ### Regional Reference Table by Early Learning Hub
@@ -505,16 +557,37 @@ for (hb in hub_groups) {
   sub_df <- hub_tbl_df |> dplyr::filter(early_learning_hub == hb)
   for (i in seq_len(nrow(sub_df))) {
     r <- sub_df[i, ]
-    inf_cls <- if (isTRUE(r$desert_0_2)) "num is-desert" else "num"
-    pre_cls <- if (isTRUE(r$desert_3_5)) "num is-desert" else "num"
+    is_small_n <- r$acs_pop_under_5 < 150
+    county_cell <- if (is_small_n) {
+      tags$td(
+        r$county,
+        tags$sup(
+          class = "cc-small-n",
+          title = "Fewer than 150 children under age 5; percentages can shift sharply",
+          "†"
+        )
+      )
+    } else {
+      tags$td(r$county)
+    }
+    inf_acc_cls <- if (isTRUE(r$desert_0_2)) "num is-desert is-desert-start" else "num"
+    inf_rat_cls <- if (isTRUE(r$desert_0_2)) "num is-desert" else "num"
+    pre_acc_cls <- if (isTRUE(r$desert_3_5)) "num is-desert is-desert-start" else "num"
+    pre_rat_cls <- if (isTRUE(r$desert_3_5)) "num is-desert" else "num"
+    inf_badge <- if (isTRUE(r$desert_0_2)) {
+      tags$span(class = "cc-desert-badge", title = "Child care desert", `aria-label` = "Child care desert", "D")
+    }
+    pre_badge <- if (isTRUE(r$desert_3_5)) {
+      tags$span(class = "cc-desert-badge", title = "Child care desert", `aria-label` = "Child care desert", "D")
+    }
     tbody_rows[[length(tbody_rows) + 1L]] <- tags$tr(
-      tags$td(r$county),
+      county_cell,
       tags$td(r$peer_short),
       tags$td(class = "num", comma(r$acs_pop_under_5)),
-      tags$td(class = inf_cls, paste0(r$access_pct_0_2, "%")),
-      tags$td(class = inf_cls, r$ratio_0_2_lbl),
-      tags$td(class = pre_cls, paste0(r$access_pct_3_5, "%")),
-      tags$td(class = pre_cls, r$ratio_3_5_lbl),
+      tags$td(class = inf_acc_cls, inf_badge, paste0(r$access_pct_0_2, "%")),
+      tags$td(class = inf_rat_cls, r$ratio_0_2_lbl),
+      tags$td(class = pre_acc_cls, pre_badge, paste0(r$access_pct_3_5, "%")),
+      tags$td(class = pre_rat_cls, r$ratio_3_5_lbl),
       tags$td(class = "num", comma(r$reg_slots_0_5)),
       tags$td(class = "num", paste0(round(r$share_public_0_5, 0), "%"))
     )
@@ -525,6 +598,7 @@ div(
   class = "cc-table-wrap",
   `data-export-table` = "1",
   `data-export-title` = "Oregon Child Care Supply by Early Learning Hub",
+  div(class = "cc-scroll-hint", "Swipe table horizontally to see all columns \u2192"),
   tags$table(
     class = "cc-table",
     tags$thead(
@@ -550,7 +624,7 @@ div(
   ),
   p(
     class = "cc-table-note",
-    "Light-orange shading marks child care desert status (3.0+ children per regulated slot). Children <5 is from 2020–2024 ACS 5-Year; regulated slot access and public share are from OSU OCCRP Dec 2024."
+    "Orange-tinted cells marked D indicate child care desert status (3.0+ children per regulated slot). † Fewer than 150 children under age 5 (Gilliam, Wheeler, Sherman); percentages can shift sharply from small slot changes. Children <5 is from 2020–2024 ACS 5-Year; regulated slot access and public share are from OSU OCCRP Dec 2024."
   )
 )
 ```
@@ -719,7 +793,7 @@ yr <- pb_q$layout$panel_params[[1]]$y.range
 xn <- (quad_df$access_pct_0_5 - xr[1]) / diff(xr)
 yn <- (quad_df$infant_burden_pct - yr[1]) / diff(yr)
 loc <- grid::deviceLoc(grid::unit(xn, "npc"), grid::unit(yn, "npc"), valueOnly = TRUE)
-grDevices::dev.off()
+invisible(grDevices::dev.off())
 
 svg_x <- loc$x * 72
 svg_y <- (h_q - loc$y) * 72
@@ -731,8 +805,9 @@ esc_attr <- function(s) {
   gsub(">", "&gt;", s, fixed = TRUE)
 }
 hit_circles <- sprintf(
-  '<circle class="cc-quad-hit" cx="%.2f" cy="%.2f" r="%.2f" data-county="%s" data-tooltip="%s"><title>%s</title></circle>',
+  '<circle class="cc-quad-hit" cx="%.2f" cy="%.2f" r="%.2f" tabindex="0" role="button" aria-label="%s" data-county="%s" data-tooltip="%s"><title>%s</title></circle>',
   svg_x, svg_y, hit_r,
+  esc_attr(quad_df$tooltip_plain),
   esc_attr(quad_df$county),
   esc_attr(quad_df$tooltip_html),
   esc_attr(quad_df$tooltip_plain)
@@ -758,7 +833,7 @@ div(
 ```
 
 ::: {.how-to-read}
-Each marker is one Oregon county, sized by its population of children under age 5. The vertical dashed line separates child care deserts on the left (<= 33% overall 0–5 access) from non-deserts on the right; the lower orange line marks the 7% HHS affordability benchmark that zero counties meet. Circles denote counties with direct 2024 OSU center infant medians (n = 24), and triangles denote counties anchored to their official OSU Geographic Price Cluster benchmark (n = 12). Hover over any marker to see county details.
+Each marker is one Oregon county, sized by its population of children under age 5. The vertical dashed line separates child care deserts on the left (<= 33% overall 0–5 access) from non-deserts on the right; the lower orange line marks the 7% HHS affordability benchmark that zero counties meet. Circles denote counties with direct 2024 OSU center infant medians (n = 24), and triangles denote counties anchored to their official OSU Geographic Price Cluster benchmark (n = 12). Hover or tap any marker to see county details.
 :::
 
 ### Population Density Summary: Urban, Micropolitan, and Rural-Frontier
@@ -813,6 +888,7 @@ div(
   class = "cc-table-wrap",
   `data-export-table` = "1",
   `data-export-title` = "Oregon Child Care Population Density Summary",
+  div(class = "cc-scroll-hint", "Swipe table horizontally to see all columns \u2192"),
   tags$table(
     class = "cc-table",
     tags$thead(
@@ -1085,26 +1161,69 @@ div(
     var tip = document.createElement("div");
     tip.className = "cc-tooltip";
     document.body.appendChild(tip);
-    function moveTip(e) {
+    var pinnedHit = null;
+    function placeTip(x, y) {
       var pad = 12;
-      var left = e.clientX + pad;
-      var top = e.clientY + pad;
+      var left = x + pad;
+      var top = y + pad;
       var rect = tip.getBoundingClientRect();
-      if (left + rect.width > window.innerWidth - 8) left = e.clientX - rect.width - pad;
-      if (top + rect.height > window.innerHeight - 8) top = e.clientY - rect.height - pad;
+      if (left + rect.width > window.innerWidth - 8) left = x - rect.width - pad;
+      if (top + rect.height > window.innerHeight - 8) top = y - rect.height - pad;
       tip.style.left = Math.max(8, left) + "px";
       tip.style.top = Math.max(8, top) + "px";
     }
+    function showTipForEl(el, x, y) {
+      tip.innerHTML = el.getAttribute("data-tooltip") || "";
+      tip.style.display = "block";
+      if (typeof x === "number" && typeof y === "number") {
+        placeTip(x, y);
+      } else {
+        var r = el.getBoundingClientRect();
+        placeTip(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }
+    function hideTip() {
+      pinnedHit = null;
+      tip.style.display = "none";
+    }
     hits.forEach(function (el) {
       el.addEventListener("mouseenter", function (e) {
-        tip.innerHTML = el.getAttribute("data-tooltip") || "";
-        tip.style.display = "block";
-        moveTip(e);
+        if (!pinnedHit) showTipForEl(el, e.clientX, e.clientY);
       });
-      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mousemove", function (e) {
+        if (!pinnedHit) placeTip(e.clientX, e.clientY);
+      });
       el.addEventListener("mouseleave", function () {
-        tip.style.display = "none";
+        if (!pinnedHit) tip.style.display = "none";
       });
+      el.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (pinnedHit === el) {
+          hideTip();
+        } else {
+          pinnedHit = el;
+          showTipForEl(el, e.clientX || undefined, e.clientY || undefined);
+        }
+      });
+      el.addEventListener("focus", function () {
+        showTipForEl(el);
+      });
+      el.addEventListener("blur", function () {
+        if (!pinnedHit) tip.style.display = "none";
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pinnedHit = el;
+          showTipForEl(el);
+        }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (pinnedHit && !e.target.closest(".cc-quad-hit")) hideTip();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hideTip();
     });
   }
 })();
@@ -1134,13 +1253,13 @@ data_repo_box(
 - **Downloads:** [County Master CSV](/data/oregon-child-care/oregon-child-care.csv) · [Early Learning Hubs CSV](data/oregon_child_care_hubs.csv) · [Provider & Funding Mix CSV](data/oregon_child_care_provider_mix.csv) · [2018–2024 Deserts History CSV](data/oregon_child_care_deserts_history.csv) · [Statewide Benchmarks CSV](data/oregon_statewide_benchmarks.csv)
 :::
 
-## Changelog
+<details class="acronyms-box">
+<summary>Changelog</summary>
 
-::: {style="font-size: 0.85em;"}
-- **2026-12-17 (Rev. 3)** Shortened narrative sections and takeaway cards to focus on the two core bottlenecks and urban vs. rural differences; fixed YAML header formatting.
-- **2026-12-16 (Rev. 2)** Added Definitions tab with Early Learning Hub county coverage table and OSU Price Cluster explanation; renamed peer tiers to Population Density; enabled interactive hover tooltips on the Supply Scarcity vs. Cost Burden chart; moved density strips to the left with section dividers on county bar charts; simplified narrative and takeaway cards.
-- **2026-12-16**  Initial draft compiled from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No. 23-01.
-:::
+- **2026-12-17** Published to `36counties.org` with interactive county cost-burden tooltips, Early Learning Hub reference tables, and canonical `/data/oregon-child-care/` county dataset.
+- **2026-12-16** Initial compilation from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No. 23-01.
+
+</details>
 
 ```{r}
 #| label: citation

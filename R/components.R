@@ -5,17 +5,17 @@
 # Read repo-url from _quarto.yml so the GitHub link is configured in one place
 site_repo_url <- function() {
   y <- readLines(file.path(SITE_ROOT, "_quarto.yml"), warn = FALSE)
-  hit <- regmatches(y, regexpr("repo-url:\\s*\\S+", y))
+  hit <- regmatches(y, regexpr("repo-url:\\s*\\S+", y, perl = TRUE))
   if (length(hit) == 0) return(NULL)
-  sub("repo-url:\\s*", "", hit[1])
+  sub("repo-url:\\s*", "", hit[1], perl = TRUE)
 }
 
 # Read site-url from _quarto.yml so canonical citation URLs stay in one place
 site_base_url <- function() {
   y <- readLines(file.path(SITE_ROOT, "_quarto.yml"), warn = FALSE)
-  hit <- regmatches(y, regexpr('site-url:\\s*"?([^"\\s]+)"?', y))
+  hit <- regmatches(y, regexpr('site-url:\\s*"?([^"\\s]+)"?', y, perl = TRUE))
   if (length(hit) == 0) return("https://36counties.org")
-  sub('/+$', "", gsub('"', "", sub("site-url:\\s*", "", hit[1])))
+  sub('/+$', "", gsub('"', "", sub("site-url:\\s*", "", hit[1], perl = TRUE)))
 }
 
 #' Standard source & snapshot banner for the top of every project page
@@ -92,10 +92,12 @@ citation_box <- function(title, sources, date = NULL,
       )
     ),
     p(class = "cite-text",
-      paste0(
-        "36 Counties (", yr, "). \"", title, ".\" Based on ", sources, ". ", url
-      ),
-      span(`data-access-date` = "1", ".")
+      HTML(paste0(
+        htmltools::htmlEscape(paste0(
+          "36 Counties (", yr, "). \"", title, ".\" Based on ", sources, ". ", url
+        )),
+        '<span data-access-date="1">.</span>'
+      ))
     ),
     p(class = "cite-license",
       "Charts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.")
@@ -348,10 +350,12 @@ dataset_citation_box <- function(title, sources, date = NULL,
       )
     ),
     p(class = "cite-text",
-      paste0(
-        "36 Counties (", yr, "). \"", title, "\" [Dataset]. Cleaned from ", sources, ". ", url
-      ),
-      span(`data-access-date` = "1", ".")
+      HTML(paste0(
+        htmltools::htmlEscape(paste0(
+          "36 Counties (", yr, "). \"", title, "\" [Dataset]. Cleaned from ", sources, ". ", url
+        )),
+        '<span data-access-date="1">.</span>'
+      ))
     ),
     p(class = "cite-license",
       "Cleaned datasets and documentation are licensed under CC-BY 4.0 with attribution to 36counties.org.")

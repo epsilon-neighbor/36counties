@@ -155,6 +155,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Oregon’s Child Care Landscape: Two Bottlenecks Across 36 Counties</h1>
+<p class="subtitle lead">34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark.</p>
   <div class="quarto-categories">
     <div class="quarto-category">Families &amp; Early Learning</div>
   </div>
@@ -343,6 +344,51 @@ Abbreviations &amp; Acronyms
   background: #fdf6f2;
   color: var(--c-apricot, #c05621);
   font-weight: 600;
+}
+.cc-table td.is-desert-start {
+  border-left: 3px solid var(--c-apricot, #c05621);
+}
+.cc-desert-badge {
+  display: inline-block;
+  margin-right: 0.3rem;
+  padding: 0 0.28rem;
+  border-radius: 3px;
+  border: 1px solid var(--c-apricot, #c05621);
+  font-size: 0.68rem;
+  font-weight: 700;
+  line-height: 1.35;
+  vertical-align: middle;
+}
+.cc-small-n {
+  color: var(--c-apricot, #c05621);
+  font-weight: 700;
+  margin-left: 0.15rem;
+  cursor: help;
+}
+.cc-scroll-hint {
+  display: none;
+  font-size: 0.78rem;
+  color: var(--c-ink-muted, #52525b);
+  margin-bottom: 0.4rem;
+}
+@media (max-width: 768px) {
+  .cc-scroll-hint { display: block; }
+  .cc-table th:first-child,
+  .cc-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--c-card, #ffffff);
+    box-shadow: 2px 0 4px rgba(24, 24, 27, 0.06);
+  }
+  .cc-table tr.hub-head td:first-child {
+    position: static;
+    background: var(--c-surface-alt, #f2f0eb);
+    box-shadow: none;
+  }
+  .cc-table tr.state-row td:first-child {
+    background: var(--c-surface-alt, #f2f0eb);
+  }
 }
 .cc-table tr.state-row td {
   background: var(--c-surface-alt, #f2f0eb);
@@ -1080,36 +1126,36 @@ Abbreviations &amp; Acronyms
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 160.796875 292.167969 L 221.59375 292.167969 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.261719 308.695312 L 236.796875 308.695312 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 216.527344 325.21875 L 246.929688 325.21875 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 149.308594 93.867188 C 149.308594 98.8125 141.886719 98.8125 141.886719 93.867188 C 141.886719 88.917969 149.308594 88.917969 149.308594 93.867188 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 321.570312 93.867188 C 321.570312 98.8125 314.148438 98.8125 314.148438 93.867188 C 314.148438 88.917969 321.570312 88.917969 321.570312 93.867188 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 174.640625 110.390625 C 174.640625 115.339844 167.21875 115.339844 167.21875 110.390625 C 167.21875 105.445312 174.640625 105.445312 174.640625 110.390625 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 306.371094 110.390625 C 306.371094 115.339844 298.949219 115.339844 298.949219 110.390625 C 298.949219 105.445312 306.371094 105.445312 306.371094 110.390625 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 275.972656 126.917969 C 275.972656 131.863281 268.550781 131.863281 268.550781 126.917969 C 268.550781 121.96875 275.972656 121.96875 275.972656 126.917969 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 392.503906 126.917969 C 392.503906 131.863281 385.082031 131.863281 385.082031 126.917969 C 385.082031 121.96875 392.503906 121.96875 392.503906 126.917969 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 215.171875 143.441406 C 215.171875 148.386719 207.75 148.386719 207.75 143.441406 C 207.75 138.496094 215.171875 138.496094 215.171875 143.441406 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 321.570312 143.441406 C 321.570312 148.386719 314.148438 148.386719 314.148438 143.441406 C 314.148438 138.496094 321.570312 138.496094 321.570312 143.441406 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 240.503906 159.964844 C 240.503906 164.914062 233.085938 164.914062 233.085938 159.964844 C 233.085938 155.019531 240.503906 155.019531 240.503906 159.964844 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 341.835938 159.964844 C 341.835938 164.914062 334.417969 164.914062 334.417969 159.964844 C 334.417969 155.019531 341.835938 155.019531 341.835938 159.964844 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 235.4375 176.492188 C 235.4375 181.4375 228.019531 181.4375 228.019531 176.492188 C 228.019531 171.546875 235.4375 171.546875 235.4375 176.492188 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 336.769531 176.492188 C 336.769531 181.4375 329.351562 181.4375 329.351562 176.492188 C 329.351562 171.546875 336.769531 171.546875 336.769531 176.492188 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 174.640625 193.015625 C 174.640625 197.964844 167.21875 197.964844 167.21875 193.015625 C 167.21875 188.070312 174.640625 188.070312 174.640625 193.015625 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 275.972656 193.015625 C 275.972656 197.964844 268.550781 197.964844 268.550781 193.015625 C 268.550781 188.070312 275.972656 188.070312 275.972656 193.015625 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 205.039062 209.542969 C 205.039062 214.488281 197.617188 214.488281 197.617188 209.542969 C 197.617188 204.59375 205.039062 204.59375 205.039062 209.542969 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 301.304688 209.542969 C 301.304688 214.488281 293.882812 214.488281 293.882812 209.542969 C 293.882812 204.59375 301.304688 204.59375 301.304688 209.542969 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 250.636719 226.066406 C 250.636719 231.015625 243.21875 231.015625 243.21875 226.066406 C 243.21875 221.121094 250.636719 221.121094 250.636719 226.066406 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 336.769531 226.066406 C 336.769531 231.015625 329.351562 231.015625 329.351562 226.066406 C 329.351562 221.121094 336.769531 221.121094 336.769531 226.066406 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 205.039062 242.59375 C 205.039062 247.539062 197.617188 247.539062 197.617188 242.59375 C 197.617188 237.644531 205.039062 237.644531 205.039062 242.59375 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 291.171875 242.59375 C 291.171875 247.539062 283.75 247.539062 283.75 242.59375 C 283.75 237.644531 291.171875 237.644531 291.171875 242.59375 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 215.171875 259.117188 C 215.171875 264.066406 207.75 264.066406 207.75 259.117188 C 207.75 254.171875 215.171875 254.171875 215.171875 259.117188 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 291.171875 259.117188 C 291.171875 264.066406 283.75 264.066406 283.75 259.117188 C 283.75 254.171875 291.171875 254.171875 291.171875 259.117188 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 194.90625 275.644531 C 194.90625 280.589844 187.484375 280.589844 187.484375 275.644531 C 187.484375 270.695312 194.90625 270.695312 194.90625 275.644531 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 270.90625 275.644531 C 270.90625 280.589844 263.484375 280.589844 263.484375 275.644531 C 263.484375 270.695312 270.90625 270.695312 270.90625 275.644531 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 164.507812 292.167969 C 164.507812 297.117188 157.085938 297.117188 157.085938 292.167969 C 157.085938 287.222656 164.507812 287.222656 164.507812 292.167969 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 225.304688 292.167969 C 225.304688 297.117188 217.886719 297.117188 217.886719 292.167969 C 217.886719 287.222656 225.304688 287.222656 225.304688 292.167969 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 199.972656 308.695312 C 199.972656 313.640625 192.550781 313.640625 192.550781 308.695312 C 192.550781 303.746094 199.972656 303.746094 199.972656 308.695312 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 240.503906 308.695312 C 240.503906 313.640625 233.085938 313.640625 233.085938 308.695312 C 233.085938 303.746094 240.503906 303.746094 240.503906 308.695312 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 220.238281 325.21875 C 220.238281 330.167969 212.816406 330.167969 212.816406 325.21875 C 212.816406 320.273438 220.238281 320.273438 220.238281 325.21875 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 250.636719 325.21875 C 250.636719 330.167969 243.21875 330.167969 243.21875 325.21875 C 243.21875 320.273438 250.636719 320.273438 250.636719 325.21875 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 149.308594 93.867188 C 149.308594 98.8125 141.886719 98.8125 141.886719 93.867188 C 141.886719 88.917969 149.308594 88.917969 149.308594 93.867188 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 314.148438 97.574219 L 321.570312 97.574219 L 321.570312 90.15625 L 314.148438 90.15625 Z M 314.148438 97.574219 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 174.640625 110.390625 C 174.640625 115.339844 167.21875 115.339844 167.21875 110.390625 C 167.21875 105.445312 174.640625 105.445312 174.640625 110.390625 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 298.949219 114.101562 L 306.371094 114.101562 L 306.371094 106.679688 L 298.949219 106.679688 Z M 298.949219 114.101562 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 275.972656 126.917969 C 275.972656 131.863281 268.550781 131.863281 268.550781 126.917969 C 268.550781 121.96875 275.972656 121.96875 275.972656 126.917969 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 385.082031 130.625 L 392.503906 130.625 L 392.503906 123.207031 L 385.082031 123.207031 Z M 385.082031 130.625 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 215.171875 143.441406 C 215.171875 148.386719 207.75 148.386719 207.75 143.441406 C 207.75 138.496094 215.171875 138.496094 215.171875 143.441406 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 314.148438 147.152344 L 321.570312 147.152344 L 321.570312 139.730469 L 314.148438 139.730469 Z M 314.148438 147.152344 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 240.503906 159.964844 C 240.503906 164.914062 233.085938 164.914062 233.085938 159.964844 C 233.085938 155.019531 240.503906 155.019531 240.503906 159.964844 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 334.417969 163.675781 L 341.835938 163.675781 L 341.835938 156.257812 L 334.417969 156.257812 Z M 334.417969 163.675781 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 235.4375 176.492188 C 235.4375 181.4375 228.019531 181.4375 228.019531 176.492188 C 228.019531 171.546875 235.4375 171.546875 235.4375 176.492188 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 329.351562 180.203125 L 336.769531 180.203125 L 336.769531 172.78125 L 329.351562 172.78125 Z M 329.351562 180.203125 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 174.640625 193.015625 C 174.640625 197.964844 167.21875 197.964844 167.21875 193.015625 C 167.21875 188.070312 174.640625 188.070312 174.640625 193.015625 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 268.550781 196.726562 L 275.972656 196.726562 L 275.972656 189.308594 L 268.550781 189.308594 Z M 268.550781 196.726562 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 205.039062 209.542969 C 205.039062 214.488281 197.617188 214.488281 197.617188 209.542969 C 197.617188 204.59375 205.039062 204.59375 205.039062 209.542969 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 293.882812 213.253906 L 301.304688 213.253906 L 301.304688 205.832031 L 293.882812 205.832031 Z M 293.882812 213.253906 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 250.636719 226.066406 C 250.636719 231.015625 243.21875 231.015625 243.21875 226.066406 C 243.21875 221.121094 250.636719 221.121094 250.636719 226.066406 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 329.351562 229.777344 L 336.769531 229.777344 L 336.769531 222.359375 L 329.351562 222.359375 Z M 329.351562 229.777344 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 205.039062 242.59375 C 205.039062 247.539062 197.617188 247.539062 197.617188 242.59375 C 197.617188 237.644531 205.039062 237.644531 205.039062 242.59375 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 283.75 246.304688 L 291.171875 246.304688 L 291.171875 238.882812 L 283.75 238.882812 Z M 283.75 246.304688 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 215.171875 259.117188 C 215.171875 264.066406 207.75 264.066406 207.75 259.117188 C 207.75 254.171875 215.171875 254.171875 215.171875 259.117188 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 283.75 262.828125 L 291.171875 262.828125 L 291.171875 255.40625 L 283.75 255.40625 Z M 283.75 262.828125 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 194.90625 275.644531 C 194.90625 280.589844 187.484375 280.589844 187.484375 275.644531 C 187.484375 270.695312 194.90625 270.695312 194.90625 275.644531 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 263.484375 279.355469 L 270.90625 279.355469 L 270.90625 271.933594 L 263.484375 271.933594 Z M 263.484375 279.355469 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 164.507812 292.167969 C 164.507812 297.117188 157.085938 297.117188 157.085938 292.167969 C 157.085938 287.222656 164.507812 287.222656 164.507812 292.167969 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 217.886719 295.878906 L 225.304688 295.878906 L 225.304688 288.457031 L 217.886719 288.457031 Z M 217.886719 295.878906 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 199.972656 308.695312 C 199.972656 313.640625 192.550781 313.640625 192.550781 308.695312 C 192.550781 303.746094 199.972656 303.746094 199.972656 308.695312 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 233.085938 312.40625 L 240.503906 312.40625 L 240.503906 304.984375 L 233.085938 304.984375 Z M 233.085938 312.40625 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 220.238281 325.21875 C 220.238281 330.167969 212.816406 330.167969 212.816406 325.21875 C 212.816406 320.273438 220.238281 320.273438 220.238281 325.21875 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 243.21875 328.929688 L 250.636719 328.929688 L 250.636719 321.507812 L 243.21875 321.507812 Z M 243.21875 328.929688 "></path>
 <g fill="rgb(32.156863%, 32.156863%, 35.686275%)" fill-opacity="1">
 <use href="#cc1_glyph-0-0" x="279.859375" y="295.324219"></use>
 <use href="#cc1_glyph-0-1" x="284.764836" y="295.324219"></use>
@@ -1168,32 +1214,32 @@ Abbreviations &amp; Acronyms
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 165.863281 528.304688 L 251.996094 528.304688 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 196.261719 544.828125 L 277.328125 544.828125 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 191.195312 561.351562 L 267.195312 561.351562 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 199.972656 363.050781 C 199.972656 367.996094 192.550781 367.996094 192.550781 363.050781 C 192.550781 358.101562 199.972656 358.101562 199.972656 363.050781 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 397.570312 363.050781 C 397.570312 367.996094 390.148438 367.996094 390.148438 363.050781 C 390.148438 358.101562 397.570312 358.101562 397.570312 363.050781 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 149.308594 379.574219 C 149.308594 384.523438 141.886719 384.523438 141.886719 379.574219 C 141.886719 374.628906 149.308594 374.628906 149.308594 379.574219 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 331.703125 379.574219 C 331.703125 384.523438 324.28125 384.523438 324.28125 379.574219 C 324.28125 374.628906 331.703125 374.628906 331.703125 379.574219 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 189.839844 396.101562 C 189.839844 401.046875 182.417969 401.046875 182.417969 396.101562 C 182.417969 391.152344 189.839844 391.152344 189.839844 396.101562 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 357.035156 396.101562 C 357.035156 401.046875 349.617188 401.046875 349.617188 396.101562 C 349.617188 391.152344 357.035156 391.152344 357.035156 396.101562 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 265.839844 412.625 C 265.839844 417.574219 258.417969 417.574219 258.417969 412.625 C 258.417969 407.679688 265.839844 407.679688 265.839844 412.625 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 417.835938 412.625 C 417.835938 417.574219 410.414062 417.574219 410.414062 412.625 C 410.414062 407.679688 417.835938 407.679688 417.835938 412.625 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 144.242188 429.152344 C 144.242188 434.097656 136.820312 434.097656 136.820312 429.152344 C 136.820312 424.203125 144.242188 424.203125 144.242188 429.152344 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 281.039062 429.152344 C 281.039062 434.097656 273.617188 434.097656 273.617188 429.152344 C 273.617188 424.203125 281.039062 424.203125 281.039062 429.152344 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 210.105469 445.675781 C 210.105469 450.625 202.683594 450.625 202.683594 445.675781 C 202.683594 440.730469 210.105469 440.730469 210.105469 445.675781 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 326.636719 445.675781 C 326.636719 450.625 319.214844 450.625 319.214844 445.675781 C 319.214844 440.730469 326.636719 440.730469 326.636719 445.675781 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 220.238281 462.203125 C 220.238281 467.148438 212.816406 467.148438 212.816406 462.203125 C 212.816406 457.253906 220.238281 457.253906 220.238281 462.203125 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 331.703125 462.203125 C 331.703125 467.148438 324.28125 467.148438 324.28125 462.203125 C 324.28125 457.253906 331.703125 457.253906 331.703125 462.203125 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 250.636719 478.726562 C 250.636719 483.675781 243.21875 483.675781 243.21875 478.726562 C 243.21875 473.78125 250.636719 473.78125 250.636719 478.726562 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 357.035156 478.726562 C 357.035156 483.675781 349.617188 483.675781 349.617188 478.726562 C 349.617188 473.78125 357.035156 473.78125 357.035156 478.726562 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 210.105469 495.253906 C 210.105469 500.199219 202.683594 500.199219 202.683594 495.253906 C 202.683594 490.304688 210.105469 490.304688 210.105469 495.253906 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 311.4375 495.253906 C 311.4375 500.199219 304.015625 500.199219 304.015625 495.253906 C 304.015625 490.304688 311.4375 490.304688 311.4375 495.253906 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 164.507812 511.777344 C 164.507812 516.722656 157.085938 516.722656 157.085938 511.777344 C 157.085938 506.832031 164.507812 506.832031 164.507812 511.777344 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 260.773438 511.777344 C 260.773438 516.722656 253.351562 516.722656 253.351562 511.777344 C 253.351562 506.832031 260.773438 506.832031 260.773438 511.777344 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 169.574219 528.304688 C 169.574219 533.25 162.152344 533.25 162.152344 528.304688 C 162.152344 523.355469 169.574219 523.355469 169.574219 528.304688 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 255.703125 528.304688 C 255.703125 533.25 248.285156 533.25 248.285156 528.304688 C 248.285156 523.355469 255.703125 523.355469 255.703125 528.304688 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 199.972656 544.828125 C 199.972656 549.773438 192.550781 549.773438 192.550781 544.828125 C 192.550781 539.882812 199.972656 539.882812 199.972656 544.828125 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 281.039062 544.828125 C 281.039062 549.773438 273.617188 549.773438 273.617188 544.828125 C 273.617188 539.882812 281.039062 539.882812 281.039062 544.828125 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 194.90625 561.351562 C 194.90625 566.300781 187.484375 566.300781 187.484375 561.351562 C 187.484375 556.40625 194.90625 556.40625 194.90625 561.351562 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 270.90625 561.351562 C 270.90625 566.300781 263.484375 566.300781 263.484375 561.351562 C 263.484375 556.40625 270.90625 556.40625 270.90625 561.351562 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 199.972656 363.050781 C 199.972656 367.996094 192.550781 367.996094 192.550781 363.050781 C 192.550781 358.101562 199.972656 358.101562 199.972656 363.050781 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 390.148438 366.761719 L 397.570312 366.761719 L 397.570312 359.339844 L 390.148438 359.339844 Z M 390.148438 366.761719 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 149.308594 379.574219 C 149.308594 384.523438 141.886719 384.523438 141.886719 379.574219 C 141.886719 374.628906 149.308594 374.628906 149.308594 379.574219 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 324.28125 383.285156 L 331.703125 383.285156 L 331.703125 375.863281 L 324.28125 375.863281 Z M 324.28125 383.285156 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 189.839844 396.101562 C 189.839844 401.046875 182.417969 401.046875 182.417969 396.101562 C 182.417969 391.152344 189.839844 391.152344 189.839844 396.101562 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 349.617188 399.8125 L 357.035156 399.8125 L 357.035156 392.390625 L 349.617188 392.390625 Z M 349.617188 399.8125 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 265.839844 412.625 C 265.839844 417.574219 258.417969 417.574219 258.417969 412.625 C 258.417969 407.679688 265.839844 407.679688 265.839844 412.625 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 410.414062 416.335938 L 417.835938 416.335938 L 417.835938 408.914062 L 410.414062 408.914062 Z M 410.414062 416.335938 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 144.242188 429.152344 C 144.242188 434.097656 136.820312 434.097656 136.820312 429.152344 C 136.820312 424.203125 144.242188 424.203125 144.242188 429.152344 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 273.617188 432.859375 L 281.039062 432.859375 L 281.039062 425.441406 L 273.617188 425.441406 Z M 273.617188 432.859375 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 210.105469 445.675781 C 210.105469 450.625 202.683594 450.625 202.683594 445.675781 C 202.683594 440.730469 210.105469 440.730469 210.105469 445.675781 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 319.214844 449.386719 L 326.636719 449.386719 L 326.636719 441.964844 L 319.214844 441.964844 Z M 319.214844 449.386719 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 220.238281 462.203125 C 220.238281 467.148438 212.816406 467.148438 212.816406 462.203125 C 212.816406 457.253906 220.238281 457.253906 220.238281 462.203125 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 324.28125 465.910156 L 331.703125 465.910156 L 331.703125 458.492188 L 324.28125 458.492188 Z M 324.28125 465.910156 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 250.636719 478.726562 C 250.636719 483.675781 243.21875 483.675781 243.21875 478.726562 C 243.21875 473.78125 250.636719 473.78125 250.636719 478.726562 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 349.617188 482.4375 L 357.035156 482.4375 L 357.035156 475.015625 L 349.617188 475.015625 Z M 349.617188 482.4375 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 210.105469 495.253906 C 210.105469 500.199219 202.683594 500.199219 202.683594 495.253906 C 202.683594 490.304688 210.105469 490.304688 210.105469 495.253906 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 304.015625 498.960938 L 311.4375 498.960938 L 311.4375 491.542969 L 304.015625 491.542969 Z M 304.015625 498.960938 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 164.507812 511.777344 C 164.507812 516.722656 157.085938 516.722656 157.085938 511.777344 C 157.085938 506.832031 164.507812 506.832031 164.507812 511.777344 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 253.351562 515.488281 L 260.773438 515.488281 L 260.773438 508.066406 L 253.351562 508.066406 Z M 253.351562 515.488281 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 169.574219 528.304688 C 169.574219 533.25 162.152344 533.25 162.152344 528.304688 C 162.152344 523.355469 169.574219 523.355469 169.574219 528.304688 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 248.285156 532.011719 L 255.703125 532.011719 L 255.703125 524.59375 L 248.285156 524.59375 Z M 248.285156 532.011719 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 199.972656 544.828125 C 199.972656 549.773438 192.550781 549.773438 192.550781 544.828125 C 192.550781 539.882812 199.972656 539.882812 199.972656 544.828125 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 273.617188 548.539062 L 281.039062 548.539062 L 281.039062 541.117188 L 273.617188 541.117188 Z M 273.617188 548.539062 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 194.90625 561.351562 C 194.90625 566.300781 187.484375 566.300781 187.484375 561.351562 C 187.484375 556.40625 194.90625 556.40625 194.90625 561.351562 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 263.484375 565.0625 L 270.90625 565.0625 L 270.90625 557.644531 L 263.484375 557.644531 Z M 263.484375 565.0625 "></path>
 <path fill="none" stroke-width="2.45405" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(11.764706%, 16.078431%, 23.137255%)" stroke-opacity="1" stroke-miterlimit="10" d="M 95.539062 572.09375 L 554.773438 572.09375 "></path>
 <path fill="none" stroke-width="0.960281" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.901961%, 94.117647%, 92.156863%)" stroke-opacity="1" stroke-miterlimit="10" d="M 95.539062 714.859375 L 554.773438 714.859375 "></path>
 <path fill="none" stroke-width="0.960281" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(94.901961%, 94.117647%, 92.156863%)" stroke-opacity="1" stroke-miterlimit="10" d="M 95.539062 698.335938 L 554.773438 698.335938 "></path>
@@ -1217,22 +1263,22 @@ Abbreviations &amp; Acronyms
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 145.597656 681.808594 L 277.328125 681.808594 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 140.53125 698.335938 L 251.996094 698.335938 "></path>
 <path fill="none" stroke-width="3.414331" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 201.328125 714.859375 L 246.929688 714.859375 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 103.707031 599.183594 C 103.707031 604.128906 96.285156 604.128906 96.285156 599.183594 C 96.285156 594.238281 103.707031 594.238281 103.707031 599.183594 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 519.167969 599.183594 C 519.167969 604.128906 511.746094 604.128906 511.746094 599.183594 C 511.746094 594.238281 519.167969 594.238281 519.167969 599.183594 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 220.238281 615.707031 C 220.238281 620.65625 212.816406 620.65625 212.816406 615.707031 C 212.816406 610.761719 220.238281 610.761719 220.238281 615.707031 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 463.433594 615.707031 C 463.433594 620.65625 456.015625 620.65625 456.015625 615.707031 C 456.015625 610.761719 463.433594 610.761719 463.433594 615.707031 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 103.707031 632.234375 C 103.707031 637.179688 96.285156 637.179688 96.285156 632.234375 C 96.285156 627.289062 103.707031 627.289062 103.707031 632.234375 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 311.4375 632.234375 C 311.4375 637.179688 304.015625 637.179688 304.015625 632.234375 C 304.015625 627.289062 311.4375 627.289062 311.4375 632.234375 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 215.171875 648.757812 C 215.171875 653.707031 207.75 653.707031 207.75 648.757812 C 207.75 643.8125 215.171875 643.8125 215.171875 648.757812 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 367.167969 648.757812 C 367.167969 653.707031 359.75 653.707031 359.75 648.757812 C 359.75 643.8125 367.167969 643.8125 367.167969 648.757812 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 321.570312 665.285156 C 321.570312 670.230469 314.148438 670.230469 314.148438 665.285156 C 314.148438 660.335938 321.570312 660.335938 321.570312 665.285156 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 463.433594 665.285156 C 463.433594 670.230469 456.015625 670.230469 456.015625 665.285156 C 456.015625 660.335938 463.433594 660.335938 463.433594 665.285156 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 149.308594 681.808594 C 149.308594 686.757812 141.886719 686.757812 141.886719 681.808594 C 141.886719 676.863281 149.308594 676.863281 149.308594 681.808594 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 281.039062 681.808594 C 281.039062 686.757812 273.617188 686.757812 273.617188 681.808594 C 273.617188 676.863281 281.039062 676.863281 281.039062 681.808594 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 144.242188 698.335938 C 144.242188 703.28125 136.820312 703.28125 136.820312 698.335938 C 136.820312 693.386719 144.242188 693.386719 144.242188 698.335938 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 255.703125 698.335938 C 255.703125 703.28125 248.285156 703.28125 248.285156 698.335938 C 248.285156 693.386719 255.703125 693.386719 255.703125 698.335938 "></path>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 205.039062 714.859375 C 205.039062 719.808594 197.617188 719.808594 197.617188 714.859375 C 197.617188 709.914062 205.039062 709.914062 205.039062 714.859375 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 250.636719 714.859375 C 250.636719 719.808594 243.21875 719.808594 243.21875 714.859375 C 243.21875 709.914062 250.636719 709.914062 250.636719 714.859375 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 103.707031 599.183594 C 103.707031 604.128906 96.285156 604.128906 96.285156 599.183594 C 96.285156 594.238281 103.707031 594.238281 103.707031 599.183594 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 511.746094 602.894531 L 519.167969 602.894531 L 519.167969 595.472656 L 511.746094 595.472656 Z M 511.746094 602.894531 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 220.238281 615.707031 C 220.238281 620.65625 212.816406 620.65625 212.816406 615.707031 C 212.816406 610.761719 220.238281 610.761719 220.238281 615.707031 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 456.015625 619.417969 L 463.433594 619.417969 L 463.433594 612 L 456.015625 612 Z M 456.015625 619.417969 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 103.707031 632.234375 C 103.707031 637.179688 96.285156 637.179688 96.285156 632.234375 C 96.285156 627.289062 103.707031 627.289062 103.707031 632.234375 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 304.015625 635.945312 L 311.4375 635.945312 L 311.4375 628.523438 L 304.015625 628.523438 Z M 304.015625 635.945312 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 215.171875 648.757812 C 215.171875 653.707031 207.75 653.707031 207.75 648.757812 C 207.75 643.8125 215.171875 643.8125 215.171875 648.757812 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 359.75 652.46875 L 367.167969 652.46875 L 367.167969 645.050781 L 359.75 645.050781 Z M 359.75 652.46875 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 321.570312 665.285156 C 321.570312 670.230469 314.148438 670.230469 314.148438 665.285156 C 314.148438 660.335938 321.570312 660.335938 321.570312 665.285156 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 456.015625 668.996094 L 463.433594 668.996094 L 463.433594 661.574219 L 456.015625 661.574219 Z M 456.015625 668.996094 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 149.308594 681.808594 C 149.308594 686.757812 141.886719 686.757812 141.886719 681.808594 C 141.886719 676.863281 149.308594 676.863281 149.308594 681.808594 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 273.617188 685.519531 L 281.039062 685.519531 L 281.039062 678.101562 L 273.617188 678.101562 Z M 273.617188 685.519531 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 144.242188 698.335938 C 144.242188 703.28125 136.820312 703.28125 136.820312 698.335938 C 136.820312 693.386719 144.242188 693.386719 144.242188 698.335938 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 248.285156 702.046875 L 255.703125 702.046875 L 255.703125 694.625 L 248.285156 694.625 Z M 248.285156 702.046875 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 205.039062 714.859375 C 205.039062 719.808594 197.617188 719.808594 197.617188 714.859375 C 197.617188 709.914062 205.039062 709.914062 205.039062 714.859375 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 243.21875 718.570312 L 250.636719 718.570312 L 250.636719 711.148438 L 243.21875 711.148438 Z M 243.21875 718.570312 "></path>
 <path fill="none" stroke-width="2.45405" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(11.764706%, 16.078431%, 23.137255%)" stroke-opacity="1" stroke-miterlimit="10" d="M 95.539062 725.601562 L 554.773438 725.601562 "></path>
 <g clip-path="url(#cc1_clip-0)">
 <path fill-rule="nonzero" fill="rgb(94.901961%, 94.117647%, 92.156863%)" fill-opacity="1" stroke-width="1.280374" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(89.411765%, 88.235294%, 85.490196%)" stroke-opacity="1" stroke-miterlimit="10" d="M 6.226562 335.960938 L 28.734375 335.960938 L 28.734375 84.777344 L 6.226562 84.777344 Z M 6.226562 335.960938 "></path>
@@ -1676,8 +1722,8 @@ Abbreviations &amp; Acronyms
 <use href="#cc1_glyph-3-6" x="416.625806" y="751.203125"></use>
 <use href="#cc1_glyph-3-14" x="421.82583" y="751.203125"></use>
 </g>
-<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(75.294118%, 33.72549%, 12.941176%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 114.117188 57.457031 C 114.117188 62.402344 106.695312 62.402344 106.695312 57.457031 C 106.695312 52.507812 114.117188 52.507812 114.117188 57.457031 "></path>
-<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" stroke-width="0.805297" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(27.843137%, 33.333333%, 41.176471%)" stroke-opacity="0.94902" stroke-miterlimit="10" d="M 229.453125 57.457031 C 229.453125 62.402344 222.03125 62.402344 222.03125 57.457031 C 222.03125 52.507812 229.453125 52.507812 229.453125 57.457031 "></path>
+<path fill-rule="nonzero" fill="rgb(75.294118%, 33.72549%, 12.941176%)" fill-opacity="0.94902" d="M 114.117188 57.457031 C 114.117188 62.402344 106.695312 62.402344 106.695312 57.457031 C 106.695312 52.507812 114.117188 52.507812 114.117188 57.457031 "></path>
+<path fill-rule="nonzero" fill="rgb(27.843137%, 33.333333%, 41.176471%)" fill-opacity="0.94902" d="M 222.03125 61.167969 L 229.453125 61.167969 L 229.453125 53.746094 L 222.03125 53.746094 Z M 222.03125 61.167969 "></path>
 <g fill="rgb(9.411765%, 9.411765%, 10.588235%)" fill-opacity="1">
 <use href="#cc1_glyph-4-0" x="125.273438" y="60.605469"></use>
 <use href="#cc1_glyph-4-1" x="127.718359" y="60.605469"></use>
@@ -2026,7 +2072,7 @@ Abbreviations &amp; Acronyms
 </div>
 </div>
 <div class="how-to-read">
-<p>Each row is one county, grouped into Urban, Micropolitan, and Rural-Frontier population density groups and sorted from largest to smallest preschool-to-infant access gap within each group. The orange dot shows the share of infants and toddlers (ages 0–2) with access to a regulated slot; the blue-gray dot shows preschool access (ages 3–5); and the connecting line measures the age gap. Counties to the left of the dashed 33.3% line have three or more children per regulated slot and are classified as child care deserts.</p>
+<p>Each row is one county, grouped into Urban, Micropolitan, and Rural-Frontier population density groups and sorted from largest to smallest preschool-to-infant access gap within each group. The orange circle shows the share of infants and toddlers (ages 0–2) with access to a regulated slot; the blue-gray square shows preschool access (ages 3–5); and the connecting line measures the age gap. Counties to the left of the dashed 33.3% line have three or more children per regulated slot and are classified as child care deserts.</p>
 </div>
 <section id="regional-reference-table-by-early-learning-hub" class="level3">
 <h3 class="anchored" data-anchor-id="regional-reference-table-by-early-learning-hub">Regional Reference Table by Early Learning Hub</h3>
@@ -2034,6 +2080,7 @@ Abbreviations &amp; Acronyms
 <div class="cell">
 <div class="cell-output-display">
 <div class="cc-table-wrap" data-export-table="1" data-export-title="Oregon Child Care Supply by Early Learning Hub">
+<div class="cc-scroll-hint">Swipe table horizontally to see all columns →</div>
 
 <table class="cc-table caption-top table table-sm table-striped small">
 <thead>
@@ -2063,7 +2110,7 @@ Abbreviations &amp; Acronyms
 <td>Harney</td>
 <td>Rural</td>
 <td class="num">347</td>
-<td class="num is-desert">0%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 0%</td>
 <td class="num is-desert">No slots</td>
 <td class="num">41%</td>
 <td class="num">2.4:1</td>
@@ -2074,7 +2121,7 @@ Abbreviations &amp; Acronyms
 <td>Grant</td>
 <td>Rural</td>
 <td class="num">309</td>
-<td class="num is-desert">22%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 22%</td>
 <td class="num is-desert">4.5:1</td>
 <td class="num">52%</td>
 <td class="num">1.9:1</td>
@@ -2085,10 +2132,10 @@ Abbreviations &amp; Acronyms
 <td colspan="9">Four Rivers Early Learning Hub</td>
 </tr>
 <tr class="odd">
-<td>Wheeler</td>
+<td>Wheeler <sup>†</sup></td>
 <td>Rural</td>
 <td class="num">73</td>
-<td class="num is-desert">0%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 0%</td>
 <td class="num is-desert">No slots</td>
 <td class="num">82%</td>
 <td class="num">1.2:1</td>
@@ -2096,10 +2143,10 @@ Abbreviations &amp; Acronyms
 <td class="num">44%</td>
 </tr>
 <tr class="even">
-<td>Sherman</td>
+<td>Sherman <sup>†</sup></td>
 <td>Rural</td>
 <td class="num">113</td>
-<td class="num is-desert">23%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 23%</td>
 <td class="num is-desert">4.3:1</td>
 <td class="num">71%</td>
 <td class="num">1.4:1</td>
@@ -2110,7 +2157,7 @@ Abbreviations &amp; Acronyms
 <td>Wasco</td>
 <td>Micro</td>
 <td class="num">1,432</td>
-<td class="num is-desert">32%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 32%</td>
 <td class="num is-desert">3.1:1</td>
 <td class="num">62%</td>
 <td class="num">1.6:1</td>
@@ -2118,7 +2165,7 @@ Abbreviations &amp; Acronyms
 <td class="num">57%</td>
 </tr>
 <tr class="even">
-<td>Gilliam</td>
+<td>Gilliam <sup>†</sup></td>
 <td>Rural</td>
 <td class="num">38</td>
 <td class="num">43%</td>
@@ -2132,7 +2179,7 @@ Abbreviations &amp; Acronyms
 <td>Hood River</td>
 <td>Micro</td>
 <td class="num">1,280</td>
-<td class="num is-desert">29%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 29%</td>
 <td class="num is-desert">3.4:1</td>
 <td class="num">50%</td>
 <td class="num">2.0:1</td>
@@ -2160,7 +2207,7 @@ Abbreviations &amp; Acronyms
 <td>Lake</td>
 <td>Rural</td>
 <td class="num">421</td>
-<td class="num is-desert">9%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 9%</td>
 <td class="num is-desert">11.1:1</td>
 <td class="num">35%</td>
 <td class="num">2.9:1</td>
@@ -2171,7 +2218,7 @@ Abbreviations &amp; Acronyms
 <td>Klamath</td>
 <td>Micro</td>
 <td class="num">3,931</td>
-<td class="num is-desert">21%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 21%</td>
 <td class="num is-desert">4.8:1</td>
 <td class="num">44%</td>
 <td class="num">2.3:1</td>
@@ -2182,9 +2229,9 @@ Abbreviations &amp; Acronyms
 <td>Douglas</td>
 <td>Micro</td>
 <td class="num">5,161</td>
-<td class="num is-desert">12%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 12%</td>
 <td class="num is-desert">8.3:1</td>
-<td class="num is-desert">31%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 31%</td>
 <td class="num is-desert">3.2:1</td>
 <td class="num">1,245</td>
 <td class="num">37%</td>
@@ -2196,7 +2243,7 @@ Abbreviations &amp; Acronyms
 <td>Jackson</td>
 <td>Urban</td>
 <td class="num">11,041</td>
-<td class="num is-desert">14%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 14%</td>
 <td class="num is-desert">7.1:1</td>
 <td class="num">40%</td>
 <td class="num">2.5:1</td>
@@ -2207,7 +2254,7 @@ Abbreviations &amp; Acronyms
 <td>Josephine</td>
 <td>Urban</td>
 <td class="num">3,979</td>
-<td class="num is-desert">20%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 20%</td>
 <td class="num is-desert">5.0:1</td>
 <td class="num">39%</td>
 <td class="num">2.6:1</td>
@@ -2221,7 +2268,7 @@ Abbreviations &amp; Acronyms
 <td>Clatsop</td>
 <td>Micro</td>
 <td class="num">1,815</td>
-<td class="num is-desert">17%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 17%</td>
 <td class="num is-desert">5.9:1</td>
 <td class="num">50%</td>
 <td class="num">2.0:1</td>
@@ -2232,9 +2279,9 @@ Abbreviations &amp; Acronyms
 <td>Tillamook</td>
 <td>Rural</td>
 <td class="num">962</td>
-<td class="num is-desert">8%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 8%</td>
 <td class="num is-desert">12.5:1</td>
-<td class="num is-desert">30%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 30%</td>
 <td class="num is-desert">3.3:1</td>
 <td class="num">245</td>
 <td class="num">38%</td>
@@ -2243,7 +2290,7 @@ Abbreviations &amp; Acronyms
 <td>Columbia</td>
 <td>Urban</td>
 <td class="num">2,623</td>
-<td class="num is-desert">14%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 14%</td>
 <td class="num is-desert">7.1:1</td>
 <td class="num">34%</td>
 <td class="num">2.9:1</td>
@@ -2257,7 +2304,7 @@ Abbreviations &amp; Acronyms
 <td>Curry</td>
 <td>Micro</td>
 <td class="num">815</td>
-<td class="num is-desert">8%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 8%</td>
 <td class="num is-desert">12.5:1</td>
 <td class="num">35%</td>
 <td class="num">2.9:1</td>
@@ -2268,7 +2315,7 @@ Abbreviations &amp; Acronyms
 <td>Coos</td>
 <td>Micro</td>
 <td class="num">2,715</td>
-<td class="num is-desert">19%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 19%</td>
 <td class="num is-desert">5.3:1</td>
 <td class="num">35%</td>
 <td class="num">2.9:1</td>
@@ -2282,7 +2329,7 @@ Abbreviations &amp; Acronyms
 <td>Crook</td>
 <td>Urban</td>
 <td class="num">1,294</td>
-<td class="num is-desert">9%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 9%</td>
 <td class="num is-desert">11.1:1</td>
 <td class="num">43%</td>
 <td class="num">2.3:1</td>
@@ -2293,7 +2340,7 @@ Abbreviations &amp; Acronyms
 <td>Jefferson</td>
 <td>Urban</td>
 <td class="num">1,494</td>
-<td class="num is-desert">22%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 22%</td>
 <td class="num is-desert">4.5:1</td>
 <td class="num">43%</td>
 <td class="num">2.3:1</td>
@@ -2304,7 +2351,7 @@ Abbreviations &amp; Acronyms
 <td>Deschutes</td>
 <td>Urban</td>
 <td class="num">9,466</td>
-<td class="num is-desert">26%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 26%</td>
 <td class="num is-desert">3.8:1</td>
 <td class="num">46%</td>
 <td class="num">2.2:1</td>
@@ -2318,7 +2365,7 @@ Abbreviations &amp; Acronyms
 <td>Lincoln</td>
 <td>Micro</td>
 <td class="num">1,859</td>
-<td class="num is-desert">9%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 9%</td>
 <td class="num is-desert">11.1:1</td>
 <td class="num">45%</td>
 <td class="num">2.2:1</td>
@@ -2329,7 +2376,7 @@ Abbreviations &amp; Acronyms
 <td>Benton</td>
 <td>Urban</td>
 <td class="num">3,401</td>
-<td class="num is-desert">27%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 27%</td>
 <td class="num is-desert">3.7:1</td>
 <td class="num">47%</td>
 <td class="num">2.1:1</td>
@@ -2340,9 +2387,9 @@ Abbreviations &amp; Acronyms
 <td>Linn</td>
 <td>Urban</td>
 <td class="num">7,294</td>
-<td class="num is-desert">12%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 12%</td>
 <td class="num is-desert">8.3:1</td>
-<td class="num is-desert">24%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 24%</td>
 <td class="num is-desert">4.2:1</td>
 <td class="num">1,486</td>
 <td class="num">25%</td>
@@ -2354,7 +2401,7 @@ Abbreviations &amp; Acronyms
 <td>Union</td>
 <td>Micro</td>
 <td class="num">1,210</td>
-<td class="num is-desert">19%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 19%</td>
 <td class="num is-desert">5.3:1</td>
 <td class="num">58%</td>
 <td class="num">1.7:1</td>
@@ -2365,7 +2412,7 @@ Abbreviations &amp; Acronyms
 <td>Umatilla</td>
 <td>Micro</td>
 <td class="num">4,839</td>
-<td class="num is-desert">21%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 21%</td>
 <td class="num is-desert">4.8:1</td>
 <td class="num">41%</td>
 <td class="num">2.4:1</td>
@@ -2376,9 +2423,9 @@ Abbreviations &amp; Acronyms
 <td>Morrow</td>
 <td>Micro</td>
 <td class="num">838</td>
-<td class="num is-desert">18%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 18%</td>
 <td class="num is-desert">5.6:1</td>
-<td class="num is-desert">33%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 33%</td>
 <td class="num is-desert">3.0:1</td>
 <td class="num">274</td>
 <td class="num">67%</td>
@@ -2390,7 +2437,7 @@ Abbreviations &amp; Acronyms
 <td>Washington</td>
 <td>Urban</td>
 <td class="num">31,928</td>
-<td class="num is-desert">29%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 29%</td>
 <td class="num is-desert">3.4:1</td>
 <td class="num">46%</td>
 <td class="num">2.2:1</td>
@@ -2404,7 +2451,7 @@ Abbreviations &amp; Acronyms
 <td>Lane</td>
 <td>Urban</td>
 <td class="num">16,155</td>
-<td class="num is-desert">20%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 20%</td>
 <td class="num is-desert">5.0:1</td>
 <td class="num">37%</td>
 <td class="num">2.7:1</td>
@@ -2418,7 +2465,7 @@ Abbreviations &amp; Acronyms
 <td>Malheur</td>
 <td>Micro</td>
 <td class="num">1,994</td>
-<td class="num is-desert">23%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 23%</td>
 <td class="num is-desert">4.3:1</td>
 <td class="num">45%</td>
 <td class="num">2.2:1</td>
@@ -2429,9 +2476,9 @@ Abbreviations &amp; Acronyms
 <td>Baker</td>
 <td>Micro</td>
 <td class="num">759</td>
-<td class="num is-desert">13%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 13%</td>
 <td class="num is-desert">7.7:1</td>
-<td class="num is-desert">30%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 30%</td>
 <td class="num is-desert">3.3:1</td>
 <td class="num">195</td>
 <td class="num">32%</td>
@@ -2440,9 +2487,9 @@ Abbreviations &amp; Acronyms
 <td>Wallowa</td>
 <td>Rural</td>
 <td class="num">347</td>
-<td class="num is-desert">20%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 20%</td>
 <td class="num is-desert">5.0:1</td>
-<td class="num is-desert">29%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 29%</td>
 <td class="num is-desert">3.4:1</td>
 <td class="num">86</td>
 <td class="num">30%</td>
@@ -2454,7 +2501,7 @@ Abbreviations &amp; Acronyms
 <td>Clackamas</td>
 <td>Urban</td>
 <td class="num">20,325</td>
-<td class="num is-desert">22%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 22%</td>
 <td class="num is-desert">4.5:1</td>
 <td class="num">37%</td>
 <td class="num">2.7:1</td>
@@ -2468,9 +2515,9 @@ Abbreviations &amp; Acronyms
 <td>Marion</td>
 <td>Urban</td>
 <td class="num">20,488</td>
-<td class="num is-desert">18%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 18%</td>
 <td class="num is-desert">5.6:1</td>
-<td class="num is-desert">33%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 33%</td>
 <td class="num is-desert">3.0:1</td>
 <td class="num">5,732</td>
 <td class="num">30%</td>
@@ -2479,9 +2526,9 @@ Abbreviations &amp; Acronyms
 <td>Polk</td>
 <td>Urban</td>
 <td class="num">4,642</td>
-<td class="num is-desert">23%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 23%</td>
 <td class="num is-desert">4.3:1</td>
-<td class="num is-desert">29%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 29%</td>
 <td class="num is-desert">3.4:1</td>
 <td class="num">1,339</td>
 <td class="num">32%</td>
@@ -2493,9 +2540,9 @@ Abbreviations &amp; Acronyms
 <td>Yamhill</td>
 <td>Urban</td>
 <td class="num">5,455</td>
-<td class="num is-desert">19%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 19%</td>
 <td class="num is-desert">5.3:1</td>
-<td class="num is-desert">27%</td>
+<td class="num is-desert is-desert-start"><span class="cc-desert-badge" title="Child care desert" aria-label="Child care desert">D</span> 27%</td>
 <td class="num is-desert">3.7:1</td>
 <td class="num">1,493</td>
 <td class="num">20%</td>
@@ -2503,7 +2550,7 @@ Abbreviations &amp; Acronyms
 </tbody>
 </table>
 
-<p class="cc-table-note">Light-orange shading marks child care desert status (3.0+ children per regulated slot). Children &lt;5 is from 2020–2024 ACS 5-Year; regulated slot access and public share are from OSU OCCRP Dec 2024.</p>
+<p class="cc-table-note">Orange-tinted cells marked D indicate child care desert status (3.0+ children per regulated slot). † Fewer than 150 children under age 5 (Gilliam, Wheeler, Sherman); percentages can shift sharply from small slot changes. Children &lt;5 is from 2020–2024 ACS 5-Year; regulated slot access and public share are from OSU OCCRP Dec 2024.</p>
 </div>
 </div>
 </div>
@@ -2518,10 +2565,6 @@ Abbreviations &amp; Acronyms
 <p>Adding slots does not make <em>infant-and-toddler</em> care affordable. Statewide, full-time infant center care carries a median price of $1,640 per month, equal to 19.3% of Oregon’s $101,761 median family income with children. Under the federal 7% affordability benchmark, zero Oregon counties qualify as affordable.</p>
 <p>The affordability wall hits urban and rural counties for different reasons. Urban counties tend to offer more regulated slots, but steep private tuition still pushes cost burdens to 21.3% in Multnomah and 24.6% in Lane. Rural and micropolitan counties post lower tuition, yet lower local family incomes still drive severe burdens, reaching 25.3% in Coos alongside much scarcer supply.</p>
 <div class="cell">
-<div class="cell-output cell-output-stdout">
-<pre><code>png 
-  2 </code></pre>
-</div>
 <div class="cell-output-display">
 <div class="cc-chart-wrap" data-export-chart="1" data-export-title="Supply Scarcity vs. Infant Care Cost Burden Across All 36 Counties"><svg style="width:100%;height:auto;display:block;" role="img" aria-label="Scatter plot comparing overall regulated child care access (ages 0–5) against annual infant center tuition as a share of median family income across all 36 Oregon counties. Every county sits well above the 7% federal HHS affordability benchmark, ranging from about 12% to over 25% of median family income." xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" width="648pt" height="460pt" viewbox="0 0 648 460">
 <defs>
@@ -4320,54 +4363,55 @@ Abbreviations &amp; Acronyms
 <use href="#cc2_glyph-8-31" x="478.293091" y="453.15625"></use>
 </g>
 <g class="cc-quad-hit-layer">
-<circle class="cc-quad-hit" cx="154.75" cy="292.27" r="6.50" data-county="Baker" data-tooltip="<strong>Baker County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>14.8%</strong> of $86,935 median family income<br>Children under 5: 759"><title>Baker County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%</title></circle>
-<circle class="cc-quad-hit" cx="331.72" cy="267.32" r="7.75" data-county="Benton" data-tooltip="<strong>Benton County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>37%</strong><br>Infant center price: <strong>$1,597/mo</strong> (County center median)<br>Cost burden: <strong>17%</strong> of $112,563 median family income<br>Children under 5: 3,401"><title>Benton County (Urban (Metropolitan)) | 0-5 access: 37% | Infant center: $1,597/mo (County center median) | Burden: 17%</title></circle>
-<circle class="cc-quad-hit" cx="249.14" cy="280.93" r="13.89" data-county="Clackamas" data-tooltip="<strong>Clackamas County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>30%</strong><br>Infant center price: <strong>$1,720/mo</strong> (County center median)<br>Cost burden: <strong>15.8%</strong> of $131,030 median family income<br>Children under 5: 20,325"><title>Clackamas County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,720/mo (County center median) | Burden: 15.8%</title></circle>
-<circle class="cc-quad-hit" cx="296.33" cy="251.44" r="6.60" data-county="Clatsop" data-tooltip="<strong>Clatsop County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>34%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>18.4%</strong> of $88,281 median family income<br>Children under 5: 1,815"><title>Clatsop County (Micropolitan) | 0-5 access: 34% | Infant center: $1,350/mo (County center median) | Burden: 18.4%</title></circle>
-<circle class="cc-quad-hit" cx="178.34" cy="309.28" r="7.23" data-county="Columbia" data-tooltip="<strong>Columbia County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>24%</strong><br>Infant center price: <strong>$1,085/mo</strong> (County center median)<br>Cost burden: <strong>13.3%</strong> of $97,665 median family income<br>Children under 5: 2,623"><title>Columbia County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,085/mo (County center median) | Burden: 13.3%</title></circle>
-<circle class="cc-quad-hit" cx="213.74" cy="173.18" r="7.30" data-county="Coos" data-tooltip="<strong>Coos County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>25.3%</strong> of $64,039 median family income<br>Children under 5: 2,715"><title>Coos County (Micropolitan) | 0-5 access: 27% | Infant center: $1,350/mo (County center median) | Burden: 25.3%</title></circle>
-<circle class="cc-quad-hit" cx="201.94" cy="255.97" r="6.50" data-county="Crook" data-tooltip="<strong>Crook County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,300/mo</strong> (County center median)<br>Cost burden: <strong>18%</strong> of $86,776 median family income<br>Children under 5: 1,294"><title>Crook County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,300/mo (County center median) | Burden: 18%</title></circle>
-<circle class="cc-quad-hit" cx="154.75" cy="176.58" r="6.50" data-county="Curry" data-tooltip="<strong>Curry County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>25%</strong> of $51,369 median family income<br>Children under 5: 815"><title>Curry County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 25%</title></circle>
-<circle class="cc-quad-hit" cx="319.93" cy="255.97" r="10.59" data-county="Deschutes" data-tooltip="<strong>Deschutes County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>36%</strong><br>Infant center price: <strong>$1,670/mo</strong> (County center median)<br>Cost burden: <strong>18%</strong> of $111,060 median family income<br>Children under 5: 9,466"><title>Deschutes County (Urban (Metropolitan)) | 0-5 access: 36% | Infant center: $1,670/mo (County center median) | Burden: 18%</title></circle>
-<circle class="cc-quad-hit" cx="154.75" cy="211.74" r="8.73" data-county="Douglas" data-tooltip="<strong>Douglas County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>21.9%</strong> of $73,839 median family income<br>Children under 5: 5,161"><title>Douglas County (Micropolitan) | 0-5 access: 22% | Infant center: $1,350/mo (County center median) | Burden: 21.9%</title></circle>
-<circle class="cc-quad-hit" cx="567.69" cy="310.42" r="6.50" data-county="Gilliam" data-tooltip="<strong>Gilliam County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>57%</strong><br>Infant center price: <strong>$1,209/mo</strong> (County center median)<br>Cost burden: <strong>13.2%</strong> of $110,167 median family income<br>Children under 5: 38"><title>Gilliam County (Rural-Frontier) | 0-5 access: 57% | Infant center: $1,209/mo (County center median) | Burden: 13.2%</title></circle>
-<circle class="cc-quad-hit" cx="331.72" cy="292.27" r="6.50" data-county="Grant" data-tooltip="<strong>Grant County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>37%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>14.8%</strong> of $86,689 median family income<br>Children under 5: 309"><title>Grant County (Rural-Frontier) | 0-5 access: 37% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%</title></circle>
-<circle class="cc-quad-hit" cx="142.95" cy="240.10" r="6.50" data-county="Harney" data-tooltip="<strong>Harney County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>21%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>19.4%</strong> of $66,250 median family income<br>Children under 5: 347"><title>Harney County (Rural-Frontier) | 0-5 access: 21% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 19.4%</title></circle>
-<circle class="cc-quad-hit" cx="367.12" cy="329.70" r="6.50" data-county="Hood River" data-tooltip="<strong>Hood River County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>40%</strong><br>Infant center price: <strong>$1,200/mo</strong> (County center median)<br>Cost burden: <strong>11.5%</strong> of $124,949 median family income<br>Children under 5: 1,280"><title>Hood River County (Micropolitan) | 0-5 access: 40% | Infant center: $1,200/mo (County center median) | Burden: 11.5%</title></circle>
-<circle class="cc-quad-hit" cx="213.74" cy="243.50" r="11.16" data-county="Jackson" data-tooltip="<strong>Jackson County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,403/mo</strong> (County center median)<br>Cost burden: <strong>19.1%</strong> of $87,969 median family income<br>Children under 5: 11,041"><title>Jackson County (Urban (Metropolitan)) | 0-5 access: 27% | Infant center: $1,403/mo (County center median) | Burden: 19.1%</title></circle>
-<circle class="cc-quad-hit" cx="284.53" cy="290.00" r="6.50" data-county="Jefferson" data-tooltip="<strong>Jefferson County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>33%</strong><br>Infant center price: <strong>$920/mo</strong> (County center median)<br>Cost burden: <strong>15%</strong> of $73,723 median family income<br>Children under 5: 1,494"><title>Jefferson County (Urban (Metropolitan)) | 0-5 access: 33% | Infant center: $920/mo (County center median) | Burden: 15%</title></circle>
-<circle class="cc-quad-hit" cx="249.14" cy="234.42" r="8.10" data-county="Josephine" data-tooltip="<strong>Josephine County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>30%</strong><br>Infant center price: <strong>$1,100/mo</strong> (County center median)<br>Cost burden: <strong>19.9%</strong> of $66,258 median family income<br>Children under 5: 3,979"><title>Josephine County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,100/mo (County center median) | Burden: 19.9%</title></circle>
-<circle class="cc-quad-hit" cx="284.53" cy="236.69" r="8.07" data-county="Klamath" data-tooltip="<strong>Klamath County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>33%</strong><br>Infant center price: <strong>$1,173/mo</strong> (County center median)<br>Cost burden: <strong>19.7%</strong> of $71,521 median family income<br>Children under 5: 3,931"><title>Klamath County (Micropolitan) | 0-5 access: 33% | Infant center: $1,173/mo (County center median) | Burden: 19.7%</title></circle>
-<circle class="cc-quad-hit" cx="154.75" cy="303.61" r="6.50" data-county="Lake" data-tooltip="<strong>Lake County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>13.8%</strong> of $93,547 median family income<br>Children under 5: 421"><title>Lake County (Rural-Frontier) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 13.8%</title></circle>
-<circle class="cc-quad-hit" cx="237.34" cy="181.12" r="12.76" data-county="Lane" data-tooltip="<strong>Lane County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>29%</strong><br>Infant center price: <strong>$1,771/mo</strong> (County center median)<br>Cost burden: <strong>24.6%</strong> of $86,217 median family income<br>Children under 5: 16,155"><title>Lane County (Urban (Metropolitan)) | 0-5 access: 29% | Infant center: $1,771/mo (County center median) | Burden: 24.6%</title></circle>
-<circle class="cc-quad-hit" cx="213.74" cy="223.08" r="6.64" data-county="Lincoln" data-tooltip="<strong>Lincoln County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,150/mo</strong> (County center median)<br>Cost burden: <strong>20.9%</strong> of $65,957 median family income<br>Children under 5: 1,859"><title>Lincoln County (Micropolitan) | 0-5 access: 27% | Infant center: $1,150/mo (County center median) | Burden: 20.9%</title></circle>
-<circle class="cc-quad-hit" cx="107.55" cy="265.05" r="9.72" data-county="Linn" data-tooltip="<strong>Linn County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>18%</strong><br>Infant center price: <strong>$1,240/mo</strong> (County center median)<br>Cost burden: <strong>17.2%</strong> of $86,485 median family income<br>Children under 5: 7,294"><title>Linn County (Urban (Metropolitan)) | 0-5 access: 18% | Infant center: $1,240/mo (County center median) | Burden: 17.2%</title></circle>
-<circle class="cc-quad-hit" cx="308.13" cy="191.32" r="6.75" data-county="Malheur" data-tooltip="<strong>Malheur County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>35%</strong><br>Infant center price: <strong>$1,100/mo</strong> (County center median)<br>Cost burden: <strong>23.7%</strong> of $55,810 median family income<br>Children under 5: 1,994"><title>Malheur County (Micropolitan) | 0-5 access: 35% | Infant center: $1,100/mo (County center median) | Burden: 23.7%</title></circle>
-<circle class="cc-quad-hit" cx="190.14" cy="242.36" r="13.93" data-county="Marion" data-tooltip="<strong>Marion County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>25%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>19.2%</strong> of $84,269 median family income<br>Children under 5: 20,488"><title>Marion County (Urban (Metropolitan)) | 0-5 access: 25% | Infant center: $1,350/mo (County center median) | Burden: 19.2%</title></circle>
-<circle class="cc-quad-hit" cx="201.94" cy="268.45" r="6.50" data-county="Morrow" data-tooltip="<strong>Morrow County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.9%</strong> of $75,927 median family income<br>Children under 5: 838"><title>Morrow County (Micropolitan) | 0-5 access: 26% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.9%</title></circle>
-<circle class="cc-quad-hit" cx="426.11" cy="218.55" r="15.00" data-county="Multnomah" data-tooltip="<strong>Multnomah County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>45%</strong><br>Infant center price: <strong>$2,005/mo</strong> (County center median)<br>Cost burden: <strong>21.3%</strong> of $112,847 median family income<br>Children under 5: 36,914"><title>Multnomah County (Urban (Metropolitan)) | 0-5 access: 45% | Infant center: $2,005/mo (County center median) | Burden: 21.3%</title></circle>
-<circle class="cc-quad-hit" cx="201.94" cy="249.17" r="8.46" data-county="Polk" data-tooltip="<strong>Polk County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,518/mo</strong> (County center median)<br>Cost burden: <strong>18.6%</strong> of $97,980 median family income<br>Children under 5: 4,642"><title>Polk County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,518/mo (County center median) | Burden: 18.6%</title></circle>
-<circle class="cc-quad-hit" cx="449.71" cy="251.44" r="6.50" data-county="Sherman" data-tooltip="<strong>Sherman County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>47%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>18.4%</strong> of $70,000 median family income<br>Children under 5: 113"><title>Sherman County (Rural-Frontier) | 0-5 access: 47% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 18.4%</title></circle>
-<circle class="cc-quad-hit" cx="131.15" cy="272.99" r="6.50" data-county="Tillamook" data-tooltip="<strong>Tillamook County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>20%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.5%</strong> of $77,906 median family income<br>Children under 5: 962"><title>Tillamook County (Rural-Frontier) | 0-5 access: 20% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.5%</title></circle>
-<circle class="cc-quad-hit" cx="272.73" cy="254.84" r="8.57" data-county="Umatilla" data-tooltip="<strong>Umatilla County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>32%</strong><br>Infant center price: <strong>$1,075/mo</strong> (County center median)<br>Cost burden: <strong>18.1%</strong> of $71,355 median family income<br>Children under 5: 4,839"><title>Umatilla County (Micropolitan) | 0-5 access: 32% | Infant center: $1,075/mo (County center median) | Burden: 18.1%</title></circle>
-<circle class="cc-quad-hit" cx="355.32" cy="290.00" r="6.50" data-county="Union" data-tooltip="<strong>Union County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>39%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>15%</strong> of $85,643 median family income<br>Children under 5: 1,210"><title>Union County (Micropolitan) | 0-5 access: 39% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15%</title></circle>
-<circle class="cc-quad-hit" cx="190.14" cy="288.87" r="6.50" data-county="Wallowa" data-tooltip="<strong>Wallowa County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>25%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>15.1%</strong> of $85,000 median family income<br>Children under 5: 347"><title>Wallowa County (Rural-Frontier) | 0-5 access: 25% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15.1%</title></circle>
-<circle class="cc-quad-hit" cx="461.51" cy="270.72" r="6.50" data-county="Wasco" data-tooltip="<strong>Wasco County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>48%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.7%</strong> of $77,059 median family income<br>Children under 5: 1,432"><title>Wasco County (Micropolitan) | 0-5 access: 48% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.7%</title></circle>
-<circle class="cc-quad-hit" cx="343.52" cy="257.11" r="15.00" data-county="Washington" data-tooltip="<strong>Washington County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>38%</strong><br>Infant center price: <strong>$2,048/mo</strong> (County center median)<br>Cost burden: <strong>17.9%</strong> of $136,920 median family income<br>Children under 5: 31,928"><title>Washington County (Urban (Metropolitan)) | 0-5 access: 38% | Infant center: $2,048/mo (County center median) | Burden: 17.9%</title></circle>
-<circle class="cc-quad-hit" cx="414.31" cy="265.05" r="6.50" data-county="Wheeler" data-tooltip="<strong>Wheeler County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>44%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>17.2%</strong> of $75,000 median family income<br>Children under 5: 73"><title>Wheeler County (Rural-Frontier) | 0-5 access: 44% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 17.2%</title></circle>
-<circle class="cc-quad-hit" cx="178.34" cy="258.24" r="8.88" data-county="Yamhill" data-tooltip="<strong>Yamhill County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>24%</strong><br>Infant center price: <strong>$1,548/mo</strong> (County center median)<br>Cost burden: <strong>17.8%</strong> of $104,121 median family income<br>Children under 5: 5,455"><title>Yamhill County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,548/mo (County center median) | Burden: 17.8%</title></circle>
+<circle class="cc-quad-hit" cx="154.75" cy="292.27" r="6.50" tabindex="0" role="button" aria-label="Baker County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%" data-county="Baker" data-tooltip="<strong>Baker County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>14.8%</strong> of $86,935 median family income<br>Children under 5: 759"><title>Baker County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%</title></circle>
+<circle class="cc-quad-hit" cx="331.72" cy="267.32" r="7.75" tabindex="0" role="button" aria-label="Benton County (Urban (Metropolitan)) | 0-5 access: 37% | Infant center: $1,597/mo (County center median) | Burden: 17%" data-county="Benton" data-tooltip="<strong>Benton County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>37%</strong><br>Infant center price: <strong>$1,597/mo</strong> (County center median)<br>Cost burden: <strong>17%</strong> of $112,563 median family income<br>Children under 5: 3,401"><title>Benton County (Urban (Metropolitan)) | 0-5 access: 37% | Infant center: $1,597/mo (County center median) | Burden: 17%</title></circle>
+<circle class="cc-quad-hit" cx="249.14" cy="280.93" r="13.89" tabindex="0" role="button" aria-label="Clackamas County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,720/mo (County center median) | Burden: 15.8%" data-county="Clackamas" data-tooltip="<strong>Clackamas County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>30%</strong><br>Infant center price: <strong>$1,720/mo</strong> (County center median)<br>Cost burden: <strong>15.8%</strong> of $131,030 median family income<br>Children under 5: 20,325"><title>Clackamas County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,720/mo (County center median) | Burden: 15.8%</title></circle>
+<circle class="cc-quad-hit" cx="296.33" cy="251.44" r="6.60" tabindex="0" role="button" aria-label="Clatsop County (Micropolitan) | 0-5 access: 34% | Infant center: $1,350/mo (County center median) | Burden: 18.4%" data-county="Clatsop" data-tooltip="<strong>Clatsop County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>34%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>18.4%</strong> of $88,281 median family income<br>Children under 5: 1,815"><title>Clatsop County (Micropolitan) | 0-5 access: 34% | Infant center: $1,350/mo (County center median) | Burden: 18.4%</title></circle>
+<circle class="cc-quad-hit" cx="178.34" cy="309.28" r="7.23" tabindex="0" role="button" aria-label="Columbia County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,085/mo (County center median) | Burden: 13.3%" data-county="Columbia" data-tooltip="<strong>Columbia County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>24%</strong><br>Infant center price: <strong>$1,085/mo</strong> (County center median)<br>Cost burden: <strong>13.3%</strong> of $97,665 median family income<br>Children under 5: 2,623"><title>Columbia County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,085/mo (County center median) | Burden: 13.3%</title></circle>
+<circle class="cc-quad-hit" cx="213.74" cy="173.18" r="7.30" tabindex="0" role="button" aria-label="Coos County (Micropolitan) | 0-5 access: 27% | Infant center: $1,350/mo (County center median) | Burden: 25.3%" data-county="Coos" data-tooltip="<strong>Coos County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>25.3%</strong> of $64,039 median family income<br>Children under 5: 2,715"><title>Coos County (Micropolitan) | 0-5 access: 27% | Infant center: $1,350/mo (County center median) | Burden: 25.3%</title></circle>
+<circle class="cc-quad-hit" cx="201.94" cy="255.97" r="6.50" tabindex="0" role="button" aria-label="Crook County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,300/mo (County center median) | Burden: 18%" data-county="Crook" data-tooltip="<strong>Crook County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,300/mo</strong> (County center median)<br>Cost burden: <strong>18%</strong> of $86,776 median family income<br>Children under 5: 1,294"><title>Crook County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,300/mo (County center median) | Burden: 18%</title></circle>
+<circle class="cc-quad-hit" cx="154.75" cy="176.58" r="6.50" tabindex="0" role="button" aria-label="Curry County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 25%" data-county="Curry" data-tooltip="<strong>Curry County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>25%</strong> of $51,369 median family income<br>Children under 5: 815"><title>Curry County (Micropolitan) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 25%</title></circle>
+<circle class="cc-quad-hit" cx="319.93" cy="255.97" r="10.59" tabindex="0" role="button" aria-label="Deschutes County (Urban (Metropolitan)) | 0-5 access: 36% | Infant center: $1,670/mo (County center median) | Burden: 18%" data-county="Deschutes" data-tooltip="<strong>Deschutes County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>36%</strong><br>Infant center price: <strong>$1,670/mo</strong> (County center median)<br>Cost burden: <strong>18%</strong> of $111,060 median family income<br>Children under 5: 9,466"><title>Deschutes County (Urban (Metropolitan)) | 0-5 access: 36% | Infant center: $1,670/mo (County center median) | Burden: 18%</title></circle>
+<circle class="cc-quad-hit" cx="154.75" cy="211.74" r="8.73" tabindex="0" role="button" aria-label="Douglas County (Micropolitan) | 0-5 access: 22% | Infant center: $1,350/mo (County center median) | Burden: 21.9%" data-county="Douglas" data-tooltip="<strong>Douglas County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>21.9%</strong> of $73,839 median family income<br>Children under 5: 5,161"><title>Douglas County (Micropolitan) | 0-5 access: 22% | Infant center: $1,350/mo (County center median) | Burden: 21.9%</title></circle>
+<circle class="cc-quad-hit" cx="567.69" cy="310.42" r="6.50" tabindex="0" role="button" aria-label="Gilliam County (Rural-Frontier) | 0-5 access: 57% | Infant center: $1,209/mo (County center median) | Burden: 13.2%" data-county="Gilliam" data-tooltip="<strong>Gilliam County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>57%</strong><br>Infant center price: <strong>$1,209/mo</strong> (County center median)<br>Cost burden: <strong>13.2%</strong> of $110,167 median family income<br>Children under 5: 38"><title>Gilliam County (Rural-Frontier) | 0-5 access: 57% | Infant center: $1,209/mo (County center median) | Burden: 13.2%</title></circle>
+<circle class="cc-quad-hit" cx="331.72" cy="292.27" r="6.50" tabindex="0" role="button" aria-label="Grant County (Rural-Frontier) | 0-5 access: 37% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%" data-county="Grant" data-tooltip="<strong>Grant County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>37%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>14.8%</strong> of $86,689 median family income<br>Children under 5: 309"><title>Grant County (Rural-Frontier) | 0-5 access: 37% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 14.8%</title></circle>
+<circle class="cc-quad-hit" cx="142.95" cy="240.10" r="6.50" tabindex="0" role="button" aria-label="Harney County (Rural-Frontier) | 0-5 access: 21% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 19.4%" data-county="Harney" data-tooltip="<strong>Harney County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>21%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>19.4%</strong> of $66,250 median family income<br>Children under 5: 347"><title>Harney County (Rural-Frontier) | 0-5 access: 21% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 19.4%</title></circle>
+<circle class="cc-quad-hit" cx="367.12" cy="329.70" r="6.50" tabindex="0" role="button" aria-label="Hood River County (Micropolitan) | 0-5 access: 40% | Infant center: $1,200/mo (County center median) | Burden: 11.5%" data-county="Hood River" data-tooltip="<strong>Hood River County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>40%</strong><br>Infant center price: <strong>$1,200/mo</strong> (County center median)<br>Cost burden: <strong>11.5%</strong> of $124,949 median family income<br>Children under 5: 1,280"><title>Hood River County (Micropolitan) | 0-5 access: 40% | Infant center: $1,200/mo (County center median) | Burden: 11.5%</title></circle>
+<circle class="cc-quad-hit" cx="213.74" cy="243.50" r="11.16" tabindex="0" role="button" aria-label="Jackson County (Urban (Metropolitan)) | 0-5 access: 27% | Infant center: $1,403/mo (County center median) | Burden: 19.1%" data-county="Jackson" data-tooltip="<strong>Jackson County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,403/mo</strong> (County center median)<br>Cost burden: <strong>19.1%</strong> of $87,969 median family income<br>Children under 5: 11,041"><title>Jackson County (Urban (Metropolitan)) | 0-5 access: 27% | Infant center: $1,403/mo (County center median) | Burden: 19.1%</title></circle>
+<circle class="cc-quad-hit" cx="284.53" cy="290.00" r="6.50" tabindex="0" role="button" aria-label="Jefferson County (Urban (Metropolitan)) | 0-5 access: 33% | Infant center: $920/mo (County center median) | Burden: 15%" data-county="Jefferson" data-tooltip="<strong>Jefferson County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>33%</strong><br>Infant center price: <strong>$920/mo</strong> (County center median)<br>Cost burden: <strong>15%</strong> of $73,723 median family income<br>Children under 5: 1,494"><title>Jefferson County (Urban (Metropolitan)) | 0-5 access: 33% | Infant center: $920/mo (County center median) | Burden: 15%</title></circle>
+<circle class="cc-quad-hit" cx="249.14" cy="234.42" r="8.10" tabindex="0" role="button" aria-label="Josephine County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,100/mo (County center median) | Burden: 19.9%" data-county="Josephine" data-tooltip="<strong>Josephine County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>30%</strong><br>Infant center price: <strong>$1,100/mo</strong> (County center median)<br>Cost burden: <strong>19.9%</strong> of $66,258 median family income<br>Children under 5: 3,979"><title>Josephine County (Urban (Metropolitan)) | 0-5 access: 30% | Infant center: $1,100/mo (County center median) | Burden: 19.9%</title></circle>
+<circle class="cc-quad-hit" cx="284.53" cy="236.69" r="8.07" tabindex="0" role="button" aria-label="Klamath County (Micropolitan) | 0-5 access: 33% | Infant center: $1,173/mo (County center median) | Burden: 19.7%" data-county="Klamath" data-tooltip="<strong>Klamath County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>33%</strong><br>Infant center price: <strong>$1,173/mo</strong> (County center median)<br>Cost burden: <strong>19.7%</strong> of $71,521 median family income<br>Children under 5: 3,931"><title>Klamath County (Micropolitan) | 0-5 access: 33% | Infant center: $1,173/mo (County center median) | Burden: 19.7%</title></circle>
+<circle class="cc-quad-hit" cx="154.75" cy="303.61" r="6.50" tabindex="0" role="button" aria-label="Lake County (Rural-Frontier) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 13.8%" data-county="Lake" data-tooltip="<strong>Lake County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>22%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>13.8%</strong> of $93,547 median family income<br>Children under 5: 421"><title>Lake County (Rural-Frontier) | 0-5 access: 22% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 13.8%</title></circle>
+<circle class="cc-quad-hit" cx="237.34" cy="181.12" r="12.76" tabindex="0" role="button" aria-label="Lane County (Urban (Metropolitan)) | 0-5 access: 29% | Infant center: $1,771/mo (County center median) | Burden: 24.6%" data-county="Lane" data-tooltip="<strong>Lane County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>29%</strong><br>Infant center price: <strong>$1,771/mo</strong> (County center median)<br>Cost burden: <strong>24.6%</strong> of $86,217 median family income<br>Children under 5: 16,155"><title>Lane County (Urban (Metropolitan)) | 0-5 access: 29% | Infant center: $1,771/mo (County center median) | Burden: 24.6%</title></circle>
+<circle class="cc-quad-hit" cx="213.74" cy="223.08" r="6.64" tabindex="0" role="button" aria-label="Lincoln County (Micropolitan) | 0-5 access: 27% | Infant center: $1,150/mo (County center median) | Burden: 20.9%" data-county="Lincoln" data-tooltip="<strong>Lincoln County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>27%</strong><br>Infant center price: <strong>$1,150/mo</strong> (County center median)<br>Cost burden: <strong>20.9%</strong> of $65,957 median family income<br>Children under 5: 1,859"><title>Lincoln County (Micropolitan) | 0-5 access: 27% | Infant center: $1,150/mo (County center median) | Burden: 20.9%</title></circle>
+<circle class="cc-quad-hit" cx="107.55" cy="265.05" r="9.72" tabindex="0" role="button" aria-label="Linn County (Urban (Metropolitan)) | 0-5 access: 18% | Infant center: $1,240/mo (County center median) | Burden: 17.2%" data-county="Linn" data-tooltip="<strong>Linn County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>18%</strong><br>Infant center price: <strong>$1,240/mo</strong> (County center median)<br>Cost burden: <strong>17.2%</strong> of $86,485 median family income<br>Children under 5: 7,294"><title>Linn County (Urban (Metropolitan)) | 0-5 access: 18% | Infant center: $1,240/mo (County center median) | Burden: 17.2%</title></circle>
+<circle class="cc-quad-hit" cx="308.13" cy="191.32" r="6.75" tabindex="0" role="button" aria-label="Malheur County (Micropolitan) | 0-5 access: 35% | Infant center: $1,100/mo (County center median) | Burden: 23.7%" data-county="Malheur" data-tooltip="<strong>Malheur County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>35%</strong><br>Infant center price: <strong>$1,100/mo</strong> (County center median)<br>Cost burden: <strong>23.7%</strong> of $55,810 median family income<br>Children under 5: 1,994"><title>Malheur County (Micropolitan) | 0-5 access: 35% | Infant center: $1,100/mo (County center median) | Burden: 23.7%</title></circle>
+<circle class="cc-quad-hit" cx="190.14" cy="242.36" r="13.93" tabindex="0" role="button" aria-label="Marion County (Urban (Metropolitan)) | 0-5 access: 25% | Infant center: $1,350/mo (County center median) | Burden: 19.2%" data-county="Marion" data-tooltip="<strong>Marion County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>25%</strong><br>Infant center price: <strong>$1,350/mo</strong> (County center median)<br>Cost burden: <strong>19.2%</strong> of $84,269 median family income<br>Children under 5: 20,488"><title>Marion County (Urban (Metropolitan)) | 0-5 access: 25% | Infant center: $1,350/mo (County center median) | Burden: 19.2%</title></circle>
+<circle class="cc-quad-hit" cx="201.94" cy="268.45" r="6.50" tabindex="0" role="button" aria-label="Morrow County (Micropolitan) | 0-5 access: 26% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.9%" data-county="Morrow" data-tooltip="<strong>Morrow County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.9%</strong> of $75,927 median family income<br>Children under 5: 838"><title>Morrow County (Micropolitan) | 0-5 access: 26% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.9%</title></circle>
+<circle class="cc-quad-hit" cx="426.11" cy="218.55" r="15.00" tabindex="0" role="button" aria-label="Multnomah County (Urban (Metropolitan)) | 0-5 access: 45% | Infant center: $2,005/mo (County center median) | Burden: 21.3%" data-county="Multnomah" data-tooltip="<strong>Multnomah County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>45%</strong><br>Infant center price: <strong>$2,005/mo</strong> (County center median)<br>Cost burden: <strong>21.3%</strong> of $112,847 median family income<br>Children under 5: 36,914"><title>Multnomah County (Urban (Metropolitan)) | 0-5 access: 45% | Infant center: $2,005/mo (County center median) | Burden: 21.3%</title></circle>
+<circle class="cc-quad-hit" cx="201.94" cy="249.17" r="8.46" tabindex="0" role="button" aria-label="Polk County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,518/mo (County center median) | Burden: 18.6%" data-county="Polk" data-tooltip="<strong>Polk County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>26%</strong><br>Infant center price: <strong>$1,518/mo</strong> (County center median)<br>Cost burden: <strong>18.6%</strong> of $97,980 median family income<br>Children under 5: 4,642"><title>Polk County (Urban (Metropolitan)) | 0-5 access: 26% | Infant center: $1,518/mo (County center median) | Burden: 18.6%</title></circle>
+<circle class="cc-quad-hit" cx="449.71" cy="251.44" r="6.50" tabindex="0" role="button" aria-label="Sherman County (Rural-Frontier) | 0-5 access: 47% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 18.4%" data-county="Sherman" data-tooltip="<strong>Sherman County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>47%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>18.4%</strong> of $70,000 median family income<br>Children under 5: 113"><title>Sherman County (Rural-Frontier) | 0-5 access: 47% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 18.4%</title></circle>
+<circle class="cc-quad-hit" cx="131.15" cy="272.99" r="6.50" tabindex="0" role="button" aria-label="Tillamook County (Rural-Frontier) | 0-5 access: 20% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.5%" data-county="Tillamook" data-tooltip="<strong>Tillamook County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>20%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.5%</strong> of $77,906 median family income<br>Children under 5: 962"><title>Tillamook County (Rural-Frontier) | 0-5 access: 20% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.5%</title></circle>
+<circle class="cc-quad-hit" cx="272.73" cy="254.84" r="8.57" tabindex="0" role="button" aria-label="Umatilla County (Micropolitan) | 0-5 access: 32% | Infant center: $1,075/mo (County center median) | Burden: 18.1%" data-county="Umatilla" data-tooltip="<strong>Umatilla County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>32%</strong><br>Infant center price: <strong>$1,075/mo</strong> (County center median)<br>Cost burden: <strong>18.1%</strong> of $71,355 median family income<br>Children under 5: 4,839"><title>Umatilla County (Micropolitan) | 0-5 access: 32% | Infant center: $1,075/mo (County center median) | Burden: 18.1%</title></circle>
+<circle class="cc-quad-hit" cx="355.32" cy="290.00" r="6.50" tabindex="0" role="button" aria-label="Union County (Micropolitan) | 0-5 access: 39% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15%" data-county="Union" data-tooltip="<strong>Union County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>39%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>15%</strong> of $85,643 median family income<br>Children under 5: 1,210"><title>Union County (Micropolitan) | 0-5 access: 39% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15%</title></circle>
+<circle class="cc-quad-hit" cx="190.14" cy="288.87" r="6.50" tabindex="0" role="button" aria-label="Wallowa County (Rural-Frontier) | 0-5 access: 25% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15.1%" data-county="Wallowa" data-tooltip="<strong>Wallowa County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>25%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>15.1%</strong> of $85,000 median family income<br>Children under 5: 347"><title>Wallowa County (Rural-Frontier) | 0-5 access: 25% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 15.1%</title></circle>
+<circle class="cc-quad-hit" cx="461.51" cy="270.72" r="6.50" tabindex="0" role="button" aria-label="Wasco County (Micropolitan) | 0-5 access: 48% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.7%" data-county="Wasco" data-tooltip="<strong>Wasco County</strong> (Micropolitan)<br>Overall 0–5 access: <strong>48%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>16.7%</strong> of $77,059 median family income<br>Children under 5: 1,432"><title>Wasco County (Micropolitan) | 0-5 access: 48% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 16.7%</title></circle>
+<circle class="cc-quad-hit" cx="343.52" cy="257.11" r="15.00" tabindex="0" role="button" aria-label="Washington County (Urban (Metropolitan)) | 0-5 access: 38% | Infant center: $2,048/mo (County center median) | Burden: 17.9%" data-county="Washington" data-tooltip="<strong>Washington County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>38%</strong><br>Infant center price: <strong>$2,048/mo</strong> (County center median)<br>Cost burden: <strong>17.9%</strong> of $136,920 median family income<br>Children under 5: 31,928"><title>Washington County (Urban (Metropolitan)) | 0-5 access: 38% | Infant center: $2,048/mo (County center median) | Burden: 17.9%</title></circle>
+<circle class="cc-quad-hit" cx="414.31" cy="265.05" r="6.50" tabindex="0" role="button" aria-label="Wheeler County (Rural-Frontier) | 0-5 access: 44% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 17.2%" data-county="Wheeler" data-tooltip="<strong>Wheeler County</strong> (Rural-Frontier)<br>Overall 0–5 access: <strong>44%</strong><br>Infant center price: <strong>$1,072/mo</strong> (OSU Cluster 1 benchmark)<br>Cost burden: <strong>17.2%</strong> of $75,000 median family income<br>Children under 5: 73"><title>Wheeler County (Rural-Frontier) | 0-5 access: 44% | Infant center: $1,072/mo (OSU Cluster 1 benchmark) | Burden: 17.2%</title></circle>
+<circle class="cc-quad-hit" cx="178.34" cy="258.24" r="8.88" tabindex="0" role="button" aria-label="Yamhill County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,548/mo (County center median) | Burden: 17.8%" data-county="Yamhill" data-tooltip="<strong>Yamhill County</strong> (Urban (Metropolitan))<br>Overall 0–5 access: <strong>24%</strong><br>Infant center price: <strong>$1,548/mo</strong> (County center median)<br>Cost burden: <strong>17.8%</strong> of $104,121 median family income<br>Children under 5: 5,455"><title>Yamhill County (Urban (Metropolitan)) | 0-5 access: 24% | Infant center: $1,548/mo (County center median) | Burden: 17.8%</title></circle>
 </g>
 </svg></div>
 </div>
 </div>
 <div class="how-to-read">
-<p>Each marker is one Oregon county, sized by its population of children under age 5. The vertical dashed line separates child care deserts on the left (&lt;= 33% overall 0–5 access) from non-deserts on the right; the lower orange line marks the 7% HHS affordability benchmark that zero counties meet. Circles denote counties with direct 2024 OSU center infant medians (n = 24), and triangles denote counties anchored to their official OSU Geographic Price Cluster benchmark (n = 12). Hover over any marker to see county details.</p>
+<p>Each marker is one Oregon county, sized by its population of children under age 5. The vertical dashed line separates child care deserts on the left (&lt;= 33% overall 0–5 access) from non-deserts on the right; the lower orange line marks the 7% HHS affordability benchmark that zero counties meet. Circles denote counties with direct 2024 OSU center infant medians (n = 24), and triangles denote counties anchored to their official OSU Geographic Price Cluster benchmark (n = 12). Hover or tap any marker to see county details.</p>
 </div>
 <section id="population-density-summary-urban-micropolitan-and-rural-frontier" class="level3">
 <h3 class="anchored" data-anchor-id="population-density-summary-urban-micropolitan-and-rural-frontier">Population Density Summary: Urban, Micropolitan, and Rural-Frontier</h3>
 <div class="cell">
 <div class="cell-output-display">
 <div class="cc-table-wrap" data-export-table="1" data-export-title="Oregon Child Care Population Density Summary">
+<div class="cc-scroll-hint">Swipe table horizontally to see all columns →</div>
 
 <table class="cc-table caption-top table table-sm table-striped small">
 <thead>
@@ -6423,26 +6467,69 @@ Abbreviations &amp; Acronyms
     var tip = document.createElement("div");
     tip.className = "cc-tooltip";
     document.body.appendChild(tip);
-    function moveTip(e) {
+    var pinnedHit = null;
+    function placeTip(x, y) {
       var pad = 12;
-      var left = e.clientX + pad;
-      var top = e.clientY + pad;
+      var left = x + pad;
+      var top = y + pad;
       var rect = tip.getBoundingClientRect();
-      if (left + rect.width > window.innerWidth - 8) left = e.clientX - rect.width - pad;
-      if (top + rect.height > window.innerHeight - 8) top = e.clientY - rect.height - pad;
+      if (left + rect.width > window.innerWidth - 8) left = x - rect.width - pad;
+      if (top + rect.height > window.innerHeight - 8) top = y - rect.height - pad;
       tip.style.left = Math.max(8, left) + "px";
       tip.style.top = Math.max(8, top) + "px";
     }
+    function showTipForEl(el, x, y) {
+      tip.innerHTML = el.getAttribute("data-tooltip") || "";
+      tip.style.display = "block";
+      if (typeof x === "number" && typeof y === "number") {
+        placeTip(x, y);
+      } else {
+        var r = el.getBoundingClientRect();
+        placeTip(r.left + r.width / 2, r.top + r.height / 2);
+      }
+    }
+    function hideTip() {
+      pinnedHit = null;
+      tip.style.display = "none";
+    }
     hits.forEach(function (el) {
       el.addEventListener("mouseenter", function (e) {
-        tip.innerHTML = el.getAttribute("data-tooltip") || "";
-        tip.style.display = "block";
-        moveTip(e);
+        if (!pinnedHit) showTipForEl(el, e.clientX, e.clientY);
       });
-      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mousemove", function (e) {
+        if (!pinnedHit) placeTip(e.clientX, e.clientY);
+      });
       el.addEventListener("mouseleave", function () {
-        tip.style.display = "none";
+        if (!pinnedHit) tip.style.display = "none";
       });
+      el.addEventListener("click", function (e) {
+        e.stopPropagation();
+        if (pinnedHit === el) {
+          hideTip();
+        } else {
+          pinnedHit = el;
+          showTipForEl(el, e.clientX || undefined, e.clientY || undefined);
+        }
+      });
+      el.addEventListener("focus", function () {
+        showTipForEl(el);
+      });
+      el.addEventListener("blur", function () {
+        if (!pinnedHit) tip.style.display = "none";
+      });
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          pinnedHit = el;
+          showTipForEl(el);
+        }
+      });
+    });
+    document.addEventListener("click", function (e) {
+      if (pinnedHit && !e.target.closest(".cc-quad-hit")) hideTip();
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") hideTip();
     });
   }
 })();
@@ -6480,16 +6567,15 @@ Abbreviations &amp; Acronyms
 <li><strong>Downloads:</strong> <a href="../../data/oregon-child-care/oregon-child-care.csv">County Master CSV</a> · <a href="data/oregon_child_care_hubs.csv">Early Learning Hubs CSV</a> · <a href="data/oregon_child_care_provider_mix.csv">Provider &amp; Funding Mix CSV</a> · <a href="data/oregon_child_care_deserts_history.csv">2018–2024 Deserts History CSV</a> · <a href="data/oregon_statewide_benchmarks.csv">Statewide Benchmarks CSV</a></li>
 </ul>
 </div>
-</section>
-<section id="changelog" class="level2">
-<h2 class="anchored" data-anchor-id="changelog">Changelog</h2>
-<div style="font-size: 0.85em;">
+<details class="acronyms-box">
+<summary>
+Changelog
+</summary>
 <ul>
-<li><strong>2026-12-17 (Rev.&nbsp;3)</strong> Shortened narrative sections and takeaway cards to focus on the two core bottlenecks and urban vs.&nbsp;rural differences; fixed YAML header formatting.</li>
-<li><strong>2026-12-16 (Rev.&nbsp;2)</strong> Added Definitions tab with Early Learning Hub county coverage table and OSU Price Cluster explanation; renamed peer tiers to Population Density; enabled interactive hover tooltips on the Supply Scarcity vs.&nbsp;Cost Burden chart; moved density strips to the left with section dividers on county bar charts; simplified narrative and takeaway cards.</li>
-<li><strong>2026-12-16</strong> Initial draft compiled from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No.&nbsp;23-01.</li>
+<li><strong>2026-12-17</strong> Published to <code>36counties.org</code> with interactive county cost-burden tooltips, Early Learning Hub reference tables, and canonical <code>/data/oregon-child-care/</code> county dataset.</li>
+<li><strong>2026-12-16</strong> Initial compilation from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No.&nbsp;23-01.</li>
 </ul>
-</div>
+</details>
 <div class="cell">
 <div class="cell-output-display">
 <div class="citation-box">
@@ -6497,10 +6583,7 @@ Abbreviations &amp; Acronyms
 <span class="cite-label">Cite this brief</span>
 <button type="button" class="export-btn cite-copy-btn" data-copy-citation="1">Copy citation</button>
 </div>
-<p class="cite-text">
-36 Counties (2026). "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties." Based on OSU Oregon Child Care Research Partnership (2024), Oregon Department of Early Learning and Care, U.S. Census Bureau ACS 5-Year (2020–2024), and OMB Bulletin No. 23-01. http/projects/oregon-child-care/
-<span data-access-date="1">.</span>
-</p>
+<p class="cite-text">36 Counties (2026). "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties." Based on OSU Oregon Child Care Research Partnership (2024), Oregon Department of Early Learning and Care, U.S. Census Bureau ACS 5-Year (2020–2024), and OMB Bulletin No. 23-01. https://36counties.org/projects/oregon-child-care/<span data-access-date="1">.</span></p>
 <p class="cite-license">Charts and cleaned datasets are free to reuse under CC-BY 4.0 with credit to 36counties.org.</p>
 </div>
 </div>
