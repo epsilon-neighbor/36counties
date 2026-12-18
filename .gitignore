@@ -7,3 +7,7 @@
 # NOTE: do NOT ignore docs/ or _freeze/ — GitHub Pages serves docs/, and _freeze/ caches R output.
 *.log
 drafts/
+__pycache__/
+*.pyc
+.agents/
+projects/*/raw/

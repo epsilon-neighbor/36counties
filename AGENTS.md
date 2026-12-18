@@ -1,6 +1,6 @@
 # 36 Counties (`36counties.org`) — Workspace Guidelines for Antigravity
 
-Always read `drafts/implementation_plan.md` before making structural, visual, or architectural changes, and treat it as the living source of truth for project decisions.
+Always read `drafts/notes/implementation_plan.md` before making structural, visual, or architectural changes, and treat it as the living source of truth for project decisions.
 
 ## Core Mission & Editorial Rules
 - **Plain language first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-language takeaways before diving into technical details.

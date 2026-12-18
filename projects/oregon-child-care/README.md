@@ -29,7 +29,7 @@ By default, `data_prep.R` uses OSU OCCRP's official December 2024 DELC/R&R compi
    - `raw/delc_manual/delc_ccld_licensing.csv` (matching `delc_ccld_licensing_template.csv`)
    - `raw/delc_manual/delc_preschool_promise.csv` (matching `delc_preschool_promise_template.csv`)
    - `raw/delc_manual/delc_opk_head_start.csv` (matching `delc_opk_head_start_template.csv`)
-5. Re-run `data_prep.R`; `R/04_ingest_delc_programs.R` validates the FIPS/county keys and ingests the manual files automatically.
+5. Re-run `data_prep.R`; `scripts/04_ingest_delc_programs.R` validates the FIPS/county keys and ingests the manual files automatically.
 
 ## Exported Reporter-Ready CSVs (`data/` & `/data/oregon-child-care/`)
 

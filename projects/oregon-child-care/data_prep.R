@@ -14,19 +14,19 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
-proj_dir <- if (file.exists("R/01_county_spine.R")) {
+proj_dir <- if (file.exists("scripts/01_county_spine.R")) {
   "."
-} else if (file.exists("projects/oregon-child-care/R/01_county_spine.R")) {
+} else if (file.exists("projects/oregon-child-care/scripts/01_county_spine.R")) {
   "projects/oregon-child-care"
 } else {
   stop("Run data_prep.R from repo root or projects/oregon-child-care/")
 }
 
-source(file.path(proj_dir, "R", "01_county_spine.R"))
-source(file.path(proj_dir, "R", "02_fetch_census_acs.R"))
-source(file.path(proj_dir, "R", "03_fetch_occrp_supply_prices.R"))
-source(file.path(proj_dir, "R", "04_ingest_delc_programs.R"))
-source(file.path(proj_dir, "R", "05_build_analytic_tables.R"))
+source(file.path(proj_dir, "scripts", "01_county_spine.R"))
+source(file.path(proj_dir, "scripts", "02_fetch_census_acs.R"))
+source(file.path(proj_dir, "scripts", "03_fetch_occrp_supply_prices.R"))
+source(file.path(proj_dir, "scripts", "04_ingest_delc_programs.R"))
+source(file.path(proj_dir, "scripts", "05_build_analytic_tables.R"))
 
 raw_dir    <- file.path(proj_dir, "raw")
 manual_dir <- file.path(raw_dir, "delc_manual")
