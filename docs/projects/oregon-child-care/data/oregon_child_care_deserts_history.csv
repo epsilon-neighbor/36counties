@@ -1,0 +1,145 @@
+fips,county,early_learning_hub,peer_tier,year,access_pct_0_2,access_pct_3_5,access_pct_0_5
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,2018,4,18,11
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,2020,5,20,12
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,2022,11,36,24
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,2024,13,30,22
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2018,19,42,31
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2020,21,45,33
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2022,21,38,30
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2024,27,47,37
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),2018,13,29,21
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),2020,15,30,23
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),2022,20,32,26
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),2024,22,37,30
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,2018,8,26,17
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,2020,7,28,17
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,2022,8,41,25
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,2024,17,50,34
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),2018,7,29,18
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),2020,10,25,18
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),2022,12,29,21
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),2024,14,34,24
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,2018,6,25,16
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,2020,9,29,19
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,2022,14,23,19
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,2024,19,35,27
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),2018,5,24,14
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),2020,6,25,15
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),2022,8,30,19
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),2024,9,43,26
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,2018,9,26,17
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,2020,7,22,14
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,2022,4,30,17
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,2024,8,35,22
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),2018,11,28,20
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),2020,12,33,22
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),2022,20,43,32
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),2024,26,46,36
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,2018,9,24,17
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,2020,11,27,19
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,2022,9,26,18
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,2024,12,31,22
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,2018,25,33,29
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,2020,21,36,28
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,2022,35,37,36
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,2024,43,71,57
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,2018,5,25,15
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,2020,2,26,14
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,2022,5,23,14
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,2024,22,52,37
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,2018,0,13,7
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,2020,3,17,10
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,2022,4,41,23
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,2024,0,41,21
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,2018,21,42,32
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,2020,18,53,36
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,2022,25,55,40
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,2024,29,50,40
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),2018,9,26,17
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),2020,9,30,19
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),2022,12,32,22
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),2024,14,40,27
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),2018,24,44,34
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),2020,18,44,31
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),2022,20,42,31
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),2024,22,43,33
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),2018,11,28,19
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),2020,14,27,20
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),2022,16,35,26
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),2024,20,39,30
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,2018,8,40,24
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,2020,11,42,26
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,2022,12,42,27
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,2024,21,44,33
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,2018,0,9,5
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,2020,0,21,10
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,2022,3,22,13
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,2024,9,35,22
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),2018,12,31,22
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),2020,14,35,25
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),2022,17,33,26
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),2024,20,37,29
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,2018,4,27,15
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,2020,4,29,16
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,2022,8,40,25
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,2024,9,45,27
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2018,6,17,12
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2020,7,19,13
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2022,7,20,14
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),2024,12,24,18
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,2018,8,21,15
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,2020,14,31,23
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,2022,18,36,27
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,2024,23,45,35
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),2018,8,24,16
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),2020,10,24,17
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),2022,12,30,21
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),2024,18,33,25
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,2018,12,16,14
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,2020,9,27,18
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,2022,14,31,23
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,2024,18,33,26
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),2018,18,38,28
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),2020,20,42,30
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),2022,26,50,38
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),2024,34,57,45
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),2018,8,16,12
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),2020,11,20,15
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),2022,17,23,20
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),2024,23,29,26
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,2018,18,48,33
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,2020,6,42,23
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,2022,21,44,32
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,2024,23,71,47
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,2018,4,21,12
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,2020,4,24,13
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,2022,5,20,13
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,2024,8,30,20
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,2018,11,22,16
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,2020,9,27,18
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,2022,15,35,25
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,2024,21,41,32
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,2018,7,31,19
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,2020,8,25,16
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,2022,9,30,20
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,2024,19,58,39
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,2018,6,22,14
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,2020,9,27,17
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,2022,14,33,23
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,2024,20,29,25
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,2018,17,39,27
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,2020,25,43,34
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,2022,23,43,33
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,2024,32,62,48
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),2018,15,29,22
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),2020,19,34,27
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),2022,23,43,33
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),2024,29,46,38
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,2018,4,98,49
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,2020,9,75,40
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,2022,9,73,40
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,2024,0,82,44
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),2018,10,21,16
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),2020,12,23,18
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),2022,16,24,20
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),2024,19,27,24

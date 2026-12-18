@@ -1,0 +1,1152 @@
+---
+title: "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties"
+date: 2026-12-17
+categories:
+  - Families & Early Learning
+topic: "Early Learning · OSU OCCRP / DELC / ACS"
+so_what: "Public funding has increased the availability of preschool child care throughout Oregon. However, 34 out of 36 counties are infant-and-toddler care deserts and no counties meet the federal affordability benchmark."
+description: "Public funding has increased the availability of preschool child care throughout Oregon. However, 34 out of 36 counties are infant-and-toddler care deserts and no counties meet the federal affordability benchmark."
+image: ../../assets/og/oregon-child-care.png
+highlight: "no counties meet the federal affordability benchmark"
+cta: "Explore your county & region →"
+page-layout: full
+execute:
+  echo: false
+  warning: false
+  message: false
+resources:
+  - data/oregon_child_care_hubs.csv
+  - data/oregon_child_care_provider_mix.csv
+  - data/oregon_child_care_deserts_history.csv
+  - data/oregon_statewide_benchmarks.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+library(patchwork)
+
+counties <- read_csv(
+  "../../data/oregon-child-care/oregon-child-care.csv",
+  col_types = cols(fips = col_character()),
+  show_col_types = FALSE
+) |>
+  dplyr::rename(county = county_name) |>
+  dplyr::mutate(peer_tier = factor(peer_tier, levels = c("Urban (Metropolitan)", "Micropolitan", "Rural-Frontier")))
+
+hubs     <- read_csv("data/oregon_child_care_hubs.csv", show_col_types = FALSE)
+mix      <- read_csv("data/oregon_child_care_provider_mix.csv", show_col_types = FALSE) |>
+  dplyr::mutate(peer_tier = factor(peer_tier, levels = c("Urban (Metropolitan)", "Micropolitan", "Rural-Frontier")))
+hist_df  <- read_csv("data/oregon_child_care_deserts_history.csv", show_col_types = FALSE)
+bench    <- read_csv("data/oregon_statewide_benchmarks.csv", show_col_types = FALSE)
+
+n_inf_deserts <- bench$n_infant_deserts[1]
+n_pre_deserts <- bench$n_preschool_deserts[1]
+n_meet_hhs    <- bench$n_meet_hhs_7pct[1]
+
+pre_deserts_2018 <- hist_df |> dplyr::filter(year == 2018, access_pct_3_5 <= 33) |> nrow()
+or_acc_0_2   <- bench$or_access_pct_0_2[1]
+or_acc_3_5   <- bench$or_access_pct_3_5[1]
+or_pub_3_5   <- bench$or_public_slots_3_5[1]
+or_reg_0_5   <- bench$or_reg_slots_0_5[1]
+or_pub_0_5   <- bench$or_public_slots_0_5[1]
+or_pct_pub   <- bench$or_pct_public_0_5[1]
+or_cc_inf    <- bench$or_center_infant_monthly[1]
+or_mfi       <- bench$acs_or_mfi_with_children[1]
+or_burden    <- bench$or_infant_burden_pct[1]
+
+min_burden_row <- counties |> dplyr::slice_min(infant_burden_pct, n = 1, with_ties = FALSE)
+max_burden_row <- counties |> dplyr::slice_max(infant_burden_pct, n = 1, with_ties = FALSE)
+
+# Render ggplot2 / patchwork directly to responsive inline SVG wrapped for export-helpers.js
+# Prefix internal Cairo glyph/clip IDs so multiple inline SVGs on one page never collide.
+render_svg_36 <- function(gg, width = 9.0, height = 6.0, title = "36 Counties Chart", id_prefix = "cc_", extra_class = "", alt = NULL) {
+  tf <- tempfile(fileext = ".svg")
+  on.exit(unlink(tf), add = TRUE)
+  grDevices::svg(tf, width = width, height = height, bg = "transparent")
+  print(gg)
+  grDevices::dev.off()
+  raw_svg <- paste(readLines(tf, warn = FALSE), collapse = "\n")
+  raw_svg <- sub("^<\\?xml[^>]+\\?>\\s*", "", raw_svg)
+  raw_svg <- gsub('id="([^"]+)"', paste0('id="', id_prefix, '\\1"'), raw_svg, perl = TRUE)
+  raw_svg <- gsub('href="#([^"]+)"', paste0('href="#', id_prefix, '\\1"'), raw_svg, perl = TRUE)
+  raw_svg <- gsub('url\\(#([^)]+)\\)', paste0('url(#', id_prefix, '\\1)'), raw_svg, perl = TRUE)
+  svg_attrs <- 'style="width:100%;height:auto;display:block;"'
+  if (!is.null(alt) && nzchar(alt)) {
+    alt_esc <- gsub("&", "&amp;", alt, fixed = TRUE)
+    alt_esc <- gsub('"', "&quot;", alt_esc, fixed = TRUE)
+    alt_esc <- gsub("<", "&lt;", alt_esc, fixed = TRUE)
+    alt_esc <- gsub(">", "&gt;", alt_esc, fixed = TRUE)
+    svg_attrs <- paste0(svg_attrs, ' role="img" aria-label="', alt_esc, '"')
+  }
+  raw_svg <- sub("<svg ", paste0("<svg ", svg_attrs, " "), raw_svg)
+  div(
+    class = trimws(paste("cc-chart-wrap", extra_class)),
+    `data-export-chart` = "1",
+    `data-export-title` = title,
+    HTML(raw_svg)
+  )
+}
+```
+
+```{r}
+#| label: banner
+source_banner(
+  snapshot     = "December 2024 Supply & 2024 Market Prices · 2020–2024 ACS 5-Year",
+  sources      = 'OSU Oregon Child Care Research Partnership &amp; Oregon DELC (<a href="https://health.oregonstate.edu/early-learners/research/oregon-child-care-deserts-2024" target="_blank">2024 Child Care Deserts</a>, <a href="https://health.oregonstate.edu/early-learners/research/estimated-supply-2024" target="_blank">2024 Estimated Supply</a>, <a href="https://health.oregonstate.edu/early-learners/research/oregon-child-care-market-price-study-2024" target="_blank">2024 Market Price Study</a>); U.S. Census Bureau 2020–2024 ACS 5-Year Estimates; OMB Bulletin No. 23-01',
+  csv          = "/data/oregon-child-care/oregon-child-care.csv",
+  data_slug    = "oregon-child-care",
+  short_source = "OSU OCCRP (2024), Oregon DELC & U.S. Census Bureau ACS 5-Year (2020–2024)"
+)
+```
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid cols-2">
+<div class="takeaway-card tk-span-full">
+<div class="tk-title">Oregon faces two distinct child care bottlenecks.</div>
+<p class="tk-detail">Public funding cut <em>preschool</em> deserts from <strong>`r pre_deserts_2018` counties in 2018</strong> to <strong>`r n_pre_deserts` in 2024</strong>, lifting statewide preschool access to <strong>`r or_acc_3_5`%</strong>. Yet <strong>`r n_inf_deserts` of 36 counties</strong> remain <em>infant-and-toddler</em> care deserts at <strong>`r or_acc_0_2`%</strong> statewide access, and <strong>zero counties</strong> meet the federal 7% affordability benchmark.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Urban counties build more supply, but tuition creates an affordability wall.</div>
+<p class="tk-detail">Metro counties rely mostly on private-pay centers and reach higher overall access. Even so, full-time infant center tuition far exceeds the 7% federal guideline, taking <strong>21.3%</strong> of median family income in Multnomah and <strong>24.6%</strong> in Lane.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Rural and micropolitan counties combine scarce slots with lower incomes.</div>
+<p class="tk-detail">Smaller counties face severe affordability walls despite lower tuition, reaching <strong>`r max_burden_row$infant_burden_pct`%</strong> of median family income in `r max_burden_row$county`. They rely much more heavily on public programs and home-based family care to sustain supply.</p>
+</div>
+</div>
+:::
+
+<details class="acronyms-box">
+<summary>Abbreviations &amp; Acronyms</summary>
+
+- **ACS** American Community Survey (U.S. Census Bureau 5-Year Estimates, 2020–2024)
+- **CBSA** Core Based Statistical Area (OMB metropolitan and micropolitan county classifications)
+- **CCLD** Child Care Licensing Division (within Oregon DELC)
+- **DELC** Oregon Department of Early Learning and Care
+- **ELH** Early Learning Hub (regional early childhood coordinating body)
+- **ERDC** Employment Related Day Care (Oregon child care subsidy program)
+- **FFN** Family, Friend, and Neighbor care (license-exempt informal care)
+- **HHS** U.S. Department of Health and Human Services (7% family income affordability benchmark)
+- **OCCRP** Oregon Child Care Research Partnership (Oregon State University)
+- **OMB** U.S. Office of Management and Budget (Bulletin No. 23-01 population density groups)
+- **OPK** Oregon Prenatal to Kindergarten (state-funded Head Start model)
+- **PSP** Preschool Promise (state-funded preschool for eligible families)
+
+</details>
+
+```{=html}
+<style>
+.takeaway-card.tk-span-full {
+  grid-column: 1 / -1;
+}
+.cc-quad-hit {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 1.5;
+  cursor: pointer;
+  transition: stroke 0.1s ease;
+}
+.cc-quad-hit:hover {
+  stroke: var(--c-ink, #18181b);
+}
+.cc-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  display: none;
+  background: var(--c-ink, #18181b);
+  color: #ffffff;
+  padding: 7px 10px;
+  border-radius: 4px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12.5px;
+  line-height: 1.42;
+  max-width: 270px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+.cc-chart-wrap {
+  background: var(--c-card, #fff);
+  border: 1px solid var(--c-border, #e4e1da);
+  border-radius: 5px;
+  padding: 0.9rem 1rem 0.65rem;
+  margin-bottom: 0.25rem;
+}
+.cc-chart-wrap.cc-narrow {
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cc-chart-wrap.cc-narrow-wide {
+  max-width: 880px;
+  margin-left: auto;
+  margin-right: auto;
+}
+.cc-table-wrap {
+  background: var(--c-card, #fff);
+  border: 1px solid var(--c-border, #e4e1da);
+  border-radius: 5px;
+  padding: 0.75rem 1rem;
+  overflow-x: auto;
+  margin-bottom: 0.25rem;
+}
+.cc-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
+}
+.cc-table th {
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--c-ink-muted, #52525b);
+  border-bottom: 2px solid var(--c-navy, #1e293b);
+  padding: 0.45rem 0.55rem;
+  white-space: nowrap;
+}
+.cc-table th.num, .cc-table td.num { text-align: right; }
+.cc-table th.grp-span {
+  text-align: center;
+  border-bottom: 1px solid var(--c-border, #e4e1da);
+  color: var(--c-navy, #1e293b);
+}
+.cc-table td {
+  padding: 0.38rem 0.55rem;
+  border-bottom: 1px solid #f1efea;
+  color: var(--c-ink, #18181b);
+}
+.cc-table tr.hub-head td {
+  background: var(--c-surface-alt, #f2f0eb);
+  color: var(--c-navy, #1e293b);
+  font-weight: 700;
+  font-size: 0.83rem;
+  padding: 0.48rem 0.55rem;
+  border-top: 1px solid var(--c-border, #e4e1da);
+}
+.cc-table td.is-desert {
+  background: #fdf6f2;
+  color: var(--c-apricot, #c05621);
+  font-weight: 600;
+}
+.cc-table tr.state-row td {
+  background: var(--c-surface-alt, #f2f0eb);
+  font-weight: 700;
+  border-top: 2px solid var(--c-navy, #1e293b);
+}
+.cc-table-note {
+  margin-top: 0.5rem;
+  font-size: 0.78rem;
+  color: var(--c-ink-muted, #52525b);
+}
+.cc-tabs-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--c-ink-muted, #52525b);
+  margin: 1.25rem 0 0.5rem;
+}
+.cc-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.7rem;
+  margin-bottom: 1.35rem;
+}
+.cc-tab-btn {
+  text-align: left;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--c-border, #e4e1da);
+  border-radius: 5px;
+  background: var(--c-surface-alt, #f2f0eb);
+  color: var(--c-ink-muted, #52525b);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+.cc-tab-btn:hover {
+  border-color: var(--c-apricot, #c05621);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+.cc-tab-btn .tab-title {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--c-ink, #18181b);
+  line-height: 1.25;
+}
+.cc-tab-btn .tab-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--c-ink-muted, #52525b);
+  margin-top: 0.25rem;
+  line-height: 1.35;
+}
+.cc-tab-btn.active {
+  background: var(--c-card, #ffffff);
+  border-color: var(--c-navy, #1e293b);
+  border-top: 3px solid var(--c-apricot, #c05621);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+}
+.cc-tab-btn.active .tab-title {
+  color: var(--c-apricot, #c05621);
+}
+.cc-panel {
+  display: none;
+}
+.cc-panel.active {
+  display: block;
+}
+@media print {
+  .cc-tabs-eyebrow, .cc-tabs, .export-bar, .dl-share-bar, .cite-copy-btn { display: none !important; }
+  .cc-panel { display: block !important; }
+  #panel-affordability, #panel-definitions { page-break-before: always; break-before: page; }
+  .cc-chart-wrap, .takeaway-card, .how-to-read, .citation-box { break-inside: avoid; }
+}
+</style>
+
+<div class="cc-tabs-eyebrow">Explore 3 sections of this data brief</div>
+<div class="cc-tabs" role="tablist">
+  <button type="button" class="cc-tab-btn" data-tab="definitions" role="tab" aria-selected="false">
+    <span class="tab-title">Definitions</span>
+    <span class="tab-sub">Child care deserts, Early Learning Hubs, public programs &amp; price clusters</span>
+  </button>
+  <button type="button" class="cc-tab-btn active" data-tab="supply" role="tab" aria-selected="true">
+    <span class="tab-title">The Supply &amp; Age Bottleneck</span>
+    <span class="tab-sub">Infant-and-toddler vs. preschool access &amp; 16 Early Learning Hubs</span>
+  </button>
+  <button type="button" class="cc-tab-btn" data-tab="affordability" role="tab" aria-selected="false">
+    <span class="tab-title">The Affordability Wall &amp; Local Playbooks</span>
+    <span class="tab-sub">7% federal cost benchmark, population density &amp; local care models</span>
+  </button>
+</div>
+```
+
+::: {#panel-supply .cc-panel .active role="tabpanel"}
+
+## The Supply & Age Bottleneck
+
+**Every part of Oregon faces an infant-and-toddler care squeeze, even where preschool access is strong.**
+
+A child care desert is a county with at least three children for every regulated slot, or 33.3% access or less. By that standard, Oregon's regulated supply splits sharply by age. Public investments in Preschool Promise, Oregon Prenatal to Kindergarten (OPK), and Head Start pushed 27 of 36 counties above the desert line for *preschool* children ages 3 to 5, leaving `r n_pre_deserts` *preschool* deserts statewide. For *infants and toddlers* ages 0 to 2, high staffing requirements and tight budgets keep supply scarce across both urban and rural counties, leaving `r n_inf_deserts` counties in desert status and zero regulated infant slots in Harney and Wheeler.
+
+```{r}
+#| label: chart-supply-dumbbell
+#| fig-alt: "Dumbbell chart comparing regulated child care access for infants and toddlers (ages 0–2) versus preschoolers (ages 3–5) across all 36 Oregon counties, grouped into Urban, Micropolitan, and Rural-Frontier density tiers. 34 of 36 counties fall below the 33.3% desert threshold for infants and toddlers, while 27 of 36 exceed it for preschoolers."
+dumb_df <- counties |>
+  dplyr::mutate(
+    peer_tier_lbl = factor(
+      dplyr::recode(
+        as.character(peer_tier),
+        "Urban (Metropolitan)" = "Urban (Metro)",
+        "Micropolitan"         = "Micropolitan",
+        "Rural-Frontier"       = "Rural-Frontier"
+      ),
+      levels = c("Urban (Metro)", "Micropolitan", "Rural-Frontier")
+    )
+  ) |>
+  dplyr::group_by(peer_tier_lbl) |>
+  dplyr::arrange(dplyr::desc(access_gap_pp), dplyr::desc(access_pct_3_5), county, .by_group = TRUE) |>
+  dplyr::mutate(county_ord = factor(county, levels = rev(unique(county)))) |>
+  dplyr::ungroup()
+
+pts_long <- dumb_df |>
+  dplyr::select(county, county_ord, peer_tier_lbl, access_pct_0_2, access_pct_3_5) |>
+  tidyr::pivot_longer(
+    cols = c(access_pct_0_2, access_pct_3_5),
+    names_to = "age_group",
+    values_to = "access_pct"
+  ) |>
+  dplyr::mutate(
+    age_label = dplyr::if_else(
+      age_group == "access_pct_0_2",
+      "Infant & Toddler (0–2)",
+      "Preschool (3–5)"
+    )
+  )
+
+thresh_annot <- tibble(
+  peer_tier_lbl = factor("Urban (Metro)", levels = c("Urban (Metro)", "Micropolitan", "Rural-Frontier")),
+  x = 35.5,
+  y = "Linn",
+  label = "3:1 desert line (33.3%)"
+)
+
+p_dumb <- ggplot(dumb_df, aes(y = county_ord)) +
+  geom_vline(
+    xintercept = 33.33,
+    linetype = "dashed",
+    colour = pal_36$ink_muted,
+    linewidth = 0.55
+  ) +
+  geom_segment(
+    aes(x = access_pct_0_2, xend = access_pct_3_5, yend = county_ord),
+    colour = pal_36$border,
+    linewidth = 1.6
+  ) +
+  geom_point(
+    data = pts_long,
+    aes(x = access_pct, y = county_ord, colour = age_label),
+    size = 3.1,
+    alpha = 0.95
+  ) +
+  geom_text(
+    data = thresh_annot,
+    aes(x = x, y = y, label = label),
+    hjust = 0,
+    vjust = 0.5,
+    size = 3.1,
+    colour = pal_36$ink_muted,
+    fontface = "italic",
+    inherit.aes = FALSE
+  ) +
+  annotate(
+    "segment",
+    x = -Inf, xend = Inf, y = -Inf, yend = -Inf,
+    colour = pal_36$navy,
+    linewidth = 1.15
+  ) +
+  facet_grid(peer_tier_lbl ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  scale_colour_manual(
+    values = c(
+      "Infant & Toddler (0–2)" = pal_36$apricot,
+      "Preschool (3–5)"        = pal_36$slate
+    )
+  ) +
+  scale_x_continuous(
+    limits = c(0, 88),
+    breaks = seq(0, 80, by = 20),
+    labels = function(x) paste0(x, "%"),
+    expand = expansion(mult = c(0.01, 0.02))
+  ) +
+  scale_y_discrete(expand = expansion(add = c(0.65, 0.55))) +
+  coord_cartesian(clip = "off") +
+  labs(
+    title    = "Regulated Child Care Access by Age Group Across All 36 Counties",
+    subtitle = "Sorted from largest to smallest preschool-to-infant access gap within OMB population density groups. Dashed line marks the 33.3% (3:1) desert threshold.",
+    x        = "Share of children with access to a regulated slot",
+    y        = NULL,
+    caption  = "Source: OSU OCCRP & Oregon DELC, Oregon's Child Care Deserts 2024 (Table 1); OMB Bulletin No. 23-01."
+  ) +
+  theme_36counties(base_size = 12.5) +
+  theme(
+    panel.grid.major.y = element_line(colour = pal_36$surface_alt, linewidth = 0.45),
+    strip.placement    = "outside",
+    strip.text.y.left  = element_text(
+      angle = 90, face = "bold", size = rel(1.05),
+      hjust = 0.5, vjust = 0.5, colour = pal_36$navy,
+      margin = margin(l = 7, r = 7, t = 4, b = 4)
+    ),
+    strip.background   = element_rect(fill = pal_36$surface_alt, colour = pal_36$border, linewidth = 0.6),
+    panel.spacing.y    = unit(1.25, "lines")
+  )
+
+render_svg_36(
+  p_dumb,
+  width = 7.8,
+  height = 10.8,
+  title = "Regulated Child Care Access by Age Group Across All 36 Counties",
+  id_prefix = "cc1_",
+  extra_class = "cc-narrow",
+  alt = "Dumbbell chart comparing regulated child care access for infants and toddlers (ages 0–2) versus preschoolers (ages 3–5) across all 36 Oregon counties, grouped into Urban, Micropolitan, and Rural-Frontier density tiers. 34 of 36 counties fall below the 33.3% desert threshold for infants and toddlers, while 27 of 36 exceed it for preschoolers."
+)
+```
+
+::: {.how-to-read}
+Each row is one county, grouped into Urban, Micropolitan, and Rural-Frontier population density groups and sorted from largest to smallest preschool-to-infant access gap within each group. The orange dot shows the share of infants and toddlers (ages 0–2) with access to a regulated slot; the blue-gray dot shows preschool access (ages 3–5); and the connecting line measures the age gap. Counties to the left of the dashed 33.3% line have three or more children per regulated slot and are classified as child care deserts.
+:::
+
+### Regional Reference Table by Early Learning Hub
+
+Use this table to compare neighboring counties inside each of Oregon's 16 Early Learning Hubs. Hubs and counties are sorted from largest to smallest preschool-to-infant access gap, and light-orange cells mark child care deserts for *infants and toddlers* or *preschoolers*.
+
+```{r}
+#| label: table-hub-reference
+hub_order <- counties |>
+  dplyr::group_by(early_learning_hub) |>
+  dplyr::summarise(
+    med_gap = median(access_gap_pp),
+    med_3_5 = median(access_pct_3_5),
+    .groups = "drop"
+  ) |>
+  dplyr::arrange(dplyr::desc(med_gap), dplyr::desc(med_3_5), early_learning_hub) |>
+  dplyr::pull(early_learning_hub)
+
+hub_tbl_df <- counties |>
+  dplyr::mutate(early_learning_hub = factor(early_learning_hub, levels = hub_order)) |>
+  dplyr::arrange(early_learning_hub, dplyr::desc(access_gap_pp), dplyr::desc(access_pct_3_5), county) |>
+  dplyr::mutate(early_learning_hub = as.character(early_learning_hub)) |>
+  dplyr::mutate(
+    ratio_0_2_lbl = dplyr::if_else(is.na(children_per_slot_0_2), "No slots", sprintf("%.1f:1", children_per_slot_0_2)),
+    ratio_3_5_lbl = dplyr::if_else(is.na(children_per_slot_3_5), "No slots", sprintf("%.1f:1", children_per_slot_3_5)),
+    peer_short = dplyr::recode(
+      as.character(peer_tier),
+      "Urban (Metropolitan)" = "Urban",
+      "Micropolitan"         = "Micro",
+      "Rural-Frontier"       = "Rural"
+    )
+  )
+
+hub_groups <- unique(hub_tbl_df$early_learning_hub)
+tbody_rows <- list()
+
+for (hb in hub_groups) {
+  tbody_rows[[length(tbody_rows) + 1L]] <- tags$tr(
+    class = "hub-head",
+    tags$td(colspan = "9", hb)
+  )
+  sub_df <- hub_tbl_df |> dplyr::filter(early_learning_hub == hb)
+  for (i in seq_len(nrow(sub_df))) {
+    r <- sub_df[i, ]
+    inf_cls <- if (isTRUE(r$desert_0_2)) "num is-desert" else "num"
+    pre_cls <- if (isTRUE(r$desert_3_5)) "num is-desert" else "num"
+    tbody_rows[[length(tbody_rows) + 1L]] <- tags$tr(
+      tags$td(r$county),
+      tags$td(r$peer_short),
+      tags$td(class = "num", comma(r$acs_pop_under_5)),
+      tags$td(class = inf_cls, paste0(r$access_pct_0_2, "%")),
+      tags$td(class = inf_cls, r$ratio_0_2_lbl),
+      tags$td(class = pre_cls, paste0(r$access_pct_3_5, "%")),
+      tags$td(class = pre_cls, r$ratio_3_5_lbl),
+      tags$td(class = "num", comma(r$reg_slots_0_5)),
+      tags$td(class = "num", paste0(round(r$share_public_0_5, 0), "%"))
+    )
+  }
+}
+
+div(
+  class = "cc-table-wrap",
+  `data-export-table` = "1",
+  `data-export-title` = "Oregon Child Care Supply by Early Learning Hub",
+  tags$table(
+    class = "cc-table",
+    tags$thead(
+      tags$tr(
+        tags$th(colspan = "3", ""),
+        tags$th(class = "grp-span", colspan = "2", "Infant & Toddler (0–2)"),
+        tags$th(class = "grp-span", colspan = "2", "Preschool (3–5)"),
+        tags$th(class = "grp-span", colspan = "2", "Total Regulated (0–5)")
+      ),
+      tags$tr(
+        tags$th("County"),
+        tags$th("Population Density"),
+        tags$th(class = "num", "Children <5"),
+        tags$th(class = "num", "Access"),
+        tags$th(class = "num", "Ratio"),
+        tags$th(class = "num", "Access"),
+        tags$th(class = "num", "Ratio"),
+        tags$th(class = "num", "Reg. Slots"),
+        tags$th(class = "num", "Public Share")
+      )
+    ),
+    tags$tbody(tbody_rows)
+  ),
+  p(
+    class = "cc-table-note",
+    "Light-orange shading marks child care desert status (3.0+ children per regulated slot). Children <5 is from 2020–2024 ACS 5-Year; regulated slot access and public share are from OSU OCCRP Dec 2024."
+  )
+)
+```
+
+Direct dataset downloads: [County Master CSV](/data/oregon-child-care/oregon-child-care.csv) · [Early Learning Hubs Summary CSV](data/oregon_child_care_hubs.csv)
+
+:::
+
+::: {#panel-affordability .cc-panel role="tabpanel"}
+
+## The Affordability Wall & Local Playbooks
+
+**More slots do not guarantee affordability, and urban and rural counties face very different structural challenges.**
+
+Adding slots does not make *infant-and-toddler* care affordable. Statewide, full-time infant center care carries a median price of \$`r comma(or_cc_inf)` per month, equal to `r or_burden`% of Oregon's \$`r comma(or_mfi)` median family income with children. Under the federal 7% affordability benchmark, zero Oregon counties qualify as affordable.
+
+The affordability wall hits urban and rural counties for different reasons. Urban counties tend to offer more regulated slots, but steep private tuition still pushes cost burdens to 21.3% in Multnomah and 24.6% in Lane. Rural and micropolitan counties post lower tuition, yet lower local family incomes still drive severe burdens, reaching 25.3% in Coos alongside much scarcer supply.
+
+```{r}
+#| label: chart-affordability-quadrant
+#| fig-alt: "Scatter plot comparing overall regulated child care access (ages 0–5) against annual infant center tuition as a share of median family income across all 36 Oregon counties. Every county sits well above the 7% federal HHS affordability benchmark, ranging from about 12% to over 25% of median family income."
+burden_med <- bench$or_burden_median_36[1]
+
+quad_df <- counties |>
+  dplyr::mutate(
+    price_shape_lbl = dplyr::if_else(
+      price_source_flag == "County center median",
+      "Reported county center median (n = 24)",
+      "OSU price cluster benchmark (n = 12)"
+    ),
+    tooltip_html = sprintf(
+      "<strong>%s County</strong> (%s)<br>Overall 0–5 access: <strong>%s%%</strong><br>Infant center price: <strong>$%s/mo</strong> (%s)<br>Cost burden: <strong>%s%%</strong> of $%s median family income<br>Children under 5: %s",
+      county,
+      as.character(peer_tier),
+      access_pct_0_5,
+      comma(infant_center_monthly_eff),
+      price_source_flag,
+      infant_burden_pct,
+      comma(acs_mfi_with_children),
+      comma(acs_pop_under_5)
+    ),
+    tooltip_plain = sprintf(
+      "%s County (%s) | 0-5 access: %s%% | Infant center: $%s/mo (%s) | Burden: %s%%",
+      county,
+      as.character(peer_tier),
+      access_pct_0_5,
+      comma(infant_center_monthly_eff),
+      price_source_flag,
+      infant_burden_pct
+    )
+  )
+
+label_specs <- tribble(
+  ~county,      ~lx,   ~ly,   ~hj,
+  "Coos",       25.4,  26.5,  1.0,
+  "Lane",       30.8,  25.5,  0.0,
+  "Douglas",    20.2,  22.0,  1.0,
+  "Malheur",    36.6,  24.1,  0.0,
+  "Multnomah",  47.8,  21.8,  0.0,
+  "Washington", 40.8,  19.0,  0.0,
+  "Clackamas",  29.5,  13.7,  0.5,
+  "Linn",       17.5,  18.6,  0.5,
+  "Columbia",   24.0,  11.9,  0.5,
+  "Hood River", 41.8,  11.5,  0.0,
+  "Wasco",      49.8,  16.7,  0.0,
+  "Gilliam",    57.0,  14.6,  0.5
+)
+
+lbl_df <- quad_df |>
+  dplyr::inner_join(label_specs, by = "county")
+
+quad_corners <- tibble(
+  x = c(15.5, 60.2, 15.5, 60.2),
+  y = c(28.6, 28.6,  8.4,  8.4),
+  hjust = c(0, 1, 0, 1),
+  label = c(
+    "SCARCE SUPPLY + HIGHER COST BURDEN",
+    "STRONGER SUPPLY + HIGHER COST BURDEN",
+    "SCARCE SUPPLY + LOWER RELATIVE BURDEN",
+    "STRONGER SUPPLY + LOWER RELATIVE BURDEN"
+  )
+)
+
+p_quad <- ggplot(quad_df, aes(x = access_pct_0_5, y = infant_burden_pct)) +
+  geom_vline(xintercept = 33.33, linetype = "dashed", colour = pal_36$ink_muted, linewidth = 0.55) +
+  geom_hline(yintercept = burden_med, linetype = "dotted", colour = pal_36$ink_muted, linewidth = 0.55) +
+  geom_hline(yintercept = 7.0, linetype = "dashed", colour = pal_36$apricot, linewidth = 0.75) +
+  annotate(
+    "text",
+    x = 60.2, y = 6.25, hjust = 1, vjust = 0.5,
+    label = "HHS 7% Federal Affordability Benchmark (0 counties meet this)",
+    colour = pal_36$apricot, fontface = "bold", size = 3.2
+  ) +
+  geom_text(
+    data = quad_corners,
+    aes(x = x, y = y, label = label, hjust = hjust),
+    colour = pal_36$ink_muted, size = 2.7, fontface = "bold",
+    inherit.aes = FALSE
+  ) +
+  geom_point(
+    aes(size = acs_pop_under_5, fill = peer_tier, shape = price_shape_lbl),
+    colour = pal_36$ink,
+    stroke = 0.65,
+    alpha = 0.88
+  ) +
+  geom_text(
+    data = lbl_df,
+    aes(x = lx, y = ly, label = county, hjust = hj),
+    size = 3.1,
+    fontface = "bold",
+    colour = pal_36$ink,
+    inherit.aes = FALSE
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Urban (Metropolitan)" = pal_36$apricot_bar,
+      "Micropolitan"         = pal_36$slate_bar,
+      "Rural-Frontier"       = pal_36$p2_compare_bar
+    ),
+    guide = guide_legend(override.aes = list(shape = 21, size = 4.2))
+  ) +
+  scale_shape_manual(
+    values = c(
+      "Reported county center median (n = 24)" = 21,
+      "OSU price cluster benchmark (n = 12)"   = 24
+    ),
+    guide = guide_legend(override.aes = list(fill = pal_36$context, size = 3.8))
+  ) +
+  scale_size_area(max_size = 11, guide = "none") +
+  scale_x_continuous(
+    limits = c(15, 61),
+    breaks = seq(20, 60, by = 10),
+    labels = function(x) paste0(x, "%")
+  ) +
+  scale_y_continuous(
+    limits = c(5.6, 29.2),
+    breaks = c(7, 10, 15, 20, 25),
+    labels = function(y) paste0(y, "%")
+  ) +
+  labs(
+    title    = "Supply Scarcity vs. Infant Care Cost Burden Across All 36 Counties",
+    subtitle = "Bubble size reflects child population under age 5. Dotted horizontal line marks the 36-county median burden (18.0%).",
+    x        = "Regulated child care access, ages 0–5 (%)",
+    y        = "Annual infant center tuition as % of median family income",
+    caption  = "Sources: OSU OCCRP 2024 Market Price Study (Table C2 & App. E/F) & Deserts 2024; 2020–2024 ACS 5-Year (B19125_002E)."
+  ) +
+  theme_36counties(base_size = 12) +
+  theme(
+    legend.box = "vertical",
+    legend.spacing.y = unit(2, "pt")
+  )
+
+tf_q <- tempfile(fileext = ".svg")
+w_q <- 9.0
+h_q <- 6.4
+grDevices::svg(tf_q, width = w_q, height = h_q, bg = "transparent")
+grid::grid.newpage()
+pb_q <- ggplot2::ggplot_build(p_quad)
+gt_q <- ggplot2::ggplot_gtable(pb_q)
+grid::grid.draw(gt_q)
+layout_children <- names(grid::current.vpTree()$children$layout$children)
+panel_vp <- grep("^panel\\.", layout_children, value = TRUE)[1]
+grid::seekViewport(panel_vp)
+xr <- pb_q$layout$panel_params[[1]]$x.range
+yr <- pb_q$layout$panel_params[[1]]$y.range
+xn <- (quad_df$access_pct_0_5 - xr[1]) / diff(xr)
+yn <- (quad_df$infant_burden_pct - yr[1]) / diff(yr)
+loc <- grid::deviceLoc(grid::unit(xn, "npc"), grid::unit(yn, "npc"), valueOnly = TRUE)
+grDevices::dev.off()
+
+svg_x <- loc$x * 72
+svg_y <- (h_q - loc$y) * 72
+hit_r <- pmax(6.5, pmin(15, sqrt(quad_df$acs_pop_under_5 / max(quad_df$acs_pop_under_5)) * 14 + 3.5))
+esc_attr <- function(s) {
+  s <- gsub("&", "&amp;", s, fixed = TRUE)
+  s <- gsub('"', "&quot;", s, fixed = TRUE)
+  s <- gsub("<", "&lt;", s, fixed = TRUE)
+  gsub(">", "&gt;", s, fixed = TRUE)
+}
+hit_circles <- sprintf(
+  '<circle class="cc-quad-hit" cx="%.2f" cy="%.2f" r="%.2f" data-county="%s" data-tooltip="%s"><title>%s</title></circle>',
+  svg_x, svg_y, hit_r,
+  esc_attr(quad_df$county),
+  esc_attr(quad_df$tooltip_html),
+  esc_attr(quad_df$tooltip_plain)
+)
+hit_layer <- paste0('<g class="cc-quad-hit-layer">\n', paste(hit_circles, collapse = "\n"), '\n</g>\n</svg>')
+
+raw_svg_q <- paste(readLines(tf_q, warn = FALSE), collapse = "\n")
+unlink(tf_q)
+raw_svg_q <- sub("^<\\?xml[^>]+\\?>\\s*", "", raw_svg_q)
+raw_svg_q <- gsub('id="([^"]+)"', 'id="cc2_\\1"', raw_svg_q, perl = TRUE)
+raw_svg_q <- gsub('href="#([^"]+)"', 'href="#cc2_\\1"', raw_svg_q, perl = TRUE)
+raw_svg_q <- gsub('url\\(#([^)]+)\\)', 'url(#cc2_\\1)', raw_svg_q, perl = TRUE)
+quad_alt <- esc_attr("Scatter plot comparing overall regulated child care access (ages 0–5) against annual infant center tuition as a share of median family income across all 36 Oregon counties. Every county sits well above the 7% federal HHS affordability benchmark, ranging from about 12% to over 25% of median family income.")
+raw_svg_q <- sub("<svg ", paste0('<svg style="width:100%;height:auto;display:block;" role="img" aria-label="', quad_alt, '" '), raw_svg_q)
+raw_svg_q <- sub("</svg>\\s*$", hit_layer, raw_svg_q)
+
+div(
+  class = "cc-chart-wrap",
+  `data-export-chart` = "1",
+  `data-export-title` = "Supply Scarcity vs. Infant Care Cost Burden Across All 36 Counties",
+  HTML(raw_svg_q)
+)
+```
+
+::: {.how-to-read}
+Each marker is one Oregon county, sized by its population of children under age 5. The vertical dashed line separates child care deserts on the left (<= 33% overall 0–5 access) from non-deserts on the right; the lower orange line marks the 7% HHS affordability benchmark that zero counties meet. Circles denote counties with direct 2024 OSU center infant medians (n = 24), and triangles denote counties anchored to their official OSU Geographic Price Cluster benchmark (n = 12). Hover over any marker to see county details.
+:::
+
+### Population Density Summary: Urban, Micropolitan, and Rural-Frontier
+
+```{r}
+#| label: table-peer-summary
+peer_sum <- counties |>
+  dplyr::group_by(Group = as.character(peer_tier)) |>
+  dplyr::summarise(
+    Counties     = dplyr::n(),
+    pop_u5       = sum(acs_pop_under_5),
+    acc_0_2      = median(access_pct_0_2),
+    acc_3_5      = median(access_pct_3_5),
+    inf_mo       = median(infant_center_monthly_eff),
+    mfi          = median(acs_mfi_with_children),
+    burden       = median(infant_burden_pct),
+    pub_share    = round(100 * sum(public_slots_0_5) / sum(reg_slots_0_5), 1),
+    .groups = "drop"
+  )
+
+or_row <- tibble(
+  Group     = "Oregon Statewide",
+  Counties  = 36L,
+  pop_u5    = sum(counties$acs_pop_under_5),
+  acc_0_2   = bench$or_access_pct_0_2[1],
+  acc_3_5   = bench$or_access_pct_3_5[1],
+  inf_mo    = bench$or_center_infant_monthly[1],
+  mfi       = bench$acs_or_mfi_with_children[1],
+  burden    = bench$or_infant_burden_pct[1],
+  pub_share = bench$or_pct_public_0_5[1]
+)
+
+peer_tbl <- dplyr::bind_rows(peer_sum, or_row)
+
+peer_rows <- lapply(seq_len(nrow(peer_tbl)), function(i) {
+  r <- peer_tbl[i, ]
+  tags$tr(
+    class = if (r$Group == "Oregon Statewide") "state-row" else NULL,
+    tags$td(r$Group),
+    tags$td(class = "num", r$Counties),
+    tags$td(class = "num", comma(r$pop_u5)),
+    tags$td(class = "num", paste0(round(r$acc_0_2, 1), "%")),
+    tags$td(class = "num", paste0(round(r$acc_3_5, 1), "%")),
+    tags$td(class = "num", paste0("$", comma(round(r$inf_mo, 0)))),
+    tags$td(class = "num", paste0("$", comma(round(r$mfi, 0)))),
+    tags$td(class = "num", paste0(sprintf("%.1f", r$burden), "%")),
+    tags$td(class = "num", paste0(sprintf("%.1f", r$pub_share), "%"))
+  )
+})
+
+div(
+  class = "cc-table-wrap",
+  `data-export-table` = "1",
+  `data-export-title` = "Oregon Child Care Population Density Summary",
+  tags$table(
+    class = "cc-table",
+    tags$thead(
+      tags$tr(
+        tags$th("Population Density"),
+        tags$th(class = "num", "Counties"),
+        tags$th(class = "num", "Children <5"),
+        tags$th(class = "num", "0–2 Access"),
+        tags$th(class = "num", "3–5 Access"),
+        tags$th(class = "num", "Infant $/Mo"),
+        tags$th(class = "num", "Family Inc."),
+        tags$th(class = "num", "Cost Burden"),
+        tags$th(class = "num", "Public Share")
+      )
+    ),
+    tags$tbody(peer_rows)
+  ),
+  p(
+    class = "cc-table-note",
+    "Population density rows show county medians for access, tuition, family income, and cost burden; Children <5 and Public Share are group totals."
+  )
+)
+```
+
+### How Counties Build Their Care Supply
+
+Urban and rural counties rely on very different systems to build capacity. In Oregon's `r counties |> dplyr::filter(peer_tier == "Urban (Metropolitan)") |> nrow()` Urban counties, private-pay families fund 81% of regulated slots, mostly through Certified Centers. In Micropolitan and Rural-Frontier counties, public programs supply roughly 45% to 46% of regulated capacity, and smaller counties lean much more heavily on Home-Based Family care.
+
+```{r}
+#| label: chart-care-model-mix
+#| fig-alt: "Side-by-side horizontal stacked bar charts showing regulated funding mix (publicly funded versus private-pay for ages 0–5) and all-age provider setting mix (certified centers, home-based family, and exempt or recorded programs) across all 36 Oregon counties, grouped by population density."
+mix_order_df <- counties |>
+  dplyr::mutate(
+    peer_tier_lbl = factor(
+      dplyr::recode(
+        as.character(peer_tier),
+        "Urban (Metropolitan)" = "Urban (Metro)",
+        "Micropolitan"         = "Micropolitan",
+        "Rural-Frontier"       = "Rural-Frontier"
+      ),
+      levels = c("Urban (Metro)", "Micropolitan", "Rural-Frontier")
+    )
+  ) |>
+  dplyr::group_by(peer_tier_lbl) |>
+  dplyr::arrange(dplyr::desc(share_public_0_5), dplyr::desc(share_cert_center), county, .by_group = TRUE) |>
+  dplyr::mutate(county_ord = factor(county, levels = rev(unique(county)))) |>
+  dplyr::ungroup() |>
+  dplyr::select(county, peer_tier_lbl, county_ord)
+
+sep_df <- tibble(
+  peer_tier_lbl = factor(
+    c("Urban (Metro)", "Micropolitan"),
+    levels = c("Urban (Metro)", "Micropolitan", "Rural-Frontier")
+  )
+)
+
+mix_plot <- mix |>
+  dplyr::left_join(mix_order_df, by = "county")
+
+mix_left <- mix_plot |>
+  dplyr::filter(panel == "Regulated Funding Mix (Ages 0-5)") |>
+  dplyr::mutate(
+    category_lbl = dplyr::recode(
+      category,
+      "Publicly funded"       = "Publicly funded",
+      "Private-pay regulated" = "Private-pay"
+    ),
+    category_lbl = factor(category_lbl, levels = c("Private-pay", "Publicly funded"))
+  )
+
+mix_right <- mix_plot |>
+  dplyr::filter(panel == "Provider Setting Mix (All Ages)") |>
+  dplyr::mutate(
+    category_lbl = dplyr::recode(
+      category,
+      "Certified Centers"            = "Certified centers",
+      "Home-Based Family (Cert/Reg)" = "Home-based family",
+      "Exempt & Recorded Programs"   = "Exempt & recorded"
+    ),
+    category_lbl = factor(
+      category_lbl,
+      levels = c("Exempt & recorded", "Home-based family", "Certified centers")
+    )
+  )
+
+p_mix_l <- ggplot(mix_left, aes(x = share_pct, y = county_ord, fill = category_lbl)) +
+  geom_col(width = 0.76, alpha = pal_36$alpha) +
+  geom_hline(
+    data = sep_df,
+    aes(yintercept = 0.25),
+    colour = pal_36$navy,
+    linewidth = 1.15
+  ) +
+  facet_grid(peer_tier_lbl ~ ., scales = "free_y", space = "free_y", switch = "y") +
+  scale_fill_manual(
+    values = c(
+      "Publicly funded" = pal_36$apricot_bar,
+      "Private-pay"     = pal_36$context
+    )
+  ) +
+  scale_x_continuous(
+    limits = c(0, 100.5),
+    breaks = c(0, 25, 50, 75, 100),
+    labels = function(x) paste0(x, "%"),
+    expand = expansion(mult = c(0.01, 0.04))
+  ) +
+  scale_y_discrete(expand = expansion(add = c(0.85, 0.55))) +
+  labs(title = "Regulated Funding Mix (Ages 0–5)", x = NULL, y = NULL) +
+  theme_36counties(base_size = 11.5) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    strip.placement    = "outside",
+    strip.text.y.left  = element_text(
+      angle = 90, face = "bold", size = rel(1.05),
+      hjust = 0.5, vjust = 0.5, colour = pal_36$navy,
+      margin = margin(l = 7, r = 7, t = 4, b = 4)
+    ),
+    strip.background   = element_rect(fill = pal_36$surface_alt, colour = pal_36$border, linewidth = 0.6),
+    panel.spacing.y    = unit(1.25, "lines"),
+    plot.title         = element_text(size = rel(1.0)),
+    plot.margin        = margin(5, 14, 5, 5)
+  )
+
+p_mix_r <- ggplot(mix_right, aes(x = share_pct, y = county_ord, fill = category_lbl)) +
+  geom_col(width = 0.76, alpha = pal_36$alpha) +
+  geom_hline(
+    data = sep_df,
+    aes(yintercept = 0.25),
+    colour = pal_36$navy,
+    linewidth = 1.15
+  ) +
+  facet_grid(peer_tier_lbl ~ ., scales = "free_y", space = "free_y") +
+  scale_fill_manual(
+    values = c(
+      "Certified centers" = pal_36$slate_bar,
+      "Home-based family" = pal_36$p2_compare_bar,
+      "Exempt & recorded" = pal_36$p3_focal_bar
+    ),
+    guide = guide_legend(nrow = 2, byrow = TRUE)
+  ) +
+  scale_x_continuous(
+    limits = c(0, 100.5),
+    breaks = c(0, 25, 50, 75, 100),
+    labels = function(x) paste0(x, "%"),
+    expand = expansion(mult = c(0.01, 0.04))
+  ) +
+  scale_y_discrete(expand = expansion(add = c(0.85, 0.55))) +
+  labs(title = "Provider Setting Mix (All Ages)", x = NULL, y = NULL) +
+  theme_36counties(base_size = 11.5) +
+  theme(
+    axis.text.y        = element_blank(),
+    axis.ticks.y       = element_blank(),
+    panel.grid.major.y = element_blank(),
+    strip.text.y       = element_blank(),
+    strip.background   = element_blank(),
+    panel.spacing.y    = unit(1.25, "lines"),
+    plot.title         = element_text(size = rel(1.0)),
+    plot.margin        = margin(5, 5, 5, 14)
+  )
+
+p_mix_combined <- (p_mix_l + p_mix_r) +
+  plot_layout(widths = c(1.18, 1)) +
+  plot_annotation(
+    title    = "Funding Sources and Provider Settings Across Oregon's 36 Counties",
+    subtitle = "Sorted high to low by publicly funded share within each population density group. Left: 0–5 funding mix. Right: all-age facility mix.",
+    caption  = "Sources: OSU OCCRP Deserts 2024 (Table 2) & 2024 Estimated Supply (p. 3); OMB Bulletin No. 23-01.",
+    theme    = theme_36counties(base_size = 12)
+  )
+
+render_svg_36(
+  p_mix_combined,
+  width = 8.4,
+  height = 10.8,
+  title = "Funding Sources and Provider Settings Across Oregon's 36 Counties",
+  id_prefix = "cc3_",
+  extra_class = "cc-narrow-wide",
+  alt = "Side-by-side horizontal stacked bar charts showing regulated funding mix (publicly funded versus private-pay for ages 0–5) and all-age provider setting mix (certified centers, home-based family, and exempt or recorded programs) across all 36 Oregon counties, grouped by population density."
+)
+```
+
+::: {.how-to-read}
+Each county row aligns across both panels so you can compare funding and facility structure side by side. They are shown separately to prevent double-counting, since many publicly funded Preschool Promise and OPK classrooms operate inside Certified Centers or Exempt school-based programs.
+:::
+
+:::
+
+::: {#panel-definitions .cc-panel role="tabpanel"}
+
+## Definitions
+
+### Key Thresholds and Benchmarks
+
+- **Child Care Desert:** A community or county with three or more children for every regulated child care slot, meaning regulated supply covers 33.3% or less of children in that age group. Oregon researchers evaluate desert status separately by age group.
+- **Infant-and-Toddler Care Desert:** A county where regulated slots for children ages 0 to 2 cover 33.3% or less of the *infant-and-toddler* population. In December 2024, `r n_inf_deserts` of 36 Oregon counties met this definition.
+- **Preschool Desert:** A county where regulated slots for children ages 3 to 5 cover 33.3% or less of the *preschool* population. In December 2024, `r n_pre_deserts` of 36 Oregon counties met this definition, down from `r pre_deserts_2018` in 2018.
+- **Federal Affordability Benchmark:** The U.S. Department of Health and Human Services (HHS) guideline that child care is affordable when it costs no more than 7% of a family's annual income. In this brief, cost burden compares annual full-time center tuition for an infant against median family income with children under 18.
+- **OSU Price Cluster Benchmark:** When a county has zero or only one reporting infant child care center, the 2024 OSU Market Price Study suppresses or cannot publish a county median price to protect provider confidentiality. For those 12 mostly rural counties, shown as triangles on the Supply Scarcity vs. Infant Care Cost Burden chart, this brief uses the county's official OSU Geographic Price Cluster 50th-percentile center infant price from Appendices E and F. Oregon's four geographic price clusters group ZIP codes with similar market prices, ranging from \$1,072 per month in Cluster 1 to \$2,110 per month in Cluster 4.
+
+### Public Preschool and Early Learning Programs
+
+- **Preschool Promise (PSP):** A state-funded, full-day *preschool* program overseen by the Oregon Department of Early Learning and Care (DELC). Its goal is to expand free, high-quality *preschool* access for three- and four-year-olds in families earning up to 200% of the federal poverty level across mixed-delivery settings, including community providers, schools, and home-based programs.
+- **Oregon Prenatal to Kindergarten (OPK):** Oregon's state-funded Head Start and Early Head Start program administered by DELC. Its goal is to provide comprehensive early education, health screenings, nutrition, and family support services for pregnant people and children from birth to age five in low-income households.
+- **Head Start:** A federally funded comprehensive early learning program for children ages 3 to 5 from low-income families, paired with Early Head Start for *infants and toddlers* ages 0 to 2 and expectant families. Its goal is to promote school readiness alongside family health, nutrition, and social services.
+
+### Early Learning Hubs
+
+An **Early Learning Hub** (ELH) is a regional coordinating organization funded and overseen by Oregon DELC. Oregon's 16 Early Learning Hubs align local early childhood services, distribute state *preschool* funding such as Preschool Promise, and connect families, child care providers, school districts, and health partners across county lines.
+
+```{r}
+#| label: table-elh-definitions
+elh_def_tbl <- hubs |>
+  dplyr::arrange(early_learning_hub)
+
+elh_rows <- lapply(seq_len(nrow(elh_def_tbl)), function(i) {
+  r <- elh_def_tbl[i, ]
+  tags$tr(
+    tags$td(r$early_learning_hub),
+    tags$td(r$counties_list),
+    tags$td(class = "num", r$n_counties)
+  )
+})
+
+div(
+  class = "cc-table-wrap",
+  `data-export-table` = "1",
+  `data-export-title` = "Oregon Early Learning Hubs and Counties Covered",
+  tags$table(
+    class = "cc-table",
+    tags$thead(
+      tags$tr(
+        tags$th("Early Learning Hub"),
+        tags$th("Counties Covered"),
+        tags$th(class = "num", "Counties")
+      )
+    ),
+    tags$tbody(elh_rows)
+  ),
+  p(
+    class = "cc-table-note",
+    "Oregon's 16 Early Learning Hubs coordinate early learning services across all 36 counties."
+  )
+)
+```
+
+:::
+
+```{=html}
+<script>
+(function () {
+  var btns = document.querySelectorAll(".cc-tab-btn");
+  var panels = document.querySelectorAll(".cc-panel");
+  function activate(id) {
+    btns.forEach(function (b) {
+      var on = b.getAttribute("data-tab") === id;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    panels.forEach(function (p) {
+      p.classList.toggle("active", p.id === "panel-" + id);
+    });
+  }
+  btns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      activate(b.getAttribute("data-tab"));
+    });
+  });
+
+  var hits = document.querySelectorAll(".cc-quad-hit");
+  if (hits.length) {
+    var tip = document.createElement("div");
+    tip.className = "cc-tooltip";
+    document.body.appendChild(tip);
+    function moveTip(e) {
+      var pad = 12;
+      var left = e.clientX + pad;
+      var top = e.clientY + pad;
+      var rect = tip.getBoundingClientRect();
+      if (left + rect.width > window.innerWidth - 8) left = e.clientX - rect.width - pad;
+      if (top + rect.height > window.innerHeight - 8) top = e.clientY - rect.height - pad;
+      tip.style.left = Math.max(8, left) + "px";
+      tip.style.top = Math.max(8, top) + "px";
+    }
+    hits.forEach(function (el) {
+      el.addEventListener("mouseenter", function (e) {
+        tip.innerHTML = el.getAttribute("data-tooltip") || "";
+        tip.style.display = "block";
+        moveTip(e);
+      });
+      el.addEventListener("mousemove", moveTip);
+      el.addEventListener("mouseleave", function () {
+        tip.style.display = "none";
+      });
+    });
+  }
+})();
+</script>
+```
+
+## Notes and Data Limitations
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-child-care",
+  title       = "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)",
+  grain       = "County (36 counties)",
+  coverage    = "2024 (2020–2024 ACS 5-Year)",
+  description = "Master 36-county dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
+
+::: {style="font-size: 0.85em;"}
+- **Licensed and desired capacity vs. staffed operating capacity:** OSU OCCRP supply counts measure the number of slots programs are licensed and intend to fill ("desired capacity") as of December 2024. Staff shortages or classroom closures can reduce actual staffed openings below licensed capacity, and part-day preschool slots may serve more than one child across morning and afternoon sessions.
+- **Exclusion of informal Family, Friend, and Neighbor (FFN) care:** Regulated supply includes Certified Centers, Certified Family homes, Registered Family homes, and license-exempt providers that hold tracked public slots (such as school-district Preschool Promise or Head Start sites). Informal, license-exempt FFN caregivers are not captured in state licensing registries, meaning rural and shift-work families rely on unmeasured informal care alongside the regulated supply shown here.
+- **Cross-county commuting and sub-county markets:** County boundaries do not match daily parent commuting sheds. Families living in bedroom counties (such as Polk, Columbia, or Yamhill) frequently use child care near workplaces in neighboring counties, and large rural counties often contain isolated pockets of scarcity or adequacy hidden inside county-wide averages.
+- **Population and income denominators:** Official desert access percentages use Portland State University Population Research Center 2024 county child estimates (matching OSU OCCRP Table 1). Bubble sizes and family income denominators use U.S. Census Bureau 2020–2024 ACS 5-Year Estimates (`B01001`, `B09001`, `B19125_002E`). Frontier counties with small populations carry wider ACS income margins of error (flagged in `acs_mfi_high_moe_flag`). For the 12 counties where Table C2 suppresses (`^`, 1 facility) or lacks (`-`, 0 facilities) a county center infant median, the pipeline assigns the county's official 2024 OSU Geographic Price Cluster center infant median (Appendix E & F) and flags `price_source_flag` transparently.
+- **Scope of tracked public slots:** Public slot counts reflect state and federal investments tracked by OSU OCCRP (OPK, Head Start, Early Head Start, Oregon Child Development Coalition, Preschool Promise, and Baby Promise). Local voter-approved programs such as Multnomah County's Preschool for All and parent-choice Employment Related Day Care (ERDC) vouchers used at private providers are not fully captured in Table 2.
+- **Oregon DELC live portal status:** DELC publishes live CCLD licensing, Preschool Promise, and OPK/Head Start dashboards via Microsoft Power BI Government (`oregon.gov/delc/data`) without public CSV or API endpoints. This pipeline uses OSU OCCRP's December 2024 compiled DELC/R&R benchmarks and scaffolds `raw/delc_manual/` schemas so manual Power BI exports can override them automatically on rerun.
+- **Downloads:** [County Master CSV](/data/oregon-child-care/oregon-child-care.csv) · [Early Learning Hubs CSV](data/oregon_child_care_hubs.csv) · [Provider & Funding Mix CSV](data/oregon_child_care_provider_mix.csv) · [2018–2024 Deserts History CSV](data/oregon_child_care_deserts_history.csv) · [Statewide Benchmarks CSV](data/oregon_statewide_benchmarks.csv)
+:::
+
+## Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-17 (Rev. 3)** Shortened narrative sections and takeaway cards to focus on the two core bottlenecks and urban vs. rural differences; fixed YAML header formatting.
+- **2026-12-16 (Rev. 2)** Added Definitions tab with Early Learning Hub county coverage table and OSU Price Cluster explanation; renamed peer tiers to Population Density; enabled interactive hover tooltips on the Supply Scarcity vs. Cost Burden chart; moved density strips to the left with section dividers on county bar charts; simplified narrative and takeaway cards.
+- **2026-12-16**  Initial draft compiled from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No. 23-01.
+:::
+
+```{r}
+#| label: citation
+citation_box(
+  title   = "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties",
+  sources = "OSU Oregon Child Care Research Partnership (2024), Oregon Department of Early Learning and Care, U.S. Census Bureau ACS 5-Year (2020–2024), and OMB Bulletin No. 23-01",
+  date    = "2026-12-17"
+)
+```

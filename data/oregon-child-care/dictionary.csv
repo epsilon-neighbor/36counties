@@ -1,0 +1,99 @@
+column_name,type,plain_language_description,notes_or_caveats
+fips,character,5-digit Oregon county FIPS code,Zero-padded string from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve standard formatting.
+county_name,character,Oregon county name,Title Case county name across all 36 Oregon counties.
+early_learning_hub,character,Regional Early Learning Hub name,One of Oregon's 16 DELC-funded Early Learning Hubs coordinating early childhood services across county lines.
+cbsa_code,character,OMB Core Based Statistical Area (CBSA) code,5-digit CBSA code from OMB Bulletin No. 23-01; NA for Rural-Frontier noncore counties.
+cbsa_title,character,OMB CBSA area title,Metropolitan or micropolitan statistical area name; NA for noncore counties.
+cbsa_type,character,OMB CBSA classification type,Metropolitan Statistical Area or Micropolitan Statistical Area; NA for noncore counties.
+peer_tier,character,Population density group,"One of: Urban (Metropolitan), Micropolitan, or Rural-Frontier based on OMB Bulletin No. 23-01."
+acs_pop_0_2,integer,Estimated children ages 0 to 2,From U.S. Census Bureau 2020-2024 ACS 5-Year Estimates (B01001).
+acs_pop_3_4,integer,Estimated children ages 3 to 4,From U.S. Census Bureau 2020-2024 ACS 5-Year Estimates (B01001).
+acs_pop_5,integer,Estimated children age 5,From U.S. Census Bureau 2020-2024 ACS 5-Year Estimates (B01001).
+acs_pop_3_5,integer,Estimated children ages 3 to 5,Sum of acs_pop_3_4 and acs_pop_5.
+acs_pop_0_5,integer,Estimated children ages 0 to 5,Sum of acs_pop_0_2 and acs_pop_3_5.
+acs_pop_under_5,integer,Estimated children under age 5,From U.S. Census Bureau 2020-2024 ACS 5-Year Estimates (B09001).
+acs_mfi_all_families,integer,Median income for all families (USD),2020-2024 ACS 5-Year Estimates (B19125).
+acs_mfi_with_children,integer,Median income for families with own children under 18 (USD),2020-2024 ACS 5-Year Estimates (B19125_002E). Used as the denominator for cost burden calculations.
+acs_mfi_with_children_moe,integer,90% margin of error for median family income with children (USD),2020-2024 ACS 5-Year Estimates (B19125_002M).
+acs_mfi_rel_moe,numeric,Relative margin of error for median family income with children,acs_mfi_with_children_moe divided by acs_mfi_with_children.
+acs_mfi_high_moe_flag,logical,Flag indicating wide ACS income margin of error,TRUE when acs_mfi_rel_moe exceeds 0.15 (common in small frontier counties).
+access_pct_0_2,numeric,Share of infants and toddlers (0-2) with access to a regulated slot (%),From OSU OCCRP Oregon's Child Care Deserts 2024 (Table 1) using PSU PRC 2024 child population denominators.
+access_pct_3_5,numeric,Share of preschoolers (3-5) with access to a regulated slot (%),From OSU OCCRP Oregon's Child Care Deserts 2024 (Table 1) using PSU PRC 2024 child population denominators.
+access_pct_0_5,numeric,Share of all children (0-5) with access to a regulated slot (%),From OSU OCCRP Oregon's Child Care Deserts 2024 (Table 1).
+reg_slots_0_2,integer,Total regulated child care slots for ages 0 to 2,Desired capacity across regulated providers as of December 2024 (OSU OCCRP Table 2).
+public_slots_0_2,integer,Publicly funded regulated slots for ages 0 to 2,Includes Early Head Start and Baby Promise tracked by OSU OCCRP (Table 2).
+pct_public_0_2,numeric,Publicly funded share of regulated 0-2 slots (%),OSU OCCRP Table 2 rounded percentage.
+reg_slots_3_5,integer,Total regulated child care slots for ages 3 to 5,Desired capacity across regulated providers as of December 2024 (OSU OCCRP Table 2).
+public_slots_3_5,integer,Publicly funded regulated slots for ages 3 to 5,Includes OPK, Head Start, Oregon Child Development Coalition, and Preschool Promise (Table 2).
+pct_public_3_5,numeric,Publicly funded share of regulated 3-5 slots (%),OSU OCCRP Table 2 rounded percentage.
+reg_slots_0_5,integer,Total regulated child care slots for ages 0 to 5,Sum of reg_slots_0_2 and reg_slots_3_5.
+public_slots_0_5,integer,Total publicly funded regulated slots for ages 0 to 5,Sum of public_slots_0_2 and public_slots_3_5.
+pct_public_0_5,numeric,Publicly funded share of regulated 0-5 slots (%),OSU OCCRP Table 2 rounded percentage.
+cert_center_providers,integer,Number of Certified Center facilities,OSU OCCRP 2024 Estimated Supply.
+cert_center_slots,integer,Desired slots in Certified Centers,OSU OCCRP 2024 Estimated Supply.
+exempt_center_providers,integer,Number of license-exempt center facilities,OSU OCCRP 2024 Estimated Supply (includes school-district and public programs).
+exempt_center_slots,integer,Desired slots in license-exempt centers,OSU OCCRP 2024 Estimated Supply.
+recorded_providers,integer,Number of Recorded Programs,OSU OCCRP 2024 Estimated Supply.
+recorded_slots,integer,Desired slots in Recorded Programs,OSU OCCRP 2024 Estimated Supply.
+cert_family_providers,integer,Number of Certified Family home providers,OSU OCCRP 2024 Estimated Supply.
+cert_family_slots,integer,Desired slots in Certified Family homes,OSU OCCRP 2024 Estimated Supply.
+reg_family_providers,integer,Number of Registered Family home providers,OSU OCCRP 2024 Estimated Supply.
+reg_family_slots,integer,Desired slots in Registered Family homes,OSU OCCRP 2024 Estimated Supply.
+exempt_family_providers,integer,Number of tracked license-exempt family providers,OSU OCCRP 2024 Estimated Supply (excludes untracked informal FFN care).
+exempt_family_slots,integer,Desired slots in tracked license-exempt family homes,OSU OCCRP 2024 Estimated Supply.
+total_all_providers,integer,Total tracked child care providers (all settings),Sum of all provider types in OSU OCCRP 2024 Estimated Supply.
+total_all_slots,integer,Total tracked child care slots (all settings and ages),Sum of all slots across Certified, Registered, Recorded, and Exempt settings.
+lic_slots_0_2,integer,Licensed capacity slots for ages 0 to 2,From OSU OCCRP 2024 Estimated Supply licensed age-group tables.
+lic_slots_3_5,integer,Licensed capacity slots for ages 3 to 5,From OSU OCCRP 2024 Estimated Supply licensed age-group tables.
+lic_slots_6_12,integer,Licensed capacity slots for school-age children (6 to 12),From OSU OCCRP 2024 Estimated Supply licensed age-group tables.
+lic_slots_unsp,integer,Licensed capacity slots with unspecified age group,From OSU OCCRP 2024 Estimated Supply licensed age-group tables.
+lic_slots_total,integer,Total licensed capacity slots across all ages,Sum of licensed capacity slots in OSU OCCRP 2024 Estimated Supply.
+small_home_infant_fac,integer,Small home facilities reporting infant prices,OSU OCCRP 2024 Market Price Study (Appendix C Table C1).
+small_home_infant_slots,integer,Infant slots in reporting small home facilities,OSU OCCRP 2024 Market Price Study (Table C1).
+small_home_infant_monthly,numeric,Reported median monthly infant price in small homes (USD),NA when suppressed (1 facility) or 0 reporting facilities.
+small_home_toddler_monthly,numeric,Reported median monthly toddler price in small homes (USD),NA when suppressed or 0 reporting facilities.
+center_infant_raw_token,character,Raw center infant price token from OSU Table C2,"Formatted dollar string, '^' (suppressed, 1 facility), or '-' (0 facilities)."
+center_infant_fac,integer,Child care centers reporting infant prices,OSU OCCRP 2024 Market Price Study (Appendix C Table C2).
+center_infant_slots,integer,Infant slots in reporting child care centers,OSU OCCRP 2024 Market Price Study (Table C2).
+center_infant_monthly,numeric,Reported county median monthly infant center price (USD),NA for 12 counties where Table C2 suppresses (^) or lacks (-) a county median.
+center_toddler_monthly,numeric,Reported county median monthly toddler center price (USD),NA when suppressed or 0 reporting centers.
+center_infant_price_status,character,Reporting status for county infant center price,Reported county median, Suppressed (1 reporting center), or No reporting centers.
+large_home_infant_fac,integer,Large home facilities reporting infant prices,OSU OCCRP 2024 Market Price Study (Appendix C Table C3).
+large_home_infant_slots,integer,Infant slots in reporting large home facilities,OSU OCCRP 2024 Market Price Study (Table C3).
+large_home_infant_monthly,numeric,Reported median monthly infant price in large homes (USD),NA when suppressed or 0 reporting facilities.
+large_home_toddler_monthly,numeric,Reported median monthly toddler price in large homes (USD),NA when suppressed or 0 reporting facilities.
+price_cluster_cc,integer,OSU Geographic Price Cluster ID for centers (1-4),From OSU OCCRP 2024 Market Price Study Appendices E and F.
+price_cluster_sh,integer,OSU Geographic Price Cluster ID for small homes (1-4),From OSU OCCRP 2024 Market Price Study Appendices E and F.
+cluster_center_infant_monthly,numeric,Geographic Price Cluster 50th-percentile center infant price (USD),Used as benchmark when county center infant price is suppressed or missing.
+cluster_small_home_infant_monthly,numeric,Geographic Price Cluster 50th-percentile small-home infant price (USD),Used as benchmark when county small-home infant price is suppressed or missing.
+delc_ccld_source,character,Data provenance label for CCLD licensing counts,Defaults to OSU OCCRP Dec 2024 Benchmark unless overridden by manual DELC export.
+delc_public_source,character,Data provenance label for DELC public program slots,Defaults to OSU OCCRP Dec 2024 Benchmark unless overridden by manual DELC export.
+delc_psp_slots,numeric,Manual DELC Preschool Promise slot override,NA unless a manual Power BI export is supplied in raw/delc_manual/.
+delc_opk_hs_slots,numeric,Manual DELC OPK/Head Start slot override,NA unless a manual Power BI export is supplied in raw/delc_manual/.
+children_per_slot_0_2,numeric,Children ages 0-2 per regulated slot,Computed as 100 / access_pct_0_2; NA when access_pct_0_2 is 0 (Harney and Wheeler).
+children_per_slot_3_5,numeric,Children ages 3-5 per regulated slot,Computed as 100 / access_pct_3_5.
+children_per_slot_0_5,numeric,Children ages 0-5 per regulated slot,Computed as 100 / access_pct_0_5.
+access_gap_pp,numeric,Preschool-to-infant access gap in percentage points,access_pct_3_5 minus access_pct_0_2.
+desert_0_2,logical,Infant-and-toddler child care desert indicator,TRUE when access_pct_0_2 <= 33.33 (3+ children per regulated slot).
+desert_3_5,logical,Preschool child care desert indicator,TRUE when access_pct_3_5 <= 33.33 (3+ children per regulated slot).
+desert_0_5,logical,Overall 0-5 child care desert indicator,TRUE when access_pct_0_5 <= 33.33 (3+ children per regulated slot).
+desert_severity_0_2,character,Infant-and-toddler desert severity tier,"Categories: Zero infant slots, Severe desert (1-10%), Desert (11-33%), or Non-desert (>33%)."
+infant_center_monthly_eff,numeric,Effective monthly infant center price used in burden calculations (USD),County median where reported (n = 24) or OSU Geographic Price Cluster benchmark (n = 12).
+price_source_flag,character,Source of infant_center_monthly_eff,"County center median or OSU Cluster [1-4] benchmark."
+infant_home_monthly_eff,numeric,Effective monthly infant home-based price (USD),County small-home median where reported or OSU Geographic Price Cluster benchmark.
+infant_center_annual,numeric,Annualized full-time infant center tuition (USD),infant_center_monthly_eff multiplied by 12.
+infant_burden_pct,numeric,Annual infant center tuition as % of median family income,infant_center_annual / acs_mfi_with_children * 100.
+infant_home_burden_pct,numeric,Annual infant home-based tuition as % of median family income,infant_home_monthly_eff * 12 / acs_mfi_with_children * 100.
+hhs_multiple,numeric,Ratio of infant cost burden to the 7% HHS benchmark,infant_burden_pct divided by 7.0.
+meets_hhs_7pct,logical,Whether county meets the 7% HHS affordability benchmark,TRUE if infant_burden_pct <= 7.0 (FALSE in all 36 Oregon counties).
+private_slots_0_5,integer,Private-pay regulated slots for ages 0 to 5,reg_slots_0_5 minus public_slots_0_5.
+share_public_0_5,numeric,Publicly funded share of regulated 0-5 slots (%),Computed from public_slots_0_5 / reg_slots_0_5 * 100.
+share_private_0_5,numeric,Private-pay share of regulated 0-5 slots (%),100 minus share_public_0_5.
+home_based_slots,integer,Combined Certified Family and Registered Family slots,cert_family_slots plus reg_family_slots.
+exempt_recorded_slots,integer,Combined Exempt Center, Recorded, and Exempt Family slots,exempt_center_slots + recorded_slots + exempt_family_slots.
+share_cert_center,numeric,Certified Center share of total_all_slots (%),cert_center_slots / total_all_slots * 100.
+share_home_based,numeric,Home-based family share of total_all_slots (%),home_based_slots / total_all_slots * 100.
+share_exempt_recorded,numeric,Exempt & recorded share of total_all_slots (%),exempt_recorded_slots / total_all_slots * 100.
+licensed_total_slots,integer,Combined Certified Center and Home-Based Family slots,cert_center_slots plus home_based_slots.
+home_share_of_licensed,numeric,Home-based share of licensed slots (%),home_based_slots / licensed_total_slots * 100.
+affordability_quadrant,character,Supply scarcity vs. cost burden quadrant label,Classifies counties relative to the 33.3% desert threshold and 36-county median burden.

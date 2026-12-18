@@ -1,0 +1,125 @@
+---
+title: "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)"
+date: 2026-12-17
+topic: "Families & Early Learning"
+agency: "OSU OCCRP, Oregon DELC & U.S. Census Bureau (ACS)"
+grain: "County"
+coverage: "2024 (2020–2024 ACS 5-Year)"
+categories:
+  - "Families & Early Learning"
+  - "OSU OCCRP"
+  - "Oregon DELC"
+  - "Census ACS"
+  - "County"
+description: "County-level regulated child care slots, infant-and-toddler and preschool desert indicators, market prices, family income cost burdens, and provider mix across all 36 Oregon counties."
+page-layout: full
+resources:
+  - oregon-child-care.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-child-care.csv",
+  agency       = "OSU OCCRP, Oregon DELC & U.S. Census Bureau ACS",
+  coverage     = "2024 (2020–2024 ACS 5-Year)",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-17",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties",
+      url   = "/projects/oregon-child-care/"
+    )
+  ),
+  script_path  = c(
+    "projects/oregon-child-care/data_prep.R",
+    "projects/oregon-child-care/R/01_county_spine.R",
+    "projects/oregon-child-care/R/02_fetch_census_acs.R",
+    "projects/oregon-child-care/R/03_fetch_occrp_supply_prices.R",
+    "projects/oregon-child-care/R/04_ingest_delc_programs.R",
+    "projects/oregon-child-care/R/05_build_analytic_tables.R"
+  ),
+  source_url   = "https://health.oregonstate.edu/early-learners/research/oregon-child-care-deserts-2024",
+  source_label = "OSU OCCRP 2024 Oregon Child Care Deserts, Supply & Market Price Reports",
+  source_date  = "December 2024 supply & 2024 market price release"
+)
+```
+
+## Overview
+
+This master 36-county dataset combines December 2024 regulated child care supply and desert classifications from the Oregon State University Oregon Child Care Research Partnership (OCCRP) and Oregon Department of Early Learning and Care (DELC), 2024 full-time market tuition medians and geographic price clusters, U.S. Census Bureau 2020–2024 American Community Survey (ACS) 5-Year child population and family income estimates, and OMB Bulletin No. 23-01 population density tiers.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly to other county-level datasets on the site. Companion tables in the [Oregon Child Care project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-child-care/data) on GitHub include `oregon_child_care_hubs.csv` (16 Early Learning Hubs), `oregon_child_care_provider_mix.csv` (funding and facility setting shares), `oregon_child_care_deserts_history.csv` (2018–2024 access history), and `oregon_statewide_benchmarks.csv`.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+child_care <- read_csv(
+  "https://36counties.org/data/oregon-child-care/oregon-child-care.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+child_care = pd.read_csv(
+    "https://36counties.org/data/oregon-child-care/oregon-child-care.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **Licensed and desired capacity vs. staffed operating capacity:** OSU OCCRP supply counts measure the number of slots programs are licensed and intend to fill ("desired capacity") as of December 2024. Staff shortages or classroom closures can reduce actual staffed openings below licensed capacity, and part-day preschool slots may serve more than one child across morning and afternoon sessions.
+- **Exclusion of informal Family, Friend, and Neighbor (FFN) care:** Regulated supply includes Certified Centers, Certified Family homes, Registered Family homes, and license-exempt providers that hold tracked public slots. Informal, license-exempt FFN caregivers are not captured in state licensing registries.
+- **Cross-county commuting:** County boundaries do not match daily parent commuting sheds; families living in bedroom counties frequently use child care near workplaces in neighboring counties.
+- **ACS small-county margins of error & cluster price benchmarks:** Frontier counties with small populations carry wider ACS income margins of error (flagged in `acs_mfi_high_moe_flag`). For the 12 counties where the 2024 OSU Market Price Study suppresses (`^`, 1 facility) or lacks (`-`, 0 facilities) a county center infant median, `infant_center_monthly_eff` uses the county's official 2024 OSU Geographic Price Cluster center infant median (flagged in `price_source_flag`).
+- **Scope of tracked public slots:** Public slot counts reflect state and federal investments tracked by OSU OCCRP (OPK, Head Start, Early Head Start, Oregon Child Development Coalition, Preschool Promise, and Baby Promise). Local voter-approved programs such as Multnomah County's Preschool for All and parent-choice ERDC vouchers at private providers are not fully captured.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-17:** Published canonical 36-county child care dataset to the `36counties.org` Public Data Repository alongside the Oregon Child Care brief.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)",
+  sources = "OSU Oregon Child Care Research Partnership (2024), Oregon Department of Early Learning and Care, U.S. Census Bureau ACS 5-Year (2020–2024), and OMB Bulletin No. 23-01",
+  date    = "2026-12-17"
+)
+```

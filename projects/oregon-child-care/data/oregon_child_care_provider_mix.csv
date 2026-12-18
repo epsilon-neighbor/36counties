@@ -1,0 +1,181 @@
+fips,county,early_learning_hub,peer_tier,panel,category,slots,tot_slots,share_pct
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,16,343,4.7
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,195,343,56.9
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),132,343,38.5
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,1219,2235,54.5
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,740,2235,33.1
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),276,2235,12.3
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,7388,12165,60.7
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,3101,12165,25.5
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),1676,12165,13.8
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,618,996,62
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,260,996,26.1
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),118,996,11.8
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,649,1187,54.7
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,309,1187,26
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),229,1187,19.3
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,560,1452,38.6
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,563,1452,38.8
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),329,1452,22.7
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,350,567,61.7
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,152,567,26.8
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),65,567,11.5
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,136,235,57.9
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,18,235,7.7
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),81,235,34.5
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,3806,6764,56.3
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,2050,6764,30.3
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),908,6764,13.4
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,870,2359,36.9
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,1053,2359,44.6
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),436,2359,18.5
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,44,70,62.9
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,18,70,25.7
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),8,70,11.4
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,45,217,20.7
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,123,217,56.7
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),49,217,22.6
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,0,176,0
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,176,176,100
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),0,176,0
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,716,1068,67
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,154,1068,14.4
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),198,1068,18.5
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,2823,6557,43.1
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,2442,6557,37.2
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),1292,6557,19.7
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,519,765,67.8
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,181,765,23.7
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),65,765,8.5
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,1530,2344,65.3
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,494,2344,21.1
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),320,2344,13.7
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,1144,1841,62.1
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,299,1841,16.2
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),398,1841,21.6
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,44,149,29.5
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,65,149,43.6
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),40,149,26.8
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,5294,10010,52.9
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,2811,10010,28.1
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),1905,10010,19
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,Provider Setting Mix (All Ages),Certified Centers,436,955,45.7
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,330,955,34.6
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),189,955,19.8
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,975,3398,28.7
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,1764,3398,51.9
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),659,3398,19.4
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,619,1009,61.3
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,233,1009,23.1
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),157,1009,15.6
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,4648,9574,48.5
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,2132,9574,22.3
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),2794,9574,29.2
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,266,396,67.2
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,85,396,21.5
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),45,396,11.4
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,18809,29909,62.9
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,4215,29909,14.1
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),6885,29909,23
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,1115,2127,52.4
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,383,2127,18
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),629,2127,29.6
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,20,70,28.6
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,18,70,25.7
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),32,70,45.7
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,126,323,39
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,129,323,39.9
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),68,323,21.1
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,1408,2893,48.7
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,913,2893,31.6
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),572,2893,19.8
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,124,823,15.1
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,439,823,53.3
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),260,823,31.6
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,0,157,0
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,89,157,56.7
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),68,157,43.3
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Certified Centers,532,963,55.2
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Exempt & Recorded Programs,214,963,22.2
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),217,963,22.5
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,14433,22774,63.4
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,2863,22774,12.6
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),5478,22774,24.1
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Certified Centers,0,32,0
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Exempt & Recorded Programs,32,32,100
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),0,32,0
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Certified Centers,1647,2929,56.2
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Exempt & Recorded Programs,806,2929,27.5
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),Provider Setting Mix (All Ages),Home-Based Family (Cert/Reg),476,2929,16.3
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,133,195,68.2
+41001,Baker,Eastern Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,62,195,31.8
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,1181,1387,85.1
+41003,Benton,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,206,1387,14.9
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,6063,6993,86.7
+41005,Clackamas,Clackamas Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,930,6993,13.3
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,490,659,74.4
+41007,Clatsop,Northwest Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,169,659,25.6
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,449,708,63.4
+41009,Columbia,Northwest Regional Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,259,708,36.6
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,487,826,59
+41011,Coos,South Coast Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,339,826,41
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,282,390,72.3
+41013,Crook,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,108,390,27.7
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,90,193,46.6
+41015,Curry,South Coast Regional Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,103,193,53.4
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,3417,4010,85.2
+41017,Deschutes,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,593,4010,14.8
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,788,1245,63.3
+41019,Douglas,South-Central Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,457,1245,36.7
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,40,66,60.6
+41021,Gilliam,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,26,66,39.4
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,97,143,67.8
+41023,Grant,Frontier Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,46,143,32.2
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,0,97,0
+41025,Harney,Frontier Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,97,97,100
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,409,587,69.7
+41027,Hood River,Four Rivers Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,178,587,30.3
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,2337,3298,70.9
+41029,Jackson,Southern Oregon Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,961,3298,29.1
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,83,568,14.6
+41031,Jefferson,Early Learning Hub of Central Oregon,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,485,568,85.4
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,927,1319,70.3
+41033,Josephine,Southern Oregon Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,392,1319,29.7
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,718,1416,50.7
+41035,Klamath,South-Central Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,698,1416,49.3
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,37,98,37.8
+41037,Lake,South-Central Oregon Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,61,98,62.2
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,4187,5361,78.1
+41039,Lane,Lane Early Learning Alliance,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,1174,5361,21.9
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,344,548,62.8
+41041,Lincoln,"Early Learning Hub of Linn, Benton & Lincoln Counties",Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,204,548,37.2
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,1108,1486,74.6
+41043,Linn,"Early Learning Hub of Linn, Benton & Lincoln Counties",Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,378,1486,25.4
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,282,750,37.6
+41045,Malheur,Eastern Oregon Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,468,750,62.4
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,4015,5732,70
+41047,Marion,Marion & Polk Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,1717,5732,30
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,90,274,32.8
+41049,Morrow,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,184,274,67.2
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,15644,19014,82.3
+41051,Multnomah,Early Learning Multnomah,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,3370,19014,17.7
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,913,1339,68.2
+41053,Polk,Marion & Polk Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,426,1339,31.8
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,47,64,73.4
+41055,Sherman,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,17,64,26.6
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,153,245,62.4
+41057,Tillamook,Northwest Regional Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,92,245,37.6
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,738,1671,44.2
+41059,Umatilla,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,933,1671,55.8
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,438,588,74.5
+41061,Union,Blue Mountain Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,150,588,25.5
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,60,86,69.8
+41063,Wallowa,Eastern Oregon Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,26,86,30.2
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Private-pay regulated,316,734,43.1
+41065,Wasco,Four Rivers Early Learning Hub,Micropolitan,Regulated Funding Mix (Ages 0-5),Publicly funded,418,734,56.9
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,12713,14217,89.4
+41067,Washington,Early Learning Washington County,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,1504,14217,10.6
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Private-pay regulated,18,32,56.2
+41069,Wheeler,Four Rivers Early Learning Hub,Rural-Frontier,Regulated Funding Mix (Ages 0-5),Publicly funded,14,32,43.8
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Private-pay regulated,1191,1493,79.8
+41071,Yamhill,Yamhill Early Learning Hub,Urban (Metropolitan),Regulated Funding Mix (Ages 0-5),Publicly funded,302,1493,20.2
