@@ -1242,12 +1242,11 @@ div(
 - **Downloads:** [County Master CSV](/data/oregon-child-care/oregon-child-care.csv) · [Early Learning Hubs CSV](data/oregon_child_care_hubs.csv) · [Provider & Funding Mix CSV](data/oregon_child_care_provider_mix.csv) · [2018–2024 Deserts History CSV](data/oregon_child_care_deserts_history.csv) · [Statewide Benchmarks CSV](data/oregon_statewide_benchmarks.csv)
 :::
 
-<details class="acronyms-box">
-<summary>Changelog</summary>
+#### Changelog
 
-- **2026-12-17** Published to `36counties.org`.
-
-</details>
+::: {style="font-size: 0.85em;"}
+- **2026-12-17:** Published to `36counties.org`.
+:::
 
 ```{r}
 #| label: data-repo-callout
