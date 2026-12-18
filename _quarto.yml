@@ -81,3 +81,4 @@ format:
       text: |
         <script src="/assets/deep-link.js"></script>
         <script src="/assets/export-helpers.js"></script>
+        <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4db2f705f7e543ddaee580e57759f67d"}'></script><!-- End Cloudflare Web Analytics -->
