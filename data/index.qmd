@@ -13,7 +13,7 @@ listing:
   sort: "date desc"
   sort-ui: true
   filter-ui: true
-  categories: true
+  categories: false
   fields: [title, topic, agency, grain, coverage, date]
   field-display-names:
     title: "Dataset"
@@ -32,7 +32,7 @@ listing:
 :::
 :::
 
-::: {.callout-note appearance="simple"}
+::: {.callout-note appearance="simple" icon=false}
 ### Joining Datasets Together: Standard Oregon County Spine
 Where a dataset is reported at the county level, it uses our standard Oregon county spine: `fips` as a 5-digit text code from `41001` through `41071`, and `county_name` in Title Case such as `Baker` or `Hood River`. You can join multiple `36counties.org` CSVs directly on `fips` or `county_name` without manual name cleanup.
 :::

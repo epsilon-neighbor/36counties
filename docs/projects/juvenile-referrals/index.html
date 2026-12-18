@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-42f8f18e0b4a72c68fcb2ab2371fbea3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-41b4a4b37d287b5454f617f45846e039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">All Topics</span></a>
+<span class="menu-text">Reports</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../data/index.html"> 
@@ -413,6 +413,21 @@ Abbreviations &amp; Acronyms (AIAN, JJIS, OYA, PEP, RRI)
 <script src="dashboard.js"></script>
 <section id="notes-and-data-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="notes-and-data-limitations">Notes and Data Limitations</h2>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>Source &amp; scope:</strong> Counts come from OYA’s annual <em>Youth and Referrals</em> PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.</li>
+<li><strong>County reconciliation:</strong> In 2023 and 2025, the sum of all 36 county reports matches OYA’s Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA’s published Statewide PDF (11,682).</li>
+<li><strong>Youth population denominator:</strong> County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (<code>cc-est2025-agesex-41.csv</code> for exact ages 10–17 by sex; <code>cc-est2025-alldata-41.csv</code> for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year’s exact <code>15–17 / 15–19</code> ratio).</li>
+<li><strong>Downloads:</strong> <a href="../../data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv">Cleaned Referrals CSV</a> · <a href="oregon_youth_pop_10_17.csv">Census Youth Population CSV</a></li>
+</ul>
+</div>
+<section id="changelog" class="level4">
+<h4 class="anchored" data-anchor-id="changelog">Changelog</h4>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>2026-12-12:</strong> First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.</li>
+</ul>
+</div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="data-repo-box">
@@ -432,21 +447,6 @@ Abbreviations &amp; Acronyms (AIAN, JJIS, OYA, PEP, RRI)
 </div>
 </div>
 </div>
-</div>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>Source &amp; scope:</strong> Counts come from OYA’s annual <em>Youth and Referrals</em> PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.</li>
-<li><strong>County reconciliation:</strong> In 2023 and 2025, the sum of all 36 county reports matches OYA’s Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA’s published Statewide PDF (11,682).</li>
-<li><strong>Youth population denominator:</strong> County youth population (ages 10–17) comes from U.S. Census Bureau Population Estimates Program Vintage 2025 (<code>cc-est2025-agesex-41.csv</code> for exact ages 10–17 by sex; <code>cc-est2025-alldata-41.csv</code> for Hispanic-exclusive race/ethnicity using exact ages 10–14 plus ages 15–19 scaled by each county-year’s exact <code>15–17 / 15–19</code> ratio).</li>
-<li><strong>Downloads:</strong> <a href="../../data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv">Cleaned Referrals CSV</a> · <a href="oregon_youth_pop_10_17.csv">Census Youth Population CSV</a></li>
-</ul>
-</div>
-<section id="changelog" class="level4">
-<h4 class="anchored" data-anchor-id="changelog">Changelog</h4>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>2026-12-12:</strong> First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.</li>
-</ul>
 </div>
 <div class="cell">
 <div class="cell-output-display">

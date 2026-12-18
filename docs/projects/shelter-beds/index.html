@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-42f8f18e0b4a72c68fcb2ab2371fbea3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-41b4a4b37d287b5454f617f45846e039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">All Topics</span></a>
+<span class="menu-text">Reports</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../data/index.html"> 
@@ -203,7 +203,7 @@ ul.task-list li input[type="checkbox"] {
 </div>
 </div>
 <p><em>Homelessness is a multi-faceted and nuanced problem. We’ll take discrete parts of the problem and examine them with public data to understand each part before we can fully grasp the whole. This data brief is just one part of a larger picture which includes shelter beds, permanent housing, the cost and availability of affordable housing, and access to mental health services.</em></p>
-<div class="takeaways palette-3">
+<div class="takeaways">
 <p>In Plain Language</p>
 <div class="takeaway-grid">
 <div class="takeaway-card">
@@ -250,7 +250,7 @@ Shelter capacity outside Oregon’s metro centers is concentrated in a handful o
       <span class="tab-sub">Key definitions, count rules &amp; acronyms</span>
     </button>
     <button type="button" class="aha-tab-btn" data-tab="cocs" role="tab" aria-selected="false">
-      <span class="tab-title">Oregon's 8 Regions</span>
+      <span class="tab-title">Oregon's Eight Regions</span>
       <span class="tab-sub">36 counties mapped to single- &amp; multi-county regions</span>
     </button>
     <button type="button" class="aha-tab-btn" data-tab="rates" role="tab" aria-selected="false">
@@ -509,6 +509,20 @@ Shelter capacity outside Oregon’s metro centers is concentrated in a handful o
 <script src="report.js"></script>
 <section id="notes-and-data-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="notes-and-data-limitations">Notes and Data Limitations</h2>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>Sources &amp; preparation:</strong> PIT counts (2007–2024) come from HUD’s AHAR CoC workbook. Shelter bed inventories come from HUD’s CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, <code>Inventory Type = C</code>, excluding 73 Under Development beds in <code>OR-504</code> so project-level and CoC totals match at <code>10,459</code> year-round shelter beds). The project-level CSV provides Emergency Shelter vs.&nbsp;Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC’s exact county boundaries.</li>
+<li><strong>HMIS participation context:</strong> Year-round shelter HMIS participation in 2024 ranges from <strong>97%</strong> in Lane (<code>OR-500</code>) and Washington (<code>OR-506</code>) down to <strong>62.6%</strong> in Marion/Polk (<code>OR-504</code>) and <strong>69.6%</strong> in Balance of State (<code>OR-505</code>).</li>
+<li><strong>Downloads:</strong> <a href="../../data/oregon-shelter-beds/oregon-shelter-beds.csv">CoC Summary CSV</a> · <a href="or_shelter_utilization_2024.csv">2024 Shelter Utilization CSV</a> · <a href="or_hic_subcoc_2024.csv">2024 Sub-CoC County HIC CSV</a> · <a href="or_county_coc_crosswalk.csv">County–CoC Crosswalk CSV</a></li>
+</ul>
+</div>
+<section id="changelog" class="level4">
+<h4 class="anchored" data-anchor-id="changelog">Changelog</h4>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>2026-12-13</strong> First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT &amp; HIC Data (2007–2024), &amp; 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025</li>
+</ul>
+</div>
 <div class="cell">
 <div class="cell-output-display">
 <div class="data-repo-box">
@@ -528,20 +542,6 @@ Shelter capacity outside Oregon’s metro centers is concentrated in a handful o
 </div>
 </div>
 </div>
-</div>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>Sources &amp; preparation:</strong> PIT counts (2007–2024) come from HUD’s AHAR CoC workbook. Shelter bed inventories come from HUD’s CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, <code>Inventory Type = C</code>, excluding 73 Under Development beds in <code>OR-504</code> so project-level and CoC totals match at <code>10,459</code> year-round shelter beds). The project-level CSV provides Emergency Shelter vs.&nbsp;Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC’s exact county boundaries.</li>
-<li><strong>HMIS participation context:</strong> Year-round shelter HMIS participation in 2024 ranges from <strong>97%</strong> in Lane (<code>OR-500</code>) and Washington (<code>OR-506</code>) down to <strong>62.6%</strong> in Marion/Polk (<code>OR-504</code>) and <strong>69.6%</strong> in Balance of State (<code>OR-505</code>).</li>
-<li><strong>Downloads:</strong> <a href="../../data/oregon-shelter-beds/oregon-shelter-beds.csv">CoC Summary CSV</a> · <a href="or_shelter_utilization_2024.csv">2024 Shelter Utilization CSV</a> · <a href="or_hic_subcoc_2024.csv">2024 Sub-CoC County HIC CSV</a> · <a href="or_county_coc_crosswalk.csv">County–CoC Crosswalk CSV</a></li>
-</ul>
-</div>
-<section id="changelog" class="level4">
-<h4 class="anchored" data-anchor-id="changelog">Changelog</h4>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>2026-12-13</strong> First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT &amp; HIC Data (2007–2024), &amp; 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025</li>
-</ul>
 </div>
 <div class="cell">
 <div class="cell-output-display">

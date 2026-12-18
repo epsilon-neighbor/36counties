@@ -49,7 +49,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-42f8f18e0b4a72c68fcb2ab2371fbea3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-41b4a4b37d287b5454f617f45846e039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -115,7 +115,7 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">All Topics</span></a>
+<span class="menu-text">Reports</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../data/index.html"> 
@@ -478,7 +478,7 @@ Abbreviations &amp; Acronyms
     <span class="tab-sub">Infant-and-toddler vs. preschool access &amp; 16 Early Learning Hubs</span>
   </button>
   <button type="button" class="cc-tab-btn" data-tab="affordability" role="tab" aria-selected="false">
-    <span class="tab-title">The Affordability Wall &amp; Local Playbooks</span>
+    <span class="tab-title">The Affordability Wall</span>
     <span class="tab-sub">7% federal cost benchmark, population density &amp; local care models</span>
   </button>
 </div>
@@ -2559,8 +2559,8 @@ Abbreviations &amp; Acronyms
 </section>
 </div>
 <div id="panel-affordability" class="cc-panel" role="tabpanel">
-<section id="the-affordability-wall-local-playbooks" class="level2">
-<h2 class="anchored" data-anchor-id="the-affordability-wall-local-playbooks">The Affordability Wall &amp; Local Playbooks</h2>
+<section id="the-affordability-wall" class="level2">
+<h2 class="anchored" data-anchor-id="the-affordability-wall">The Affordability Wall</h2>
 <p><strong>More slots do not guarantee affordability, and urban and rural counties face very different structural challenges.</strong></p>
 <p>Adding slots does not make <em>infant-and-toddler</em> care affordable. Statewide, full-time infant center care carries a median price of $1,640 per month, equal to 19.3% of Oregon’s $101,761 median family income with children. Under the federal 7% affordability benchmark, zero Oregon counties qualify as affordable.</p>
 <p>The affordability wall hits urban and rural counties for different reasons. Urban counties tend to offer more regulated slots, but steep private tuition still pushes cost burdens to 21.3% in Multnomah and 24.6% in Lane. Rural and micropolitan counties post lower tuition, yet lower local family incomes still drive severe burdens, reaching 25.3% in Coos alongside much scarcer supply.</p>
@@ -6536,6 +6536,25 @@ Abbreviations &amp; Acronyms
 </script>
 <section id="notes-and-data-limitations" class="level2">
 <h2 class="anchored" data-anchor-id="notes-and-data-limitations">Notes and Data Limitations</h2>
+<div style="font-size: 0.85em;">
+<ul>
+<li><strong>Licensed and desired capacity vs.&nbsp;staffed operating capacity:</strong> OSU OCCRP supply counts measure the number of slots programs are licensed and intend to fill (“desired capacity”) as of December 2024. Staff shortages or classroom closures can reduce actual staffed openings below licensed capacity, and part-day preschool slots may serve more than one child across morning and afternoon sessions.</li>
+<li><strong>Exclusion of informal Family, Friend, and Neighbor (FFN) care:</strong> Regulated supply includes Certified Centers, Certified Family homes, Registered Family homes, and license-exempt providers that hold tracked public slots (such as school-district Preschool Promise or Head Start sites). Informal, license-exempt FFN caregivers are not captured in state licensing registries, meaning rural and shift-work families rely on unmeasured informal care alongside the regulated supply shown here.</li>
+<li><strong>Cross-county commuting and sub-county markets:</strong> County boundaries do not match daily parent commuting sheds. Families living in bedroom counties (such as Polk, Columbia, or Yamhill) frequently use child care near workplaces in neighboring counties, and large rural counties often contain isolated pockets of scarcity or adequacy hidden inside county-wide averages.</li>
+<li><strong>Population and income denominators:</strong> Official desert access percentages use Portland State University Population Research Center 2024 county child estimates (matching OSU OCCRP Table 1). Bubble sizes and family income denominators use U.S. Census Bureau 2020–2024 ACS 5-Year Estimates (<code>B01001</code>, <code>B09001</code>, <code>B19125_002E</code>). Frontier counties with small populations carry wider ACS income margins of error (flagged in <code>acs_mfi_high_moe_flag</code>). For the 12 counties where Table C2 suppresses (<code>^</code>, 1 facility) or lacks (<code>-</code>, 0 facilities) a county center infant median, the pipeline assigns the county’s official 2024 OSU Geographic Price Cluster center infant median (Appendix E &amp; F) and flags <code>price_source_flag</code> transparently.</li>
+<li><strong>Scope of tracked public slots:</strong> Public slot counts reflect state and federal investments tracked by OSU OCCRP (OPK, Head Start, Early Head Start, Oregon Child Development Coalition, Preschool Promise, and Baby Promise). Local voter-approved programs such as Multnomah County’s Preschool for All and parent-choice Employment Related Day Care (ERDC) vouchers used at private providers are not fully captured in Table 2.</li>
+<li><strong>Oregon DELC live portal status:</strong> DELC publishes live CCLD licensing, Preschool Promise, and OPK/Head Start dashboards via Microsoft Power BI Government (<code>oregon.gov/delc/data</code>) without public CSV or API endpoints. This pipeline uses OSU OCCRP’s December 2024 compiled DELC/R&amp;R benchmarks and scaffolds <code>raw/delc_manual/</code> schemas so manual Power BI exports can override them automatically on rerun.</li>
+<li><strong>Downloads:</strong> <a href="../../data/oregon-child-care/oregon-child-care.csv">County Master CSV</a> · <a href="data/oregon_child_care_hubs.csv">Early Learning Hubs CSV</a> · <a href="data/oregon_child_care_provider_mix.csv">Provider &amp; Funding Mix CSV</a> · <a href="data/oregon_child_care_deserts_history.csv">2018–2024 Deserts History CSV</a> · <a href="data/oregon_statewide_benchmarks.csv">Statewide Benchmarks CSV</a></li>
+</ul>
+</div>
+<details class="acronyms-box">
+<summary>
+Changelog
+</summary>
+<ul>
+<li><strong>2026-12-17</strong> Published to <code>36counties.org</code>.</li>
+</ul>
+</details>
 <div class="cell">
 <div class="cell-output-display">
 <div class="data-repo-box">
@@ -6556,26 +6575,6 @@ Abbreviations &amp; Acronyms
 </div>
 </div>
 </div>
-<div style="font-size: 0.85em;">
-<ul>
-<li><strong>Licensed and desired capacity vs.&nbsp;staffed operating capacity:</strong> OSU OCCRP supply counts measure the number of slots programs are licensed and intend to fill (“desired capacity”) as of December 2024. Staff shortages or classroom closures can reduce actual staffed openings below licensed capacity, and part-day preschool slots may serve more than one child across morning and afternoon sessions.</li>
-<li><strong>Exclusion of informal Family, Friend, and Neighbor (FFN) care:</strong> Regulated supply includes Certified Centers, Certified Family homes, Registered Family homes, and license-exempt providers that hold tracked public slots (such as school-district Preschool Promise or Head Start sites). Informal, license-exempt FFN caregivers are not captured in state licensing registries, meaning rural and shift-work families rely on unmeasured informal care alongside the regulated supply shown here.</li>
-<li><strong>Cross-county commuting and sub-county markets:</strong> County boundaries do not match daily parent commuting sheds. Families living in bedroom counties (such as Polk, Columbia, or Yamhill) frequently use child care near workplaces in neighboring counties, and large rural counties often contain isolated pockets of scarcity or adequacy hidden inside county-wide averages.</li>
-<li><strong>Population and income denominators:</strong> Official desert access percentages use Portland State University Population Research Center 2024 county child estimates (matching OSU OCCRP Table 1). Bubble sizes and family income denominators use U.S. Census Bureau 2020–2024 ACS 5-Year Estimates (<code>B01001</code>, <code>B09001</code>, <code>B19125_002E</code>). Frontier counties with small populations carry wider ACS income margins of error (flagged in <code>acs_mfi_high_moe_flag</code>). For the 12 counties where Table C2 suppresses (<code>^</code>, 1 facility) or lacks (<code>-</code>, 0 facilities) a county center infant median, the pipeline assigns the county’s official 2024 OSU Geographic Price Cluster center infant median (Appendix E &amp; F) and flags <code>price_source_flag</code> transparently.</li>
-<li><strong>Scope of tracked public slots:</strong> Public slot counts reflect state and federal investments tracked by OSU OCCRP (OPK, Head Start, Early Head Start, Oregon Child Development Coalition, Preschool Promise, and Baby Promise). Local voter-approved programs such as Multnomah County’s Preschool for All and parent-choice Employment Related Day Care (ERDC) vouchers used at private providers are not fully captured in Table 2.</li>
-<li><strong>Oregon DELC live portal status:</strong> DELC publishes live CCLD licensing, Preschool Promise, and OPK/Head Start dashboards via Microsoft Power BI Government (<code>oregon.gov/delc/data</code>) without public CSV or API endpoints. This pipeline uses OSU OCCRP’s December 2024 compiled DELC/R&amp;R benchmarks and scaffolds <code>raw/delc_manual/</code> schemas so manual Power BI exports can override them automatically on rerun.</li>
-<li><strong>Downloads:</strong> <a href="../../data/oregon-child-care/oregon-child-care.csv">County Master CSV</a> · <a href="data/oregon_child_care_hubs.csv">Early Learning Hubs CSV</a> · <a href="data/oregon_child_care_provider_mix.csv">Provider &amp; Funding Mix CSV</a> · <a href="data/oregon_child_care_deserts_history.csv">2018–2024 Deserts History CSV</a> · <a href="data/oregon_statewide_benchmarks.csv">Statewide Benchmarks CSV</a></li>
-</ul>
-</div>
-<details class="acronyms-box">
-<summary>
-Changelog
-</summary>
-<ul>
-<li><strong>2026-12-17</strong> Published to <code>36counties.org</code> with interactive county cost-burden tooltips, Early Learning Hub reference tables, and canonical <code>/data/oregon-child-care/</code> county dataset.</li>
-<li><strong>2026-12-16</strong> Initial compilation from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No.&nbsp;23-01.</li>
-</ul>
-</details>
 <div class="cell">
 <div class="cell-output-display">
 <div class="citation-box">

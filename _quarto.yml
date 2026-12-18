@@ -42,7 +42,7 @@ website:
   navbar:
     left:
       - href: index.qmd
-        text: All Topics
+        text: Reports
       - href: data/index.qmd
         text: Datasets
       - href: about.qmd

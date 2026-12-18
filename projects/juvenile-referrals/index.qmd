@@ -280,17 +280,6 @@ In Plain Language
 
 ## Notes and Data Limitations
 
-```{r}
-#| label: data-repo-callout
-data_repo_box(
-  slug        = "oregon-juvenile-referrals",
-  title       = "Oregon Juvenile Referrals by County (OYA JJIS)",
-  grain       = "County (36 counties)",
-  coverage    = "2023–2025",
-  description = "Full tidy dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
-)
-```
-
 ::: {style="font-size: 0.85em;"}
 - **Source &amp; scope:** Counts come from OYA's annual *Youth and Referrals* PDF reports (Referrals section only, 2023–2025). Starting in 2023, JJIS separated criminal referrals into Felony and Misdemeanor tiers, so earlier years are excluded for consistency.
 - **County reconciliation:** In 2023 and 2025, the sum of all 36 county reports matches OYA's Statewide report exactly (11,902 and 11,099). In 2024, every county report matches its own published total, while the 36-county sum (11,683) is 1 referral higher than OYA's published Statewide PDF (11,682).
@@ -303,6 +292,17 @@ data_repo_box(
 ::: {style="font-size: 0.85em;"}
 - **2026-12-12:** First published on 36 Counties using 3 years (2023-2025) of JJIS Youth and Referral Reports.
 :::
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-juvenile-referrals",
+  title       = "Oregon Juvenile Referrals by County (OYA JJIS)",
+  grain       = "County (36 counties)",
+  coverage    = "2023–2025",
+  description = "Full tidy dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
 
 ```{r}
 #| label: citation

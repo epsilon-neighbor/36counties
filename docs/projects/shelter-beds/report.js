@@ -10,13 +10,13 @@
 
   const cs = getComputedStyle(document.documentElement);
   const C = {
-    ink:        cs.getPropertyValue("--c-p2-anchor").trim() || "#1F3A3D",
+    ink:        cs.getPropertyValue("--c-ink").trim() || "#18181B",
     muted:      cs.getPropertyValue("--c-ink-muted").trim() || "#52525B",
     border:     cs.getPropertyValue("--c-border").trim() || "#E4E1DA",
-    slate:      cs.getPropertyValue("--c-p2-compare").trim() || "#52796F",
-    slateBar:   cs.getPropertyValue("--c-p2-compare-bar").trim() || "#749C91",
-    apricot:    cs.getPropertyValue("--c-p2-focal").trim() || "#9A651A",
-    apricotBar: cs.getPropertyValue("--c-p2-focal-bar").trim() || "#D49B4B",
+    slate:      cs.getPropertyValue("--c-slate").trim() || "#475569",
+    slateBar:   cs.getPropertyValue("--c-slate-bar").trim() || "#7A8B9E",
+    apricot:    cs.getPropertyValue("--c-apricot").trim() || "#C05621",
+    apricotBar: cs.getPropertyValue("--c-apricot-bar").trim() || "#E2875E",
     context:    cs.getPropertyValue("--c-context").trim() || "#D4D4D8",
     alpha:      parseFloat(cs.getPropertyValue("--bar-alpha")) || 0.9
   };

@@ -8,7 +8,6 @@ so_what: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 pe
 description: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
 image: ../../assets/og/shelter-beds.png
 highlight: "a shortfall of 12,400 beds"
-palette: 2
 cta: "Explore Oregon's shelter gap →"
 page-layout: full
 resources:
@@ -69,7 +68,7 @@ source_banner(
 
 *Homelessness is a multi-faceted and nuanced problem. We'll take discrete parts of the problem and examine them with public data to understand each part before we can fully grasp the whole. This data brief is just one part of a larger picture which includes shelter beds, permanent housing, the cost and availability of affordable housing, and access to mental health services.*
 
-::: {.takeaways .palette-3}
+::: {.takeaways}
 In Plain Language
 
 <div class="takeaway-grid">
@@ -106,7 +105,7 @@ In Plain Language
       <span class="tab-sub">Key definitions, count rules &amp; acronyms</span>
     </button>
     <button type="button" class="aha-tab-btn" data-tab="cocs" role="tab" aria-selected="false">
-      <span class="tab-title">Oregon's 8 Regions</span>
+      <span class="tab-title">Oregon's Eight Regions</span>
       <span class="tab-sub">36 counties mapped to single- &amp; multi-county regions</span>
     </button>
     <button type="button" class="aha-tab-btn" data-tab="rates" role="tab" aria-selected="false">
@@ -366,17 +365,6 @@ In Plain Language
 
 ## Notes and Data Limitations
 
-```{r}
-#| label: data-repo-callout
-data_repo_box(
-  slug        = "oregon-shelter-beds",
-  title       = "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)",
-  grain       = "Continuum of Care (8 regions)",
-  coverage    = "2007–2024",
-  description = "Full 2007–2024 regional PIT and HIC dataset with data dictionary, caveats, and R/Python load snippets."
-)
-```
-
 ::: {style="font-size: 0.85em;"}
 - **Sources &amp; preparation:** PIT counts (2007–2024) come from HUD's AHAR CoC workbook. Shelter bed inventories come from HUD's CoC HIC workbook (2014–2024) and the 2024 Project-Level HIC CSV (filtered to active current inventory, `Inventory Type = C`, excluding 73 Under Development beds in `OR-504` so project-level and CoC totals match at `10,459` year-round shelter beds). The project-level CSV provides Emergency Shelter vs. Transitional Housing utilization, household-type bed counts, and county/city geocodes. Regional populations aggregate U.S. Census Bureau PEP Vintage 2025 county estimates to each CoC's exact county boundaries.
 - **HMIS participation context:** Year-round shelter HMIS participation in 2024 ranges from **97%** in Lane (`OR-500`) and Washington (`OR-506`) down to **62.6%** in Marion/Polk (`OR-504`) and **69.6%** in Balance of State (`OR-505`).
@@ -389,6 +377,17 @@ data_repo_box(
 - **2026-12-13**  First published on 36 Counties using U.S. Department of Housing and Urban Development (HUD) Annual Homelessness Assessment Report (AHAR), PIT & HIC Data (2007–2024), & 2024 Project-Level HIC; U.S. Census Bureau Population Estimates Program Vintage 2025
 :::
 
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-shelter-beds",
+  title       = "Oregon Homelessness & Shelter Bed Inventory by Region (HUD PIT & HIC)",
+  grain       = "Continuum of Care (8 regions)",
+  coverage    = "2007–2024",
+  description = "Full 2007–2024 regional PIT and HIC dataset with data dictionary, caveats, and R/Python load snippets."
+)
+```
 
 ```{r}
 #| label: citation

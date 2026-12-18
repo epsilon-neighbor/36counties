@@ -1008,6 +1008,10 @@ table.data-dict-table {
 }
 
 body.data-repo-page {
+  .callout-note {
+    border-left-color: $c-apricot !important;
+  }
+
   .quarto-listing-table {
     background: $c-card;
     border: 1px solid $c-border;

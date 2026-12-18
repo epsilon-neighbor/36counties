@@ -369,7 +369,7 @@ In Plain Language
     <span class="tab-sub">Infant-and-toddler vs. preschool access &amp; 16 Early Learning Hubs</span>
   </button>
   <button type="button" class="cc-tab-btn" data-tab="affordability" role="tab" aria-selected="false">
-    <span class="tab-title">The Affordability Wall &amp; Local Playbooks</span>
+    <span class="tab-title">The Affordability Wall</span>
     <span class="tab-sub">7% federal cost benchmark, population density &amp; local care models</span>
   </button>
 </div>
@@ -635,7 +635,7 @@ Direct dataset downloads: [County Master CSV](/data/oregon-child-care/oregon-chi
 
 ::: {#panel-affordability .cc-panel role="tabpanel"}
 
-## The Affordability Wall & Local Playbooks
+## The Affordability Wall
 
 **More slots do not guarantee affordability, and urban and rural counties face very different structural challenges.**
 
@@ -1232,17 +1232,6 @@ div(
 
 ## Notes and Data Limitations
 
-```{r}
-#| label: data-repo-callout
-data_repo_box(
-  slug        = "oregon-child-care",
-  title       = "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)",
-  grain       = "County (36 counties)",
-  coverage    = "2024 (2020–2024 ACS 5-Year)",
-  description = "Master 36-county dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
-)
-```
-
 ::: {style="font-size: 0.85em;"}
 - **Licensed and desired capacity vs. staffed operating capacity:** OSU OCCRP supply counts measure the number of slots programs are licensed and intend to fill ("desired capacity") as of December 2024. Staff shortages or classroom closures can reduce actual staffed openings below licensed capacity, and part-day preschool slots may serve more than one child across morning and afternoon sessions.
 - **Exclusion of informal Family, Friend, and Neighbor (FFN) care:** Regulated supply includes Certified Centers, Certified Family homes, Registered Family homes, and license-exempt providers that hold tracked public slots (such as school-district Preschool Promise or Head Start sites). Informal, license-exempt FFN caregivers are not captured in state licensing registries, meaning rural and shift-work families rely on unmeasured informal care alongside the regulated supply shown here.
@@ -1256,10 +1245,20 @@ data_repo_box(
 <details class="acronyms-box">
 <summary>Changelog</summary>
 
-- **2026-12-17** Published to `36counties.org` with interactive county cost-burden tooltips, Early Learning Hub reference tables, and canonical `/data/oregon-child-care/` county dataset.
-- **2026-12-16** Initial compilation from OSU OCCRP / Oregon DELC December 2024 supply, desert, and market price reports, U.S. Census Bureau 2020–2024 ACS 5-Year Estimates, and OMB Bulletin No. 23-01.
+- **2026-12-17** Published to `36counties.org`.
 
 </details>
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-child-care",
+  title       = "Oregon Child Care Supply, Deserts & Affordability by County (OSU OCCRP / DELC / ACS)",
+  grain       = "County (36 counties)",
+  coverage    = "2024 (2020–2024 ACS 5-Year)",
+  description = "Master 36-county dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
 
 ```{r}
 #| label: citation
