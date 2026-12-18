@@ -1,6 +1,5 @@
 ---
 title: "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties"
-subtitle: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
 date: 2026-12-17
 categories:
   - Families & Early Learning
