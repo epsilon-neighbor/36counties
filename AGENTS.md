@@ -25,10 +25,10 @@ Always read `drafts/notes/implementation_plan.md` before making structural, visu
 - **Chart & Map Comparison Neutral — Light Slate (`#94A3B8`, `$c-slate-bar`):** Use `#94A3B8` for comparison/average bars and `#D4D4D8` (`$c-context`) for unselected/peer context bars. Lightening the comparison neutral keeps Track B Oregon Pine bars clearly separated from comparison bars in grayscale and under red-green color blindness.
 
 ### Editorial Tracks & Accent Palettes
-- **Track A (~70% of briefs — Core Civic & Policy, default):** **Terracotta / Apricot (`#C05621`, `$c-apricot`)** + bar fill **`#E2875E` (`$c-apricot-bar`)**.
+- **Track A (~70% of briefs — Civic & Policy, default):** **Terracotta / Apricot (`#C05621`, `$c-apricot`)** + bar fill **`#E2875E` (`$c-apricot-bar`)**.
   - *Scope:* Child care, K–12 education, housing/homelessness, juvenile justice, public health, local budgets, and core policy.
   - *Legibility:* `#C05621` has 4.75:1 contrast on white (WCAG AA compliant for text and highlights).
-- **Track B (~30% of briefs — Ecology, Resources, Place & the Public Data Repository `/data/`):** **Oregon Pine (`#1B5E3F`, `$c-pine`)** + bar fill **`#2E7353` (`$c-pine-bar`)**.
+- **Track B (~30% of briefs — Land & Place, plus the Public Data Repository `/data/`):** **Oregon Pine (`#1B5E3F`, `$c-pine`)** + bar fill **`#2E7353` (`$c-pine-bar`)**.
   - *Activation:* Set `track: b` in project front matter for Track B homepage cards, `body-classes: track-b` (or `.track-b`) on Track B reports, and `scale_fill_36(track = "b")` in R charts. The `/data/` repository (`body.data-repo-page`) uses Track B automatically.
   - *Scope:* Natural resources, wildlife/fisheries, water, wildfire, outdoor recreation, place-based Oregon curiosity, and the Public Data Repository.
   - *Legibility:* `#1B5E3F` passes WCAG AA/AAA on white, safe for display highlights, callout rules, and standard text.

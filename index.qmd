@@ -8,7 +8,7 @@ listing:
   contents: "projects/*/index.qmd"
   sort: "date desc"
   template: styles/statement-cards.ejs
-  fields: [title, date, topic, so_what, highlight, cta, path, description]
+  fields: [title, date, topic, so_what, highlight, cta, track, path, description]
   sort-ui: false
   filter-ui: false
   feed:
@@ -27,7 +27,10 @@ listing:
 
 <div class="section-eyebrow">
   <span class="eyebrow-title">Published Data Briefs</span>
-  <span class="eyebrow-meta">All 36 Oregon Counties</span>
+  <div class="eyebrow-legend" aria-label="Editorial tracks">
+    <span class="el-item el-track-a">Civic &amp; Policy</span>
+    <span class="el-item el-track-b">Land &amp; Place</span>
+  </div>
 </div>
 
 ::: {#statement-cards}
