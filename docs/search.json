@@ -306,5 +306,12 @@
     "title": "RSS Feed",
     "section": "Feed Readers & Integrations",
     "text": "Feed Readers & Integrations\n\nNewsroom Slack: In any Slack channel, run /feed subscribe https://36counties.org/index.xml to post new Oregon data briefs automatically.\nFeedly, Inoreader, or NetNewsWire: Click Add Feed and paste https://36counties.org/index.xml.\nPrefer email instead? Use the form below to get one plain-language email when a new brief is published.\n\n\n  \n    Publication Alerts\n    Subscribe to receive an email alert when a new data brief is published.\n  \n  \n    Email address\n    \n    \n    Notify Me"
+  },
+  {
+    "objectID": "subscribed.html",
+    "href": "subscribed.html",
+    "title": "You’re Subscribed",
+    "section": "",
+    "text": "Thank you for subscribing. We’ll only email you when new briefs and reports are published.\n← Return to 36 Counties"
   }
 ]

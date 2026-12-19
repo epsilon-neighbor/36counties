@@ -175,6 +175,7 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
         "subject": f"{subject_prefix}: {title}",
         "body": "\n".join(body_lines),
         "status": "draft",
+        "canonical_url": url,
     }
 
 
