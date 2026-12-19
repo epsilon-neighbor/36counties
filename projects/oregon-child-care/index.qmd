@@ -742,7 +742,7 @@ p_quad <- ggplot(quad_df, aes(x = access_pct_0_5, y = infant_burden_pct)) +
     values = c(
       "Urban (Metropolitan)" = pal_36$apricot_bar,
       "Micropolitan"         = pal_36$slate_bar,
-      "Rural-Frontier"       = pal_36$p2_compare_bar
+      "Rural-Frontier"       = pal_36$cat_4
     ),
     guide = guide_legend(override.aes = list(shape = 21, size = 4.2))
   ) +
@@ -1024,8 +1024,8 @@ p_mix_r <- ggplot(mix_right, aes(x = share_pct, y = county_ord, fill = category_
   scale_fill_manual(
     values = c(
       "Certified centers" = pal_36$slate_bar,
-      "Home-based family" = pal_36$p2_compare_bar,
-      "Exempt & recorded" = pal_36$p3_focal_bar
+      "Home-based family" = pal_36$cat_4,
+      "Exempt & recorded" = pal_36$cat_6
     ),
     guide = guide_legend(nrow = 2, byrow = TRUE)
   ) +

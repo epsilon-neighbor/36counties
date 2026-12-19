@@ -85,14 +85,14 @@
 
     const getVar = (name, fb) => cs.getPropertyValue(name).trim() || fb;
     const cocStyles = {
-      "OR-501": { fill: getVar("--c-p2-anchor", "#1F3A3D"),    text: "#FFFFFF", sub: "#E2ECEC" },
-      "OR-506": { fill: getVar("--c-p2-focal-bar", "#D49B4B"), text: "#18181B", sub: "#3F3F46" },
-      "OR-507": { fill: getVar("--c-apricot", "#C05621"),      text: "#FFFFFF", sub: "#FCEEE6" },
-      "OR-504": { fill: getVar("--c-p2-compare", "#52796F"),   text: "#FFFFFF", sub: "#E6F0ED" },
-      "OR-500": { fill: getVar("--c-p3-compare", "#3D6B7E"),   text: "#FFFFFF", sub: "#E2EFF4" },
-      "OR-503": { fill: getVar("--c-p3-focal", "#7C4D6B"),     text: "#FFFFFF", sub: "#F3E8EF" },
-      "OR-502": { fill: getVar("--c-cat-indigo", "#6B7294"),   text: "#FFFFFF", sub: "#EBEEF5" },
-      "OR-505": { fill: getVar("--c-context", "#D4D4D8"),      text: "#18181B", sub: "#52525B" }
+      "OR-501": { fill: getVar("--c-cat-1", "#1E293B"), text: "#FFFFFF", sub: "#E2E8F0" },
+      "OR-506": { fill: getVar("--c-cat-5", "#C9923B"), text: "#18181B", sub: "#3F3F46" },
+      "OR-507": { fill: getVar("--c-cat-2", "#C05621"), text: "#FFFFFF", sub: "#FCEEE6" },
+      "OR-504": { fill: getVar("--c-cat-3", "#1B5E3F"), text: "#FFFFFF", sub: "#E6F0ED" },
+      "OR-500": { fill: getVar("--c-cat-4", "#3D6B7E"), text: "#FFFFFF", sub: "#E2EFF4" },
+      "OR-503": { fill: getVar("--c-cat-6", "#7C4D6B"), text: "#FFFFFF", sub: "#F3E8EF" },
+      "OR-502": { fill: getVar("--c-cat-7", "#6B7294"), text: "#FFFFFF", sub: "#EBEEF5" },
+      "OR-505": { fill: getVar("--c-context", "#D4D4D8"), text: "#18181B", sub: "#52525B" }
     };
 
     const tileW = 68, tileH = 54, gap = 5;

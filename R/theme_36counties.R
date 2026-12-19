@@ -26,18 +26,21 @@ pal_36 <- list(
   slate_bar      = .p[["c-slate-bar"]],
   apricot        = .p[["c-apricot"]],
   apricot_bar    = .p[["c-apricot-bar"]],
+  pine           = .p[["c-pine"]],
+  pine_bar       = .p[["c-pine-bar"]],
   context        = .p[["c-context"]],
   alpha          = as.numeric(.p[["bar-alpha"]]),
-  p2_anchor      = .p[["c-p2-anchor"]],
-  p2_compare     = .p[["c-p2-compare"]],
-  p2_compare_bar = .p[["c-p2-compare-bar"]],
-  p2_focal       = .p[["c-p2-focal"]],
-  p2_focal_bar   = .p[["c-p2-focal-bar"]],
-  p3_anchor      = .p[["c-p3-anchor"]],
-  p3_compare     = .p[["c-p3-compare"]],
-  p3_compare_bar = .p[["c-p3-compare-bar"]],
-  p3_focal       = .p[["c-p3-focal"]],
-  p3_focal_bar   = .p[["c-p3-focal-bar"]]
+  cat_1          = .p[["c-cat-1"]],
+  cat_2          = .p[["c-cat-2"]],
+  cat_3          = .p[["c-cat-3"]],
+  cat_4          = .p[["c-cat-4"]],
+  cat_5          = .p[["c-cat-5"]],
+  cat_6          = .p[["c-cat-6"]],
+  cat_7          = .p[["c-cat-7"]],
+  cat            = c(
+    .p[["c-cat-1"]], .p[["c-cat-2"]], .p[["c-cat-3"]], .p[["c-cat-4"]],
+    .p[["c-cat-5"]], .p[["c-cat-6"]], .p[["c-cat-7"]]
+  )
 )
 rm(.p)
 
@@ -74,16 +77,15 @@ theme_36counties <- function(base_size = 13, base_family = "sans") {
 
 # Focus / compare / context fill scale --------------------------------------
 # Map a column with values "focus", "compare", "context" (or name your own).
-# Supports palette = "default" (Slate/Apricot), "palette2", or "palette3".
+# Supports track = "a" (Apricot/Slate, default) or "b" (Oregon Pine/Slate).
 scale_fill_36 <- function(focus = "focus", compare = "compare", context = "context",
-                          palette = c("default", "palette2", "palette3"),
+                          track = c("a", "b"),
                           labels = waiver(), ...) {
-  palette <- match.arg(palette)
+  track <- match.arg(track)
   pair <- switch(
-    palette,
-    default  = c(pal_36$apricot_bar, pal_36$slate_bar),
-    palette2 = c(pal_36$p2_focal_bar, pal_36$p2_compare_bar),
-    palette3 = c(pal_36$p3_focal_bar, pal_36$p3_compare_bar)
+    track,
+    a = c(pal_36$apricot_bar, pal_36$slate_bar),
+    b = c(pal_36$pine_bar, pal_36$slate_bar)
   )
   vals <- setNames(c(pair[1], pair[2], pal_36$context),
                    c(focus, compare, context))

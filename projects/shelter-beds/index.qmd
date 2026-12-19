@@ -183,13 +183,13 @@ In Plain Language
         <p class="aha-card-sub">Each of Oregon's 8 CoCs has its own distinct color, with the 26-county Balance of State in grey. Hover any county tile for population, PIT, and shelter bed details.</p>
       </div>
       <div class="aha-legend">
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-anchor, #1F3A3D);"></span> OR-501 Multnomah</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-focal-bar, #D49B4B);"></span> OR-506 Washington</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-apricot, #C05621);"></span> OR-507 Clackamas</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p2-compare, #52796F);"></span> OR-504 Marion &amp; Polk</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p3-compare, #3D6B7E);"></span> OR-500 Lane</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-p3-focal, #7C4D6B);"></span> OR-503 Central Oregon</span>
-        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-indigo, #6B7294);"></span> OR-502 Jackson</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-1, #1E293B);"></span> OR-501 Multnomah</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-5, #C9923B);"></span> OR-506 Washington</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-2, #C05621);"></span> OR-507 Clackamas</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-3, #1B5E3F);"></span> OR-504 Marion &amp; Polk</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-4, #3D6B7E);"></span> OR-500 Lane</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-6, #7C4D6B);"></span> OR-503 Central Oregon</span>
+        <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-cat-7, #6B7294);"></span> OR-502 Jackson</span>
         <span class="aha-legend-item"><span class="aha-swatch" style="background: var(--c-context, #D4D4D8);"></span> OR-505 Balance of State</span>
       </div>
       <div id="aha-chart-map" class="aha-chart-wrap"></div>
@@ -212,23 +212,23 @@ In Plain Language
         </thead>
         <tbody>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p3-compare, #3D6B7E);"></span><code>OR-500</code><span class="coc-name">Lane County</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-4, #3D6B7E);"></span><code>OR-500</code><span class="coc-name">Lane County</span></td>
             <td>Lane</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-anchor, #1F3A3D);"></span><code>OR-501</code><span class="coc-name">Multnomah County</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-1, #1E293B);"></span><code>OR-501</code><span class="coc-name">Multnomah County</span></td>
             <td>Multnomah</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-indigo, #6B7294);"></span><code>OR-502</code><span class="coc-name">Jackson County</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-7, #6B7294);"></span><code>OR-502</code><span class="coc-name">Jackson County</span></td>
             <td>Jackson</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p3-focal, #7C4D6B);"></span><code>OR-503</code><span class="coc-name">Central Oregon</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-6, #7C4D6B);"></span><code>OR-503</code><span class="coc-name">Central Oregon</span></td>
             <td>Crook, Deschutes, Jefferson</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-compare, #52796F);"></span><code>OR-504</code><span class="coc-name">Marion &amp; Polk</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-3, #1B5E3F);"></span><code>OR-504</code><span class="coc-name">Marion &amp; Polk</span></td>
             <td>Marion, Polk</td>
           </tr>
           <tr>
@@ -236,11 +236,11 @@ In Plain Language
             <td>Baker, Benton, Clatsop, Columbia, Coos, Curry, Douglas, Gilliam, Grant, Harney, Hood River, Josephine, Klamath, Lake, Lincoln, Linn, Malheur, Morrow, Sherman, Tillamook, Umatilla, Union, Wallowa, Wasco, Wheeler, Yamhill</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-p2-focal-bar, #D49B4B);"></span><code>OR-506</code><span class="coc-name">Washington County</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-5, #C9923B);"></span><code>OR-506</code><span class="coc-name">Washington County</span></td>
             <td>Washington</td>
           </tr>
           <tr>
-            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-apricot, #C05621);"></span><code>OR-507</code><span class="coc-name">Clackamas County</span></td>
+            <td class="coc-col"><span class="coc-swatch" style="background: var(--c-cat-2, #C05621);"></span><code>OR-507</code><span class="coc-name">Clackamas County</span></td>
             <td>Clackamas</td>
           </tr>
         </tbody>

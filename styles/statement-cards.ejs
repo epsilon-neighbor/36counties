@@ -13,9 +13,10 @@ const statement = (item) => {
 ```{=html}
 <div class="statement-grid">
 <% for (const item of items) {
-  const pal = item.palette ? ` palette-${String(item.palette).replace(/^p/i, "")}` : "";
+  const t = String(item.track ?? "").trim().toLowerCase();
+  const trackClass = (t === "b" || t === "track-b" || t === "pine" || t === "green") ? " track-b" : "";
 %>
-<a class="statement-card<%= pal %>" href="<%= String(item.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- item.title %>">
+<a class="statement-card<%= trackClass %>" href="<%= String(item.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- item.title %>">
 <div>
 <% if (item.topic) { %><div class="sc-topic"><%- item.topic %></div><% } %>
 <p class="sc-statement"><%= statement(item) %></p>

@@ -10,8 +10,16 @@
   const CURR_IDX = YEARS.length - 1; // 2025-26
   const GRADE_LABELS = ["K", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12"];
   const RACE_LABELS = DATA.raceLabels;
-  // Non-partisan muted 7-color palette for demographic composition bars
-  const RACE_COLORS = ["#7A8B9E", "#E2875E", "#6B8E78", "#9B8AA6", "#C9A25B", "#A17C6B", "#8FA8B8"];
+  // Non-partisan muted 7-color palette for demographic composition bars (from styles/theme.scss)
+  const RACE_COLORS = [
+    cssVar("--c-cat-1", "#1E293B"),
+    cssVar("--c-cat-2", "#C05621"),
+    cssVar("--c-cat-3", "#1B5E3F"),
+    cssVar("--c-cat-4", "#3D6B7E"),
+    cssVar("--c-cat-5", "#C9923B"),
+    cssVar("--c-cat-6", "#7C4D6B"),
+    cssVar("--c-cat-7", "#6B7294")
+  ];
 
   function cssVar(name, fallback) {
     const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -24,7 +32,7 @@
       muted:      cssVar("--c-ink-muted", "#52525B"),
       border:     cssVar("--c-border", "#D4D4D8"),
       slate:      cssVar("--c-slate", "#475569"),
-      slateBar:   cssVar("--c-slate-bar", "#7A8B9E"),
+      slateBar:   cssVar("--c-slate-bar", "#94A3B8"),
       apricot:    cssVar("--c-apricot", "#C05621"),
       apricotBar: cssVar("--c-apricot-bar", "#E2875E"),
       context:    cssVar("--c-context", "#D4D4D8"),

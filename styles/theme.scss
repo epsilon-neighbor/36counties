@@ -14,28 +14,26 @@ $c-surface-alt:  #F2F0EB;   // secondary surface (banners, how-to-read, inactive
 $c-border:       #E4E1DA;   // warm hairlines
 $c-navy:         #1E293B;   // structural anchor (top rule, primary buttons, active focus)
 $c-slate:        #475569;   // links, CTAs, card top rule
-$c-slate-bar:    #7A8B9E;   // comparison chart fills
-$c-apricot:      #C05621;   // highlighted phrase text (contrast-safe)
-$c-apricot-bar:  #E2875E;   // focal chart fills
+$c-slate-bar:    #94A3B8;   // comparison chart fills (lighter neutral for grayscale/CVD separation)
 $c-context:      #D4D4D8;   // unselected / peer bars
 $bar-alpha:      0.9;       // chart fill transparency
 
-// Optional Palette 2 (Pine, Sage & Ochre)
-$c-p2-anchor:      #1F3A3D;
-$c-p2-compare:     #52796F;
-$c-p2-compare-bar: #749C91;
-$c-p2-focal:       #9A651A;
-$c-p2-focal-bar:   #D49B4B;
+// Track A (Civic & Policy — default): Terracotta / Apricot
+$c-apricot:      #C05621;   // highlighted phrase text (4.75:1 on white)
+$c-apricot-bar:  #E2875E;   // focal chart fills
 
-// Optional Palette 3 (Basalt, Coastal Teal & Dusty Plum)
-$c-p3-anchor:      #2A2E3B;
-$c-p3-compare:     #3D6B7E;
-$c-p3-compare-bar: #648FA1;
-$c-p3-focal:       #7C4D6B;
-$c-p3-focal-bar:   #9E6E8D;
+// Track B (Ecology, Resources, Place & Data Repository): Oregon Pine
+$c-pine:         #1B5E3F;   // highlighted phrase text & accents (contrast-safe on white)
+$c-pine-bar:     #2E7353;   // focal chart fills
 
-// Categorical map / multi-region accent (Slate Indigo)
-$c-cat-indigo:     #6B7294;
+// Dedicated 7-color multi-category data palette (maps & 3+ series charts)
+$c-cat-1:        #1E293B;   // Navy
+$c-cat-2:        #C05621;   // Apricot
+$c-cat-3:        #1B5E3F;   // Oregon Pine
+$c-cat-4:        #3D6B7E;   // Coastal Teal
+$c-cat-5:        #C9923B;   // Ochre
+$c-cat-6:        #7C4D6B;   // Dusty Plum
+$c-cat-7:        #6B7294;   // Slate Indigo
 
 // Typography (System sans for UI/body, Editorial serif for headlines)
 $font-family-sans-serif: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -69,19 +67,17 @@ $border-color: $c-border;
   --c-slate-bar: #{$c-slate-bar};
   --c-apricot: #{$c-apricot};
   --c-apricot-bar: #{$c-apricot-bar};
+  --c-pine: #{$c-pine};
+  --c-pine-bar: #{$c-pine-bar};
   --c-context: #{$c-context};
   --bar-alpha: #{$bar-alpha};
-  --c-p2-anchor: #{$c-p2-anchor};
-  --c-p2-compare: #{$c-p2-compare};
-  --c-p2-compare-bar: #{$c-p2-compare-bar};
-  --c-p2-focal: #{$c-p2-focal};
-  --c-p2-focal-bar: #{$c-p2-focal-bar};
-  --c-p3-anchor: #{$c-p3-anchor};
-  --c-p3-compare: #{$c-p3-compare};
-  --c-p3-compare-bar: #{$c-p3-compare-bar};
-  --c-p3-focal: #{$c-p3-focal};
-  --c-p3-focal-bar: #{$c-p3-focal-bar};
-  --c-cat-indigo: #{$c-cat-indigo};
+  --c-cat-1: #{$c-cat-1};
+  --c-cat-2: #{$c-cat-2};
+  --c-cat-3: #{$c-cat-3};
+  --c-cat-4: #{$c-cat-4};
+  --c-cat-5: #{$c-cat-5};
+  --c-cat-6: #{$c-cat-6};
+  --c-cat-7: #{$c-cat-7};
 }
 
 body {
@@ -242,20 +238,12 @@ a.statement-card {
     margin: 0;
   }
   .sc-hl { color: $c-apricot; }
-  &.palette-2 {
-    .sc-hl { color: $c-p2-compare; }
-    .sc-topic::before { background: $c-p2-compare; }
+  &.track-b {
+    .sc-hl { color: $c-pine; }
+    .sc-topic::before { background: $c-pine; }
     &:hover, &:focus-visible {
-      border-top-color: $c-p2-compare;
-      .sc-cta { color: $c-p2-compare; }
-    }
-  }
-  &.palette-3 {
-    .sc-hl { color: $c-p3-focal; }
-    .sc-topic::before { background: $c-p3-focal; }
-    &:hover, &:focus-visible {
-      border-top-color: $c-p3-focal;
-      .sc-cta { color: $c-p3-focal; }
+      border-top-color: $c-pine;
+      .sc-cta { color: $c-pine; }
     }
   }
   .sc-footer {
@@ -348,10 +336,9 @@ a.statement-card {
 }
 
 // ---------- Report: plain-language takeaways ----------
-// Coordinates automatically with the active report palette:
-//   Default (Palette 1): Apricot & Slate
-//   .palette-2 (Pine, Sage & Ochre) on <body> or .takeaways
-//   .palette-3 (Basalt, Coastal Teal & Dusty Plum) on <body> or .takeaways
+// Coordinates automatically with the active editorial track:
+//   Track A (default): Apricot (#C05621)
+//   Track B (.track-b on <body> or .takeaways): Oregon Pine (#1B5E3F)
 .takeaways {
   --tk-accent: #{$c-apricot};
   --tk-card-bg: #{mix($c-card, $c-apricot, 96%)};
@@ -377,18 +364,19 @@ a.statement-card {
   li { margin-bottom: .45rem; }
 }
 
-body.palette-2 .takeaways,
-.takeaways.palette-2 {
-  --tk-accent: #{$c-p2-compare};
-  --tk-card-bg: #{mix($c-card, $c-p2-compare, 95.5%)};
-  --tk-card-border: #{mix($c-card, $c-p2-compare, 83%)};
+body.track-b .takeaways,
+.takeaways.track-b {
+  --tk-accent: #{$c-pine};
+  --tk-card-bg: #{mix($c-card, $c-pine, 95.5%)};
+  --tk-card-border: #{mix($c-card, $c-pine, 83%)};
 }
 
-body.palette-3 .takeaways,
-.takeaways.palette-3 {
-  --tk-accent: #{$c-p3-compare};
-  --tk-card-bg: #{mix($c-card, $c-p3-compare, 95.5%)};
-  --tk-card-border: #{mix($c-card, $c-p3-compare, 83%)};
+body.track-b .hero .hero-kicker::before {
+  background: $c-pine;
+}
+
+body.track-b .callout-note {
+  border-left-color: $c-pine !important;
 }
 
 .takeaway-grid {
@@ -799,8 +787,8 @@ body.about-page {
   transition: background-color .15s ease, border-color .15s ease;
 
   &:hover, &:focus-visible {
-    background: $c-apricot;
-    border-color: $c-apricot;
+    background: $c-pine;
+    border-color: $c-pine;
     color: #fff;
   }
 }
@@ -1002,16 +990,20 @@ table.data-dict-table {
       color: #fff;
 
       &:hover {
-        background: $c-apricot;
-        border-color: $c-apricot;
+        background: $c-pine;
+        border-color: $c-pine;
       }
     }
   }
 }
 
 body.data-repo-page {
+  .hero .hero-kicker::before {
+    background: $c-pine;
+  }
+
   .callout-note {
-    border-left-color: $c-apricot !important;
+    border-left-color: $c-pine !important;
   }
 
   .quarto-listing-table {
@@ -1035,7 +1027,7 @@ body.data-repo-page {
       text-decoration: none;
 
       &:hover {
-        color: $c-apricot;
+        color: $c-pine;
         text-decoration: underline;
       }
     }
