@@ -25,6 +25,7 @@ listing:
 :::
 :::
 
+```{=html}
 <div class="section-eyebrow">
   <span class="eyebrow-title">Published Data Briefs</span>
   <div class="eyebrow-legend" aria-label="Editorial tracks">
@@ -32,6 +33,7 @@ listing:
     <span class="el-item el-track-b">Land &amp; Place</span>
   </div>
 </div>
+```
 
 ::: {#statement-cards}
 :::
