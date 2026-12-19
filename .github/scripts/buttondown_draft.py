@@ -135,7 +135,6 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
     url = meta["url"]
     description = meta["description"]
     github_url = meta["github_url"]
-    csv_links: list[tuple[str, str]] = meta["csv_links"]
 
     subject_prefix = "Updated 36 Counties Brief" if is_update else "New 36 Counties Brief"
     lead_line = (
@@ -156,20 +155,8 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
     body_lines.extend([
         f"**[Read the full data brief and explore the data]({url})**",
         "",
+        f"All cleaned datasets and R preparation scripts are public and available for independent verification on [GitHub]({github_url}).",
     ])
-
-    if csv_links:
-        csv_md = " · ".join(f"[{name}]({link})" for name, link in csv_links)
-        body_lines.extend([f"**Cleaned CSV download:** {csv_md}", ""])
-    else:
-        body_lines.extend([
-            "A cleaned CSV dataset is available for download at the top of the brief.",
-            "",
-        ])
-
-    body_lines.append(
-        f"All cleaned datasets and R preparation scripts are public and available for independent verification on [GitHub]({github_url})."
-    )
 
     return {
         "subject": f"{subject_prefix}: {title}",
