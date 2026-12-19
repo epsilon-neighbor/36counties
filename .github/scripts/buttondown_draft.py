@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import os
 import re
@@ -136,26 +137,29 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
     description = meta["description"]
     github_url = meta["github_url"]
 
+    safe_title = html.escape(title, quote=False)
+    safe_description = html.escape(description, quote=False)
+    safe_url = html.escape(url, quote=True)
+    safe_github_url = html.escape(github_url, quote=True)
+
     subject_prefix = "Updated 36 Counties Brief" if is_update else "New 36 Counties Brief"
     lead_line = (
-        "An updated Oregon public data brief is now live on **36 Counties**."
+        "<p>An updated Oregon public data brief is now live on <strong>36 Counties</strong>.</p>"
         if is_update
-        else "A new Oregon public data brief is now live on **36 Counties**."
+        else "<p>A new Oregon public data brief is now live on <strong>36 Counties</strong>.</p>"
     )
 
     body_lines = [
+        "<!-- buttondown-editor-mode: fancy -->",
         lead_line,
-        "",
-        f"## {title}",
-        "",
+        f"<h2>{safe_title}</h2>",
     ]
-    if description:
-        body_lines.extend([description, ""])
+    if safe_description:
+        body_lines.append(f"<p>{safe_description}</p>")
 
     body_lines.extend([
-        f"**[Read the full data brief and explore the data]({url})**",
-        "",
-        f"All cleaned datasets and R preparation scripts are public and available for independent verification on [GitHub]({github_url}).",
+        f'<p><strong><a href="{safe_url}">Read the full data brief and explore the data</a></strong></p>',
+        f'<p>All cleaned datasets and R preparation scripts are public and available for independent verification on <a href="{safe_github_url}">GitHub</a>.</p>',
     ])
 
     return {
