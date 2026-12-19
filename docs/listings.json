@@ -1,20 +1,20 @@
 [
   {
-    "listing": "/index.html",
-    "items": [
-      "/projects/oregon-child-care/index.html",
-      "/projects/shelter-beds/index.html",
-      "/projects/juvenile-referrals/index.html",
-      "/projects/oregon-school-enrollment/index.html"
-    ]
-  },
-  {
     "listing": "/data/index.html",
     "items": [
       "/data/oregon-child-care/index.html",
       "/data/oregon-shelter-beds/index.html",
       "/data/oregon-juvenile-referrals/index.html",
       "/data/oregon-school-enrollment/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/projects/oregon-child-care/index.html",
+      "/projects/shelter-beds/index.html",
+      "/projects/juvenile-referrals/index.html",
+      "/projects/oregon-school-enrollment/index.html"
     ]
   }
 ]

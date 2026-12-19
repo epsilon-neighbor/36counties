@@ -1,5 +1,6 @@
 ---
 title: "Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties"
+pagetitle: "Oregon Child Care Deserts & Affordability"
 date: 2026-12-17
 categories:
   - Families & Early Learning

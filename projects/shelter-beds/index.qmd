@@ -1,5 +1,6 @@
 ---
 title: "Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon"
+pagetitle: "Oregon's Shelter Bed Deficit"
 date: 2026-12-13
 categories:
   - Housing & Homelessness

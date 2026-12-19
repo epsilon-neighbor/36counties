@@ -8,7 +8,7 @@
 
 <meta name="description" content="Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups.">
 
-<title>36 Counties: Oregon public data, translated – 36 Counties</title>
+<title>Oregon Public Data, Translated – 36 Counties</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-41b4a4b37d287b5454f617f45846e039.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1a9e599c7db157c42b1dde43226f5b43.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-path','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -111,19 +111,53 @@ ul.task-list li input[type="checkbox"] {
 <link rel="apple-touch-icon" sizes="180x180" href="./assets/favicon-180.png">
 
 
-<link rel="alternate" type="application/rss+xml" title="36 Counties — Oregon Public Data Briefs" href="index.xml" data-external="1"><meta property="og:title" content="36 Counties: Oregon public data, translated">
+<link rel="alternate" type="application/rss+xml" title="36 Counties — Oregon Public Data Briefs" href="index.xml" data-external="1"><meta property="og:title" content="Oregon Public Data, Translated">
 <meta property="og:description" content="Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups.">
 <meta property="og:image" content="https://36counties.org/assets/og/site-default.png">
 <meta property="og:site_name" content="36 Counties">
 <meta property="og:image:height" content="630">
 <meta property="og:image:width" content="1200">
-<meta name="twitter:title" content="36 Counties: Oregon public data, translated">
+<meta name="twitter:title" content="Oregon Public Data, Translated">
 <meta name="twitter:description" content="Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups.">
 <meta name="twitter:image" content="https://36counties.org/assets/og/site-default.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image-height" content="630">
 <meta name="twitter:image-width" content="1200">
 <link rel="canonical" href="https://36counties.org/">
+<script type="application/ld+json" data-36c-jsonld="1">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://36counties.org/#organization",
+      "name": "36 Counties",
+      "url": "https://36counties.org",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://36counties.org/assets/favicon-180.png"
+      },
+      "sameAs": [
+        "https://github.com/epsilon-neighbor/36counties"
+      ],
+      "founder": {
+        "@type": "Person",
+        "name": "Brian Lee"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://36counties.org/#website",
+      "name": "36 Counties",
+      "url": "https://36counties.org",
+      "description": "Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups.",
+      "publisher": {
+        "@id": "https://36counties.org/#organization"
+      }
+    }
+  ]
+}
+</script>
 </head>
 
 <body class="nav-fixed quarto-light">
@@ -133,7 +167,7 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
-    <a class="navbar-brand" href="./index.html">
+    <a class="navbar-brand" href="./">
     <span class="navbar-title">36 Counties</span>
     </a>
   </div>
@@ -144,11 +178,11 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
-    <a class="nav-link active" href="./index.html" aria-current="page"> 
+    <a class="nav-link active" href="./" aria-current="page"> 
 <span class="menu-text">Reports</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./data/index.html"> 
+    <a class="nav-link" href="./data/"> 
 <span class="menu-text">Datasets</span></a>
   </li>  
   <li class="nav-item">
@@ -190,9 +224,9 @@ ul.task-list li input[type="checkbox"] {
 <p class="hero-kicker">
 Oregon Open Data · Plain-Language Briefs
 </p>
-<p class="hero-title">
+<h1 class="hero-title">
 Oregon public data, translated into plain language.
-</p>
+</h1>
 <p class="hero-sub">
 Oregon’s agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon’s 36 counties.
 </p>
@@ -204,7 +238,7 @@ Oregon’s agencies release data to the public every year. Raw numbers, spreadsh
 <div id="listing-statement-cards" class="quarto-listing quarto-listing-container-custom">
 <div class="statement-grid">
 
-<a class="statement-card" href="./projects/oregon-child-care/index.html" aria-label="Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties">
+<a class="statement-card" href="./projects/oregon-child-care/" aria-label="Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties">
 <div>
 <div class="sc-topic">Early Learning · OSU OCCRP / DELC / ACS</div>
 <p class="sc-statement"><span class="sc-hl">34 of 36 Oregon counties</span> are infant care deserts, and zero meet the federal 7% affordability benchmark.</p>
@@ -215,7 +249,7 @@ Oregon’s agencies release data to the public every year. Raw numbers, spreadsh
 </div>
 </a>
 
-<a class="statement-card" href="./projects/shelter-beds/index.html" aria-label="Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon">
+<a class="statement-card" href="./projects/shelter-beds/" aria-label="Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon">
 <div>
 <div class="sc-topic">Housing &amp; Homelessness · HUD PIT &amp; HIC</div>
 <p class="sc-statement">Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, <span class="sc-hl">a shortfall of 12,400 beds</span>.</p>
@@ -226,7 +260,7 @@ Oregon’s agencies release data to the public every year. Raw numbers, spreadsh
 </div>
 </a>
 
-<a class="statement-card" href="./projects/juvenile-referrals/index.html" aria-label="Demographic Breakdown of Oregon's Juvenile Referrals by County">
+<a class="statement-card" href="./projects/juvenile-referrals/" aria-label="Demographic Breakdown of Oregon's Juvenile Referrals by County">
 <div>
 <div class="sc-topic">Juvenile Justice · OYA JJIS</div>
 <p class="sc-statement">In 2025, Black and Native American youth were referred to juvenile justice at <span class="sc-hl">4.5 and 2.9 times the rate</span> of White youth, respectively, across 11,099 referrals.</p>
@@ -237,7 +271,7 @@ Oregon’s agencies release data to the public every year. Raw numbers, spreadsh
 </div>
 </a>
 
-<a class="statement-card" href="./projects/oregon-school-enrollment/index.html" aria-label="Oregon's Neighborhood Schools Are Changing">
+<a class="statement-card" href="./projects/oregon-school-enrollment/" aria-label="Oregon's Neighborhood Schools Are Changing">
 <div>
 <div class="sc-topic">Education · K–12 Enrollment</div>
 <p class="sc-statement">Oregon public K–12 enrollment is <span class="sc-hl">down over 43,000 students</span> since 2019–20.</p>

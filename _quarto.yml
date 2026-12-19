@@ -14,6 +14,7 @@ project:
   post-render:
     - python scripts/style_rss.py
     - python scripts/normalize_urls.py
+    - python scripts/inject_jsonld.py
   resources:
     - CNAME
     - robots.txt

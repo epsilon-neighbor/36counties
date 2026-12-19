@@ -134,7 +134,9 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     font-weight: 700;
     line-height: 1.16;
     letter-spacing: -0.015em;
+    margin-top: 0;
     margin-bottom: .85rem;
+    border-bottom: none;
     color: $c-ink;
   }
   .hero-sub { font-size: 1.05rem; color: $c-ink-muted; line-height: 1.65; margin-bottom: 0; }

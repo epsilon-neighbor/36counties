@@ -3,6 +3,10 @@ title: "You're Subscribed"
 description: "Confirmation that you are subscribed to 36 Counties publication alerts."
 image: assets/og/site-default.png
 body-classes: about-page
+include-in-header:
+  text: |
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+    <meta name="robots" content="noindex, nofollow">
 ---
 
 Thank you for subscribing. We'll only email you when new briefs and reports are published.

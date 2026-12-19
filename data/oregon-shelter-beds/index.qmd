@@ -10,6 +10,7 @@ categories:
   - "HUD"
   - "Continuum of Care"
 description: "Annual Point-in-Time homelessness counts and Housing Inventory Count shelter bed totals across Oregon's 8 Continuums of Care."
+image: ../../assets/og/shelter-beds.png
 page-layout: full
 resources:
   - oregon-shelter-beds.csv

@@ -11,7 +11,8 @@ categories:
   - "Oregon DELC"
   - "Census ACS"
   - "County"
-description: "County-level regulated child care slots, infant-and-toddler and preschool desert indicators, market prices, family income cost burdens, and provider mix across all 36 Oregon counties."
+description: "County-level Oregon child care supply, infant and preschool desert status, market prices, income cost burdens, and provider mix across all 36 counties."
+image: ../../assets/og/oregon-child-care.png
 page-layout: full
 resources:
   - oregon-child-care.csv

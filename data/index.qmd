@@ -1,7 +1,7 @@
 ---
 title: "Public Data Repository"
-pagetitle: "Data Repository — 36 Counties"
 description: "Cleaned, analysis-ready Oregon public datasets licensed under CC-BY 4.0."
+image: ../assets/og/site-default.png
 page-layout: full
 body-classes: data-repo-page
 listing:

@@ -5,7 +5,7 @@ categories:
   - Education
 topic: "Education · K–12 Enrollment"
 so_what: "Oregon public K–12 enrollment is down over 43,000 students since 2019–20."
-description: "Oregon public K–12 enrollment is down over 43,000 students since 2019–20."
+description: "Oregon public K–12 enrollment fell by over 43,000 students since 2019–20. Explore 10-year ODE enrollment trends across all 36 counties and 197 school districts."
 image: ../../assets/og/oregon-school-enrollment.png
 highlight: "down over 43,000 students"
 cta: "Look up your district & schools →"

@@ -1,5 +1,5 @@
 ---
-pagetitle: "36 Counties: Oregon public data, translated"
+pagetitle: "Oregon Public Data, Translated"
 description: "Oregon public data, translated into plain language. Independent, reproducible data briefs and interactive county lookups."
 image: assets/og/site-default.png
 page-layout: full
@@ -20,7 +20,7 @@ listing:
 ::: {.hero-band}
 ::: {.hero}
 <p class="hero-kicker">Oregon Open Data · Plain-Language Briefs</p>
-<p class="hero-title">Oregon public data, translated into plain language.</p>
+<h1 class="hero-title">Oregon public data, translated into plain language.</h1>
 <p class="hero-sub">Oregon's agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language and graphics for communities in each of Oregon's 36 counties.  </p>
 :::
 :::

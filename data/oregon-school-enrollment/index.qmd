@@ -10,6 +10,7 @@ categories:
   - "Oregon Department of Education"
   - "School / District"
 description: "Ten-year school- and district-level panel of official Oregon K–12 public enrollment across all 36 counties and 197 school districts."
+image: ../../assets/og/oregon-school-enrollment.png
 page-layout: full
 resources:
   - oregon-school-enrollment.csv

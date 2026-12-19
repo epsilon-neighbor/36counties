@@ -10,6 +10,7 @@ categories:
   - "Oregon Youth Authority"
   - "County"
 description: "Tidy county-level counts of juvenile referrals across Oregon's 36 counties by most severe original allegation and youth demographics."
+image: ../../assets/og/juvenile-referrals.png
 page-layout: full
 resources:
   - oregon-juvenile-referrals.csv

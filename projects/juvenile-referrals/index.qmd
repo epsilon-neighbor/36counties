@@ -1,5 +1,6 @@
 ---
 title: "Demographic Breakdown of Oregon's Juvenile Referrals by County"
+pagetitle: "Oregon Juvenile Referrals by County"
 date: 2026-12-12
 categories:
   - Juvenile Justice
