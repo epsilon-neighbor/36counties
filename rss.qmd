@@ -1,10 +1,10 @@
 ---
 title: "RSS Feed"
-description: "Subscribe to 36 Counties Oregon public data briefs using any RSS reader, Feedly, NetNewsWire, or newsroom Slack."
+description: "Subscribe to 36 Counties Oregon public data briefs and datasets for researchers, policy teams, newsrooms, and feed readers."
 image: assets/og/site-default.png
 ---
 
-Every new data brief published on **36 Counties** is available via our standard RSS 2.0 feed. Copy the feed URL below and paste it into your feed reader or newsroom Slack channel.
+Every new data brief published on **36 Counties** is available via our standard RSS 2.0 feed for researchers, policy teams, newsrooms, and feed readers. Copy the feed URL below and paste it into your feed reader or Slack channel.
 
 ```{=html}
 <div class="citation-box" style="margin-top: 1.25rem;">

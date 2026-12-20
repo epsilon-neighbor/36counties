@@ -136,6 +136,23 @@ h1, h2, h3 { letter-spacing: -0.015em; }
     color: $c-ink;
   }
   .hero-sub { font-size: 1.05rem; color: $c-ink-muted; line-height: 1.65; margin-bottom: 0; }
+  .hero-cta-row { margin: .95rem 0 0; }
+  .hero-secondary-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: .35rem;
+    font-size: .88rem;
+    font-weight: 600;
+    color: $c-pine;
+    text-decoration: none;
+    border-bottom: 1px solid rgba($c-pine, .35);
+    padding-bottom: .1rem;
+    transition: color .15s ease, border-color .15s ease;
+    &:hover, &:focus-visible {
+      color: $c-navy;
+      border-bottom-color: $c-navy;
+    }
+  }
 }
 
 .section-eyebrow {
@@ -1058,5 +1075,91 @@ body.data-repo-page {
 
   .quarto-listing-filter {
     margin-bottom: 1rem;
+  }
+}
+
+// ---------- Print & PDF stylesheet ----------
+@media print {
+  @page {
+    margin: 0.65in;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #18181B !important;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  // Hide site navigation, signup forms, export buttons, and interactive filter chrome
+  header#quarto-header,
+  .navbar,
+  footer.footer,
+  .email-signup,
+  .export-btn,
+  .export-bar,
+  .cite-copy-btn,
+  .sb-links,
+  .drb-actions,
+  .data-download-row,
+  .quarto-listing-filter,
+  #quarto-margin-sidebar,
+  #quarto-back-to-top {
+    display: none !important;
+  }
+
+  main.content,
+  #quarto-content {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .hero-band {
+    background: #FFFFFF !important;
+    border-bottom: 1px solid #D4D4D8 !important;
+    padding: 0 0 .75rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  h1, h2, h3, h4 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+
+  .takeaways,
+  .how-to-read,
+  .source-banner,
+  .citation-box,
+  .data-repo-box,
+  .data-meta-bar,
+  .data-links-box,
+  .girafe_container_std,
+  figure,
+  table {
+    break-inside: avoid;
+    page-break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .source-banner,
+  .takeaways,
+  .how-to-read,
+  .citation-box,
+  .data-repo-box,
+  .data-meta-bar,
+  .data-links-box {
+    background: #FFFFFF !important;
+    border-color: #D4D4D8 !important;
+  }
+
+  svg, img {
+    max-width: 100% !important;
+    height: auto !important;
+  }
+
+  a {
+    color: #18181B !important;
+    text-decoration: underline;
   }
 }

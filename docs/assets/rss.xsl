@@ -117,7 +117,7 @@
             <div class="kicker">RSS 2.0 Feed</div>
             <h1><xsl:value-of select="/rss/channel/title"/></h1>
             <p class="sub">
-              This is an RSS feed for newsrooms and feed readers (Feedly, NetNewsWire, Slack RSS). Copy the feed URL below and paste it into your reader.
+              This is an RSS feed for researchers, policy teams, newsrooms, and feed readers (Feedly, NetNewsWire, Slack RSS). Copy the feed URL below and paste it into your reader.
             </p>
             <div class="url-row">
               <code class="feed-url" id="rss-url"><xsl:value-of select="/rss/channel/atom:link/@href"/></code>
