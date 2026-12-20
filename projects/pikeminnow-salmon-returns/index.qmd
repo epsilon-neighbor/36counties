@@ -1,0 +1,543 @@
+---
+title: "Northern Pikeminnow Harvest and Columbia River Salmon Returns"
+pagetitle: "Pikeminnow Harvest & Columbia River Salmon Returns"
+date: 2026-12-19
+track: b
+body-classes: track-b
+categories:
+  - Environment & Wildlife
+topic: "Wildlife & Rivers · PSMFC / ODFW / WDFW / DART"
+so_what: "Anglers have removed over 6 million pikeminnow since 1991, while adult Chinook rose and steelhead fell at key dams."
+description: "Anglers have removed over 6 million pikeminnow since 1991, while adult Chinook rose and steelhead fell at key dams."
+image: ../../assets/og/pikeminnow-salmon-returns.png
+highlight: "over 6 million pikeminnow"
+cta: "Compare harvest and dam counts →"
+page-layout: article
+execute:
+  echo: false
+  warning: false
+  message: false
+resources:
+  - pikeminnow_basin_history.csv
+  - salmon_dam_passage_annual.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+library(patchwork)
+
+bh     <- readr::read_csv("pikeminnow_basin_history.csv", show_col_types = FALSE)
+salmon <- readr::read_csv("salmon_dam_passage_annual.csv", show_col_types = FALSE)
+
+round_k <- function(x) scales::comma(round(x, -3))
+
+wrap_chart_36 <- function(widget, title, alt) {
+  htmltools::tags$figure(
+    class        = "chart-figure",
+    style        = "margin:0;",
+    `aria-label` = alt,
+    htmltools::tags$figcaption(class = "visually-hidden", title),
+    widget
+  )
+}
+
+annual_avg <- mean(bh$catch, na.rm = TRUE)
+catch_2024 <- bh$catch[bh$year == 2024]
+catch_2025 <- bh$catch[bh$year == 2025]
+catch_2026 <- bh$catch[bh$year == 2026]
+peak_row   <- bh |> dplyr::slice_max(catch, n = 1, with_ties = FALSE)
+low_row    <- bh |> dplyr::slice_min(catch, n = 1, with_ties = FALSE)
+
+dam_summary <- salmon |>
+  dplyr::filter(dam_code %in% c("BON", "MCN", "LWG")) |>
+  dplyr::mutate(
+    era = dplyr::case_when(
+      year <= 1990 ~ "pre_1980_1990",
+      year >= 1991 & year <= 2026 ~ "prog_1991_2026"
+    )
+  ) |>
+  dplyr::group_by(dam_code, era) |>
+  dplyr::summarise(
+    chinook_avg   = mean(chinook, na.rm = TRUE),
+    steelhead_avg = mean(steelhead, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+recent_summary <- salmon |>
+  dplyr::filter(dam_code %in% c("BON", "MCN", "LWG"), year >= 2017, year <= 2026) |>
+  dplyr::group_by(dam_code) |>
+  dplyr::summarise(
+    chinook_recent   = mean(chinook, na.rm = TRUE),
+    steelhead_recent = mean(steelhead, na.rm = TRUE),
+    .groups = "drop"
+  )
+
+get_era_avg <- function(dam, period, col_name) {
+  dam_summary |>
+    dplyr::filter(dam_code == dam, era == period) |>
+    dplyr::pull(dplyr::all_of(col_name))
+}
+
+get_recent_avg <- function(dam, col_name) {
+  recent_summary |>
+    dplyr::filter(dam_code == dam) |>
+    dplyr::pull(dplyr::all_of(col_name))
+}
+
+bon_chk_pre  <- get_era_avg("BON", "pre_1980_1990", "chinook_avg")
+bon_chk_prog <- get_era_avg("BON", "prog_1991_2026", "chinook_avg")
+bon_chk_rec  <- get_recent_avg("BON", "chinook_recent")
+bon_sth_pre  <- get_era_avg("BON", "pre_1980_1990", "steelhead_avg")
+bon_sth_prog <- get_era_avg("BON", "prog_1991_2026", "steelhead_avg")
+bon_sth_rec  <- get_recent_avg("BON", "steelhead_recent")
+
+mcn_chk_pre  <- get_era_avg("MCN", "pre_1980_1990", "chinook_avg")
+mcn_chk_prog <- get_era_avg("MCN", "prog_1991_2026", "chinook_avg")
+mcn_sth_pre  <- get_era_avg("MCN", "pre_1980_1990", "steelhead_avg")
+mcn_sth_prog <- get_era_avg("MCN", "prog_1991_2026", "steelhead_avg")
+mcn_sth_rec  <- get_recent_avg("MCN", "steelhead_recent")
+
+lwg_chk_pre  <- get_era_avg("LWG", "pre_1980_1990", "chinook_avg")
+lwg_chk_prog <- get_era_avg("LWG", "prog_1991_2026", "chinook_avg")
+lwg_sth_pre  <- get_era_avg("LWG", "pre_1980_1990", "steelhead_avg")
+lwg_sth_prog <- get_era_avg("LWG", "prog_1991_2026", "steelhead_avg")
+lwg_sth_rec  <- get_recent_avg("LWG", "steelhead_recent")
+```
+
+```{=html}
+<style>
+.chart-card {
+  background: var(--c-surface-alt, #F2F0EB);
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-radius: 8px;
+  padding: 1rem 1.15rem 0.9rem;
+  margin: 1.25rem auto 1.5rem;
+  max-width: 920px;
+}
+.chart-card .how-to-read {
+  background: var(--c-card, #FFFFFF);
+  margin: 0.75rem 0 0;
+}
+.chart-card .tabwid {
+  margin-top: 0.9rem;
+}
+</style>
+```
+
+```{r}
+#| label: banner
+source_banner(
+  snapshot     = "1991–2026 Pikeminnow Harvest & 1980–2026 Dam Passage",
+  sources      = 'Pacific States Marine Fisheries Commission &amp; WDFW <a href="https://www.pikeminnow.org/catch-data/" target="_blank">Northern Pikeminnow Sport-Reward Program</a> (1991–2026); ODFW/WDFW/PSMFC <a href="https://www.pikeminnow.org/wp-content/uploads/2026/06/2025-Pikeminnow-AR.pdf" target="_blank">2025 Annual Progress Report</a>; UW Columbia Basin Research <a href="https://www.cbr.washington.edu/dart/query/adult_all" target="_blank">Columbia River DART</a> (1980–2026)',
+  csv          = "/data/pikeminnow-salmon-returns/pikeminnow-salmon-returns.csv",
+  data_slug    = "pikeminnow-salmon-returns",
+  short_source = "PSMFC/WDFW Pikeminnow Program, ODFW 2025 Annual Report & Columbia River DART"
+)
+```
+
+Since 1991, the Northern Pikeminnow Sport-Reward Program has paid anglers to catch and remove large northern pikeminnow from the Columbia and Snake rivers. The goal is to cut down how many young salmon and steelhead, called smolts, are eaten on their trip downstream to the ocean. Looking at 36 years of pikeminnow harvest alongside 47 years of federal dam counts shows steady predator removals alongside very different ups and downs for adult Chinook and steelhead.
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="tk-title">Thirty-six seasons of steady removals.</div>
+<p class="tk-detail">Anglers removed <strong>just over 6 million</strong> northern pikeminnow from 1991 through 2026, averaging <strong>nearly `r round_k(annual_avg)`</strong> fish per year. Oregon Department of Fish and Wildlife (ODFW) models estimate anglers caught <strong>11.6%</strong> of predator-sized pikeminnow in 2025, inside the 10% to 20% target, keeping young salmon and steelhead eaten by pikeminnow about <strong>25%</strong> below pre-program levels.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Chinook counts rose after 2000, while steelhead fell after 2015.</div>
+<p class="tk-detail">At Bonneville, McNary, and Lower Granite dams, adult Chinook averaged far more fish per year from 1991 to 2026 than from 1980 to 1990, with large peaks in the early 2000s and mid-2010s. Adult steelhead peaked in 2001 and 2009, then fell to multi-decade lows at all three dams after 2015.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Adult returns depend on more than river predators.</div>
+<p class="tk-detail">Removing pikeminnow helps more smolts survive the trip downriver, but how many adults return two to five years later also depends on ocean conditions, hatchery releases, river flows, dam passage, and fishing.</p>
+</div>
+</div>
+:::
+
+## How the Pikeminnow Harvest Targets Smolt Predation
+
+Northern pikeminnow are native to the Columbia River Basin. When they grow large enough to eat other fish, they gather in reservoirs and in the waters just below dams where young salmon and steelhead bunch up on their way to the sea. Started in 1990, with the public reward fishery opening in 1991, the program does not try to wipe out northern pikeminnow. Instead, managers aim to remove 10% to 20% of predator-sized pikeminnow each year. Taking out older, larger fish leaves a population of smaller pikeminnow that eat fewer smolts.
+
+According to the 2025 Annual Progress Report from ODFW, the Washington Department of Fish and Wildlife (WDFW), and the Pacific States Marine Fisheries Commission (PSMFC), the estimated harvest rate reached 11.6% in 2025, right inside the 10% to 20% goal. ODFW population models estimate that keeping removals in that range cuts pikeminnow predation on young salmon and steelhead by about 25% compared with pre-program levels, and by 25% to 40% in higher-harvest years.
+
+::: {.chart-card}
+```{r}
+#| label: chart-basin-history
+#| fig-alt: "Bar chart of annual Northern Pikeminnow Sport-Reward harvest from 1991 to 2026. Harvest peaked at 267,215 fish in 2004 and reached a low of 89,542 fish in 2021."
+p1 <- ggplot(bh, aes(x = year)) +
+  geom_col_interactive(
+    aes(
+      y = catch,
+      fill = dplyr::if_else(year >= 2024, "focus", "compare"),
+      data_id = year,
+      tooltip = sprintf(
+        "<b>%d Season</b><br>Harvest: %s fish",
+        year, scales::comma(catch)
+      )
+    ),
+    width = 0.78,
+    alpha = pal_36$alpha
+  ) +
+  annotate(
+    "text",
+    x = peak_row$year,
+    y = peak_row$catch + 11000,
+    label = paste0(peak_row$year, " peak: ", scales::comma(peak_row$catch)),
+    colour = pal_36$ink,
+    size = 3.1,
+    fontface = "bold"
+  ) +
+  annotate(
+    "segment",
+    x = low_row$year,
+    xend = low_row$year,
+    y = low_row$catch + 5000,
+    yend = 183000,
+    colour = pal_36$ink_muted,
+    linewidth = 0.45
+  ) +
+  annotate(
+    "text",
+    x = low_row$year,
+    y = 195000,
+    label = paste0(low_row$year, " low: ", scales::comma(low_row$catch)),
+    colour = pal_36$ink,
+    size = 3.1,
+    fontface = "bold"
+  ) +
+  scale_fill_36(
+    track = "b",
+    labels = c(focus = "Recent seasons (2024–2026)", compare = "1991–2023 seasons")
+  ) +
+  scale_y_continuous(labels = scales::comma, expand = expansion(mult = c(0, 0.12))) +
+  scale_x_continuous(breaks = seq(1991, 2026, by = 5)) +
+  labs(
+    title    = "Annual Northern Pikeminnow Sport-Reward Harvest, 1991–2026",
+    subtitle = "Bars show qualifying northern pikeminnow harvested each season.",
+    x = NULL, y = "Fish harvested",
+    caption  = "Sources: 1991–1999 from ODFW/WDFW 2025 Annual Report Fig. 1.4; 2000–2026 from pikeminnow.org."
+  ) +
+  theme_36counties() +
+  theme(panel.grid.major.x = element_blank())
+
+wrap_chart_36(
+  girafe_36(p1, width_svg = 8.2, height_svg = 4.6),
+  title = "Annual Northern Pikeminnow Sport-Reward Harvest, 1991–2026",
+  alt   = "Bar chart of annual Northern Pikeminnow Sport-Reward harvest from 1991 to 2026. Harvest peaked at 267,215 fish in 2004 and reached a low of 89,542 fish in 2021."
+)
+```
+
+::: {.how-to-read}
+**Each bar shows one fishing season.** Harvest peaked in `r peak_row$year` at just over `r round_k(peak_row$catch)` fish and hit a program low of nearly `r round_k(low_row$catch)` fish in `r low_row$year`. Recent seasons totaled about `r round_k(catch_2024)` fish in 2024, just over `r round_k(catch_2025)` fish in 2025, and nearly `r round_k(catch_2026)` fish in 2026, bringing the 36-year total to just over 6 million fish.
+:::
+:::
+
+## Returning Adult Salmon and Steelhead at Three Key Dams
+
+To see how adult salmon and steelhead returns changed over the same period, the chart below tracks U.S. Army Corps of Engineers fish counts from 1980 through 2026 at three major federal dams. Bonneville Dam is the gateway to the lower Columbia River, McNary Dam sits above the mid-Columbia reservoirs, and Lower Granite Dam counts fish entering the upper Snake River basin. Starting the record in 1980 gives 11 years of baseline data before the pikeminnow reward fishery began in 1991.
+
+::: {.chart-card}
+```{r}
+#| label: chart-salmon-passage
+#| fig-alt: "Faceted line and point chart of annual adult Chinook and steelhead passage counts from 1980 to 2026 at Bonneville, McNary, and Lower Granite dams, with a vertical dashed line at 1991 marking the start of the Pikeminnow Sport-Reward Fishery."
+salmon_sub <- salmon |>
+  dplyr::filter(dam_code %in% c("BON", "MCN", "LWG")) |>
+  dplyr::mutate(
+    dam_label = factor(
+      region_label,
+      levels = c(
+        "Bonneville Dam (Lower Columbia Gateway)",
+        "McNary Dam (Mid-Columbia / Snake Split)",
+        "Lower Granite Dam (Upper Snake Gateway)"
+      )
+    )
+  ) |>
+  dplyr::select(dam_label, year, Chinook = chinook, Steelhead = steelhead) |>
+  tidyr::pivot_longer(cols = c(Chinook, Steelhead), names_to = "species", values_to = "count")
+
+marker_label <- tibble::tibble(
+  dam_label = factor("Bonneville Dam (Lower Columbia Gateway)", levels = levels(salmon_sub$dam_label)),
+  year      = 1991.6,
+  count     = max(salmon_sub$count[salmon_sub$dam_label == "Bonneville Dam (Lower Columbia Gateway)"], na.rm = TRUE) * 0.96,
+  label     = "1991: Fishery begins"
+)
+
+p2 <- ggplot(salmon_sub, aes(x = year, y = count, colour = species, shape = species, linetype = species)) +
+  geom_line_interactive(
+    aes(
+      group = species,
+      data_id = paste(dam_label, species),
+      tooltip = paste0(dam_label, " — ", species)
+    ),
+    linewidth = 0.85,
+    na.rm = TRUE
+  ) +
+  geom_point_interactive(
+    aes(
+      data_id = paste(dam_label, species, year),
+      tooltip = sprintf("<b>%s</b><br>%d %s: %s", dam_label, year, species, scales::comma(count))
+    ),
+    size = 2.4,
+    alpha = 0.85,
+    na.rm = TRUE
+  ) +
+  geom_vline(xintercept = 1991, linetype = "dashed", colour = pal_36$ink_muted, linewidth = 0.5) +
+  geom_text(
+    data = marker_label,
+    aes(x = year, y = count, label = label),
+    inherit.aes = FALSE,
+    hjust = 0,
+    vjust = 1,
+    size = 3.0,
+    colour = pal_36$ink_muted,
+    fontface = "bold"
+  ) +
+  facet_wrap(~dam_label, ncol = 1, scales = "free_y") +
+  scale_colour_manual(values = c("Chinook" = pal_36$pine, "Steelhead" = pal_36$slate)) +
+  scale_shape_manual(values = c("Chinook" = 16, "Steelhead" = 17)) +
+  scale_linetype_manual(values = c("Chinook" = "solid", "Steelhead" = "dashed")) +
+  scale_y_continuous(labels = scales::comma, limits = c(0, NA), expand = expansion(mult = c(0.03, 0.08))) +
+  scale_x_continuous(breaks = seq(1980, 2025, by = 5)) +
+  labs(
+    title    = "Adult Chinook and Steelhead Passage at Three Key Dams, 1980–2026",
+    subtitle = "Dashed vertical line marks 1991, when the Pikeminnow Sport-Reward Fishery began.",
+    x = NULL, y = "Adult fish counted",
+    caption  = "Source: UW Columbia River DART (U.S. Army Corps of Engineers adult passage counts)."
+  ) +
+  theme_36counties()
+
+wrap_chart_36(
+  girafe_36(p2, width_svg = 8.2, height_svg = 6.8),
+  title = "Adult Chinook and Steelhead Passage at Three Key Dams, 1980–2026",
+  alt   = "Faceted line and point chart of annual adult Chinook and steelhead passage counts from 1980 to 2026 at Bonneville, McNary, and Lower Granite dams, with a vertical dashed line at 1991 marking the start of the Pikeminnow Sport-Reward Fishery."
+)
+```
+
+::: {.how-to-read}
+**Each panel tracks adult fish counted at one major dam** on its own vertical scale. The solid green line with circles shows adult Chinook, and the dashed slate line with triangles shows adult steelhead (including both hatchery-raised and wild fish). The dashed vertical line marks 1991, when the reward fishery began.
+:::
+:::
+
+## Comparing Harvest Results With Adult Returns
+
+Placed side by side, the two charts show a clear gap between removing predators in the river and counting returning adults years later. On the harvest side, the program has steadily removed large numbers of predator-sized pikeminnow across 36 seasons, averaging nearly `r round_k(annual_avg)` fish per year. Those removals keep estimated pikeminnow predation on smolts well below pre-1991 levels.
+
+On the adult return side, Chinook and steelhead have moved in different directions since 1991. At Bonneville Dam, adult Chinook averaged nearly `r round_k(bon_chk_pre)` fish per year from 1980 to 1990 and nearly `r round_k(bon_chk_prog)` fish per year from 1991 to 2026, with an average of about `r round_k(bon_chk_rec)` from 2017 to 2026. McNary Dam Chinook rose from nearly `r round_k(mcn_chk_pre)` per year before 1991 to about `r round_k(mcn_chk_prog)` during 1991 to 2026, and Lower Granite Dam Chinook rose from nearly `r round_k(lwg_chk_pre)` to just over `r round_k(lwg_chk_prog)`.
+
+Adult steelhead counts also jumped in the early 2000s and peaked in 2009, but dropped sharply after 2015 even though pikeminnow removals kept going. Across the full 1991 to 2026 period, steelhead averaged nearly `r round_k(bon_sth_prog)` fish per year at Bonneville, nearly `r round_k(mcn_sth_prog)` at McNary, and nearly `r round_k(lwg_sth_prog)` at Lower Granite, compared with pre-1991 averages of just over `r round_k(bon_sth_pre)`, about `r round_k(mcn_sth_pre)`, and about `r round_k(lwg_sth_pre)`. Over the most recent ten seasons from 2017 through 2026, however, steelhead counts fell to nearly `r round_k(bon_sth_rec)` per year at Bonneville, about `r round_k(mcn_sth_rec)` at McNary, and nearly `r round_k(lwg_sth_rec)` at Lower Granite.
+
+::: {.chart-card}
+```{r}
+#| label: chart-period-comparison
+#| fig-alt: "Two-row by three-column bar chart showing average annual adult Chinook and steelhead counts across three time periods (1980 to 1990, 1991 to 2026, and 2017 to 2026) at Bonneville, McNary, and Lower Granite dams."
+calc_period <- function(yr_min, yr_max, label) {
+  salmon |>
+    dplyr::filter(dam_code %in% c("BON", "MCN", "LWG"), year >= yr_min, year <= yr_max) |>
+    dplyr::select(dam_code, dam_name, Chinook = chinook, Steelhead = steelhead) |>
+    tidyr::pivot_longer(cols = c(Chinook, Steelhead), names_to = "species", values_to = "count") |>
+    dplyr::group_by(dam_code, dam_name, species) |>
+    dplyr::summarise(avg_count = mean(count, na.rm = TRUE), .groups = "drop") |>
+    dplyr::mutate(period = label)
+}
+
+avg_df <- dplyr::bind_rows(
+  calc_period(1980L, 1990L, "1980–90"),
+  calc_period(1991L, 2026L, "1991–26"),
+  calc_period(2017L, 2026L, "2017–26")
+) |>
+  dplyr::mutate(
+    period = factor(period, levels = c("1980–90", "1991–26", "2017–26")),
+    label_k = paste0(round(avg_count / 1000), "k")
+  )
+
+period_colors <- c(
+  "1980–90" = pal_36$context,
+  "1991–26" = pal_36$slate_bar,
+  "2017–26" = pal_36$pine_bar
+)
+
+period_labels <- c(
+  "1980–90" = "Before program (1980–1990)",
+  "1991–26" = "Full program (1991–2026)",
+  "2017–26" = "Recent decade (2017–2026)"
+)
+
+make_cell <- function(dam_code_val, species_val,
+                      col_title = NULL, y_title = NULL,
+                      show_y_labels = FALSE, show_x = FALSE) {
+  sub <- avg_df |>
+    dplyr::filter(dam_code == dam_code_val, species == species_val)
+
+  ggplot(sub, aes(x = period, y = avg_count, fill = period)) +
+    geom_col_interactive(
+      aes(
+        data_id = paste(dam_code_val, species_val, period),
+        tooltip = sprintf(
+          "<b>%s Dam — %s</b><br>%s: %s fish/yr",
+          dam_name, species_val, period_labels[as.character(period)], scales::comma(round(avg_count))
+        )
+      ),
+      width = 0.64,
+      alpha = pal_36$alpha
+    ) +
+    geom_text(
+      aes(label = label_k),
+      vjust = -0.45,
+      size = 3.1,
+      fontface = "bold",
+      colour = pal_36$ink
+    ) +
+    scale_fill_manual(values = period_colors, labels = period_labels) +
+    scale_y_continuous(
+      labels = scales::label_number(scale = 1e-3, suffix = "k"),
+      breaks = seq(0, 600000, by = 200000),
+      limits = c(0, 650000),
+      expand = expansion(mult = c(0, 0.10))
+    ) +
+    labs(title = col_title, x = NULL, y = y_title) +
+    theme_36counties(base_size = 11.5) +
+    theme(
+      panel.grid.major.x = element_blank(),
+      plot.title         = element_text(face = "bold", size = rel(1.02), hjust = 0.5, margin = margin(b = 6)),
+      axis.title.y       = element_text(face = "bold", size = rel(0.92), colour = pal_36$ink, margin = margin(r = 6)),
+      axis.text.y        = if (show_y_labels) element_text(colour = pal_36$ink_muted) else element_blank(),
+      axis.text.x        = if (show_x) element_text(colour = pal_36$ink_muted, size = rel(0.86)) else element_blank(),
+      legend.direction   = "horizontal",
+      plot.background    = element_rect(fill = "#FFFFFF", colour = pal_36$border, linewidth = 0.6),
+      plot.margin        = margin(6, 6, 6, 6)
+    )
+}
+
+p_bon_chk <- make_cell("BON", "Chinook",   col_title = "Bonneville Dam",    y_title = "Chinook (fish/yr)",   show_y_labels = TRUE,  show_x = FALSE)
+p_mcn_chk <- make_cell("MCN", "Chinook",   col_title = "McNary Dam",        y_title = NULL,                  show_y_labels = FALSE, show_x = FALSE)
+p_lwg_chk <- make_cell("LWG", "Chinook",   col_title = "Lower Granite Dam", y_title = NULL,                  show_y_labels = FALSE, show_x = FALSE)
+
+p_bon_sth <- make_cell("BON", "Steelhead", col_title = NULL,                y_title = "Steelhead (fish/yr)", show_y_labels = TRUE,  show_x = TRUE)
+p_mcn_sth <- make_cell("MCN", "Steelhead", col_title = NULL,                y_title = NULL,                  show_y_labels = FALSE, show_x = TRUE)
+p_lwg_sth <- make_cell("LWG", "Steelhead", col_title = NULL,                y_title = NULL,                  show_y_labels = FALSE, show_x = TRUE)
+
+p3 <- guide_area() / (p_bon_chk | p_mcn_chk | p_lwg_chk) / (p_bon_sth | p_mcn_sth | p_lwg_sth) +
+  plot_layout(guides = "collect", heights = c(0.14, 1, 1)) +
+  plot_annotation(
+    title    = "Average Annual Adult Dam Counts Across Three Time Periods",
+    subtitle = "All six panels share the same vertical scale so counts can be compared directly across dams and species.",
+    caption  = "Source: UW Columbia River DART (U.S. Army Corps of Engineers adult passage counts, 1980–2026).",
+    theme    = theme_36counties(base_size = 12) +
+      theme(
+        legend.position      = "top",
+        legend.justification = "left",
+        plot.background      = element_rect(fill = "transparent", colour = NA),
+        plot.title           = element_text(face = "bold", size = rel(1.18), margin = margin(b = 4)),
+        plot.subtitle        = element_text(colour = pal_36$ink_muted, size = rel(0.92), margin = margin(b = 6)),
+        plot.caption         = element_text(colour = pal_36$ink_muted, size = rel(0.76), margin = margin(t = 8))
+      )
+  )
+
+wrap_chart_36(
+  girafe_36(p3, width_svg = 8.2, height_svg = 5.4, bg = "transparent"),
+  title = "Average Annual Adult Dam Counts Across Three Time Periods",
+  alt   = "Two-row by three-column bar chart showing average annual adult Chinook and steelhead counts across three time periods (1980 to 1990, 1991 to 2026, and 2017 to 2026) at Bonneville, McNary, and Lower Granite dams."
+)
+```
+
+```{r}
+#| label: table-period-averages
+tbl_raw <- avg_df |>
+  dplyr::mutate(avg_rounded = round(avg_count)) |>
+  dplyr::select(dam_code, dam_name, species, period, avg_rounded) |>
+  tidyr::pivot_wider(names_from = period, values_from = avg_rounded) |>
+  dplyr::arrange(factor(species, levels = c("Chinook", "Steelhead")), factor(dam_code, levels = c("BON", "MCN", "LWG")))
+
+fp_up <- tbl_raw$`1991–26` > tbl_raw$`1980–90`
+fp_dn <- tbl_raw$`1991–26` < tbl_raw$`1980–90`
+rc_up <- tbl_raw$`2017–26` > tbl_raw$`1980–90`
+rc_dn <- tbl_raw$`2017–26` < tbl_raw$`1980–90`
+
+fmt_cmp <- function(val, base) {
+  dplyr::case_when(
+    val > base ~ paste0(scales::comma(val), " ▲"),
+    val < base ~ paste0(scales::comma(val), " ▼"),
+    TRUE       ~ scales::comma(val)
+  )
+}
+
+tbl_disp <- tbl_raw |>
+  dplyr::transmute(
+    Species = species,
+    Dam = dam_name,
+    `Before Program (1980–1990)` = `1980–90`,
+    `Full Program (1991–2026)`   = fmt_cmp(`1991–26`, `1980–90`),
+    `Recent Decade (2017–2026)`  = fmt_cmp(`2017–26`, `1980–90`)
+  )
+
+num_cols <- c("Before Program (1980–1990)", "Full Program (1991–2026)", "Recent Decade (2017–2026)")
+
+ft <- flextable::flextable(tbl_disp) |>
+  flextable_36() |>
+  flextable::colformat_num(j = "Before Program (1980–1990)", big.mark = ",", digits = 0) |>
+  flextable::align(j = c("Species", "Dam"), align = "left", part = "all") |>
+  flextable::align(j = num_cols, align = "right", part = "all") |>
+  flextable::bg(bg = pal_36$surface_alt, part = "header") |>
+  flextable::bg(bg = pal_36$card, part = "body") |>
+  flextable::set_table_properties(layout = "autofit", width = 1) |>
+  flextable::hline(i = 3, border = officer::fp_border(color = pal_36$ink, width = 1.6), part = "body")
+
+if (any(fp_up)) ft <- ft |> flextable::bg(i = which(fp_up), j = "Full Program (1991–2026)", bg = "#EAF3EE", part = "body") |> flextable::color(i = which(fp_up), j = "Full Program (1991–2026)", color = pal_36$pine, part = "body") |> flextable::bold(i = which(fp_up), j = "Full Program (1991–2026)", part = "body")
+if (any(fp_dn)) ft <- ft |> flextable::bg(i = which(fp_dn), j = "Full Program (1991–2026)", bg = "#E8ECF1", part = "body") |> flextable::color(i = which(fp_dn), j = "Full Program (1991–2026)", color = pal_36$slate, part = "body") |> flextable::bold(i = which(fp_dn), j = "Full Program (1991–2026)", part = "body")
+if (any(rc_up)) ft <- ft |> flextable::bg(i = which(rc_up), j = "Recent Decade (2017–2026)", bg = "#EAF3EE", part = "body") |> flextable::color(i = which(rc_up), j = "Recent Decade (2017–2026)", color = pal_36$pine, part = "body") |> flextable::bold(i = which(rc_up), j = "Recent Decade (2017–2026)", part = "body")
+if (any(rc_dn)) ft <- ft |> flextable::bg(i = which(rc_dn), j = "Recent Decade (2017–2026)", bg = "#E8ECF1", part = "body") |> flextable::color(i = which(rc_dn), j = "Recent Decade (2017–2026)", color = pal_36$slate, part = "body") |> flextable::bold(i = which(rc_dn), j = "Recent Decade (2017–2026)", part = "body")
+
+htmltools::div(
+  `data-export-table` = "1",
+  `data-export-title` = "Average Annual Adult Dam Counts by Period",
+  flextable::htmltools_value(ft)
+)
+```
+
+::: {.how-to-read}
+**Each white card shows one dam and species** on a shared vertical scale (0k to 600k fish per year). From left to right, the three bars show average annual adult counts before the fishery opened (1980–1990), across all 36 program years (1991–2026), and over the most recent decade (2017–2026). In the table below the chart, green-tinted cells with ▲ mark averages higher than the 1980–1990 baseline, and slate-tinted cells with ▼ mark averages lower than that baseline.
+:::
+:::
+
+This split makes sense because adult dam counts are only loosely tied to freshwater predation in any single year. Young salmon and steelhead that survive the trip downriver in spring spend two to five years in the Pacific Ocean before swimming back upstream as adults. During those years, ocean food supply, marine heatwaves, hatchery releases, river flows, water spilled over dams, and fishing all shape how many adults make it back to the dams.
+
+## Notes and Data Limitations
+
+::: {style="font-size: 0.85em;"}
+- **Why dam counts cannot isolate pikeminnow effects:** Adult salmon and steelhead dam counts cannot prove on their own how much pikeminnow removals boost returns. Multi-year ocean stays, marine heatwaves, ocean food conditions, hatchery release numbers, commercial and sport fishing, and water spilled over dams all affect adult counts at the same time.
+- **Hatchery and wild fish combined:** The Chinook and Steelhead counts shown here combine hatchery-raised and wild adult fish passing each dam.
+- **Harvest data sources:** Basin harvest totals for 1991–1999 come from ODFW/WDFW/PSMFC 2025 Annual Progress Report Figure 1.4, and totals for 2000–2026 come from PSMFC/WDFW `pikeminnow.org` All-Stations catch logs.
+- **Downloads:** [Combined Dataset CSV](/data/pikeminnow-salmon-returns/pikeminnow-salmon-returns.csv) · [Basin History CSV](pikeminnow_basin_history.csv) · [Salmon Dam Passage CSV](salmon_dam_passage_annual.csv)
+:::
+
+#### Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-19:** Published to `36counties.org`.
+:::
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "pikeminnow-salmon-returns",
+  title       = "Columbia River Pikeminnow Harvest & Adult Salmon Dam Passage",
+  grain       = "Basin & Major Dams (5 dams)",
+  coverage    = "1980–2026",
+  description = "Cleaned annual northern pikeminnow harvest (1991–2026) and adult salmon and steelhead dam counts (1980–2026) with data dictionary and R/Python load snippets."
+)
+```
+
+```{r}
+#| label: citation
+citation_box(
+  title   = "Northern Pikeminnow Harvest and Columbia River Salmon Returns",
+  sources = "PSMFC/WDFW Northern Pikeminnow Sport-Reward Program, ODFW/WDFW/PSMFC 2025 Annual Progress Report, and UW Columbia River DART",
+  date    = "2026-12-19"
+)
+```

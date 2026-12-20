@@ -1,0 +1,113 @@
+---
+title: "Columbia River Pikeminnow Harvest & Adult Salmon Dam Passage"
+date: 2026-12-19
+topic: "Environment & Wildlife"
+agency: "PSMFC, ODFW, WDFW & UW Columbia River DART"
+grain: "Basin & Major Dams"
+coverage: "1980–2026"
+categories:
+  - "Environment & Wildlife"
+  - "PSMFC / WDFW"
+  - "ODFW"
+  - "UW Columbia River DART"
+  - "Basin & Dams"
+description: "Annual northern pikeminnow Sport-Reward harvest (1991–2026) paired with adult Chinook, steelhead, sockeye, and coho passage counts at five Columbia and Snake river dams (1980–2026)."
+image: ../../assets/og/pikeminnow-salmon-returns.png
+page-layout: full
+resources:
+  - pikeminnow-salmon-returns.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "pikeminnow-salmon-returns.csv",
+  agency       = "PSMFC, ODFW, WDFW & UW Columbia River DART",
+  coverage     = "1980–2026",
+  grain        = "Basin & Major Dams (5 dams)",
+  updated      = "2026-12-19",
+  county_spine = FALSE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Northern Pikeminnow Harvest and Columbia River Salmon Returns",
+      url   = "/projects/pikeminnow-salmon-returns/"
+    )
+  ),
+  script_path  = "projects/pikeminnow-salmon-returns/data_prep.R",
+  source_url   = "https://www.pikeminnow.org/catch-data/",
+  source_label = "PSMFC/WDFW Pikeminnow Program, ODFW 2025 Annual Report & UW Columbia River DART",
+  source_date  = "2025 Annual Report (May 2026) & 1980–2026 DART Passage"
+)
+```
+
+## Overview
+
+This dataset combines 36 seasons of basin-wide Northern Pikeminnow Sport-Reward Program harvest (1991–2026) with 47 years of annual adult salmon and steelhead passage counts (1980–2026) at five major federal dams: Bonneville (`BON`), The Dalles (`TDA`), John Day (`JDA`), McNary (`MCN`), and Lower Granite (`LWG`). Because the pikeminnow harvest series is reported at the basin level, `basin_pikeminnow_*` columns repeat the basin-wide annual total across all five dam rows for each year.
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+pikeminnow_salmon <- read_csv(
+  "https://36counties.org/data/pikeminnow-salmon-returns/pikeminnow-salmon-returns.csv"
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+pikeminnow_salmon = pd.read_csv(
+    "https://36counties.org/data/pikeminnow-salmon-returns/pikeminnow-salmon-returns.csv"
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **Basin-wide harvest grain:** `basin_pikeminnow_catch`, `basin_pikeminnow_effort`, `basin_pikeminnow_cpue`, and `basin_pikeminnow_cumulative` reflect total basin-wide Sport-Reward Program figures rather than dam-specific removals, and are repeated across all five dam rows for each year.
+- **Missing values (`NA`):** Pikeminnow harvest columns are `NA` for 1980–1990 (before the Sport-Reward Fishery opened in 1991), and effort/CPUE columns are `NA` for 1991–1999 (when only total basin catch is available from the ODFW/WDFW 2025 Annual Progress Report Figure 1.4). `wild_steelhead` is `NA` prior to 1994.
+- **Hatchery and wild fish combined:** `chinook` and `steelhead` totals combine hatchery-raised and wild adult fish counted at each dam.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-19:** Published to the `36counties.org/data/` Open Data Repository.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Columbia River Pikeminnow Harvest & Adult Salmon Dam Passage",
+  sources = "PSMFC/WDFW Northern Pikeminnow Sport-Reward Program, ODFW/WDFW/PSMFC 2025 Annual Progress Report, and UW Columbia River DART",
+  date    = "2026-12-19"
+)
+```

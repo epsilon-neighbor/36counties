@@ -25,6 +25,7 @@ NAVY = "#1B2A4A"
 SLATE = "#334155"
 MUTED = "#64748B"
 APRICOT = "#C05621"
+PINE = "#1B5E3F"
 RULE_LIGHT = "#E2DFD7"
 
 
@@ -78,13 +79,15 @@ def render_card(slug: str, meta: dict) -> Path:
     title = str(meta.get("title") or slug.replace("-", " ").title()).strip()
     so_what = str(meta.get("so_what") or meta.get("description") or "").strip()
     topic = str(meta.get("topic") or "OREGON PUBLIC DATA").strip().upper()
+    track = str(meta.get("track") or "").strip().lower()
+    accent = PINE if track in ("b", "track-b", "pine", "green") else APRICOT
 
     img = Image.new("RGB", (WIDTH, HEIGHT), BG_COLOR)
     draw = ImageDraw.Draw(img)
 
-    # Top editorial accent stripe (navy + apricot lead)
+    # Top editorial accent stripe (navy + track accent lead)
     draw.rectangle([0, 0, WIDTH, 10], fill=NAVY)
-    draw.rectangle([0, 0, 260, 10], fill=APRICOT)
+    draw.rectangle([0, 0, 260, 10], fill=accent)
 
     margin_x = 84
     content_w = WIDTH - (margin_x * 2)
@@ -98,7 +101,7 @@ def render_card(slug: str, meta: dict) -> Path:
 
     # Topic kicker
     y = 66
-    draw.text((margin_x, y), topic, font=font_topic, fill=APRICOT)
+    draw.text((margin_x, y), topic, font=font_topic, fill=accent)
     y += 46
 
     # Title (shrink slightly if very long so it stays balanced in <= 3 lines)
@@ -114,7 +117,7 @@ def render_card(slug: str, meta: dict) -> Path:
 
     # Subtle accent rule
     y += 18
-    draw.rectangle([margin_x, y, margin_x + 88, y + 5], fill=APRICOT)
+    draw.rectangle([margin_x, y, margin_x + 88, y + 5], fill=accent)
     y += 28
 
     # So-what subtitle
