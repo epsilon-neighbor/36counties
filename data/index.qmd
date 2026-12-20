@@ -1,5 +1,5 @@
 ---
-title: "Public Data Repository"
+pagetitle: "Public Data Repository"
 description: "Cleaned, analysis-ready Oregon public datasets licensed under CC-BY 4.0."
 image: ../assets/og/site-default.png
 page-layout: full
@@ -31,6 +31,10 @@ listing:
 <p class="hero-sub">Every dataset here is extracted from official Oregon or federal public records, tidied into UTF-8 CSV format, and paired with reproducible cleaning code and a plain-language data dictionary. All cleaned datasets and documentation are free to reuse under CC-BY 4.0 with credit to 36counties.org.</p>
 :::
 :::
+
+# Public Data Repository
+
+<p style="color: var(--c-ink-muted); margin-top: -0.25rem; margin-bottom: 1.25rem;">Cleaned, analysis-ready Oregon public datasets licensed under CC-BY 4.0.</p>
 
 ::: {.callout-note appearance="simple" icon=false}
 ### Joining Datasets Together: Standard Oregon County Spine
