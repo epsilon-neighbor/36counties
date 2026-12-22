@@ -8,16 +8,25 @@ This is a static [Quarto](https://quarto.org) website built with R. Every chart,
 
 Each project lives in its own folder under `projects/` with its data preparation script(s), cleaned CSVs, source notes, and Quarto report (`index.qmd`):
 
+- **`projects/pikeminnow-salmon-returns/`** — *Northern Pikeminnow Harvest and Columbia River Salmon Returns* (PSMFC, ODFW, WDFW & Columbia Basin Research DART, 1991–2025)
+- **`projects/oregon-child-care/`** — *Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties* (OSU OCCRP, Oregon DELC & U.S. Census Bureau ACS, 2024)
 - **`projects/shelter-beds/`** — *Homelessness & Shelter Capacity in Oregon* (HUD Point-in-Time & Housing Inventory Count, 2007–2024)
 - **`projects/juvenile-referrals/`** — *Oregon Juvenile Justice Referrals* (Oregon Youth Authority JJIS & U.S. Census population estimates)
 - **`projects/oregon-school-enrollment/`** — *Oregon K–12 School Enrollment* (Oregon Department of Education Fall Membership)
 
+## Public Data Repository
+
+Cleaned, analysis-ready datasets with plain-language data dictionaries and copy-paste R/Python load snippets live in `data/` and are published at **https://36counties.org/data/**.
+
 ## Repository Structure
 
 - `index.qmd`, `about.qmd` — Homepage and About page source files
-- `projects/` — Published data briefs (`_template-*` folders are unpublished templates)
+- `projects/` — Published data briefs
+- `data/` — Public Data Repository entries (`<slug>.csv`, `dictionary.csv`, `index.qmd`) and `data/_template/`
 - `R/` — Shared UI helpers (`components.R`) and house ggplot2 theme (`theme_36counties.R`)
 - `styles/` — Site stylesheet (`theme.scss`) and homepage card template (`statement-cards.ejs`)
+- `assets/` — Client-side helpers (`deep-link.js`, `export-helpers.js`), favicons, RSS stylesheet, and OpenGraph cards (`assets/og/`)
+- `scripts/` — Post-render and OG card automation (`generate_og_cards.py`, `inject_jsonld.py`, `normalize_urls.py`, `style_rss.py`)
 - `docs/` — Rendered static website served by GitHub Pages
 
 ## Reproducing Locally

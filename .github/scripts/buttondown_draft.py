@@ -122,6 +122,7 @@ def extract_brief_metadata(path_str: str, repo_root: Path) -> dict[str, Any]:
         "path": rel_path,
         "slug": slug,
         "title": title,
+        "topic": str(fm.get("topic") or "").strip(),
         "description": description,
         "date": str(fm.get("date") or "").strip(),
         "url": public_url,
@@ -133,14 +134,18 @@ def extract_brief_metadata(path_str: str, repo_root: Path) -> dict[str, Any]:
 def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]:
     """Build the Buttondown API payload, always forcing status='draft'."""
     title = meta["title"]
+    topic = meta.get("topic", "")
     url = meta["url"]
     description = meta["description"]
     github_url = meta["github_url"]
+    data_repo_url = f"{SITE_BASE_URL}/data/"
 
     safe_title = html.escape(title, quote=False)
+    safe_topic = html.escape(topic, quote=False)
     safe_description = html.escape(description, quote=False)
     safe_url = html.escape(url, quote=True)
     safe_github_url = html.escape(github_url, quote=True)
+    safe_data_repo_url = html.escape(data_repo_url, quote=True)
 
     subject_prefix = "Updated 36 Counties Brief" if is_update else "New 36 Counties Brief"
     lead_line = (
@@ -152,14 +157,18 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
     body_lines = [
         "<!-- buttondown-editor-mode: fancy -->",
         lead_line,
-        f"<h2>{safe_title}</h2>",
     ]
+    if safe_topic:
+        body_lines.append(
+            f'<p style="font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#475569;margin-bottom:4px;">{safe_topic}</p>'
+        )
+    body_lines.append(f"<h2>{safe_title}</h2>")
     if safe_description:
         body_lines.append(f"<p>{safe_description}</p>")
 
     body_lines.extend([
-        f'<p><strong><a href="{safe_url}">Read the full data brief and explore the data</a></strong></p>',
-        f'<p>All cleaned datasets and R preparation scripts are public and available for independent verification on <a href="{safe_github_url}">GitHub</a>.</p>',
+        f'<p><strong><a href="{safe_url}">Read the full data brief and explore the data &rarr;</a></strong></p>',
+        f'<p>Cleaned CSV datasets and codebooks are available in the <a href="{safe_data_repo_url}">Public Data Repository</a>, and all R preparation scripts are public on <a href="{safe_github_url}">GitHub</a>.</p>',
     ])
 
     return {

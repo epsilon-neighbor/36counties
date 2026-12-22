@@ -1,6 +1,16 @@
 # 36 Counties (`36counties.org`) — Workspace Guidelines for Antigravity
 
-Always read `drafts/notes/implementation_plan.md` before making structural, visual, or architectural changes, and treat it as the living source of truth for project decisions.
+## Canonical Knowledge Base & Planning Vault (Obsidian)
+- **Canonical location:** `G:\My Drive\main_obs_vault\36counties\` is the single source of truth for all planning documents, architecture blueprints, Evaluation & Growth Plan (EGP) revisions, session notes, editorial copy drafts, living trackers, and backburner ideas.
+- **Living implementation plan:** Always read `G:\My Drive\main_obs_vault\36counties\planning\implementation-plan.md` (and check `36counties.md` / active `egp/egp_*.md`) before making structural, visual, or architectural changes.
+- **Vault organization:**
+  - `36counties.md` — Project Hub / MOC index (keep links and status snapshot current when adding new vault docs)
+  - `egp/` — Versioned Evaluation & Growth Plan revisions (`egp_YYYY-MM-DD.md`; link older revisions as superseded rather than overwriting history)
+  - `planning/` — Active architecture docs, runbooks, and living trackers (`implementation-plan.md`, `how-to-publish.md`, `dataset-and-report-pipeline.md`, `county-hub-architecture.md`, `outreach-and-distribution.md`, `kpi-scorecard.md`)
+  - `notes/` — Dated session summaries, design review notes, and reference guides
+  - `drafts/` — Editorial copy drafts and methodology prose drafts
+  - `backburner/` — Deferred features and unvetted dataset seeds (`feature-parking-lot.md`)
+- **No duplicate planning docs in the repo:** Write all new planning docs, notes, and EGP revisions directly to `G:\My Drive\main_obs_vault\36counties\` rather than `drafts/notes/`. Reserve the gitignored repo `drafts/<slug>/` directory strictly for unpublished Quarto/R report prototypes and interactive HTML mockups.
 
 ## Core Mission & Editorial Rules
 - **Plain language first:** Every project translates Oregon public data for everyday community members. Lead with a bold "so-what" statement and plain-language takeaways before diving into technical details.
