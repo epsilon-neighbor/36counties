@@ -14,7 +14,7 @@
     muted:      cs.getPropertyValue("--c-ink-muted").trim() || "#52525B",
     border:     cs.getPropertyValue("--c-border").trim() || "#E4E1DA",
     slate:      cs.getPropertyValue("--c-slate").trim() || "#475569",
-    slateBar:   cs.getPropertyValue("--c-slate-bar").trim() || "#7A8B9E",
+    slateBar:   cs.getPropertyValue("--c-slate-bar").trim() || "#94A3B8",
     apricot:    cs.getPropertyValue("--c-apricot").trim() || "#C05621",
     apricotBar: cs.getPropertyValue("--c-apricot-bar").trim() || "#E2875E",
     context:    cs.getPropertyValue("--c-context").trim() || "#D4D4D8",
