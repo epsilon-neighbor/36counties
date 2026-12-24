@@ -1,0 +1,366 @@
+/* --------------------------------------------------------------------------
+   dashboard.css — Kindergarten Immunization County Explorer (36counties.org)
+   -------------------------------------------------------------------------- */
+
+.ki-app {
+  --ki-ink: var(--c-ink, #18181B);
+  --ki-muted: var(--c-ink-muted, #52525B);
+  --ki-canvas: var(--c-canvas, #F8F7F4);
+  --ki-card: var(--c-card, #FFFFFF);
+  --ki-border: var(--c-border, #E4E1DA);
+  --ki-slate: var(--c-slate, #475569);
+  --ki-slate-bar: var(--c-slate-bar, #94A3B8);
+  --ki-apricot: var(--c-apricot, #C05621);
+  --ki-apricot-bar: var(--c-apricot-bar, #E2875E);
+  --ki-context: var(--c-context, #D4D4D8);
+  color: var(--ki-ink);
+  margin-top: 0.75rem;
+}
+
+/* 3-Tab Navigation Cards */
+.ki-tabs-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--c-ink-muted, #52525B);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.ki-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .ki-tabs {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ki-tab-btn {
+  text-align: left;
+  padding: 0.78rem 0.95rem;
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-radius: 5px;
+  background: var(--c-surface-alt, #F2F0EB);
+  color: var(--c-ink-muted, #52525B);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.ki-tab-btn:hover {
+  border-color: var(--c-apricot, #C05621);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+
+.ki-tab-btn .tab-title {
+  display: block;
+  font-size: 0.93rem;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  line-height: 1.25;
+}
+
+.ki-tab-btn .tab-sub {
+  display: block;
+  font-size: 0.76rem;
+  color: var(--c-ink-muted, #52525B);
+  margin-top: 0.25rem;
+  line-height: 1.32;
+}
+
+.ki-tab-btn.active {
+  background: var(--c-card, #FFFFFF);
+  border-color: var(--c-navy, #1E293B);
+  border-top: 3px solid var(--c-apricot, #C05621);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+}
+
+.ki-tab-btn.active .tab-title {
+  color: var(--c-apricot, #C05621);
+}
+
+.ki-tab-panel {
+  display: none;
+}
+
+.ki-tab-panel.active {
+  display: block;
+}
+
+/* Definitions 2x2 cards */
+.ki-def-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin: 0.85rem 0 1.25rem;
+}
+
+@media (max-width: 760px) {
+  .ki-def-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.ki-def-card {
+  background: var(--c-card, #FFFFFF);
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-top: 3px solid var(--c-slate, #475569);
+  border-radius: 7px;
+  padding: 0.95rem 1.1rem;
+}
+
+.ki-def-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--c-ink, #18181B);
+  margin: 0 0 0.25rem;
+}
+
+.ki-def-sub {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--c-apricot, #C05621);
+  margin: 0 0 0.55rem;
+  line-height: 1.4;
+}
+
+.ki-def-body {
+  font-size: 0.87rem;
+  color: var(--c-ink-muted, #52525B);
+  line-height: 1.52;
+  margin: 0;
+}
+
+.ki-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: flex-end;
+  background: var(--ki-card);
+  border: 1px solid var(--ki-border);
+  border-top: 3px solid var(--ki-slate);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.ki-control-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 220px;
+}
+
+.ki-control-group label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ki-muted);
+}
+
+.ki-control-group select {
+  padding: 0.45rem 0.65rem;
+  font-size: 0.95rem;
+  color: var(--ki-ink);
+  background: var(--ki-canvas);
+  border: 1px solid var(--ki-border);
+  border-radius: 4px;
+}
+
+.ki-context-pill {
+  margin-left: auto;
+  font-size: 0.84rem;
+  color: var(--ki-muted);
+  background: var(--ki-canvas);
+  border: 1px solid var(--ki-border);
+  border-radius: 4px;
+  padding: 0.45rem 0.75rem;
+}
+
+.ki-kpis {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.ki-kpi {
+  background: var(--ki-card);
+  border: 1px solid var(--ki-border);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+}
+
+.ki-kpi.is-focal {
+  border-top: 3px solid var(--ki-apricot-bar);
+}
+
+.ki-kpi-label {
+  font-size: 0.73rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ki-muted);
+  margin-bottom: 0.25rem;
+}
+
+.ki-kpi-val {
+  font-size: 1.45rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ki-ink);
+}
+
+.ki-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--ki-muted);
+  margin-top: 0.25rem;
+  line-height: 1.35;
+}
+
+.ki-callout {
+  background: #FFF7ED;
+  border: 1px solid #FDBA74;
+  border-left: 4px solid var(--ki-apricot);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.1rem;
+  font-size: 0.92rem;
+  color: var(--ki-ink);
+}
+
+.ki-callout.is-neutral {
+  background: var(--c-surface-alt, #F2F0EB);
+  border-color: var(--ki-border);
+  border-left-color: var(--ki-slate);
+}
+
+.ki-charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.ki-panel {
+  background: var(--ki-card);
+  border: 1px solid var(--ki-border);
+  border-radius: 6px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.ki-charts-grid .ki-panel {
+  margin-bottom: 0;
+}
+
+.ki-panel h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--ki-ink);
+}
+
+.ki-panel-sub {
+  margin: 0 0 0.7rem 0;
+  font-size: 0.82rem;
+  color: var(--ki-muted);
+}
+
+.ki-chart-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.ki-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.ki-table-wrap {
+  overflow-x: auto;
+}
+
+.ki-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.ki-table th {
+  text-align: left;
+  font-size: 0.73rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ki-muted);
+  border-bottom: 2px solid var(--ki-ink);
+  padding: 0.5rem 0.55rem;
+  white-space: nowrap;
+}
+
+.ki-table td {
+  padding: 0.45rem 0.55rem;
+  border-bottom: 1px solid var(--ki-border);
+  font-variant-numeric: tabular-nums;
+}
+
+.ki-table tr:hover td {
+  background: var(--c-surface-alt, #F2F0EB);
+}
+
+.ki-table th.ki-num,
+.ki-table td.ki-num {
+  text-align: right;
+}
+
+.ki-pos {
+  color: var(--ki-apricot);
+  font-weight: 600;
+}
+
+.ki-neg {
+  color: var(--ki-slate);
+  font-weight: 600;
+}
+
+/* Report chart + how-to-read cohesive cards */
+.ki-chart-card {
+  max-width: 920px;
+  margin: 1.15rem auto 1.75rem;
+  padding: 1.15rem 1.25rem 1.05rem;
+  background: var(--c-surface-alt, #F2F0EB);
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-radius: 8px;
+}
+
+.ki-chart-card .girafe_container_std,
+.ki-chart-card .cell-output-display {
+  margin-bottom: 0;
+}
+
+.ki-chart-card .how-to-read {
+  background: var(--c-card, #FFFFFF);
+  border: 1px solid var(--c-border, #E4E1DA);
+  margin: 0.85rem 0 0;
+}
+
+@media (max-width: 720px) {
+  .ki-context-pill {
+    margin-left: 0;
+    width: 100%;
+  }
+  .ki-charts-grid {
+    grid-template-columns: 1fr;
+  }
+}

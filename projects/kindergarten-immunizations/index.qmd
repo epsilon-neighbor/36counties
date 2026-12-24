@@ -1,0 +1,679 @@
+---
+title: "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps"
+date: 2026-12-23
+categories:
+  - Public Health
+topic: "Public Health · OHA"
+track: a
+so_what: "Only 4 of 36 Oregon counties meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%."
+description: "Only 4 of 36 Oregon counties meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%."
+image: ../../assets/og/kindergarten-immunizations.png
+highlight: "Only 4 of 36 Oregon counties"
+cta: "See your county →"
+page-layout: full
+resources:
+  - oha_kindergarten_county_2026.csv
+  - oha_kindergarten_county_annual.csv
+  - oha_kindergarten_statewide_annual.csv
+  - ki_bundle.js
+  - dashboard.js
+  - dashboard.css
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+source("build_data_bundle.R")
+
+if (!file.exists("ki_bundle.js") ||
+    file.mtime("oha_kindergarten_county_2026.csv") > file.mtime("ki_bundle.js") ||
+    file.mtime("oha_kindergarten_county_annual.csv") > file.mtime("ki_bundle.js") ||
+    file.mtime("oha_kindergarten_statewide_annual.csv") > file.mtime("ki_bundle.js") ||
+    file.mtime("build_data_bundle.R") > file.mtime("ki_bundle.js")) {
+  build_ki_bundle()
+}
+
+sw   <- readr::read_csv("oha_kindergarten_statewide_annual.csv", show_col_types = FALSE)
+c26  <- readr::read_csv("oha_kindergarten_county_2026.csv", show_col_types = FALSE)
+cann <- readr::read_csv("oha_kindergarten_county_annual.csv", show_col_types = FALSE)
+
+# Unique LPHAs (35 reporting entities covering 36 counties; NCPHD covers Wasco & Sherman)
+lpha26 <- c26 |>
+  dplyr::distinct(lpha_name, .keep_all = TRUE)
+
+sw26 <- sw |> dplyr::filter(school_year_end == 2026L)
+sw20 <- sw |> dplyr::filter(school_year_end == 2020L)
+
+n_mmr2_95_2026 <- sum(c26$mmr2_pct >= 0.95)
+n_mmr2_95_2020 <- sum(cann$mmr2_pct[cann$school_year_end == 2020L] >= 0.95, na.rm = TRUE)
+n_mmr2_lt85    <- sum(c26$mmr2_pct < 0.85)
+
+grant <- c26 |> dplyr::filter(county_name == "Grant")
+josph <- c26 |> dplyr::filter(county_name == "Josephine")
+jacks <- c26 |> dplyr::filter(county_name == "Jackson")
+jeff  <- c26 |> dplyr::filter(county_name == "Jefferson")
+morr  <- c26 |> dplyr::filter(county_name == "Morrow")
+wash  <- c26 |> dplyr::filter(county_name == "Washington")
+wasco <- c26 |> dplyr::filter(county_name == "Wasco")
+wheel <- c26 |> dplyr::filter(county_name == "Wheeler")
+gill  <- c26 |> dplyr::filter(county_name == "Gilliam")
+
+# Online / virtual school reconciliation (OHA includes online schools in statewide totals only)
+lpha_enroll_2026   <- sum(lpha26$enrollment_2026)
+lpha_sites_2026    <- sum(lpha26$n_sites_2026)
+lpha_nme_2026_pct  <- sum(lpha26$enrollment_2026 * lpha26$nme_any_pct) / lpha_enroll_2026
+online_enroll_2026 <- sw26$enrollment_2026 - lpha_enroll_2026
+online_sites_2026  <- sw26$n_sites_2026 - lpha_sites_2026
+online_nme_2026_pct <- (sw26$enrollment_2026 * sw26$nme_any_pct - sum(lpha26$enrollment_2026 * lpha26$nme_any_pct)) / online_enroll_2026
+```
+
+```{r}
+#| label: banner
+source_banner(
+  snapshot     = "2019-20 through 2025-26 School Years (May 2026 OHA Release)",
+  sources      = 'Oregon Health Authority <a href="https://www.oregon.gov/oha/PH/PREVENTIONWELLNESS/VACCINESIMMUNIZATION/SCHOOL/Pages/ImmunizationRates.aspx" target="_blank">Oregon Immunization Program</a> (School &amp; County Kindergarten Immunization and Exemption Rates)',
+  csv          = "oha_kindergarten_county_2026.csv",
+  data_slug    = "oregon-kindergarten-immunizations",
+  short_source = "OHA Oregon Immunization Program (2019-20 to 2025-26)"
+)
+```
+
+In 2025-26, **`r percent(sw26$nme_any_pct, accuracy = 0.1)`** of Oregon's `r comma(sw26$enrollment_2026)` kindergarteners had a non-medical vaccine exemption, up from `r percent(sw20$nme_any_pct, accuracy = 0.1)` in 2019-20. Those statewide averages hide sharp local gaps: while four counties still meet the 95% measles protection target, eight counties now sit below 85% on two-dose measles, mumps, and rubella (MMR) shots.
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid cols-2">
+<div class="takeaway-card">
+<div class="tk-title">More families are opting out of required shots.</div>
+<p class="tk-detail">In 2025-26, <strong>`r percent(sw26$nme_any_pct, accuracy = 0.1)`</strong> of Oregon kindergarteners skipped at least one required vaccine for non-medical reasons, including <strong>`r percent(sw26$nme_mmr2_pct, accuracy = 0.1)`</strong> who skipped the second measles shot. Only <strong>`r percent(sw26$complete_pct, accuracy = 0.1)`</strong> had every required shot on file.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Only `r n_mmr2_95_2026` of 36 counties meet the 95% measles target.</div>
+<p class="tk-detail">Measles spreads so easily that health officials aim for <strong>95% two-dose coverage</strong> to stop local outbreaks. In 2019-20, <strong>`r n_mmr2_95_2020` counties</strong> reached that mark. By 2025-26, only <strong>Gilliam, Jefferson, Morrow, and Wallowa</strong> did, while <strong>`r n_mmr2_lt85` counties</strong> sat below 85%.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Opt-out rates grew fastest in Eastern and Southern Oregon.</div>
+<p class="tk-detail">Non-medical exemptions rose in nearly every county after 2020-21, with the widest climbs outside the Willamette Valley. Since 2019-20, <strong>Grant County</strong> rose from `r percent(grant$nme_any_2020, accuracy = 0.1)` to <strong>`r percent(grant$nme_any_pct, accuracy = 0.1)`</strong>, and <strong>Josephine County</strong> climbed from `r percent(josph$nme_any_2020, accuracy = 0.1)` to <strong>`r percent(josph$nme_any_pct, accuracy = 0.1)`</strong>.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">High and low rates do not follow a simple urban-rural split.</div>
+<p class="tk-detail">Among counties with 50 or more kindergarteners, rural <strong>Jefferson</strong> at `r percent(jeff$mmr2_pct, accuracy = 0.1)` and <strong>Morrow</strong> at `r percent(morr$mmr2_pct, accuracy = 0.1)` lead Oregon on two-dose measles coverage, alongside top-ranked metro <strong>Washington County</strong> at `r percent(wash$mmr2_pct, accuracy = 0.1)`. Meanwhile, mid-size <strong>Josephine</strong> at `r percent(josph$mmr2_pct, accuracy = 0.1)` and <strong>Jackson</strong> at `r percent(jacks$mmr2_pct, accuracy = 0.1)` rank among the lowest.</p>
+</div>
+</div>
+:::
+
+```{=html}
+<link rel="stylesheet" href="dashboard.css" />
+
+<div class="ki-tabs-eyebrow">Explore 3 views of this data</div>
+<div class="ki-tabs" role="tablist" aria-label="Report views">
+  <button type="button" id="tab-report" class="ki-tab-btn active" data-tab="report" role="tab" aria-selected="true" aria-controls="panel-report">
+    <span class="tab-title">Only Four Counties Hit 95%</span>
+    <span class="tab-sub">Statewide trends, measles benchmark &amp; county gaps</span>
+  </button>
+  <button type="button" id="tab-dashboard" class="ki-tab-btn" data-tab="dashboard" role="tab" aria-selected="false" aria-controls="panel-dashboard">
+    <span class="tab-title">County Dashboard</span>
+    <span class="tab-sub">Look up any of Oregon's 36 counties by vaccine &amp; school year</span>
+  </button>
+  <button type="button" id="tab-definitions" class="ki-tab-btn" data-tab="definitions" role="tab" aria-selected="false" aria-controls="panel-definitions">
+    <span class="tab-title">Definitions</span>
+    <span class="tab-sub">Key terms, vaccine thresholds &amp; acronyms</span>
+  </button>
+</div>
+```
+
+::::: {#panel-report .ki-tab-panel .active role="tabpanel" aria-labelledby="tab-report"}
+
+## Where Counties Stand Against the 95% Measles Threshold
+
+Statewide two-dose MMR coverage fell from `r percent(sw20$mmr2_pct, accuracy = 0.1)` in 2019-20 to `r percent(sw26$mmr2_pct, accuracy = 0.1)` in 2025-26, well below the 95% threshold needed to block local measles outbreaks. Across Oregon's 35 reporting local public health authorities, `r sum(lpha26$mmr2_pct < 0.90)` sit below 90%, and `r sum(lpha26$mmr2_pct < 0.85)` fall below 85%.
+
+:::: {.ki-chart-card data-export-title="Only 4 Oregon Counties Reach the 95% Measles Benchmark"}
+
+```{r}
+#| label: chart-mmr2-threshold
+#| fig-alt: "Dot plot showing 2025-26 two-dose MMR kindergarten vaccination rates across Oregon's 35 local public health authorities, compared against the 95% measles benchmark and the 89.6% Oregon statewide average. Four counties meet or exceed 95%, while eight fall below 85%."
+mmr_df <- lpha26 |>
+  dplyr::mutate(
+    display_name = dplyr::case_when(
+      is_combined_lpha ~ "North Central (Wasco & Sherman)",
+      small_cohort_flag ~ paste0(lpha_name, "*"),
+      TRUE ~ lpha_name
+    ),
+    tier_band = dplyr::case_when(
+      mmr2_pct >= 0.95 ~ "At or above 95% benchmark",
+      mmr2_pct >= 0.85 ~ "85.0% to 94.99%",
+      TRUE             ~ "Below 85%"
+    ),
+    tier_band = factor(tier_band, levels = c("Below 85%", "85.0% to 94.99%", "At or above 95% benchmark")),
+    display_lbl = forcats::fct_reorder(display_name, mmr2_pct),
+    mmr2_lbl = dplyr::if_else(
+      abs(mmr2_pct - 0.95) < 0.0005 | abs(mmr2_pct - 0.85) < 0.0005,
+      percent(mmr2_pct, accuracy = 0.01),
+      percent(mmr2_pct, accuracy = 0.1)
+    ),
+    gap_lbl = dplyr::if_else(
+      abs(mmr2_gap_to_95_pp) < 0.05 & abs(mmr2_gap_to_95_pp) > 1e-6,
+      sprintf("%+.2f pp", mmr2_gap_to_95_pp),
+      sprintf("%+.1f pp", mmr2_gap_to_95_pp)
+    ),
+    tip = sprintf(
+      "<strong>%s</strong><br/>MMR (2 doses): %s (%s vs. 95%%)<br/>Complete (all vaccines): %s<br/>Any non-medical exemption: %s<br/>2025-26 kindergarteners: %s",
+      display_name,
+      mmr2_lbl,
+      gap_lbl,
+      percent(complete_pct, accuracy = 0.1),
+      percent(nme_any_pct, accuracy = 0.1),
+      comma(enrollment_2026)
+    )
+  )
+
+p1 <- ggplot(mmr_df, aes(x = mmr2_pct, y = display_lbl, color = tier_band)) +
+  geom_vline(xintercept = 0.95, linetype = "dashed", color = pal_36$ink, linewidth = 0.7) +
+  geom_vline(xintercept = sw26$mmr2_pct, linetype = "dotted", color = pal_36$slate, linewidth = 0.7) +
+  geom_segment_interactive(
+    aes(x = 0.70, xend = mmr2_pct, yend = display_lbl, tooltip = tip, data_id = lpha_name),
+    linewidth = 1.1, alpha = 0.45
+  ) +
+  geom_point_interactive(
+    aes(tooltip = tip, data_id = lpha_name),
+    size = 3.7, alpha = pal_36$alpha
+  ) +
+  annotate(
+    "text", x = 0.953, y = 4, label = "95% benchmark",
+    hjust = 0, vjust = 0, size = 3.1, fontface = "bold", color = pal_36$ink
+  ) +
+  annotate(
+    "text", x = sw26$mmr2_pct - 0.003, y = 2.2,
+    label = paste0("Oregon (", percent(sw26$mmr2_pct, accuracy = 0.1), ")"),
+    hjust = 1, vjust = 0, size = 3.0, color = pal_36$slate
+  ) +
+  scale_color_manual(values = c(
+    "Below 85%"                  = pal_36$apricot,
+    "85.0% to 94.99%"            = pal_36$slate_bar,
+    "At or above 95% benchmark"  = pal_36$navy
+  )) +
+  scale_x_continuous(
+    labels = percent_format(accuracy = 1),
+    limits = c(0.70, 1.02),
+    breaks = seq(0.70, 1.00, by = 0.05)
+  ) +
+  labs(
+    title    = "Only 4 Oregon Counties Reach the 95% Measles Benchmark",
+    subtitle = "2025-26 kindergarten two-dose MMR coverage by local public health authority",
+    x        = "Two-dose MMR vaccination rate",
+    y        = NULL,
+    caption  = "*Small 2025-26 cohort (<50 students): Gilliam (14) and Wheeler (16). North Central combines Wasco and Sherman.\nSource: OHA Oregon Immunization Program (2025-26)."
+  ) +
+  theme_36counties(base_size = 11) +
+  theme(
+    panel.grid.major.y = element_blank(),
+    axis.text.y = element_text(size = 8.8)
+  )
+
+girafe_36(p1, width_svg = 7.8, height_svg = 7.3)
+```
+
+::: {.how-to-read}
+**How to read this chart:** Each dot shows one local public health authority's two-dose MMR rate for 2025-26 kindergarteners. Navy dots mark the four counties at or above the dashed 95% measles target, slate dots sit between 85% and 94.99% (including Lincoln at 94.97%), apricot dots fall below 85% (including Columbia at 84.97%), and the dotted line marks the `r percent(sw26$mmr2_pct, accuracy = 0.1)` Oregon average. Wasco and Sherman report jointly as North Central Public Health District (NCPHD). Hover any dot for cohort size, full coverage, and exemption rates.
+:::
+
+::::
+
+## How Non-Medical Exemptions Widened Since 2019-20
+
+Oregon's exemption climb was steady rather than a single-year spike. Reported exemptions dipped to `r percent(sw$nme_any_pct[sw$school_year_end == 2021L], accuracy = 0.1)` during online schooling in 2020-21, then rose every year from `r percent(sw$nme_any_pct[sw$school_year_end == 2022L], accuracy = 0.1)` in 2021-22 to `r percent(sw26$nme_any_pct, accuracy = 0.1)` in 2025-26. Among counties with at least 50 kindergarteners, the gap between the lowest and highest exemption rates expanded past 25 points, from `r percent(jeff$nme_any_pct, accuracy = 0.1)` in Jefferson to `r percent(grant$nme_any_pct, accuracy = 0.1)` in Grant.
+
+:::: {.ki-chart-card data-export-title="County Non-Medical Exemption Rates Diverged Sharply After 2020-21"}
+
+```{r}
+#| label: chart-nme-trend
+#| fig-alt: "Multi-line chart tracking county kindergarten non-medical exemption rates from 2019-20 through 2025-26. Oregon's statewide average rises to 10.9%, while highlighted high-exemption counties Grant, Josephine, and Lake diverge sharply upward from low-exemption counties Washington, Morrow, and Jefferson."
+lpha_shift <- lpha26 |>
+  dplyr::transmute(
+    lpha_name,
+    line_tip = dplyr::if_else(
+      lpha_name == "Gilliam",
+      sprintf(
+        "<strong>Gilliam</strong><br/>2019-20 (via NCPHD): %s &rarr; 2025-26: %s",
+        percent(nme_any_2020, accuracy = 0.1),
+        percent(nme_any_pct, accuracy = 0.1)
+      ),
+      sprintf(
+        "<strong>%s</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pp)",
+        dplyr::if_else(is_combined_lpha, "North Central (NCPHD)", lpha_name),
+        percent(nme_any_2020, accuracy = 0.1),
+        percent(nme_any_pct, accuracy = 0.1),
+        nme_change_2020_2026_pp
+      )
+    )
+  )
+
+lpha_ann <- cann |>
+  dplyr::distinct(lpha_name, school_year_end, .keep_all = TRUE) |>
+  dplyr::left_join(lpha_shift, by = "lpha_name") |>
+  dplyr::mutate(
+    display_name = dplyr::if_else(is_combined_lpha, "North Central (NCPHD)", lpha_name),
+    pt_tip = sprintf("<strong>%s</strong> (%s)<br/>Any NME: %s", display_name, school_year, percent(nme_any_pct, accuracy = 0.1))
+  )
+
+focus_high <- c("Grant", "Josephine", "Lake")
+focus_low  <- c("Washington", "Morrow", "Jefferson")
+
+trend_bg <- lpha_ann |> dplyr::filter(!(lpha_name %in% c(focus_high, focus_low)))
+trend_hi <- lpha_ann |> dplyr::filter(lpha_name %in% focus_high)
+trend_lo <- lpha_ann |> dplyr::filter(lpha_name %in% focus_low)
+
+sw_line_tip <- sprintf(
+  "<strong>Oregon Statewide</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pp)",
+  percent(sw20$nme_any_pct, accuracy = 0.1),
+  percent(sw26$nme_any_pct, accuracy = 0.1),
+  (sw26$nme_any_pct - sw20$nme_any_pct) * 100
+)
+
+sw_line <- sw |>
+  dplyr::transmute(
+    school_year_end,
+    school_year,
+    nme_any_pct,
+    display_name = "Oregon Statewide",
+    line_tip = sw_line_tip,
+    pt_tip = sprintf("<strong>Oregon Statewide</strong> (%s)<br/>Any NME: %s", school_year, percent(nme_any_pct, accuracy = 0.1))
+  )
+
+end_labels <- dplyr::bind_rows(
+  trend_hi |> dplyr::filter(school_year_end == 2026L) |> dplyr::mutate(grp = "high"),
+  trend_lo |> dplyr::filter(school_year_end == 2026L) |> dplyr::mutate(grp = "low"),
+  sw_line  |> dplyr::filter(school_year_end == 2026L) |> dplyr::mutate(grp = "state", lpha_name = "Oregon")
+) |>
+  dplyr::mutate(
+    lbl = paste0(display_name, " ", percent(nme_any_pct, accuracy = 0.1)),
+    nudge_y = dplyr::case_when(
+      display_name == "Morrow"    ~  0.005,
+      display_name == "Jefferson" ~ -0.006,
+      TRUE                        ~  0
+    )
+  )
+
+p2 <- ggplot() +
+  geom_line_interactive(
+    data = trend_bg,
+    aes(
+      x = school_year_end, y = nme_any_pct, group = lpha_name,
+      tooltip = line_tip, data_id = lpha_name
+    ),
+    color = pal_36$context, linewidth = 0.65, alpha = 0.85, na.rm = TRUE
+  ) +
+  geom_line_interactive(
+    data = trend_lo,
+    aes(
+      x = school_year_end, y = nme_any_pct, group = lpha_name,
+      tooltip = line_tip, data_id = lpha_name
+    ),
+    color = pal_36$slate_bar, linewidth = 1.15
+  ) +
+  geom_point_interactive(
+    data = trend_lo,
+    aes(x = school_year_end, y = nme_any_pct, tooltip = pt_tip, data_id = lpha_name),
+    color = pal_36$slate_bar, size = 1.7
+  ) +
+  geom_line_interactive(
+    data = trend_hi,
+    aes(
+      x = school_year_end, y = nme_any_pct, group = lpha_name,
+      tooltip = line_tip, data_id = lpha_name
+    ),
+    color = pal_36$apricot_bar, linewidth = 1.25
+  ) +
+  geom_point_interactive(
+    data = trend_hi,
+    aes(x = school_year_end, y = nme_any_pct, tooltip = pt_tip, data_id = lpha_name),
+    color = pal_36$apricot_bar, size = 1.8
+  ) +
+  geom_line_interactive(
+    data = sw_line,
+    aes(x = school_year_end, y = nme_any_pct, group = 1, tooltip = line_tip, data_id = "Oregon"),
+    color = pal_36$ink, linewidth = 1.6
+  ) +
+  geom_point_interactive(
+    data = sw_line,
+    aes(x = school_year_end, y = nme_any_pct, tooltip = pt_tip, data_id = "Oregon"),
+    color = pal_36$ink, size = 2.4
+  ) +
+  geom_text(
+    data = end_labels,
+    aes(
+      x = 2026.12, y = nme_any_pct + nudge_y, label = lbl,
+      color = grp
+    ),
+    hjust = 0, size = 3.0, fontface = "bold", show.legend = FALSE
+  ) +
+  scale_color_manual(values = c(
+    "high"  = pal_36$apricot,
+    "low"   = pal_36$slate,
+    "state" = pal_36$ink
+  )) +
+  scale_x_continuous(
+    breaks = 2020:2026,
+    labels = c("19-20", "20-21", "21-22", "22-23", "23-24", "24-25", "25-26"),
+    limits = c(2020, 2028.1)
+  ) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  coord_cartesian(ylim = c(0, 0.32)) +
+  labs(
+    title    = "County Non-Medical Exemption Rates Diverged Sharply After 2020-21",
+    subtitle = "Share of kindergarteners with a non-medical exemption for at least one vaccine",
+    x        = "School year",
+    y        = "Any non-medical exemption rate",
+    caption  = "Gray lines show all other counties. Wheeler 2020-21 suppressed (<10); Wheeler 2024-25 (38.5%) peaks above the 32% cap.\nSource: OHA Oregon Immunization Program (2019-20 to 2025-26)."
+  ) +
+  theme_36counties(base_size = 11.5)
+
+girafe_36(p2, width_svg = 7.8, height_svg = 4.85)
+```
+
+::: {.how-to-read}
+**How to read this chart:** Each line traces the share of kindergarteners with a non-medical exemption for at least one vaccine from 2019-20 through 2025-26. Apricot lines highlight three of the highest-exemption counties, slate lines highlight three consistently low-exemption counties, and the dark line tracks the Oregon average (`r percent(sw26$nme_any_pct, accuracy = 0.1)` in 2025-26).
+:::
+
+::::
+
+## Exemptions Drive Most of the Drop, Though Incomplete Records Also Matter
+
+Exemptions explain most of the gap between counties, yet they are not the whole story. In 2025-26, `r percent(sw26$non_nme_gap_pct, accuracy = 0.1)` of Oregon kindergarteners were neither fully vaccinated nor listed with a non-medical exemption. That group includes students on catch-up schedules, missing school records on reporting day, or holding medical exemptions, which represent `r percent(sw26$me_pct_2026, accuracy = 0.01)` statewide.
+
+:::: {.ki-chart-card data-export-title="Higher Exemptions Pull Complete Coverage Down Across Oregon"}
+
+```{r}
+#| label: chart-scatter-nme-complete
+#| fig-alt: "Bubble scatter plot comparing 2025-26 county non-medical exemption rates against complete kindergarten vaccination rates, sized by enrollment and split into quadrants by Oregon's statewide averages of 10.9% non-medical exemptions and 85.6% complete coverage."
+sc_df <- lpha26 |>
+  dplyr::mutate(
+    display_name = dplyr::if_else(is_combined_lpha, "North Central (NCPHD)", lpha_name),
+    ex_group = dplyr::if_else(nme_any_pct >= 0.15, "15% or higher NME", "Under 15% NME"),
+    tip = sprintf(
+      "<strong>%s</strong><br/>Any NME: %s<br/>Complete (all vaccines): %s<br/>MMR (2 doses): %s<br/>2025-26 enrollment: %s",
+      display_name,
+      percent(nme_any_pct, accuracy = 0.1),
+      percent(complete_pct, accuracy = 0.1),
+      percent(mmr2_pct, accuracy = 0.1),
+      comma(enrollment_2026)
+    )
+  )
+
+# Explicit label offsets for 10 focal counties so zero labels drop or collide with bubbles
+sc_lbl_pos <- tibble::tribble(
+  ~lpha_name,   ~dx,     ~dy,     ~hj, ~vj,
+  "Gilliam",     0.000,   0.011,  0.5, 0.0,
+  "Morrow",      0.008,   0.002,  0.0, 0.5,
+  "Jefferson",  -0.007,   0.000,  1.0, 0.5,
+  "Washington",  0.010,   0.017,  0.5, 0.0,
+  "Multnomah",  -0.016,  -0.025,  1.0, 1.0,
+  "Jackson",     0.004,  -0.024,  0.5, 1.0,
+  "Baker",      -0.006,   0.020,  1.0, 0.0,
+  "Curry",      -0.007,  -0.014,  1.0, 1.0,
+  "Josephine",  -0.008,  -0.018,  1.0, 1.0,
+  "Grant",       0.000,   0.011,  0.5, 0.0
+)
+
+sc_labels <- sc_df |>
+  dplyr::inner_join(sc_lbl_pos, by = "lpha_name") |>
+  dplyr::mutate(
+    lx = nme_any_pct + dx,
+    ly = complete_pct + dy
+  )
+
+p3 <- ggplot(sc_df, aes(x = nme_any_pct, y = complete_pct)) +
+  geom_vline(xintercept = sw26$nme_any_pct, linetype = "dashed", color = pal_36$slate, linewidth = 0.6) +
+  geom_hline(yintercept = sw26$complete_pct, linetype = "dashed", color = pal_36$slate, linewidth = 0.6) +
+  geom_segment(
+    data = sc_labels |> dplyr::filter(lpha_name %in% c("Multnomah", "Baker", "Curry")),
+    aes(x = nme_any_pct, y = complete_pct, xend = lx, yend = ly),
+    color = pal_36$ink_muted, linewidth = 0.35, alpha = 0.7
+  ) +
+  geom_point_interactive(
+    aes(size = enrollment_2026, fill = ex_group, tooltip = tip, data_id = lpha_name),
+    shape = 21, color = "#FFFFFF", stroke = 0.6, alpha = pal_36$alpha
+  ) +
+  geom_text(
+    data = sc_labels,
+    aes(x = lx, y = ly, label = display_name, hjust = hj, vjust = vj),
+    size = 2.9, color = pal_36$ink
+  ) +
+  annotate(
+    "text", x = sw26$nme_any_pct + 0.004, y = 1.008,
+    label = paste0("State NME: ", percent(sw26$nme_any_pct, accuracy = 0.1)),
+    hjust = 0, vjust = 1, size = 3.0, color = pal_36$slate
+  ) +
+  annotate(
+    "text", x = 0.316, y = sw26$complete_pct + 0.005,
+    label = paste0("State complete: ", percent(sw26$complete_pct, accuracy = 0.1)),
+    hjust = 1, vjust = 0, size = 2.95, color = pal_36$slate
+  ) +
+  annotate(
+    "text", x = -0.012, y = 1.012,
+    label = "Lower exemptions,\nhigher complete coverage",
+    hjust = 0, vjust = 1, size = 2.85, fontface = "bold", color = pal_36$slate
+  ) +
+  annotate(
+    "text", x = 0.316, y = 1.012,
+    label = "Higher exemptions,\nabove-average coverage",
+    hjust = 1, vjust = 1, size = 2.75, fontface = "italic", color = pal_36$ink_muted
+  ) +
+  annotate(
+    "text", x = -0.012, y = 0.664,
+    label = "Lower exemptions,\nmore incomplete records",
+    hjust = 0, vjust = 0, size = 2.75, fontface = "italic", color = pal_36$ink_muted
+  ) +
+  annotate(
+    "text", x = 0.316, y = 0.664,
+    label = "Higher exemptions,\nlower complete coverage",
+    hjust = 1, vjust = 0, size = 2.85, fontface = "bold", color = pal_36$apricot
+  ) +
+  scale_fill_manual(values = c(
+    "15% or higher NME" = pal_36$apricot_bar,
+    "Under 15% NME"     = pal_36$slate_bar
+  )) +
+  guides(fill = guide_legend(override.aes = list(size = 4.2))) +
+  scale_size_continuous(range = c(2.6, 11.5), guide = "none") +
+  scale_x_continuous(
+    labels = percent_format(accuracy = 1),
+    limits = c(-0.015, 0.32),
+    breaks = seq(0, 0.30, by = 0.05)
+  ) +
+  scale_y_continuous(
+    labels = percent_format(accuracy = 1),
+    limits = c(0.66, 1.015),
+    breaks = seq(0.70, 1.00, by = 0.05)
+  ) +
+  labs(
+    title    = "Higher Exemptions Pull Complete Coverage Down Across Oregon",
+    subtitle = "2025-26 non-medical exemption rate vs. complete vaccination rate · Larger bubbles = more kindergarteners",
+    x        = "Any non-medical exemption rate",
+    y        = "Complete for all required vaccines",
+    caption  = sprintf("Dashed lines mark Oregon statewide averages (%s NME, %s complete). Apricot highlights counties at 15%% or higher NME.\nSource: OHA Oregon Immunization Program (2025-26).", percent(sw26$nme_any_pct, accuracy = 0.1), percent(sw26$complete_pct, accuracy = 0.1))
+  ) +
+  theme_36counties(base_size = 11.5)
+
+girafe_36(p3, width_svg = 7.8, height_svg = 5.1)
+```
+
+::: {.how-to-read}
+**How to read this chart:** Each bubble represents one Oregon county or local health authority, sized by 2025-26 kindergarten enrollment, with dashed lines marking the Oregon averages (`r percent(sw26$nme_any_pct, accuracy = 0.1)` NME and `r percent(sw26$complete_pct, accuracy = 0.1)` complete). Apricot bubbles highlight counties at or above 15% non-medical exemptions, while slate bubbles sit under 15%. Counties in the upper left pair low exemptions with high full coverage; counties in the lower right pair high exemptions with lower full coverage. Gilliam sits at 0% NME yet 85.7% complete because two students in its 14-child cohort had incomplete records.
+:::
+
+::::
+
+:::::
+
+```{=html}
+<div id="panel-dashboard" class="ki-tab-panel" role="tabpanel" aria-labelledby="tab-dashboard">
+  <div class="ki-app" id="ki-top">
+    <div class="ki-controls" data-deep-link-controls>
+      <div class="ki-control-group">
+        <label for="ki-county-select">County</label>
+        <select id="ki-county-select" data-param="county"></select>
+      </div>
+      <div class="ki-control-group">
+        <label for="ki-year-select">School Year</label>
+        <select id="ki-year-select" data-param="year"></select>
+      </div>
+      <div class="ki-context-pill" id="ki-context-pill"></div>
+    </div>
+
+    <div class="ki-kpis" id="ki-kpis"></div>
+
+    <div class="ki-callout" id="ki-callout"></div>
+
+    <div class="ki-charts-grid">
+      <div class="ki-panel">
+        <h3 id="ki-vax-title">Vaccine-by-Vaccine Coverage vs. Oregon</h3>
+        <p class="ki-panel-sub" id="ki-vax-sub"></p>
+        <div class="ki-chart-wrap" id="ki-vaccine-chart" data-export-chart="1"></div>
+      </div>
+
+      <div class="ki-panel">
+        <h3>7-Year Trajectory (2019-20 to 2025-26)</h3>
+        <p class="ki-panel-sub" id="ki-trend-sub"></p>
+        <div class="ki-chart-wrap" id="ki-trend-chart" data-export-chart="1"></div>
+      </div>
+    </div>
+
+    <div class="ki-panel">
+      <h3 id="ki-vax-table-title">Vaccine-by-Vaccine Breakdown</h3>
+      <p class="ki-panel-sub" id="ki-vax-table-sub"></p>
+      <div class="ki-table-wrap" id="ki-vax-table-wrap" data-export-table="1">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>Vaccine / Series</th>
+              <th class="ki-num">Selected Coverage</th>
+              <th class="ki-num">Oregon Coverage</th>
+              <th class="ki-num">Gap vs. Oregon</th>
+              <th class="ki-num">Selected NME</th>
+              <th class="ki-num">Oregon NME</th>
+            </tr>
+          </thead>
+          <tbody id="ki-vax-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="ki-panel">
+      <h3 id="ki-trend-table-title">7-Year County Immunization &amp; Exemption Log</h3>
+      <p class="ki-panel-sub" id="ki-trend-table-sub"></p>
+      <div class="ki-table-wrap" id="ki-trend-table-wrap" data-export-table="1">
+        <table class="ki-table">
+          <thead>
+            <tr>
+              <th>School Year</th>
+              <th class="ki-num">Complete</th>
+              <th class="ki-num">MMR (2 doses)</th>
+              <th class="ki-num">DTaP</th>
+              <th class="ki-num">Polio</th>
+              <th class="ki-num">Varicella</th>
+              <th class="ki-num">Any NME</th>
+              <th class="ki-num">All-Vaccine NME</th>
+              <th class="ki-num">vs. Oregon NME</th>
+            </tr>
+          </thead>
+          <tbody id="ki-trend-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="panel-definitions" class="ki-tab-panel" role="tabpanel" aria-labelledby="tab-definitions">
+  <h2>Definitions</h2>
+  <p>To read Oregon school immunization data clearly, here are the core terms and acronyms used across this report and county dashboard.</p>
+
+  <div class="ki-def-grid">
+    <div class="ki-def-card">
+      <div class="ki-def-title">Two-Dose MMR &amp; 95% Benchmark</div>
+      <div class="ki-def-sub">The measles, mumps, and rubella series and the outbreak-prevention target.</div>
+      <p class="ki-def-body">Oregon requires two doses of the MMR vaccine by kindergarten entry. Because measles spreads quickly, public health officials target <strong>95% two-dose MMR coverage</strong> across a school cohort to prevent sustained local outbreaks.</p>
+    </div>
+
+    <div class="ki-def-card">
+      <div class="ki-def-title">Non-Medical Exemption (NME)</div>
+      <div class="ki-def-sub">A parent-filed opt-out for one or more required school vaccines.</div>
+      <p class="ki-def-body">Families claim an NME by submitting a Vaccine Education Certificate signed by a practitioner or generated after completing OHA's online module. <strong>Any NME</strong> counts children exempt from at least one vaccine; <strong>All-Vaccine NME</strong> counts children exempt from every required vaccine.</p>
+    </div>
+
+    <div class="ki-def-card">
+      <div class="ki-def-title">Complete Coverage vs. Incomplete Records</div>
+      <div class="ki-def-sub">Why full vaccination and exemptions do not sum to 100%.</div>
+      <p class="ki-def-body"><strong>Complete</strong> counts kindergarteners up to date on every required dose across DTaP, Polio, Varicella, MMR, HepB, and HepA. Remaining non-exempt students include children on catch-up schedules, missing school records on reporting day, or holding medical exemptions.</p>
+    </div>
+
+    <div class="ki-def-card">
+      <div class="ki-def-title">Local Public Health Authority (LPHA) &amp; Cohort Size</div>
+      <div class="ki-def-sub">How OHA groups counties and protects small-cohort privacy.</div>
+      <p class="ki-def-body">Oregon's 36 counties report through 35 local public health authorities because Wasco and Sherman report jointly under North Central Public Health District. OHA suppresses cohorts under 10 students, and cohorts under 50 students can shift sharply from one or two families.</p>
+    </div>
+  </div>
+
+  <details class="acronyms-box">
+    <summary>Abbreviations &amp; Acronyms</summary>
+    <ul>
+      <li><strong>DTaP</strong> Diphtheria, tetanus, and acellular pertussis vaccine</li>
+      <li><strong>FIPS</strong> Federal Information Processing Standards county code</li>
+      <li><strong>HepA</strong> Hepatitis A vaccine</li>
+      <li><strong>HepB</strong> Hepatitis B vaccine</li>
+      <li><strong>LPHA</strong> Local Public Health Authority</li>
+      <li><strong>ME</strong> Medical Exemption</li>
+      <li><strong>MMR</strong> Measles, mumps, and rubella vaccine</li>
+      <li><strong>NCPHD</strong> North Central Public Health District (Wasco and Sherman counties)</li>
+      <li><strong>NME</strong> Non-Medical Exemption</li>
+      <li><strong>OHA</strong> Oregon Health Authority</li>
+    </ul>
+  </details>
+</section>
+
+<script src="ki_bundle.js"></script>
+<script src="dashboard.js"></script>
+```
+
+## Notes and Data Limitations
+
+::: {style="font-size: 0.85em;"}
+- **How OHA defines non-medical exemptions:** Under Oregon law, parents or guardians may claim a non-medical exemption for one or more required vaccines by submitting a Vaccine Education Certificate signed by a health care practitioner or generated after completing OHA's online vaccine education module. Medical exemptions require documentation of a specific medical contraindication from a physician or local health department and remain rare (`r percent(sw26$me_pct_2026, accuracy = 0.01)` statewide in 2025-26).
+- **Complete, exempt, and incomplete records:** `Complete %` counts kindergarteners who received every required dose (DTaP, Polio, Varicella, MMR1, MMR2, HepB, and HepA). `Any NME %` counts children with a non-medical exemption on at least one required vaccine. Because some students have incomplete records, are in the middle of catch-up schedules, or have no record on file, `Complete % + Any NME %` does not sum to 100%.
+- **Small-cohort volatility and suppression:** OHA suppresses cohorts with fewer than 10 enrolled kindergarteners (Wheeler County is suppressed in 2020-21). Small rural cohorts such as Gilliam (`r gill$enrollment_2026` kindergarteners in 2025-26) and Wheeler (`r wheel$enrollment_2026` kindergarteners) can swing several percentage points when just one or two students enter or leave.
+- **Joint reporting under North Central Public Health District (NCPHD):** OHA aggregates Wasco (`41065`) and Sherman (`41055`) under `North Central (NCPHD)`, reporting `r wasco$enrollment_2026` combined kindergarteners across `r wasco$n_sites_2026` sites in 2025-26; both counties carry the shared NCPHD rates in county tables. Both counties also carry the shared NCPHD enrollment, site, and population counts in the 2025-26 county CSV, so deduplicate by `lpha_name` before summing counts. Gilliam County (`41021`) also reported under NCPHD through 2021-22 before establishing its own local public health authority in 2022-23, so Gilliam's 2019-20 through 2021-22 figures reflect combined three-county NCPHD rates (flagged via `historical_ncphd_flag` in the annual CSV).
+- **Online schools in statewide vs. county totals:** Since 2015, OHA's statewide totals (`r comma(sw26$enrollment_2026)` kindergarteners across `r comma(sw26$n_sites_2026)` sites; `r percent(sw26$nme_any_pct, accuracy = 0.1)` any NME) include public, private, and online schools, whereas county LPHA totals (`r comma(lpha_enroll_2026)` kindergarteners across `r comma(lpha_sites_2026)` sites; `r percent(lpha_nme_2026_pct, accuracy = 0.1)` combined any NME) include only public and private brick-and-mortar schools. The remaining `r comma(online_enroll_2026)` kindergarteners across `r online_sites_2026` online sites post a `r percent(online_nme_2026_pct, accuracy = 0.1)` non-medical exemption rate, explaining why Oregon's statewide NME rate sits half a percentage point above the county-combined average.
+- **Pandemic reporting dip and enrollment shift:** Lower reported exemption rates in 2020-21 reflect pandemic-era online schooling and incomplete record collection rather than lasting shifts in vaccine uptake. Statewide reported kindergarten enrollment also declined from 45,959 in 2019-20 (per OHA's 2019-20 statewide kindergarten report) to `r comma(sw26$enrollment_2026)` in 2025-26.
+- **Downloads:** [2025-26 County Snapshot CSV](oha_kindergarten_county_2026.csv) · [2019-20 to 2025-26 County Annual CSV](oha_kindergarten_county_annual.csv) · [Statewide Annual CSV](oha_kindergarten_statewide_annual.csv)
+:::
+
+#### Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-23:** First published on 36 Counties using Oregon Health Authority (OHA) Oregon Immunization Program kindergarten immunization and exemption rates (2019–20 through 2025–26).
+:::
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-kindergarten-immunizations",
+  title       = "Oregon Kindergarten Immunizations & Exemptions by County (OHA)",
+  grain       = "County (36 counties)",
+  coverage    = "2019–20 to 2025–26",
+  description = "Full 7-year county immunization and non-medical exemption dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
+
+```{r}
+#| label: citation
+citation_box(
+  title   = "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps",
+  sources = "Oregon Health Authority Oregon Immunization Program (School Immunization and Exemption Rates, 2019-20 through 2025-26)",
+  date    = "2026-12-23"
+)
+```

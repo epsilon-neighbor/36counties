@@ -1,22 +1,24 @@
 [
   {
-    "listing": "/index.html",
-    "items": [
-      "/projects/pikeminnow-salmon-returns/index.html",
-      "/projects/oregon-child-care/index.html",
-      "/projects/shelter-beds/index.html",
-      "/projects/juvenile-referrals/index.html",
-      "/projects/oregon-school-enrollment/index.html"
-    ]
-  },
-  {
     "listing": "/data/index.html",
     "items": [
+      "/data/oregon-kindergarten-immunizations/index.html",
       "/data/pikeminnow-salmon-returns/index.html",
       "/data/oregon-child-care/index.html",
       "/data/oregon-shelter-beds/index.html",
       "/data/oregon-juvenile-referrals/index.html",
       "/data/oregon-school-enrollment/index.html"
+    ]
+  },
+  {
+    "listing": "/index.html",
+    "items": [
+      "/projects/kindergarten-immunizations/index.html",
+      "/projects/pikeminnow-salmon-returns/index.html",
+      "/projects/oregon-child-care/index.html",
+      "/projects/shelter-beds/index.html",
+      "/projects/juvenile-referrals/index.html",
+      "/projects/oregon-school-enrollment/index.html"
     ]
   }
 ]

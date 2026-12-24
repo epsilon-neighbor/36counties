@@ -1,0 +1,118 @@
+---
+title: "Oregon Kindergarten Immunizations & Exemptions by County (OHA)"
+date: 2026-12-23
+topic: "Public Health"
+agency: "Oregon Health Authority (OHA)"
+grain: "County"
+coverage: "2019–20 to 2025–26"
+categories:
+  - "Public Health"
+  - "Oregon Health Authority"
+  - "County"
+description: "Seven-year county panel of Oregon kindergarten immunization coverage and non-medical exemption rates across all 36 counties from 2019–20 through 2025–26."
+image: ../../assets/og/kindergarten-immunizations.png
+page-layout: full
+resources:
+  - oregon-kindergarten-immunizations.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-kindergarten-immunizations.csv",
+  agency       = "Oregon Health Authority (OHA)",
+  coverage     = "2019–20 to 2025–26",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-23",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps",
+      url   = "/projects/kindergarten-immunizations/"
+    )
+  ),
+  script_path  = "projects/kindergarten-immunizations/data_prep.R",
+  source_url   = "https://www.oregon.gov/oha/PH/PREVENTIONWELLNESS/VACCINESIMMUNIZATION/SCHOOL/Pages/ImmunizationRates.aspx",
+  source_label = "Oregon Health Authority Oregon Immunization Program (School & County Immunization Rates)",
+  source_date  = "May 2026 release (2019–20 through 2025–26 school years)"
+)
+```
+
+## Overview
+
+This dataset tracks annual kindergarten immunization coverage and non-medical exemption rates across all 36 Oregon counties from the 2019–20 through 2025–26 school years, extracted and cross-checked from the Oregon Health Authority Oregon Immunization Program Tableau workbook. Each county-year row includes complete vaccination coverage, vaccine-specific coverage for DTaP, MMR1, MMR2, Varicella, Polio, Hepatitis B, and Hepatitis A, corresponding non-medical exemption shares, and 2025–26 medical exemptions.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly with other county-level datasets on the site. Companion files in the [Kindergarten Immunizations project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/kindergarten-immunizations) on GitHub include `oha_kindergarten_county_2026.csv` (2025–26 county snapshot with kindergarten enrollment, school site counts, PSU population estimates, 6-year shifts, and ranks) and `oha_kindergarten_statewide_annual.csv` (7-year Oregon statewide series including online schools).
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+k_imm <- read_csv(
+  "https://36counties.org/data/oregon-kindergarten-immunizations/oregon-kindergarten-immunizations.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+k_imm = pd.read_csv(
+    "https://36counties.org/data/oregon-kindergarten-immunizations/oregon-kindergarten-immunizations.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **Joint reporting under North Central Public Health District (NCPHD):** OHA reports Wasco (`41065`) and Sherman (`41055`) jointly under `North Central (NCPHD)`. Both counties appear as separate rows in this file carrying the shared NCPHD rates (`is_combined_lpha == TRUE`). Deduplicate by `lpha_name` before computing unweighted LPHA summaries or combining with companion enrollment counts.
+- **Gilliam County historical LPHA split:** Gilliam County (`41021`) reported jointly under NCPHD through `2021-22` before establishing its own Local Public Health Authority in `2022-23`. Gilliam's `2019-20` through `2021-22` rows therefore reflect three-county NCPHD rates (`historical_ncphd_flag == TRUE`).
+- **Small-cohort suppression and volatility:** OHA suppresses cohorts with fewer than 10 enrolled kindergarteners (`Wheeler` in `2020-21`, flagged with `suppressed_flag == TRUE` and `NA` rates). Very small rural cohorts such as Gilliam (14 kindergarteners in `2025-26`) and Wheeler (16 kindergarteners) can shift sharply from one or two families.
+- **Brick-and-mortar county totals vs. statewide online schools:** Since 2015, OHA includes online and virtual schools in statewide totals (`37,309` kindergarteners across `1,046` sites in `2025-26`, `10.9%` any NME) but excludes them from county LPHA totals (`36,626` kindergarteners across `1,031` sites, `10.4%` combined any NME). Use the companion `oha_kindergarten_statewide_annual.csv` for official statewide totals.
+- **Medical exemptions (`me_pct_2026`):** OHA's workbook publishes medical exemption rates only for the latest school year (`2025-26`), so `me_pct_2026` is `NA` for `2019-20` through `2024-25`.
+- **Historical OHA source quirks (2019–20 to 2021–22):** Values are preserved verbatim from OHA's published Tableau workbook. In a handful of historical county-year rows (such as Harney `2021-22` and Wallowa `2020-21`), OHA's single-vaccine coverage plus NME slightly exceeds 100%, or a single-vaccine NME exceeds `nme_any_pct`. No such anomalies occur in `2025-26`.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-23:** Published standardized 7-year county kindergarten immunization and exemption dataset (`2019–20` through `2025–26`) to the `36counties.org` Public Data Repository.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Kindergarten Immunizations & Exemptions by County (OHA)",
+  sources = "Oregon Health Authority Oregon Immunization Program (School Immunization and Exemption Rates, 2019–20 through 2025–26)",
+  date    = "2026-12-23"
+)
+```
