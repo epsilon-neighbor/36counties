@@ -39,7 +39,7 @@ dataset_meta_bar(
 dataset_links_box(
   briefs = list(
     list(
-      title = "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps",
+      title = "Kindergarten Measles Coverage and Vaccine Exemptions in Oregon",
       url   = "/projects/kindergarten-immunizations/"
     )
   ),

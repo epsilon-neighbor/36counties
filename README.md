@@ -8,7 +8,7 @@ This is a static [Quarto](https://quarto.org) website built with R. Every chart,
 
 Each project lives in its own folder under `projects/` with its data preparation script(s), cleaned CSVs, source notes, and Quarto report (`index.qmd`):
 
-- **`projects/kindergarten-immunizations/`** — *Oregon's Kindergarten Exemption Surge Hides Wide County Gaps* (OHA Oregon Immunization Program, 2019–20 to 2025–26)
+- **`projects/kindergarten-immunizations/`** — *Kindergarten Measles Coverage and Vaccine Exemptions in Oregon* (OHA Oregon Immunization Program, 2019–20 to 2025–26)
 - **`projects/pikeminnow-salmon-returns/`** — *Northern Pikeminnow Harvest and Columbia River Salmon Returns* (PSMFC, ODFW, WDFW & Columbia Basin Research DART, 1991–2025)
 - **`projects/oregon-child-care/`** — *Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties* (OSU OCCRP, Oregon DELC & U.S. Census Bureau ACS, 2024)
 - **`projects/shelter-beds/`** — *Homelessness & Shelter Capacity in Oregon* (HUD Point-in-Time & Housing Inventory Count, 2007–2024)

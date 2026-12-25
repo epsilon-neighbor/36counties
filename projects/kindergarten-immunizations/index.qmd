@@ -1,5 +1,5 @@
 ---
-title: "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps"
+title: "Kindergarten Measles Coverage and Vaccine Exemptions in Oregon"
 date: 2026-12-23
 categories:
   - Public Health
@@ -672,7 +672,7 @@ data_repo_box(
 ```{r}
 #| label: citation
 citation_box(
-  title   = "Oregon's Kindergarten Exemption Surge Hides Wide County Gaps",
+  title   = "Kindergarten Measles Coverage and Vaccine Exemptions in Oregon",
   sources = "Oregon Health Authority Oregon Immunization Program (School Immunization and Exemption Rates, 2019-20 through 2025-26)",
   date    = "2026-12-23"
 )
