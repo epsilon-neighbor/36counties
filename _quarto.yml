@@ -23,6 +23,7 @@ project:
     - assets/favicon.svg
     - assets/favicon-180.png
     - assets/rss.xsl
+    - assets/fonts/*.woff2
     - assets/og/*.png
 
 execute:
@@ -41,6 +42,8 @@ website:
   twitter-card:
     card-style: summary_large_image
   navbar:
+    logo: assets/favicon.svg
+    logo-alt: ""
     left:
       - href: index.qmd
         text: Reports

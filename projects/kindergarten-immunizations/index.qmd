@@ -7,6 +7,7 @@ topic: "Public Health · OHA"
 track: a
 so_what: "Only 4 of 36 Oregon counties meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%."
 description: "Only 4 of 36 Oregon counties meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%."
+lead_summary: "Oregon Health Authority records from 2019–20 through 2025–26 show wide local gaps across all 36 counties, with eight counties now below 85% two-dose measles coverage. Look up your county's vaccination and exemption rates."
 image: ../../assets/og/kindergarten-immunizations.png
 highlight: "Only 4 of 36 Oregon counties"
 cta: "See your county →"

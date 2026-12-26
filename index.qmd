@@ -8,7 +8,7 @@ listing:
   contents: "projects/*/index.qmd"
   sort: "date desc"
   template: styles/statement-cards.ejs
-  fields: [title, date, topic, so_what, highlight, cta, track, path, description]
+  fields: [title, date, topic, so_what, highlight, cta, track, path, description, lead_summary]
   sort-ui: false
   filter-ui: false
   feed:
@@ -17,12 +17,16 @@ listing:
     type: partial
 ---
 
-::: {.hero-band}
-::: {.hero}
+::: {.hero-band .hero-band-home}
+::: {.hero-split}
+::: {.hero-left}
 <p class="hero-kicker">Oregon Public Records · Interactive Dashboards</p>
 <h1 class="hero-title">Public data for every Oregon county.</h1>
+:::
+::: {.hero-right}
 <p class="hero-sub">Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community.</p>
 <p class="hero-cta-row"><a class="hero-secondary-cta" href="/data/">Browse cleaned datasets &amp; codebooks &rarr;</a></p>
+:::
 :::
 :::
 

@@ -1,5 +1,5 @@
 <%
-// Escape text, then wrap the `highlight` phrase (if found) in an apricot span.
+// Escape text, then wrap the `highlight` phrase (if found) in a track-colored span.
 // NOTE: keep output HTML un-indented. Pandoc treats 4+ leading spaces as a code block.
 const esc = (s) => String(s ?? "")
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -9,14 +9,44 @@ const statement = (item) => {
   const hl = item.highlight ? esc(item.highlight) : "";
   return hl && text.includes(hl) ? text.replace(hl, `<span class="sc-hl">${hl}</span>`) : text;
 };
+const trackClassFor = (item) => {
+  const t = String(item.track ?? "").trim().toLowerCase();
+  return (t === "b" || t === "track-b" || t === "pine" || t === "green") ? " track-b" : "";
+};
+const leadDeck = (item) => {
+  const ls = String(item.lead_summary ?? "").trim();
+  if (ls) return ls;
+  const desc = String(item.description ?? "").trim();
+  const sw = String(item.so_what ?? "").trim();
+  if (desc && desc !== sw) return desc;
+  return String(item.title ?? "").trim();
+};
+const lead = items.length > 0 ? items[0] : null;
+const rest = items.slice(1);
 %>
 ```{=html}
+<% if (lead) { %>
+<a class="statement-card statement-lead<%= trackClassFor(lead) %>" href="<%= String(lead.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- lead.title %>">
+<div class="sl-main">
+<div class="sl-meta-row">
+<% if (lead.topic) { %><span class="sc-topic"><%- lead.topic %></span><% } %>
+<span class="sl-badge">Latest Brief</span>
+</div>
+<p class="sc-statement"><%= statement(lead) %></p>
+</div>
+<div class="sl-aside">
+<p class="sl-deck"><%- leadDeck(lead) %></p>
+<div class="sc-footer">
+<span class="sc-date"><%- lead.date ?? "" %></span>
+<span class="sc-cta"><%- lead.cta ?? "Explore the data →" %></span>
+</div>
+</div>
+</a>
+<% } %>
+<% if (rest.length > 0) { %>
 <div class="statement-grid">
-<% for (const item of items) {
-  const t = String(item.track ?? "").trim().toLowerCase();
-  const trackClass = (t === "b" || t === "track-b" || t === "pine" || t === "green") ? " track-b" : "";
-%>
-<a class="statement-card<%= trackClass %>" href="<%= String(item.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- item.title %>">
+<% for (const item of rest) { %>
+<a class="statement-card<%= trackClassFor(item) %>" href="<%= String(item.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- item.title %>">
 <div>
 <% if (item.topic) { %><div class="sc-topic"><%- item.topic %></div><% } %>
 <p class="sc-statement"><%= statement(item) %></p>
@@ -28,4 +58,5 @@ const statement = (item) => {
 </a>
 <% } %>
 </div>
+<% } %>
 ```

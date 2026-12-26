@@ -47,10 +47,10 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-bf27225e3a48a9273f3daa8f8e829971.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-1ff33f6f0a21a1123e00f4c72d1a3566.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-2f4b5398e1603542a9940e44551d741a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-eedbe0740f99183a8fb090882c2bc3e1.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-track","listing-body-classes"],
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-track","listing-lead_summary","listing-body-classes"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -167,6 +167,10 @@ ul.task-list li input[type="checkbox"] {
     <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
+    <a href="./" class="navbar-brand navbar-brand-logo">
+    <img src="./assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="./assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
     <a class="navbar-brand" href="./">
     <span class="navbar-title">36 Counties</span>
     </a>
@@ -219,20 +223,24 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<div class="hero-band">
-<div class="hero">
+<div class="hero-band hero-band-home">
+<div class="hero-split">
+<div class="hero-left">
 <p class="hero-kicker">
 Oregon Public Records · Interactive Dashboards
 </p>
 <h1 class="hero-title">
 Public data for every Oregon county.
 </h1>
+</div>
+<div class="hero-right">
 <p class="hero-sub">
 Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community.
 </p>
 <p class="hero-cta-row">
 <a class="hero-secondary-cta" href="./data/">Browse cleaned datasets &amp; codebooks →</a>
 </p>
+</div>
 </div>
 </div>
 <div class="section-eyebrow">
@@ -243,18 +251,25 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
   </div>
 </div>
 <div id="listing-statement-cards" class="quarto-listing quarto-listing-container-custom">
-<div class="statement-grid">
 
-<a class="statement-card" href="./projects/kindergarten-immunizations/" aria-label="Kindergarten Measles Coverage and Vaccine Exemptions in Oregon">
-<div>
-<div class="sc-topic">Public Health · OHA</div>
+<a class="statement-card statement-lead" href="./projects/kindergarten-immunizations/" aria-label="Kindergarten Measles Coverage and Vaccine Exemptions in Oregon">
+<div class="sl-main">
+<div class="sl-meta-row">
+<span class="sc-topic">Public Health · OHA</span>
+<span class="sl-badge">Latest Brief</span>
+</div>
 <p class="sc-statement"><span class="sc-hl">Only 4 of 36 Oregon counties</span> meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%.</p>
 </div>
+<div class="sl-aside">
+<p class="sl-deck">Oregon Health Authority records from 2019–20 through 2025–26 show wide local gaps across all 36 counties, with eight counties now below 85% two-dose measles coverage. Look up your county's vaccination and exemption rates.</p>
 <div class="sc-footer">
 <span class="sc-date">Dec 23, 2026</span>
 <span class="sc-cta">See your county →</span>
 </div>
+</div>
 </a>
+
+<div class="statement-grid">
 
 <a class="statement-card track-b" href="./projects/pikeminnow-salmon-returns/" aria-label="Northern Pikeminnow Harvest and Columbia River Salmon Returns">
 <div>
@@ -312,6 +327,7 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 </a>
 
 </div>
+
 <div class="listing-no-matching d-none">No matching items</div>
 </div>
 <div class="email-signup">
