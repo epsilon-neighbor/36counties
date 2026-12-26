@@ -1,0 +1,793 @@
+fips,date,yyyymm,source,ind,hh,ben_avg_hh,ben_sum,homeless,disabled,unemp_rate,county_name,region,peer_tier
+41001,2019-07-01,201907,Census SAIPE (July Admin),3139,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2020-07-01,202007,Census SAIPE (July Admin),3649,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2021-07-01,202107,Census SAIPE (July Admin),3699,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2022-07-01,202207,Census SAIPE (July Admin),3897,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2023-07-01,202307,Census SAIPE (July Admin),3898,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2024-07-01,202407,Census SAIPE (July Admin),3753,NA,NA,NA,NA,NA,NA,Baker,Eastern Oregon,Micropolitan
+41001,2025-08-01,202508,Oregon ODHS (Monthly Admin),3326,2058,280.11,576469,179,961,0.054000000000000006,Baker,Eastern Oregon,Micropolitan
+41001,2025-09-01,202509,Oregon ODHS (Monthly Admin),3277,2029,280.66,569449,167,951,0.055,Baker,Eastern Oregon,Micropolitan
+41001,2025-10-01,202510,Oregon ODHS (Monthly Admin),3277,2030,291.78,592306,166,952,NA,Baker,Eastern Oregon,Micropolitan
+41001,2025-11-01,202511,Oregon ODHS (Monthly Admin),3198,1991,291.35,580082,160,933,0.052000000000000005,Baker,Eastern Oregon,Micropolitan
+41001,2025-12-01,202512,Oregon ODHS (Monthly Admin),3172,1991,287.01,571440.27,173,935,0.057,Baker,Eastern Oregon,Micropolitan
+41001,2026-01-01,202601,Oregon ODHS (Monthly Admin),3149,1970,280.82,553206,169,915,0.07,Baker,Eastern Oregon,Micropolitan
+41001,2026-02-01,202602,Oregon ODHS (Monthly Admin),3116,1951,280.59,547436.2,173,910,0.064,Baker,Eastern Oregon,Micropolitan
+41001,2026-03-01,202603,Oregon ODHS (Monthly Admin),3104,1946,282.39,549526,172,907,0.055,Baker,Eastern Oregon,Micropolitan
+41001,2026-04-01,202604,Oregon ODHS (Monthly Admin),2983,1864,276.31,515047,161,902,0.048,Baker,Eastern Oregon,Micropolitan
+41001,2026-05-01,202605,Oregon ODHS (Monthly Admin),2972,1847,272.67,503616,154,900,0.048,Baker,Eastern Oregon,Micropolitan
+41001,2026-06-01,202606,Oregon ODHS (Monthly Admin),2927,1818,271.72,493989,148,902,0.052000000000000005,Baker,Eastern Oregon,Micropolitan
+41001,2026-07-01,202607,Oregon ODHS (Monthly Admin),2947,1816,271.14,492383,153,918,0.055999999999999994,Baker,Eastern Oregon,Micropolitan
+41001,2026-08-01,202608,Oregon ODHS (Monthly Admin),2931,1798,275.25,494894,155,897,0.05,Baker,Eastern Oregon,Micropolitan
+41001,2026-09-01,202609,Oregon ODHS (Monthly Admin),2900,1784,275.62,491707,152,914,0.042,Baker,Eastern Oregon,Micropolitan
+41001,2026-10-01,202610,Oregon ODHS (Monthly Admin),2880,1771,292.43,517890,152,908,0.044000000000000004,Baker,Eastern Oregon,Micropolitan
+41001,2026-11-01,202611,Oregon ODHS (Monthly Admin),2829,1754,290.13,508880,151,897,NA,Baker,Eastern Oregon,Micropolitan
+41003,2019-07-01,201907,Census SAIPE (July Admin),8366,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2020-07-01,202007,Census SAIPE (July Admin),9725,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2021-07-01,202107,Census SAIPE (July Admin),10386,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2022-07-01,202207,Census SAIPE (July Admin),11252,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2023-07-01,202307,Census SAIPE (July Admin),12384,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2024-07-01,202407,Census SAIPE (July Admin),13170,NA,NA,NA,NA,NA,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2025-08-01,202508,Oregon ODHS (Monthly Admin),13092,9511,283.88,2700514,824,2579,0.048,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2025-09-01,202509,Oregon ODHS (Monthly Admin),13079,9541,275.53,2629380,832,2582,0.048,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2025-10-01,202510,Oregon ODHS (Monthly Admin),13031,9541,290.38,2771107,798,2574,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2025-11-01,202511,Oregon ODHS (Monthly Admin),12689,9287,289.76,2691559,764,2544,0.04,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2025-12-01,202512,Oregon ODHS (Monthly Admin),12530,9201,288.4,2654168.99,752,2541,0.044000000000000004,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-01-01,202601,Oregon ODHS (Monthly Admin),12478,9181,282.11,2590596,747,2537,0.048,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-02-01,202602,Oregon ODHS (Monthly Admin),12454,9171,285.96,2623074.45,726,2522,0.046,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-03-01,202603,Oregon ODHS (Monthly Admin),12296,9034,283.95,2565766,685,2526,0.04,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-04-01,202604,Oregon ODHS (Monthly Admin),12199,8972,283.31,2542398,634,2519,0.034,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-05-01,202605,Oregon ODHS (Monthly Admin),12177,8933,284,2537555,636,2480,0.04,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-06-01,202606,Oregon ODHS (Monthly Admin),11981,8779,283.67,2490932,618,2452,0.048,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-07-01,202607,Oregon ODHS (Monthly Admin),11659,8464,274.83,2326718,602,2432,0.045,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-08-01,202608,Oregon ODHS (Monthly Admin),11297,8163,276.77,2259806,591,2408,0.045,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-09-01,202609,Oregon ODHS (Monthly Admin),11096,7946,275.65,2190612,592,2411,0.039,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-10-01,202610,Oregon ODHS (Monthly Admin),11081,7996,291.7,2332458,588,2431,0.037000000000000005,Benton,Willamette Valley,Urban (Metropolitan)
+41003,2026-11-01,202611,Oregon ODHS (Monthly Admin),11006,7955,294.48,2342910,595,2380,NA,Benton,Willamette Valley,Urban (Metropolitan)
+41005,2019-07-01,201907,Census SAIPE (July Admin),38787,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2020-07-01,202007,Census SAIPE (July Admin),45089,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2021-07-01,202107,Census SAIPE (July Admin),43893,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2022-07-01,202207,Census SAIPE (July Admin),48407,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2023-07-01,202307,Census SAIPE (July Admin),50648,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2024-07-01,202407,Census SAIPE (July Admin),54410,NA,NA,NA,NA,NA,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2025-08-01,202508,Oregon ODHS (Monthly Admin),49402,29925,324.37,9708060,3521,12177,0.052000000000000005,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2025-09-01,202509,Oregon ODHS (Monthly Admin),49126,29841,323.48,9654532,3542,12153,0.051,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2025-10-01,202510,Oregon ODHS (Monthly Admin),48546,29563,335.9,9930899,3468,12153,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2025-11-01,202511,Oregon ODHS (Monthly Admin),47577,28962,333.38,9656701,3293,12032,0.048,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2025-12-01,202512,Oregon ODHS (Monthly Admin),47077,28706,332.1,9535158.83,3281,12050,0.048,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-01-01,202601,Oregon ODHS (Monthly Admin),46109,28020,324.36,9091696,3266,12021,0.054000000000000006,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-02-01,202602,Oregon ODHS (Monthly Admin),45579,27772,324.9,9025929.92,3231,11940,0.053,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-03-01,202603,Oregon ODHS (Monthly Admin),44854,27274,322.35,8794596,2993,11879,0.05,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-04-01,202604,Oregon ODHS (Monthly Admin),44790,27204,322.46,8775025,2938,11846,0.045,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-05-01,202605,Oregon ODHS (Monthly Admin),44616,27112,322.56,8748480,2889,11811,0.045,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-06-01,202606,Oregon ODHS (Monthly Admin),44240,26860,321.78,8646289,2804,11796,0.05,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-07-01,202607,Oregon ODHS (Monthly Admin),43762,26608,320.85,8540616,2740,11767,0.05,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-08-01,202608,Oregon ODHS (Monthly Admin),43381,26437,322.13,8519383,2716,11701,0.048,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-09-01,202609,Oregon ODHS (Monthly Admin),42815,26088,322.36,8412681,2638,11614,0.04,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-10-01,202610,Oregon ODHS (Monthly Admin),42576,25960,335.77,8717848,2662,11587,0.042,Clackamas,Portland Metro,Urban (Metropolitan)
+41005,2026-11-01,202611,Oregon ODHS (Monthly Admin),41699,25518,334.93,8549200,2615,11431,NA,Clackamas,Portland Metro,Urban (Metropolitan)
+41007,2019-07-01,201907,Census SAIPE (July Admin),6541,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2020-07-01,202007,Census SAIPE (July Admin),7603,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2021-07-01,202107,Census SAIPE (July Admin),6804,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2022-07-01,202207,Census SAIPE (July Admin),7150,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2023-07-01,202307,Census SAIPE (July Admin),6904,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2024-07-01,202407,Census SAIPE (July Admin),7117,NA,NA,NA,NA,NA,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2025-08-01,202508,Oregon ODHS (Monthly Admin),6781,4394,295.13,1297103,673,1797,0.052000000000000005,Clatsop,Oregon Coast,Micropolitan
+41007,2025-09-01,202509,Oregon ODHS (Monthly Admin),6695,4340,294.96,1280443,663,1802,0.051,Clatsop,Oregon Coast,Micropolitan
+41007,2025-10-01,202510,Oregon ODHS (Monthly Admin),6609,4271,303.48,1296464,651,1785,NA,Clatsop,Oregon Coast,Micropolitan
+41007,2025-11-01,202511,Oregon ODHS (Monthly Admin),6561,4220,299.29,1263296,633,1771,0.05,Clatsop,Oregon Coast,Micropolitan
+41007,2025-12-01,202512,Oregon ODHS (Monthly Admin),6528,4207,305.44,1285297.73,627,1769,0.052000000000000005,Clatsop,Oregon Coast,Micropolitan
+41007,2026-01-01,202601,Oregon ODHS (Monthly Admin),6430,4170,295.41,1232141,637,1745,0.057999999999999996,Clatsop,Oregon Coast,Micropolitan
+41007,2026-02-01,202602,Oregon ODHS (Monthly Admin),6414,4173,295.08,1231678.99,647,1738,0.055,Clatsop,Oregon Coast,Micropolitan
+41007,2026-03-01,202603,Oregon ODHS (Monthly Admin),6397,4169,293.43,1223587,648,1739,0.053,Clatsop,Oregon Coast,Micropolitan
+41007,2026-04-01,202604,Oregon ODHS (Monthly Admin),6169,3991,288.68,1152394,582,1734,0.044000000000000004,Clatsop,Oregon Coast,Micropolitan
+41007,2026-05-01,202605,Oregon ODHS (Monthly Admin),6143,3991,289.76,1156707,611,1750,0.044000000000000004,Clatsop,Oregon Coast,Micropolitan
+41007,2026-06-01,202606,Oregon ODHS (Monthly Admin),6092,3948,289.22,1142122,586,1741,0.05,Clatsop,Oregon Coast,Micropolitan
+41007,2026-07-01,202607,Oregon ODHS (Monthly Admin),6022,3913,287.73,1126177,586,1733,0.049,Clatsop,Oregon Coast,Micropolitan
+41007,2026-08-01,202608,Oregon ODHS (Monthly Admin),6058,3921,289.33,1134735,587,1732,0.046,Clatsop,Oregon Coast,Micropolitan
+41007,2026-09-01,202609,Oregon ODHS (Monthly Admin),5932,3874,287.61,1114480,602,1727,0.040999999999999995,Clatsop,Oregon Coast,Micropolitan
+41007,2026-10-01,202610,Oregon ODHS (Monthly Admin),5896,3873,300.5,1163826,616,1734,0.042,Clatsop,Oregon Coast,Micropolitan
+41007,2026-11-01,202611,Oregon ODHS (Monthly Admin),5803,3805,301.97,1148993,595,1706,NA,Clatsop,Oregon Coast,Micropolitan
+41009,2019-07-01,201907,Census SAIPE (July Admin),7244,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2020-07-01,202007,Census SAIPE (July Admin),8421,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2021-07-01,202107,Census SAIPE (July Admin),8616,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2022-07-01,202207,Census SAIPE (July Admin),9079,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2023-07-01,202307,Census SAIPE (July Admin),9328,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2024-07-01,202407,Census SAIPE (July Admin),9648,NA,NA,NA,NA,NA,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2025-08-01,202508,Oregon ODHS (Monthly Admin),9060,5571,308.44,1718323,580,2568,0.065,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2025-09-01,202509,Oregon ODHS (Monthly Admin),9092,5571,307.7,1714215,579,2544,0.062,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2025-10-01,202510,Oregon ODHS (Monthly Admin),9015,5536,320.95,1776770,587,2520,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2025-11-01,202511,Oregon ODHS (Monthly Admin),8870,5461,318.97,1741898,562,2495,0.059000000000000004,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2025-12-01,202512,Oregon ODHS (Monthly Admin),8816,5438,318.77,1733770.18,547,2490,0.059000000000000004,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-01-01,202601,Oregon ODHS (Monthly Admin),8779,5429,311.84,1693311,557,2496,0.068,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-02-01,202602,Oregon ODHS (Monthly Admin),8798,5431,312.81,1698885.61,538,2472,0.067,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-03-01,202603,Oregon ODHS (Monthly Admin),8820,5453,312.5,1704056,542,2485,0.064,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-04-01,202604,Oregon ODHS (Monthly Admin),8570,5264,309.22,1627721,491,2480,0.055,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-05-01,202605,Oregon ODHS (Monthly Admin),8437,5187,310.32,1609634,477,2471,0.054000000000000006,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-06-01,202606,Oregon ODHS (Monthly Admin),8419,5157,310.81,1602827,474,2448,0.06,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-07-01,202607,Oregon ODHS (Monthly Admin),8379,5136,309.62,1590199,476,2424,0.06,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-08-01,202608,Oregon ODHS (Monthly Admin),8279,5090,311.66,1586351,478,2400,0.057,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-09-01,202609,Oregon ODHS (Monthly Admin),8178,5005,312.47,1563924,456,2374,0.048,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-10-01,202610,Oregon ODHS (Monthly Admin),8197,5001,325.91,1629853,474,2389,0.049,Columbia,Portland Metro,Urban (Metropolitan)
+41009,2026-11-01,202611,Oregon ODHS (Monthly Admin),8128,4947,328.66,1626187,476,2359,NA,Columbia,Portland Metro,Urban (Metropolitan)
+41011,2019-07-01,201907,Census SAIPE (July Admin),14115,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2020-07-01,202007,Census SAIPE (July Admin),16408,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2021-07-01,202107,Census SAIPE (July Admin),16142,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2022-07-01,202207,Census SAIPE (July Admin),16957,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2023-07-01,202307,Census SAIPE (July Admin),17145,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2024-07-01,202407,Census SAIPE (July Admin),17167,NA,NA,NA,NA,NA,NA,Coos,Oregon Coast,Micropolitan
+41011,2025-08-01,202508,Oregon ODHS (Monthly Admin),15917,10219,286.72,2930279,1162,4946,0.064,Coos,Oregon Coast,Micropolitan
+41011,2025-09-01,202509,Oregon ODHS (Monthly Admin),15784,10201,282.81,2885532,1157,4914,0.059000000000000004,Coos,Oregon Coast,Micropolitan
+41011,2025-10-01,202510,Oregon ODHS (Monthly Admin),15676,10139,296.15,3003270,1169,4899,NA,Coos,Oregon Coast,Micropolitan
+41011,2025-11-01,202511,Oregon ODHS (Monthly Admin),15488,10008,294.85,2951452,1140,4853,0.055999999999999994,Coos,Oregon Coast,Micropolitan
+41011,2025-12-01,202512,Oregon ODHS (Monthly Admin),15373,9980,292.23,2917007.21,1129,4842,0.057,Coos,Oregon Coast,Micropolitan
+41011,2026-01-01,202601,Oregon ODHS (Monthly Admin),15276,9924,285.74,2836301,1128,4828,0.065,Coos,Oregon Coast,Micropolitan
+41011,2026-02-01,202602,Oregon ODHS (Monthly Admin),15164,9874,287.09,2835340.09,1110,4819,0.061,Coos,Oregon Coast,Micropolitan
+41011,2026-03-01,202603,Oregon ODHS (Monthly Admin),15093,9808,285.99,2805516,1087,4804,0.057999999999999996,Coos,Oregon Coast,Micropolitan
+41011,2026-04-01,202604,Oregon ODHS (Monthly Admin),14432,9289,281.1,2611743,958,4778,0.051,Coos,Oregon Coast,Micropolitan
+41011,2026-05-01,202605,Oregon ODHS (Monthly Admin),14283,9217,280.78,2588489,913,4759,0.053,Coos,Oregon Coast,Micropolitan
+41011,2026-06-01,202606,Oregon ODHS (Monthly Admin),14168,9144,280.24,2563039,890,4753,0.057,Coos,Oregon Coast,Micropolitan
+41011,2026-07-01,202607,Oregon ODHS (Monthly Admin),14038,9045,280.42,2536949,897,4723,0.06,Coos,Oregon Coast,Micropolitan
+41011,2026-08-01,202608,Oregon ODHS (Monthly Admin),13922,8969,281.68,2527199,884,4697,0.057,Coos,Oregon Coast,Micropolitan
+41011,2026-09-01,202609,Oregon ODHS (Monthly Admin),13754,8874,280.69,2491693,873,4673,0.047,Coos,Oregon Coast,Micropolitan
+41011,2026-10-01,202610,Oregon ODHS (Monthly Admin),13735,8836,293.63,2595430,861,4648,0.048,Coos,Oregon Coast,Micropolitan
+41011,2026-11-01,202611,Oregon ODHS (Monthly Admin),13563,8724,293.56,2561873,849,4593,NA,Coos,Oregon Coast,Micropolitan
+41013,2019-07-01,201907,Census SAIPE (July Admin),4472,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2020-07-01,202007,Census SAIPE (July Admin),5199,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2021-07-01,202107,Census SAIPE (July Admin),5133,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2022-07-01,202207,Census SAIPE (July Admin),5397,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2023-07-01,202307,Census SAIPE (July Admin),5663,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2024-07-01,202407,Census SAIPE (July Admin),5701,NA,NA,NA,NA,NA,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2025-08-01,202508,Oregon ODHS (Monthly Admin),4911,2845,311.23,885440,281,1163,0.055,Crook,Central Oregon,Urban (Metropolitan)
+41013,2025-09-01,202509,Oregon ODHS (Monthly Admin),4859,2829,311.33,880764,283,1164,0.055999999999999994,Crook,Central Oregon,Urban (Metropolitan)
+41013,2025-10-01,202510,Oregon ODHS (Monthly Admin),4795,2806,322.72,905543,281,1156,NA,Crook,Central Oregon,Urban (Metropolitan)
+41013,2025-11-01,202511,Oregon ODHS (Monthly Admin),4694,2731,320.01,873954,269,1132,0.057999999999999996,Crook,Central Oregon,Urban (Metropolitan)
+41013,2025-12-01,202512,Oregon ODHS (Monthly Admin),4657,2710,320.43,868678.2,259,1125,0.061,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-01-01,202601,Oregon ODHS (Monthly Admin),4573,2683,313.77,842167,258,1105,0.073,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-02-01,202602,Oregon ODHS (Monthly Admin),4594,2704,314.07,849562.87,266,1096,0.068,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-03-01,202603,Oregon ODHS (Monthly Admin),4575,2694,309.59,834347,274,1091,0.064,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-04-01,202604,Oregon ODHS (Monthly Admin),4571,2692,310.6,836444,265,1096,0.055999999999999994,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-05-01,202605,Oregon ODHS (Monthly Admin),4541,2682,312.33,837980,268,1092,0.055,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-06-01,202606,Oregon ODHS (Monthly Admin),4457,2642,313.41,828341,275,1063,0.057,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-07-01,202607,Oregon ODHS (Monthly Admin),4430,2625,313,821932,268,1067,0.059000000000000004,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-08-01,202608,Oregon ODHS (Monthly Admin),4324,2559,315.2,806914,274,1053,0.055,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-09-01,202609,Oregon ODHS (Monthly Admin),4243,2521,314.48,793119,266,1057,0.047,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-10-01,202610,Oregon ODHS (Monthly Admin),4266,2516,327.04,822832,267,1056,0.048,Crook,Central Oregon,Urban (Metropolitan)
+41013,2026-11-01,202611,Oregon ODHS (Monthly Admin),4120,2463,323.51,797126,271,1035,NA,Crook,Central Oregon,Urban (Metropolitan)
+41015,2019-07-01,201907,Census SAIPE (July Admin),4270,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2020-07-01,202007,Census SAIPE (July Admin),4964,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2021-07-01,202107,Census SAIPE (July Admin),4873,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2022-07-01,202207,Census SAIPE (July Admin),5249,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2023-07-01,202307,Census SAIPE (July Admin),5522,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2024-07-01,202407,Census SAIPE (July Admin),5485,NA,NA,NA,NA,NA,NA,Curry,Oregon Coast,Micropolitan
+41015,2025-08-01,202508,Oregon ODHS (Monthly Admin),5137,3446,279.07,961670,549,1508,0.067,Curry,Oregon Coast,Micropolitan
+41015,2025-09-01,202509,Oregon ODHS (Monthly Admin),5087,3405,278.94,949787,552,1502,0.065,Curry,Oregon Coast,Micropolitan
+41015,2025-10-01,202510,Oregon ODHS (Monthly Admin),5010,3385,286.07,968631,554,1501,NA,Curry,Oregon Coast,Micropolitan
+41015,2025-11-01,202511,Oregon ODHS (Monthly Admin),4969,3347,285.3,955199,528,1485,0.064,Curry,Oregon Coast,Micropolitan
+41015,2025-12-01,202512,Oregon ODHS (Monthly Admin),4960,3339,284.62,950619.23,528,1481,0.066,Curry,Oregon Coast,Micropolitan
+41015,2026-01-01,202601,Oregon ODHS (Monthly Admin),4895,3306,277.78,918604,520,1466,0.075,Curry,Oregon Coast,Micropolitan
+41015,2026-02-01,202602,Oregon ODHS (Monthly Admin),4882,3302,278.56,920092.1,509,1467,0.07,Curry,Oregon Coast,Micropolitan
+41015,2026-03-01,202603,Oregon ODHS (Monthly Admin),4843,3298,277.09,914106,496,1478,0.065,Curry,Oregon Coast,Micropolitan
+41015,2026-04-01,202604,Oregon ODHS (Monthly Admin),4629,3119,272.17,849174,427,1446,0.057999999999999996,Curry,Oregon Coast,Micropolitan
+41015,2026-05-01,202605,Oregon ODHS (Monthly Admin),4596,3091,272.52,842620,424,1454,0.057999999999999996,Curry,Oregon Coast,Micropolitan
+41015,2026-06-01,202606,Oregon ODHS (Monthly Admin),4567,3054,273.16,834511,414,1448,0.063,Curry,Oregon Coast,Micropolitan
+41015,2026-07-01,202607,Oregon ODHS (Monthly Admin),4540,3045,272.5,830047,416,1451,0.059000000000000004,Curry,Oregon Coast,Micropolitan
+41015,2026-08-01,202608,Oregon ODHS (Monthly Admin),4517,3034,271.76,824799,414,1450,0.054000000000000006,Curry,Oregon Coast,Micropolitan
+41015,2026-09-01,202609,Oregon ODHS (Monthly Admin),4496,3027,267.76,810784,418,1447,0.048,Curry,Oregon Coast,Micropolitan
+41015,2026-10-01,202610,Oregon ODHS (Monthly Admin),4495,3021,282.87,854536,429,1440,0.051,Curry,Oregon Coast,Micropolitan
+41015,2026-11-01,202611,Oregon ODHS (Monthly Admin),4500,3032,281.97,855230,433,1432,NA,Curry,Oregon Coast,Micropolitan
+41017,2019-07-01,201907,Census SAIPE (July Admin),22341,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2020-07-01,202007,Census SAIPE (July Admin),25972,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2021-07-01,202107,Census SAIPE (July Admin),24661,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2022-07-01,202207,Census SAIPE (July Admin),24089,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2023-07-01,202307,Census SAIPE (July Admin),25121,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2024-07-01,202407,Census SAIPE (July Admin),26001,NA,NA,NA,NA,NA,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2025-08-01,202508,Oregon ODHS (Monthly Admin),24655,15333,308.42,4729331,2307,5863,0.048,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2025-09-01,202509,Oregon ODHS (Monthly Admin),24438,15202,306.73,4663158,2338,5837,0.047,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2025-10-01,202510,Oregon ODHS (Monthly Admin),24052,15051,318.64,4796126,2311,5779,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2025-11-01,202511,Oregon ODHS (Monthly Admin),23492,14711,315.74,4645529,2280,5705,0.047,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2025-12-01,202512,Oregon ODHS (Monthly Admin),23535,14714,314.88,4633790.03,2278,5725,0.049,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-01-01,202601,Oregon ODHS (Monthly Admin),23589,14775,310.04,4581399,2236,5732,0.057,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-02-01,202602,Oregon ODHS (Monthly Admin),23636,14861,310.87,4620499.82,2231,5734,0.055999999999999994,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-03-01,202603,Oregon ODHS (Monthly Admin),23631,14825,311.38,4616881,2194,5728,0.051,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-04-01,202604,Oregon ODHS (Monthly Admin),22681,14153,308.57,4367865,2027,5685,0.044000000000000004,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-05-01,202605,Oregon ODHS (Monthly Admin),22478,14037,308.37,4328848,2004,5687,0.044000000000000004,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-06-01,202606,Oregon ODHS (Monthly Admin),22123,13822,306.72,4239786,1984,5658,0.047,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-07-01,202607,Oregon ODHS (Monthly Admin),21830,13619,305.68,4163320,1970,5581,0.047,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-08-01,202608,Oregon ODHS (Monthly Admin),21485,13380,306.98,4107688,1971,5523,0.045,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-09-01,202609,Oregon ODHS (Monthly Admin),21253,13213,306.35,4048168,1944,5483,0.039,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-10-01,202610,Oregon ODHS (Monthly Admin),21030,13052,320.8,4187463,1917,5446,0.040999999999999995,Deschutes,Central Oregon,Urban (Metropolitan)
+41017,2026-11-01,202611,Oregon ODHS (Monthly Admin),20659,12831,321.21,4121784,1876,5368,NA,Deschutes,Central Oregon,Urban (Metropolitan)
+41019,2019-07-01,201907,Census SAIPE (July Admin),22954,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2020-07-01,202007,Census SAIPE (July Admin),26683,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2021-07-01,202107,Census SAIPE (July Admin),27001,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2022-07-01,202207,Census SAIPE (July Admin),28573,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2023-07-01,202307,Census SAIPE (July Admin),29392,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2024-07-01,202407,Census SAIPE (July Admin),30111,NA,NA,NA,NA,NA,NA,Douglas,Southern Oregon,Micropolitan
+41019,2025-08-01,202508,Oregon ODHS (Monthly Admin),27512,16884,298.85,5047034,1932,8057,0.066,Douglas,Southern Oregon,Micropolitan
+41019,2025-09-01,202509,Oregon ODHS (Monthly Admin),27389,16793,299.43,5029569,1897,7995,0.062,Douglas,Southern Oregon,Micropolitan
+41019,2025-10-01,202510,Oregon ODHS (Monthly Admin),27040,16600,311.15,5166350,1878,7913,NA,Douglas,Southern Oregon,Micropolitan
+41019,2025-11-01,202511,Oregon ODHS (Monthly Admin),26741,16422,309.26,5080161,1839,7867,0.059000000000000004,Douglas,Southern Oregon,Micropolitan
+41019,2025-12-01,202512,Oregon ODHS (Monthly Admin),26570,16355,307.44,5029692.92,1822,7883,0.061,Douglas,Southern Oregon,Micropolitan
+41019,2026-01-01,202601,Oregon ODHS (Monthly Admin),26471,16283,302.03,4919434,1812,7862,0.071,Douglas,Southern Oregon,Micropolitan
+41019,2026-02-01,202602,Oregon ODHS (Monthly Admin),26302,16204,301.69,4890061.62,1783,7838,0.067,Douglas,Southern Oregon,Micropolitan
+41019,2026-03-01,202603,Oregon ODHS (Monthly Admin),26179,16125,302.1,4872920,1781,7852,0.063,Douglas,Southern Oregon,Micropolitan
+41019,2026-04-01,202604,Oregon ODHS (Monthly Admin),25208,15396,296.69,4569319,1587,7780,0.057,Douglas,Southern Oregon,Micropolitan
+41019,2026-05-01,202605,Oregon ODHS (Monthly Admin),24993,15262,298.12,4551050,1536,7771,0.057,Douglas,Southern Oregon,Micropolitan
+41019,2026-06-01,202606,Oregon ODHS (Monthly Admin),24817,15149,296.92,4499272,1502,7728,0.061,Douglas,Southern Oregon,Micropolitan
+41019,2026-07-01,202607,Oregon ODHS (Monthly Admin),24548,14998,296.19,4443494,1478,7661,0.062,Douglas,Southern Oregon,Micropolitan
+41019,2026-08-01,202608,Oregon ODHS (Monthly Admin),24363,14845,297.32,4415276,1461,7621,0.06,Douglas,Southern Oregon,Micropolitan
+41019,2026-09-01,202609,Oregon ODHS (Monthly Admin),24183,14701,298.14,4384105,1430,7569,0.051,Douglas,Southern Oregon,Micropolitan
+41019,2026-10-01,202610,Oregon ODHS (Monthly Admin),23944,14547,311.69,4534726,1469,7517,0.053,Douglas,Southern Oregon,Micropolitan
+41019,2026-11-01,202611,Oregon ODHS (Monthly Admin),23690,14424,312.55,4509114,1469,7528,NA,Douglas,Southern Oregon,Micropolitan
+41021,2019-07-01,201907,Census SAIPE (July Admin),262,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2020-07-01,202007,Census SAIPE (July Admin),304,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2021-07-01,202107,Census SAIPE (July Admin),303,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2022-07-01,202207,Census SAIPE (July Admin),386,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2023-07-01,202307,Census SAIPE (July Admin),439,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2024-07-01,202407,Census SAIPE (July Admin),419,NA,NA,NA,NA,NA,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2025-08-01,202508,Oregon ODHS (Monthly Admin),398,219,312.46,68429,7,110,0.057999999999999996,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2025-09-01,202509,Oregon ODHS (Monthly Admin),401,220,309.28,68042,7,111,0.06,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2025-10-01,202510,Oregon ODHS (Monthly Admin),395,219,313.79,68721,6,115,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2025-11-01,202511,Oregon ODHS (Monthly Admin),388,216,308.55,66647,7,113,0.055,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2025-12-01,202512,Oregon ODHS (Monthly Admin),386,214,306.51,65593.87,7,110,0.057,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-01-01,202601,Oregon ODHS (Monthly Admin),398,218,305.27,66549,6,110,0.07200000000000001,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-02-01,202602,Oregon ODHS (Monthly Admin),395,217,305.27,66242.95,6,107,0.063,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-03-01,202603,Oregon ODHS (Monthly Admin),376,213,312.16,66491,6,106,0.052000000000000005,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-04-01,202604,Oregon ODHS (Monthly Admin),361,205,326.6,66954,7,102,0.052000000000000005,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-05-01,202605,Oregon ODHS (Monthly Admin),365,203,320.05,64970,5,104,0.045,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-06-01,202606,Oregon ODHS (Monthly Admin),352,200,313.91,62781,6,105,0.049,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-07-01,202607,Oregon ODHS (Monthly Admin),341,191,310.27,59262,4,103,0.05,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-08-01,202608,Oregon ODHS (Monthly Admin),332,187,299.05,55922,4,102,0.040999999999999995,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-09-01,202609,Oregon ODHS (Monthly Admin),338,189,296.08,55959,6,105,0.035,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-10-01,202610,Oregon ODHS (Monthly Admin),330,189,306.42,57913,6,104,0.037000000000000005,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41021,2026-11-01,202611,Oregon ODHS (Monthly Admin),326,187,303.01,56662,9,104,NA,Gilliam,Columbia Gorge & North Central,Rural-Frontier
+41023,2019-07-01,201907,Census SAIPE (July Admin),1199,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2020-07-01,202007,Census SAIPE (July Admin),1394,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2021-07-01,202107,Census SAIPE (July Admin),1314,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2022-07-01,202207,Census SAIPE (July Admin),1453,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2023-07-01,202307,Census SAIPE (July Admin),1437,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2024-07-01,202407,Census SAIPE (July Admin),1377,NA,NA,NA,NA,NA,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2025-08-01,202508,Oregon ODHS (Monthly Admin),1309,789,295.7,233311,64,385,0.062,Grant,Eastern Oregon,Rural-Frontier
+41023,2025-09-01,202509,Oregon ODHS (Monthly Admin),1298,779,296.42,230912,64,378,0.059000000000000004,Grant,Eastern Oregon,Rural-Frontier
+41023,2025-10-01,202510,Oregon ODHS (Monthly Admin),1289,777,306.5,238148,64,378,NA,Grant,Eastern Oregon,Rural-Frontier
+41023,2025-11-01,202511,Oregon ODHS (Monthly Admin),1257,765,291.87,223280,61,375,0.069,Grant,Eastern Oregon,Rural-Frontier
+41023,2025-12-01,202512,Oregon ODHS (Monthly Admin),1269,767,295.06,226307.39,57,379,0.075,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-01-01,202601,Oregon ODHS (Monthly Admin),1266,765,290.63,222333,54,380,0.095,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-02-01,202602,Oregon ODHS (Monthly Admin),1251,767,286.82,219988.85,59,379,0.08800000000000001,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-03-01,202603,Oregon ODHS (Monthly Admin),1234,760,286.42,217678,58,374,0.086,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-04-01,202604,Oregon ODHS (Monthly Admin),1190,735,278.12,204421,56,368,0.07200000000000001,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-05-01,202605,Oregon ODHS (Monthly Admin),1170,732,271.69,199150,50,361,0.057,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-06-01,202606,Oregon ODHS (Monthly Admin),1147,713,279.43,199513,50,363,0.06,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-07-01,202607,Oregon ODHS (Monthly Admin),1136,704,278.01,195994,53,354,0.059000000000000004,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-08-01,202608,Oregon ODHS (Monthly Admin),1130,702,274.93,193273,53,355,0.055999999999999994,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-09-01,202609,Oregon ODHS (Monthly Admin),1136,702,279.74,196656,49,360,0.048,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-10-01,202610,Oregon ODHS (Monthly Admin),1135,694,297.72,206618,51,357,0.052000000000000005,Grant,Eastern Oregon,Rural-Frontier
+41023,2026-11-01,202611,Oregon ODHS (Monthly Admin),1111,685,294.02,201403,54,362,NA,Grant,Eastern Oregon,Rural-Frontier
+41025,2019-07-01,201907,Census SAIPE (July Admin),1257,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2020-07-01,202007,Census SAIPE (July Admin),1461,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2021-07-01,202107,Census SAIPE (July Admin),1614,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2022-07-01,202207,Census SAIPE (July Admin),1731,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2023-07-01,202307,Census SAIPE (July Admin),1677,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2024-07-01,202407,Census SAIPE (July Admin),1617,NA,NA,NA,NA,NA,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2025-08-01,202508,Oregon ODHS (Monthly Admin),1394,837,274.07,229399,51,427,0.040999999999999995,Harney,Eastern Oregon,Rural-Frontier
+41025,2025-09-01,202509,Oregon ODHS (Monthly Admin),1377,827,274.08,226666,57,421,0.042,Harney,Eastern Oregon,Rural-Frontier
+41025,2025-10-01,202510,Oregon ODHS (Monthly Admin),1340,810,289.32,234348,57,418,NA,Harney,Eastern Oregon,Rural-Frontier
+41025,2025-11-01,202511,Oregon ODHS (Monthly Admin),1331,795,289.61,230241,57,416,0.047,Harney,Eastern Oregon,Rural-Frontier
+41025,2025-12-01,202512,Oregon ODHS (Monthly Admin),1346,794,289.19,229619.63,55,416,0.05,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-01-01,202601,Oregon ODHS (Monthly Admin),1339,799,283.86,226802,58,424,0.063,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-02-01,202602,Oregon ODHS (Monthly Admin),1341,798,288.24,230019,60,420,0.059000000000000004,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-03-01,202603,Oregon ODHS (Monthly Admin),1329,796,288.21,229419,54,416,0.057,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-04-01,202604,Oregon ODHS (Monthly Admin),1281,767,282.56,216726,47,409,0.045,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-05-01,202605,Oregon ODHS (Monthly Admin),1222,742,279.39,207306,42,400,0.044000000000000004,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-06-01,202606,Oregon ODHS (Monthly Admin),1186,729,275.92,201143,39,392,0.046,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-07-01,202607,Oregon ODHS (Monthly Admin),1155,713,274.22,195519,45,390,0.046,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-08-01,202608,Oregon ODHS (Monthly Admin),1152,705,281.1,198179,45,384,0.042,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-09-01,202609,Oregon ODHS (Monthly Admin),1145,705,277.44,195592,43,379,0.039,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-10-01,202610,Oregon ODHS (Monthly Admin),1181,708,296.39,209846,42,388,0.043,Harney,Eastern Oregon,Rural-Frontier
+41025,2026-11-01,202611,Oregon ODHS (Monthly Admin),1188,710,289.85,205792,43,394,NA,Harney,Eastern Oregon,Rural-Frontier
+41027,2019-07-01,201907,Census SAIPE (July Admin),2497,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2020-07-01,202007,Census SAIPE (July Admin),2903,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2021-07-01,202107,Census SAIPE (July Admin),2840,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2022-07-01,202207,Census SAIPE (July Admin),2947,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2023-07-01,202307,Census SAIPE (July Admin),2894,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2024-07-01,202407,Census SAIPE (July Admin),2989,NA,NA,NA,NA,NA,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2025-08-01,202508,Oregon ODHS (Monthly Admin),2830,1585,320.76,508398,116,513,0.044000000000000004,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2025-09-01,202509,Oregon ODHS (Monthly Admin),2745,1550,318.46,493608,119,512,0.038,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2025-10-01,202510,Oregon ODHS (Monthly Admin),2735,1533,333.4,511106,128,518,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2025-11-01,202511,Oregon ODHS (Monthly Admin),2623,1476,328.8,485309,125,509,0.039,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2025-12-01,202512,Oregon ODHS (Monthly Admin),2630,1484,322.6,478740.93,134,510,0.040999999999999995,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-01-01,202601,Oregon ODHS (Monthly Admin),2621,1471,315.21,463675,135,506,0.046,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-02-01,202602,Oregon ODHS (Monthly Admin),2665,1494,317.43,474240.75,132,502,0.043,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-03-01,202603,Oregon ODHS (Monthly Admin),2619,1466,315.21,462099,125,505,0.038,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-04-01,202604,Oregon ODHS (Monthly Admin),2620,1473,315.91,465337,125,513,0.036000000000000004,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-05-01,202605,Oregon ODHS (Monthly Admin),2573,1462,317.96,464860,123,504,0.039,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-06-01,202606,Oregon ODHS (Monthly Admin),2520,1435,314.07,450690,118,500,0.039,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-07-01,202607,Oregon ODHS (Monthly Admin),2488,1412,315.83,445957,113,495,0.039,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-08-01,202608,Oregon ODHS (Monthly Admin),2400,1375,316.29,434903,108,487,0.037000000000000005,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-09-01,202609,Oregon ODHS (Monthly Admin),2334,1342,316.57,424841,108,479,0.028999999999999998,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-10-01,202610,Oregon ODHS (Monthly Admin),2316,1337,325.07,434619,112,477,0.033,Hood River,Columbia Gorge & North Central,Micropolitan
+41027,2026-11-01,202611,Oregon ODHS (Monthly Admin),2277,1310,326.66,427931,106,479,NA,Hood River,Columbia Gorge & North Central,Micropolitan
+41029,2019-07-01,201907,Census SAIPE (July Admin),40692,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2020-07-01,202007,Census SAIPE (July Admin),47304,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2021-07-01,202107,Census SAIPE (July Admin),45371,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2022-07-01,202207,Census SAIPE (July Admin),47599,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2023-07-01,202307,Census SAIPE (July Admin),49299,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2024-07-01,202407,Census SAIPE (July Admin),50454,NA,NA,NA,NA,NA,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2025-08-01,202508,Oregon ODHS (Monthly Admin),47276,28773,316.72,9114384,3801,11055,0.06,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2025-09-01,202509,Oregon ODHS (Monthly Admin),47070,28616,316.67,9063762,3831,10991,0.055,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2025-10-01,202510,Oregon ODHS (Monthly Admin),46158,28196,327.87,9246829,3766,10885,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2025-11-01,202511,Oregon ODHS (Monthly Admin),45491,27751,325.17,9025977,3666,10878,0.052000000000000005,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2025-12-01,202512,Oregon ODHS (Monthly Admin),45157,27617,323.98,8950056.55,3635,10884,0.054000000000000006,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-01-01,202601,Oregon ODHS (Monthly Admin),45073,27600,317.16,8757125,3609,10886,0.066,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-02-01,202602,Oregon ODHS (Monthly Admin),45009,27563,318.26,8776127.86,3637,10891,0.064,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-03-01,202603,Oregon ODHS (Monthly Admin),44670,27437,316.65,8690960,3565,10892,0.06,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-04-01,202604,Oregon ODHS (Monthly Admin),43040,26267,313.23,8231613,3256,10804,0.052000000000000005,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-05-01,202605,Oregon ODHS (Monthly Admin),42641,26077,312.9,8163443,3192,10788,0.052000000000000005,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-06-01,202606,Oregon ODHS (Monthly Admin),42465,25877,312.76,8096723,3162,10756,0.06,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-07-01,202607,Oregon ODHS (Monthly Admin),42244,25684,312.17,8021248,3107,10682,0.063,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-08-01,202608,Oregon ODHS (Monthly Admin),41769,25388,314.26,7982196,3128,10591,0.059000000000000004,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-09-01,202609,Oregon ODHS (Monthly Admin),41402,25200,314.07,7917642,3088,10586,0.047,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-10-01,202610,Oregon ODHS (Monthly Admin),41153,25009,327.16,8182858,3047,10542,0.048,Jackson,Southern Oregon,Urban (Metropolitan)
+41029,2026-11-01,202611,Oregon ODHS (Monthly Admin),40470,24647,326.86,8057869,2983,10432,NA,Jackson,Southern Oregon,Urban (Metropolitan)
+41031,2019-07-01,201907,Census SAIPE (July Admin),5964,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2020-07-01,202007,Census SAIPE (July Admin),6933,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2021-07-01,202107,Census SAIPE (July Admin),7299,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2022-07-01,202207,Census SAIPE (July Admin),7048,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2023-07-01,202307,Census SAIPE (July Admin),7100,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2024-07-01,202407,Census SAIPE (July Admin),7151,NA,NA,NA,NA,NA,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2025-08-01,202508,Oregon ODHS (Monthly Admin),6316,3537,333.93,1181113,541,1342,0.059000000000000004,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2025-09-01,202509,Oregon ODHS (Monthly Admin),6221,3512,332.01,1166335,542,1329,0.055999999999999994,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2025-10-01,202510,Oregon ODHS (Monthly Admin),6157,3491,345.88,1207828,556,1320,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2025-11-01,202511,Oregon ODHS (Monthly Admin),6078,3440,343.48,1181917,546,1289,0.055,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2025-12-01,202512,Oregon ODHS (Monthly Admin),6027,3447,342.04,1179341.52,540,1287,0.057999999999999996,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-01-01,202601,Oregon ODHS (Monthly Admin),6026,3461,337.21,1167428,539,1290,0.067,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-02-01,202602,Oregon ODHS (Monthly Admin),5989,3437,338.11,1162437.15,541,1290,0.065,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-03-01,202603,Oregon ODHS (Monthly Admin),5974,3442,334.97,1153311,530,1282,0.059000000000000004,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-04-01,202604,Oregon ODHS (Monthly Admin),5949,3439,335,1152390,541,1281,0.049,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-05-01,202605,Oregon ODHS (Monthly Admin),5842,3393,334.74,1135774,529,1269,0.048,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-06-01,202606,Oregon ODHS (Monthly Admin),5797,3369,334.96,1128481,514,1252,0.054000000000000006,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-07-01,202607,Oregon ODHS (Monthly Admin),5736,3338,345.78,1154219,494,1240,0.055999999999999994,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-08-01,202608,Oregon ODHS (Monthly Admin),5654,3291,340.97,1122121,470,1207,0.055,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-09-01,202609,Oregon ODHS (Monthly Admin),5646,3261,338.15,1102693,484,1211,0.043,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-10-01,202610,Oregon ODHS (Monthly Admin),5649,3270,353,1154315,493,1208,0.043,Jefferson,Central Oregon,Urban (Metropolitan)
+41031,2026-11-01,202611,Oregon ODHS (Monthly Admin),5581,3249,349.26,1134738,480,1194,NA,Jefferson,Central Oregon,Urban (Metropolitan)
+41033,2019-07-01,201907,Census SAIPE (July Admin),19777,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2020-07-01,202007,Census SAIPE (July Admin),22990,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2021-07-01,202107,Census SAIPE (July Admin),24077,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2022-07-01,202207,Census SAIPE (July Admin),24973,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2023-07-01,202307,Census SAIPE (July Admin),26072,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2024-07-01,202407,Census SAIPE (July Admin),27201,NA,NA,NA,NA,NA,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2025-08-01,202508,Oregon ODHS (Monthly Admin),24970,15587,310.63,4843268,2170,6304,0.077,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2025-09-01,202509,Oregon ODHS (Monthly Admin),24888,15510,310.84,4822622,2147,6245,0.068,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2025-10-01,202510,Oregon ODHS (Monthly Admin),24570,15336,322.32,4944361,2123,6220,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2025-11-01,202511,Oregon ODHS (Monthly Admin),24179,15116,319.88,4836660,2040,6192,0.065,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2025-12-01,202512,Oregon ODHS (Monthly Admin),24162,15097,319.11,4818953.43,2042,6204,0.066,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-01-01,202601,Oregon ODHS (Monthly Admin),24164,15111,313.05,4732931,2024,6241,0.08,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-02-01,202602,Oregon ODHS (Monthly Admin),24044,15046,313.91,4725604.86,2007,6223,0.075,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-03-01,202603,Oregon ODHS (Monthly Admin),23823,14939,312.24,4666987,1994,6222,0.07,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-04-01,202604,Oregon ODHS (Monthly Admin),22598,14028,307.27,4313141,1751,6125,0.062,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-05-01,202605,Oregon ODHS (Monthly Admin),22419,13880,307.69,4273750,1696,6136,0.062,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-06-01,202606,Oregon ODHS (Monthly Admin),22099,13725,306.93,4215396,1664,6093,0.07400000000000001,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-07-01,202607,Oregon ODHS (Monthly Admin),22102,13688,307.5,4211244,1660,6046,0.077,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-08-01,202608,Oregon ODHS (Monthly Admin),22009,13644,310.65,4240690,1658,6006,0.07200000000000001,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-09-01,202609,Oregon ODHS (Monthly Admin),21915,13597,310.59,4225329,1684,6040,0.055999999999999994,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-10-01,202610,Oregon ODHS (Monthly Admin),21995,13600,324.39,4412338,1661,6071,0.059000000000000004,Josephine,Southern Oregon,Urban (Metropolitan)
+41033,2026-11-01,202611,Oregon ODHS (Monthly Admin),21726,13482,324.48,4375339,1623,6097,NA,Josephine,Southern Oregon,Urban (Metropolitan)
+41035,2019-07-01,201907,Census SAIPE (July Admin),16968,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2020-07-01,202007,Census SAIPE (July Admin),19725,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2021-07-01,202107,Census SAIPE (July Admin),19374,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2022-07-01,202207,Census SAIPE (July Admin),20025,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2023-07-01,202307,Census SAIPE (July Admin),20796,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2024-07-01,202407,Census SAIPE (July Admin),21218,NA,NA,NA,NA,NA,NA,Klamath,Southern Oregon,Micropolitan
+41035,2025-08-01,202508,Oregon ODHS (Monthly Admin),19660,11690,316.8,3703718,1374,5049,0.07200000000000001,Klamath,Southern Oregon,Micropolitan
+41035,2025-09-01,202509,Oregon ODHS (Monthly Admin),19645,11702,316.26,3701497,1390,5029,0.066,Klamath,Southern Oregon,Micropolitan
+41035,2025-10-01,202510,Oregon ODHS (Monthly Admin),19340,11540,328.73,3793533,1361,4990,NA,Klamath,Southern Oregon,Micropolitan
+41035,2025-11-01,202511,Oregon ODHS (Monthly Admin),19020,11351,324.47,3683054,1325,4946,0.069,Klamath,Southern Oregon,Micropolitan
+41035,2025-12-01,202512,Oregon ODHS (Monthly Admin),19026,11356,323.93,3678533.23,1300,4957,0.07400000000000001,Klamath,Southern Oregon,Micropolitan
+41035,2026-01-01,202601,Oregon ODHS (Monthly Admin),18912,11292,319.45,3607524,1304,4964,0.091,Klamath,Southern Oregon,Micropolitan
+41035,2026-02-01,202602,Oregon ODHS (Monthly Admin),18829,11279,321.07,3621647.11,1308,4944,0.085,Klamath,Southern Oregon,Micropolitan
+41035,2026-03-01,202603,Oregon ODHS (Monthly Admin),18799,11258,320.35,3606789,1314,4959,0.078,Klamath,Southern Oregon,Micropolitan
+41035,2026-04-01,202604,Oregon ODHS (Monthly Admin),18100,10721,317.07,3399642,1166,4929,0.066,Klamath,Southern Oregon,Micropolitan
+41035,2026-05-01,202605,Oregon ODHS (Monthly Admin),17964,10620,317.06,3367507,1140,4934,0.063,Klamath,Southern Oregon,Micropolitan
+41035,2026-06-01,202606,Oregon ODHS (Monthly Admin),17801,10527,314.66,3312776,1147,4912,0.068,Klamath,Southern Oregon,Micropolitan
+41035,2026-07-01,202607,Oregon ODHS (Monthly Admin),17619,10430,313.39,3269252,1149,4873,0.07,Klamath,Southern Oregon,Micropolitan
+41035,2026-08-01,202608,Oregon ODHS (Monthly Admin),17533,10382,315.62,3277080,1148,4814,0.068,Klamath,Southern Oregon,Micropolitan
+41035,2026-09-01,202609,Oregon ODHS (Monthly Admin),17448,10350,314.04,3250979,1134,4846,0.055,Klamath,Southern Oregon,Micropolitan
+41035,2026-10-01,202610,Oregon ODHS (Monthly Admin),17445,10383,328.42,3409938,1157,4848,0.057,Klamath,Southern Oregon,Micropolitan
+41035,2026-11-01,202611,Oregon ODHS (Monthly Admin),17269,10282,327.7,3369434,1147,4816,NA,Klamath,Southern Oregon,Micropolitan
+41037,2019-07-01,201907,Census SAIPE (July Admin),1399,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2020-07-01,202007,Census SAIPE (July Admin),1626,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2021-07-01,202107,Census SAIPE (July Admin),1756,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2022-07-01,202207,Census SAIPE (July Admin),1949,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2023-07-01,202307,Census SAIPE (July Admin),1995,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2024-07-01,202407,Census SAIPE (July Admin),2118,NA,NA,NA,NA,NA,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2025-08-01,202508,Oregon ODHS (Monthly Admin),2017,1205,302.66,364707,91,614,0.053,Lake,Eastern Oregon,Rural-Frontier
+41037,2025-09-01,202509,Oregon ODHS (Monthly Admin),2010,1196,301.43,360513,95,621,0.053,Lake,Eastern Oregon,Rural-Frontier
+41037,2025-10-01,202510,Oregon ODHS (Monthly Admin),1978,1183,314.49,372045,93,617,NA,Lake,Eastern Oregon,Rural-Frontier
+41037,2025-11-01,202511,Oregon ODHS (Monthly Admin),1948,1171,311.51,364779,96,607,0.055999999999999994,Lake,Eastern Oregon,Rural-Frontier
+41037,2025-12-01,202512,Oregon ODHS (Monthly Admin),1977,1176,313.39,368542.08,96,610,0.061,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-01-01,202601,Oregon ODHS (Monthly Admin),1955,1168,305.62,356966,92,601,0.073,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-02-01,202602,Oregon ODHS (Monthly Admin),1963,1174,301.42,353865.92,94,605,0.073,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-03-01,202603,Oregon ODHS (Monthly Admin),1920,1154,301.46,347890,93,593,0.064,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-04-01,202604,Oregon ODHS (Monthly Admin),1922,1136,307.09,348850,93,580,0.057999999999999996,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-05-01,202605,Oregon ODHS (Monthly Admin),1888,1125,303.76,341730,98,572,0.055999999999999994,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-06-01,202606,Oregon ODHS (Monthly Admin),1870,1122,300.61,337283,101,567,0.057,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-07-01,202607,Oregon ODHS (Monthly Admin),1835,1101,301.37,331809,90,565,0.057,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-08-01,202608,Oregon ODHS (Monthly Admin),1824,1101,302.09,332600,93,554,0.055,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-09-01,202609,Oregon ODHS (Monthly Admin),1808,1087,297.24,323097,91,546,0.046,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-10-01,202610,Oregon ODHS (Monthly Admin),1775,1073,307.19,329917,90,543,0.048,Lake,Eastern Oregon,Rural-Frontier
+41037,2026-11-01,202611,Oregon ODHS (Monthly Admin),1744,1060,308.85,327685,100,538,NA,Lake,Eastern Oregon,Rural-Frontier
+41039,2019-07-01,201907,Census SAIPE (July Admin),63284,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2020-07-01,202007,Census SAIPE (July Admin),73566,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2021-07-01,202107,Census SAIPE (July Admin),73483,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2022-07-01,202207,Census SAIPE (July Admin),74726,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2023-07-01,202307,Census SAIPE (July Admin),75593,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2024-07-01,202407,Census SAIPE (July Admin),76461,NA,NA,NA,NA,NA,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2025-08-01,202508,Oregon ODHS (Monthly Admin),73014,48486,293.31,14222656,6624,20074,0.055999999999999994,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2025-09-01,202509,Oregon ODHS (Monthly Admin),72688,48357,292.59,14150590,6586,20005,0.054000000000000006,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2025-10-01,202510,Oregon ODHS (Monthly Admin),71996,48019,305.36,14663545,6549,19800,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2025-11-01,202511,Oregon ODHS (Monthly Admin),70817,47153,303.39,14307499,6377,19601,0.049,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2025-12-01,202512,Oregon ODHS (Monthly Admin),70237,46810,301.71,14125479.27,6345,19566,0.05,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-01-01,202601,Oregon ODHS (Monthly Admin),70077,46794,295.73,13841614,6314,19613,0.057999999999999996,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-02-01,202602,Oregon ODHS (Monthly Admin),69704,46686,296.16,13829881.44,6286,19585,0.055999999999999994,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-03-01,202603,Oregon ODHS (Monthly Admin),69439,46620,295.23,13766894,6315,19629,0.051,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-04-01,202604,Oregon ODHS (Monthly Admin),67463,45081,292.38,13184443,5837,19587,0.046,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-05-01,202605,Oregon ODHS (Monthly Admin),67023,44800,292.46,13106173,5784,19569,0.048,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-06-01,202606,Oregon ODHS (Monthly Admin),66518,44496,291.65,12981315,5741,19539,0.053,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-07-01,202607,Oregon ODHS (Monthly Admin),65945,43962,289.85,12746515,5700,19466,0.054000000000000006,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-08-01,202608,Oregon ODHS (Monthly Admin),64969,43292,291.22,12611467,5626,19306,0.053,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-09-01,202609,Oregon ODHS (Monthly Admin),64352,42837,290.44,12444783,5572,19333,0.044000000000000004,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-10-01,202610,Oregon ODHS (Monthly Admin),63990,42629,304.79,12993713,5512,19311,0.044000000000000004,Lane,Willamette Valley,Urban (Metropolitan)
+41039,2026-11-01,202611,Oregon ODHS (Monthly Admin),62957,42027,304.93,12816766,5417,19040,NA,Lane,Willamette Valley,Urban (Metropolitan)
+41041,2019-07-01,201907,Census SAIPE (July Admin),9643,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2020-07-01,202007,Census SAIPE (July Admin),11210,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2021-07-01,202107,Census SAIPE (July Admin),10577,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2022-07-01,202207,Census SAIPE (July Admin),10662,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2023-07-01,202307,Census SAIPE (July Admin),10718,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2024-07-01,202407,Census SAIPE (July Admin),11045,NA,NA,NA,NA,NA,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2025-08-01,202508,Oregon ODHS (Monthly Admin),10233,6669,285.56,1904717,1043,3032,0.061,Lincoln,Oregon Coast,Micropolitan
+41041,2025-09-01,202509,Oregon ODHS (Monthly Admin),10067,6564,284.74,1869333,1044,2994,0.06,Lincoln,Oregon Coast,Micropolitan
+41041,2025-10-01,202510,Oregon ODHS (Monthly Admin),9963,6493,297.48,1931866,1036,2978,NA,Lincoln,Oregon Coast,Micropolitan
+41041,2025-11-01,202511,Oregon ODHS (Monthly Admin),9706,6352,295.23,1875575,1004,2937,0.057999999999999996,Lincoln,Oregon Coast,Micropolitan
+41041,2025-12-01,202512,Oregon ODHS (Monthly Admin),9669,6350,296.49,1883037.48,980,2949,0.061,Lincoln,Oregon Coast,Micropolitan
+41041,2026-01-01,202601,Oregon ODHS (Monthly Admin),9582,6319,288.5,1823620,965,2940,0.068,Lincoln,Oregon Coast,Micropolitan
+41041,2026-02-01,202602,Oregon ODHS (Monthly Admin),9531,6322,286.24,1810497.75,952,2915,0.066,Lincoln,Oregon Coast,Micropolitan
+41041,2026-03-01,202603,Oregon ODHS (Monthly Admin),9420,6270,286.72,1798573,928,2898,0.06,Lincoln,Oregon Coast,Micropolitan
+41041,2026-04-01,202604,Oregon ODHS (Monthly Admin),9026,5993,282.18,1691925,837,2869,0.052000000000000005,Lincoln,Oregon Coast,Micropolitan
+41041,2026-05-01,202605,Oregon ODHS (Monthly Admin),8885,5901,279.3,1648991,813,2846,0.054000000000000006,Lincoln,Oregon Coast,Micropolitan
+41041,2026-06-01,202606,Oregon ODHS (Monthly Admin),8816,5835,276.99,1617083,783,2868,0.059000000000000004,Lincoln,Oregon Coast,Micropolitan
+41041,2026-07-01,202607,Oregon ODHS (Monthly Admin),8730,5788,277.76,1608520,787,2832,0.059000000000000004,Lincoln,Oregon Coast,Micropolitan
+41041,2026-08-01,202608,Oregon ODHS (Monthly Admin),8511,5684,278.47,1583677,796,2797,0.057,Lincoln,Oregon Coast,Micropolitan
+41041,2026-09-01,202609,Oregon ODHS (Monthly Admin),8433,5614,279.63,1570663,780,2761,0.05,Lincoln,Oregon Coast,Micropolitan
+41041,2026-10-01,202610,Oregon ODHS (Monthly Admin),8300,5527,289.5,1600369,749,2736,0.051,Lincoln,Oregon Coast,Micropolitan
+41041,2026-11-01,202611,Oregon ODHS (Monthly Admin),8062,5396,288.99,1560277,729,2683,NA,Lincoln,Oregon Coast,Micropolitan
+41043,2019-07-01,201907,Census SAIPE (July Admin),22643,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2020-07-01,202007,Census SAIPE (July Admin),26323,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2021-07-01,202107,Census SAIPE (July Admin),27719,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2022-07-01,202207,Census SAIPE (July Admin),29129,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2023-07-01,202307,Census SAIPE (July Admin),29796,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2024-07-01,202407,Census SAIPE (July Admin),29887,NA,NA,NA,NA,NA,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2025-08-01,202508,Oregon ODHS (Monthly Admin),27131,16205,311.68,5051085,2037,7166,0.059000000000000004,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2025-09-01,202509,Oregon ODHS (Monthly Admin),26972,16121,311.35,5019816,2023,7113,0.057,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2025-10-01,202510,Oregon ODHS (Monthly Admin),26725,16031,323.53,5187230,2002,7127,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2025-11-01,202511,Oregon ODHS (Monthly Admin),26318,15765,320.06,5046320,1985,7061,0.052000000000000005,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2025-12-01,202512,Oregon ODHS (Monthly Admin),26183,15722,318.89,5014503.19,2009,7071,0.053,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-01-01,202601,Oregon ODHS (Monthly Admin),25929,15604,313.09,4886015,1989,7107,0.062,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-02-01,202602,Oregon ODHS (Monthly Admin),25744,15553,312.06,4854456.61,1976,7104,0.059000000000000004,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-03-01,202603,Oregon ODHS (Monthly Admin),25677,15518,312.11,4844495,1968,7100,0.055,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-04-01,202604,Oregon ODHS (Monthly Admin),24927,14934,309.52,4623679,1772,7045,0.049,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-05-01,202605,Oregon ODHS (Monthly Admin),24772,14816,308.87,4577413,1715,7024,0.05,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-06-01,202606,Oregon ODHS (Monthly Admin),24530,14654,309.37,4534686,1705,6993,0.055,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-07-01,202607,Oregon ODHS (Monthly Admin),24292,14525,307.47,4467278,1703,6952,0.055,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-08-01,202608,Oregon ODHS (Monthly Admin),24086,14374,311.88,4484487,1691,6934,0.053,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-09-01,202609,Oregon ODHS (Monthly Admin),23926,14247,312.43,4453084,1697,6860,0.044000000000000004,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-10-01,202610,Oregon ODHS (Monthly Admin),23701,14106,326.49,4605830,1699,6811,0.045,Linn,Willamette Valley,Urban (Metropolitan)
+41043,2026-11-01,202611,Oregon ODHS (Monthly Admin),23089,13787,325.37,4486513,1661,6697,NA,Linn,Willamette Valley,Urban (Metropolitan)
+41045,2019-07-01,201907,Census SAIPE (July Admin),7576,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2020-07-01,202007,Census SAIPE (July Admin),8807,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2021-07-01,202107,Census SAIPE (July Admin),8585,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2022-07-01,202207,Census SAIPE (July Admin),8742,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2023-07-01,202307,Census SAIPE (July Admin),8992,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2024-07-01,202407,Census SAIPE (July Admin),9223,NA,NA,NA,NA,NA,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2025-08-01,202508,Oregon ODHS (Monthly Admin),8593,4512,337.67,1523580,643,1980,0.044000000000000004,Malheur,Eastern Oregon,Micropolitan
+41045,2025-09-01,202509,Oregon ODHS (Monthly Admin),8490,4479,337.95,1513679,655,1980,0.044000000000000004,Malheur,Eastern Oregon,Micropolitan
+41045,2025-10-01,202510,Oregon ODHS (Monthly Admin),8418,4459,351.67,1568104,652,1974,NA,Malheur,Eastern Oregon,Micropolitan
+41045,2025-11-01,202511,Oregon ODHS (Monthly Admin),8241,4377,346.68,1517402,647,1975,0.040999999999999995,Malheur,Eastern Oregon,Micropolitan
+41045,2025-12-01,202512,Oregon ODHS (Monthly Admin),8179,4368,344.28,1503825.24,651,1987,0.047,Malheur,Eastern Oregon,Micropolitan
+41045,2026-01-01,202601,Oregon ODHS (Monthly Admin),8066,4335,338.69,1468202,626,1974,0.052000000000000005,Malheur,Eastern Oregon,Micropolitan
+41045,2026-02-01,202602,Oregon ODHS (Monthly Admin),8063,4338,340.08,1475251.96,629,1970,0.05,Malheur,Eastern Oregon,Micropolitan
+41045,2026-03-01,202603,Oregon ODHS (Monthly Admin),8030,4322,341.52,1476055,620,1958,0.043,Malheur,Eastern Oregon,Micropolitan
+41045,2026-04-01,202604,Oregon ODHS (Monthly Admin),7719,4099,338.78,1388984,532,1935,0.037000000000000005,Malheur,Eastern Oregon,Micropolitan
+41045,2026-05-01,202605,Oregon ODHS (Monthly Admin),7599,4029,337.46,1359947,510,1933,0.043,Malheur,Eastern Oregon,Micropolitan
+41045,2026-06-01,202606,Oregon ODHS (Monthly Admin),7534,3994,338.06,1350556,504,1943,0.052000000000000005,Malheur,Eastern Oregon,Micropolitan
+41045,2026-07-01,202607,Oregon ODHS (Monthly Admin),7495,3959,336.13,1331066,506,1920,0.047,Malheur,Eastern Oregon,Micropolitan
+41045,2026-08-01,202608,Oregon ODHS (Monthly Admin),7406,3927,335.22,1316746,498,1903,0.039,Malheur,Eastern Oregon,Micropolitan
+41045,2026-09-01,202609,Oregon ODHS (Monthly Admin),7354,3898,334.18,1302983,505,1905,0.036000000000000004,Malheur,Eastern Oregon,Micropolitan
+41045,2026-10-01,202610,Oregon ODHS (Monthly Admin),7294,3864,347.48,1342670,488,1888,0.036000000000000004,Malheur,Eastern Oregon,Micropolitan
+41045,2026-11-01,202611,Oregon ODHS (Monthly Admin),7157,3804,350.66,1333929,493,1875,NA,Malheur,Eastern Oregon,Micropolitan
+41047,2019-07-01,201907,Census SAIPE (July Admin),58133,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2020-07-01,202007,Census SAIPE (July Admin),67579,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2021-07-01,202107,Census SAIPE (July Admin),66997,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2022-07-01,202207,Census SAIPE (July Admin),69381,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2023-07-01,202307,Census SAIPE (July Admin),70212,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2024-07-01,202407,Census SAIPE (July Admin),72690,NA,NA,NA,NA,NA,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2025-08-01,202508,Oregon ODHS (Monthly Admin),68179,37834,340.52,12884752,5026,14839,0.053,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2025-09-01,202509,Oregon ODHS (Monthly Admin),67600,37581,339.25,12751137,5013,14745,0.049,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2025-10-01,202510,Oregon ODHS (Monthly Admin),66723,37222,352.2,13111858,4953,14658,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2025-11-01,202511,Oregon ODHS (Monthly Admin),65264,36418,348.65,12699200,4826,14488,0.047,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2025-12-01,202512,Oregon ODHS (Monthly Admin),64662,36189,348.61,12617893.62,4834,14495,0.049,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-01-01,202601,Oregon ODHS (Monthly Admin),64305,36014,341.16,12289921,4839,14508,0.057,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-02-01,202602,Oregon ODHS (Monthly Admin),63947,35903,341.81,12276196.15,4841,14498,0.055,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-03-01,202603,Oregon ODHS (Monthly Admin),63866,35854,340.65,12217831,4839,14487,0.051,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-04-01,202604,Oregon ODHS (Monthly Admin),61910,34572,337.91,11686250,4461,14346,0.045,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-05-01,202605,Oregon ODHS (Monthly Admin),61425,34292,338.69,11618604,4342,14345,0.046,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-06-01,202606,Oregon ODHS (Monthly Admin),60992,34018,337.6,11488491,4230,14312,0.051,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-07-01,202607,Oregon ODHS (Monthly Admin),60498,33803,336.37,11374282,4221,14267,0.053,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-08-01,202608,Oregon ODHS (Monthly Admin),59819,33402,338.97,11326651,4134,14161,0.051,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-09-01,202609,Oregon ODHS (Monthly Admin),59056,32996,337.62,11144253,4105,14146,0.04,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-10-01,202610,Oregon ODHS (Monthly Admin),58655,32677,352.84,11531524,4028,14101,0.042,Marion,Willamette Valley,Urban (Metropolitan)
+41047,2026-11-01,202611,Oregon ODHS (Monthly Admin),57171,32007,351.9,11265376,4032,13887,NA,Marion,Willamette Valley,Urban (Metropolitan)
+41049,2019-07-01,201907,Census SAIPE (July Admin),2188,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2020-07-01,202007,Census SAIPE (July Admin),2544,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2021-07-01,202107,Census SAIPE (July Admin),2133,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2022-07-01,202207,Census SAIPE (July Admin),2399,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2023-07-01,202307,Census SAIPE (July Admin),2456,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2024-07-01,202407,Census SAIPE (July Admin),2545,NA,NA,NA,NA,NA,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2025-08-01,202508,Oregon ODHS (Monthly Admin),2027,1129,328.59,371308,100,410,0.05,Morrow,Eastern Oregon,Micropolitan
+41049,2025-09-01,202509,Oregon ODHS (Monthly Admin),1997,1114,332.88,371160,99,405,0.047,Morrow,Eastern Oregon,Micropolitan
+41049,2025-10-01,202510,Oregon ODHS (Monthly Admin),1938,1088,344.95,375648,100,386,NA,Morrow,Eastern Oregon,Micropolitan
+41049,2025-11-01,202511,Oregon ODHS (Monthly Admin),1927,1073,340.56,365764,101,384,0.045,Morrow,Eastern Oregon,Micropolitan
+41049,2025-12-01,202512,Oregon ODHS (Monthly Admin),1932,1073,343.27,368671.96,102,379,0.049,Morrow,Eastern Oregon,Micropolitan
+41049,2026-01-01,202601,Oregon ODHS (Monthly Admin),1931,1079,336.54,363132,109,388,0.055,Morrow,Eastern Oregon,Micropolitan
+41049,2026-02-01,202602,Oregon ODHS (Monthly Admin),1879,1055,340.01,358712.6,98,380,0.053,Morrow,Eastern Oregon,Micropolitan
+41049,2026-03-01,202603,Oregon ODHS (Monthly Admin),1872,1041,332.84,346488,92,375,0.044000000000000004,Morrow,Eastern Oregon,Micropolitan
+41049,2026-04-01,202604,Oregon ODHS (Monthly Admin),1874,1034,332.39,343689,92,371,0.037000000000000005,Morrow,Eastern Oregon,Micropolitan
+41049,2026-05-01,202605,Oregon ODHS (Monthly Admin),1877,1037,332.23,344527,97,369,0.043,Morrow,Eastern Oregon,Micropolitan
+41049,2026-06-01,202606,Oregon ODHS (Monthly Admin),1884,1045,327.89,342647,99,373,0.05,Morrow,Eastern Oregon,Micropolitan
+41049,2026-07-01,202607,Oregon ODHS (Monthly Admin),1864,1032,337.31,348104,95,378,0.05,Morrow,Eastern Oregon,Micropolitan
+41049,2026-08-01,202608,Oregon ODHS (Monthly Admin),1846,1014,340.31,345411,88,379,0.047,Morrow,Eastern Oregon,Micropolitan
+41049,2026-09-01,202609,Oregon ODHS (Monthly Admin),1857,1009,341.15,344566,87,386,0.036000000000000004,Morrow,Eastern Oregon,Micropolitan
+41049,2026-10-01,202610,Oregon ODHS (Monthly Admin),1861,1002,357.66,358371,90,384,0.038,Morrow,Eastern Oregon,Micropolitan
+41049,2026-11-01,202611,Oregon ODHS (Monthly Admin),1809,983,353.24,347233,90,389,NA,Morrow,Eastern Oregon,Micropolitan
+41051,2019-07-01,201907,Census SAIPE (July Admin),123503,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2020-07-01,202007,Census SAIPE (July Admin),143571,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2021-07-01,202107,Census SAIPE (July Admin),136526,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2022-07-01,202207,Census SAIPE (July Admin),142603,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2023-07-01,202307,Census SAIPE (July Admin),143801,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2024-07-01,202407,Census SAIPE (July Admin),147292,NA,NA,NA,NA,NA,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2025-08-01,202508,Oregon ODHS (Monthly Admin),143110,94346,310.48,29296324,15141,37264,0.055,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2025-09-01,202509,Oregon ODHS (Monthly Admin),142357,94027,309.35,29091399,15144,37121,0.053,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2025-10-01,202510,Oregon ODHS (Monthly Admin),140646,92971,320.81,29829170,14941,37026,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2025-11-01,202511,Oregon ODHS (Monthly Admin),137214,90837,317.52,28846347,14495,36624,0.05,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2025-12-01,202512,Oregon ODHS (Monthly Admin),135577,90126,315.88,28473329.48,14469,36580,0.049,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-01-01,202601,Oregon ODHS (Monthly Admin),132252,87999,309.04,27201821,14424,36472,0.057,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-02-01,202602,Oregon ODHS (Monthly Admin),131685,87836,308.9,27138598.36,14378,36503,0.055,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-03-01,202603,Oregon ODHS (Monthly Admin),129148,86149,306.42,26404319,13360,36395,0.053,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-04-01,202604,Oregon ODHS (Monthly Admin),129052,86118,306.44,26396545,13067,36396,0.048,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-05-01,202605,Oregon ODHS (Monthly Admin),128520,85859,306.11,26288314,12997,36378,0.047,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-06-01,202606,Oregon ODHS (Monthly Admin),127308,85149,305.32,26005129,12753,36210,0.052000000000000005,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-07-01,202607,Oregon ODHS (Monthly Admin),126237,84303,304.62,25687022,12621,35942,0.053,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-08-01,202608,Oregon ODHS (Monthly Admin),124681,83285,306.72,25552464,12512,35660,0.05,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-09-01,202609,Oregon ODHS (Monthly Admin),123045,82165,306.64,25203261,12372,35516,0.043,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-10-01,202610,Oregon ODHS (Monthly Admin),122154,81480,319.52,26036851,12322,35335,0.044000000000000004,Multnomah,Portland Metro,Urban (Metropolitan)
+41051,2026-11-01,202611,Oregon ODHS (Monthly Admin),119556,79840,319.76,25533128,12010,34873,NA,Multnomah,Portland Metro,Urban (Metropolitan)
+41053,2019-07-01,201907,Census SAIPE (July Admin),10575,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2020-07-01,202007,Census SAIPE (July Admin),12293,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2021-07-01,202107,Census SAIPE (July Admin),14565,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2022-07-01,202207,Census SAIPE (July Admin),15327,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2023-07-01,202307,Census SAIPE (July Admin),16163,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2024-07-01,202407,Census SAIPE (July Admin),16679,NA,NA,NA,NA,NA,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2025-08-01,202508,Oregon ODHS (Monthly Admin),15051,8582,329.9,2831893,809,3430,0.052000000000000005,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2025-09-01,202509,Oregon ODHS (Monthly Admin),15010,8574,327.46,2808270,806,3432,0.049,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2025-10-01,202510,Oregon ODHS (Monthly Admin),14903,8523,341.36,2909720,802,3410,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2025-11-01,202511,Oregon ODHS (Monthly Admin),14669,8351,340.7,2845494,756,3374,0.046,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2025-12-01,202512,Oregon ODHS (Monthly Admin),14575,8308,338.2,2810463.86,740,3343,0.048,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-01-01,202601,Oregon ODHS (Monthly Admin),14527,8246,333.03,2746843,718,3361,0.055,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-02-01,202602,Oregon ODHS (Monthly Admin),14399,8174,334.31,2733333.22,729,3365,0.052000000000000005,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-03-01,202603,Oregon ODHS (Monthly Admin),14376,8166,334.1,2728908,724,3368,0.049,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-04-01,202604,Oregon ODHS (Monthly Admin),13951,7885,332.12,2619461,662,3358,0.044000000000000004,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-05-01,202605,Oregon ODHS (Monthly Admin),13811,7820,331.93,2596384,641,3359,0.046,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-06-01,202606,Oregon ODHS (Monthly Admin),13675,7760,330.45,2564963,650,3354,0.052000000000000005,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-07-01,202607,Oregon ODHS (Monthly Admin),13546,7679,326.4,2507096,655,3345,0.052000000000000005,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-08-01,202608,Oregon ODHS (Monthly Admin),13428,7599,330.36,2511086,665,3329,0.049,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-09-01,202609,Oregon ODHS (Monthly Admin),13325,7522,329.38,2477951,665,3321,0.04,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-10-01,202610,Oregon ODHS (Monthly Admin),13345,7503,344.58,2585410,657,3322,0.04,Polk,Willamette Valley,Urban (Metropolitan)
+41053,2026-11-01,202611,Oregon ODHS (Monthly Admin),13067,7387,344.08,2541688,636,3297,NA,Polk,Willamette Valley,Urban (Metropolitan)
+41055,2019-07-01,201907,Census SAIPE (July Admin),277,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2020-07-01,202007,Census SAIPE (July Admin),322,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2021-07-01,202107,Census SAIPE (July Admin),368,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2022-07-01,202207,Census SAIPE (July Admin),475,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2023-07-01,202307,Census SAIPE (July Admin),529,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2024-07-01,202407,Census SAIPE (July Admin),488,NA,NA,NA,NA,NA,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2025-08-01,202508,Oregon ODHS (Monthly Admin),356,211,294.67,62175,25,102,0.055999999999999994,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2025-09-01,202509,Oregon ODHS (Monthly Admin),350,207,299.49,61995,20,97,0.05,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2025-10-01,202510,Oregon ODHS (Monthly Admin),328,203,288.06,58477,19,102,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2025-11-01,202511,Oregon ODHS (Monthly Admin),328,202,298.37,60270,18,101,0.054000000000000006,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2025-12-01,202512,Oregon ODHS (Monthly Admin),329,200,296.38,59275.7,20,96,0.049,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-01-01,202601,Oregon ODHS (Monthly Admin),327,200,293.38,58675,19,96,0.057,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-02-01,202602,Oregon ODHS (Monthly Admin),326,199,297.33,59168,18,93,0.054000000000000006,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-03-01,202603,Oregon ODHS (Monthly Admin),340,206,295.35,60842,20,90,0.052000000000000005,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-04-01,202604,Oregon ODHS (Monthly Admin),321,195,298.02,58114,18,85,0.040999999999999995,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-05-01,202605,Oregon ODHS (Monthly Admin),330,200,304.91,60981,19,83,0.051,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-06-01,202606,Oregon ODHS (Monthly Admin),334,198,294.93,58396,18,86,0.05,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-07-01,202607,Oregon ODHS (Monthly Admin),323,196,295.84,58281,20,91,0.046,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-08-01,202608,Oregon ODHS (Monthly Admin),323,195,291.9,57212,22,90,0.04,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-09-01,202609,Oregon ODHS (Monthly Admin),307,182,293.51,53712,18,83,0.04,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-10-01,202610,Oregon ODHS (Monthly Admin),302,182,296.24,53915,15,82,0.04,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41055,2026-11-01,202611,Oregon ODHS (Monthly Admin),301,179,312.81,55993,16,79,NA,Sherman,Columbia Gorge & North Central,Rural-Frontier
+41057,2019-07-01,201907,Census SAIPE (July Admin),4267,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2020-07-01,202007,Census SAIPE (July Admin),4960,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2021-07-01,202107,Census SAIPE (July Admin),4696,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2022-07-01,202207,Census SAIPE (July Admin),4898,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2023-07-01,202307,Census SAIPE (July Admin),4963,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2024-07-01,202407,Census SAIPE (July Admin),5028,NA,NA,NA,NA,NA,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2025-08-01,202508,Oregon ODHS (Monthly Admin),4565,2864,292.89,838834,381,1339,0.052000000000000005,Tillamook,Oregon Coast,Rural-Frontier
+41057,2025-09-01,202509,Oregon ODHS (Monthly Admin),4557,2853,294.6,840504,375,1331,0.053,Tillamook,Oregon Coast,Rural-Frontier
+41057,2025-10-01,202510,Oregon ODHS (Monthly Admin),4517,2838,304.27,863515,388,1338,NA,Tillamook,Oregon Coast,Rural-Frontier
+41057,2025-11-01,202511,Oregon ODHS (Monthly Admin),4462,2804,300.73,843255,386,1324,0.053,Tillamook,Oregon Coast,Rural-Frontier
+41057,2025-12-01,202512,Oregon ODHS (Monthly Admin),4466,2803,302.66,848346.78,392,1338,0.053,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-01-01,202601,Oregon ODHS (Monthly Admin),4421,2785,296.55,826202,381,1324,0.061,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-02-01,202602,Oregon ODHS (Monthly Admin),4384,2770,297.47,824275.69,368,1322,0.06,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-03-01,202603,Oregon ODHS (Monthly Admin),4362,2771,293.14,812578,363,1316,0.054000000000000006,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-04-01,202604,Oregon ODHS (Monthly Admin),4199,2652,290.37,770359,327,1303,0.048,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-05-01,202605,Oregon ODHS (Monthly Admin),4105,2605,289.72,755016,322,1286,0.049,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-06-01,202606,Oregon ODHS (Monthly Admin),4114,2608,289.67,755450,323,1292,0.052000000000000005,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-07-01,202607,Oregon ODHS (Monthly Admin),4033,2559,287.98,736940,328,1289,0.05,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-08-01,202608,Oregon ODHS (Monthly Admin),4029,2547,289.01,736113,348,1285,0.048,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-09-01,202609,Oregon ODHS (Monthly Admin),3979,2510,287.74,722224,344,1285,0.040999999999999995,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-10-01,202610,Oregon ODHS (Monthly Admin),4038,2512,305.55,767554,341,1287,0.043,Tillamook,Oregon Coast,Rural-Frontier
+41057,2026-11-01,202611,Oregon ODHS (Monthly Admin),3973,2484,301.73,749506,330,1273,NA,Tillamook,Oregon Coast,Rural-Frontier
+41059,2019-07-01,201907,Census SAIPE (July Admin),13401,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2020-07-01,202007,Census SAIPE (July Admin),15579,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2021-07-01,202107,Census SAIPE (July Admin),15641,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2022-07-01,202207,Census SAIPE (July Admin),16724,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2023-07-01,202307,Census SAIPE (July Admin),16728,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2024-07-01,202407,Census SAIPE (July Admin),17179,NA,NA,NA,NA,NA,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2025-08-01,202508,Oregon ODHS (Monthly Admin),15744,8580,330.98,2840479,860,3389,0.053,Umatilla,Eastern Oregon,Micropolitan
+41059,2025-09-01,202509,Oregon ODHS (Monthly Admin),15616,8537,328.1,2801641,857,3394,0.051,Umatilla,Eastern Oregon,Micropolitan
+41059,2025-10-01,202510,Oregon ODHS (Monthly Admin),15449,8478,341.23,2892914,869,3377,NA,Umatilla,Eastern Oregon,Micropolitan
+41059,2025-11-01,202511,Oregon ODHS (Monthly Admin),15226,8325,339.25,2824251,857,3340,0.049,Umatilla,Eastern Oregon,Micropolitan
+41059,2025-12-01,202512,Oregon ODHS (Monthly Admin),15105,8267,338.27,2796470.44,832,3325,0.055,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-01-01,202601,Oregon ODHS (Monthly Admin),14964,8224,332.58,2736125,823,3315,0.064,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-02-01,202602,Oregon ODHS (Monthly Admin),14909,8231,333.2,2743250.68,829,3296,0.061,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-03-01,202603,Oregon ODHS (Monthly Admin),14884,8215,333.15,2737511,835,3300,0.053,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-04-01,202604,Oregon ODHS (Monthly Admin),14331,7834,330.59,2590514,750,3247,0.046,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-05-01,202605,Oregon ODHS (Monthly Admin),14211,7746,329.21,2550693,749,3220,0.047,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-06-01,202606,Oregon ODHS (Monthly Admin),14150,7707,329.88,2543077,710,3251,0.054000000000000006,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-07-01,202607,Oregon ODHS (Monthly Admin),14045,7657,328.5,2516003,695,3217,0.055999999999999994,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-08-01,202608,Oregon ODHS (Monthly Admin),13865,7556,330.23,2495863,700,3187,0.051,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-09-01,202609,Oregon ODHS (Monthly Admin),13658,7465,329.71,2461962,644,3164,0.039,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-10-01,202610,Oregon ODHS (Monthly Admin),13630,7423,343.96,2553239,662,3191,0.04,Umatilla,Eastern Oregon,Micropolitan
+41059,2026-11-01,202611,Oregon ODHS (Monthly Admin),13295,7267,344.79,2505599,673,3137,NA,Umatilla,Eastern Oregon,Micropolitan
+41061,2019-07-01,201907,Census SAIPE (July Admin),4712,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2020-07-01,202007,Census SAIPE (July Admin),5478,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2021-07-01,202107,Census SAIPE (July Admin),5483,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2022-07-01,202207,Census SAIPE (July Admin),5778,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2023-07-01,202307,Census SAIPE (July Admin),5851,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2024-07-01,202407,Census SAIPE (July Admin),5931,NA,NA,NA,NA,NA,NA,Union,Eastern Oregon,Micropolitan
+41061,2025-08-01,202508,Oregon ODHS (Monthly Admin),5695,3381,306.84,1038335,265,1425,0.052000000000000005,Union,Eastern Oregon,Micropolitan
+41061,2025-09-01,202509,Oregon ODHS (Monthly Admin),5670,3373,305.8,1032367,277,1432,0.052000000000000005,Union,Eastern Oregon,Micropolitan
+41061,2025-10-01,202510,Oregon ODHS (Monthly Admin),5622,3379,319.09,1079177,270,1420,NA,Union,Eastern Oregon,Micropolitan
+41061,2025-11-01,202511,Oregon ODHS (Monthly Admin),5558,3341,312.29,1044313,267,1426,0.05,Union,Eastern Oregon,Micropolitan
+41061,2025-12-01,202512,Oregon ODHS (Monthly Admin),5513,3323,311.39,1035667.76,272,1439,0.055,Union,Eastern Oregon,Micropolitan
+41061,2026-01-01,202601,Oregon ODHS (Monthly Admin),5536,3332,306.6,1022521,280,1447,0.066,Union,Eastern Oregon,Micropolitan
+41061,2026-02-01,202602,Oregon ODHS (Monthly Admin),5564,3353,305.77,1026163.52,280,1451,0.063,Union,Eastern Oregon,Micropolitan
+41061,2026-03-01,202603,Oregon ODHS (Monthly Admin),5572,3346,306.45,1026290,272,1463,0.055,Union,Eastern Oregon,Micropolitan
+41061,2026-04-01,202604,Oregon ODHS (Monthly Admin),5337,3193,302.33,966246,237,1458,0.046,Union,Eastern Oregon,Micropolitan
+41061,2026-05-01,202605,Oregon ODHS (Monthly Admin),5314,3171,302.74,960895,242,1463,0.045,Union,Eastern Oregon,Micropolitan
+41061,2026-06-01,202606,Oregon ODHS (Monthly Admin),5287,3133,305.63,958140,238,1458,0.05,Union,Eastern Oregon,Micropolitan
+41061,2026-07-01,202607,Oregon ODHS (Monthly Admin),5225,3083,299.54,924071,233,1444,0.046,Union,Eastern Oregon,Micropolitan
+41061,2026-08-01,202608,Oregon ODHS (Monthly Admin),5078,3002,303.08,910451,236,1426,0.045,Union,Eastern Oregon,Micropolitan
+41061,2026-09-01,202609,Oregon ODHS (Monthly Admin),4972,2946,301.43,888602,229,1436,0.039,Union,Eastern Oregon,Micropolitan
+41061,2026-10-01,202610,Oregon ODHS (Monthly Admin),5001,2965,316.25,937694,231,1420,0.04,Union,Eastern Oregon,Micropolitan
+41061,2026-11-01,202611,Oregon ODHS (Monthly Admin),4892,2897,315.66,914481,214,1401,NA,Union,Eastern Oregon,Micropolitan
+41063,2019-07-01,201907,Census SAIPE (July Admin),897,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2020-07-01,202007,Census SAIPE (July Admin),1042,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2021-07-01,202107,Census SAIPE (July Admin),1111,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2022-07-01,202207,Census SAIPE (July Admin),1115,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2023-07-01,202307,Census SAIPE (July Admin),1179,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2024-07-01,202407,Census SAIPE (July Admin),1089,NA,NA,NA,NA,NA,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2025-08-01,202508,Oregon ODHS (Monthly Admin),1052,651,282.29,183774,42,299,0.047,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2025-09-01,202509,Oregon ODHS (Monthly Admin),1050,653,279.81,182713,39,299,0.049,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2025-10-01,202510,Oregon ODHS (Monthly Admin),1065,664,289.28,192083,37,302,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2025-11-01,202511,Oregon ODHS (Monthly Admin),1030,641,288.01,184615,34,294,0.055999999999999994,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2025-12-01,202512,Oregon ODHS (Monthly Admin),1052,650,283.36,184180.98,35,294,0.064,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-01-01,202601,Oregon ODHS (Monthly Admin),1046,659,278.41,183469,35,298,0.081,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-02-01,202602,Oregon ODHS (Monthly Admin),1025,651,285.68,185975.65,35,299,0.076,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-03-01,202603,Oregon ODHS (Monthly Admin),1022,650,288.71,187659,35,302,0.075,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-04-01,202604,Oregon ODHS (Monthly Admin),983,623,278.95,173785,31,301,0.065,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-05-01,202605,Oregon ODHS (Monthly Admin),976,620,275.33,170704,28,301,0.055,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-06-01,202606,Oregon ODHS (Monthly Admin),954,609,271.47,165325,31,303,0.052000000000000005,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-07-01,202607,Oregon ODHS (Monthly Admin),945,601,270.29,162446,38,305,0.05,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-08-01,202608,Oregon ODHS (Monthly Admin),933,600,268.41,161046,34,305,0.045,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-09-01,202609,Oregon ODHS (Monthly Admin),924,594,267,158597,40,307,0.04,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-10-01,202610,Oregon ODHS (Monthly Admin),934,600,279.06,167437,41,302,0.043,Wallowa,Eastern Oregon,Rural-Frontier
+41063,2026-11-01,202611,Oregon ODHS (Monthly Admin),955,612,279.67,171156,40,309,NA,Wallowa,Eastern Oregon,Rural-Frontier
+41065,2019-07-01,201907,Census SAIPE (July Admin),4623,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2020-07-01,202007,Census SAIPE (July Admin),5374,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2021-07-01,202107,Census SAIPE (July Admin),5271,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2022-07-01,202207,Census SAIPE (July Admin),5517,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2023-07-01,202307,Census SAIPE (July Admin),5667,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2024-07-01,202407,Census SAIPE (July Admin),5741,NA,NA,NA,NA,NA,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2025-08-01,202508,Oregon ODHS (Monthly Admin),5299,3216,299.34,962969,430,1391,0.055,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2025-09-01,202509,Oregon ODHS (Monthly Admin),5266,3186,297.24,947307,425,1386,0.052000000000000005,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2025-10-01,202510,Oregon ODHS (Monthly Admin),5184,3139,308.38,968007,398,1378,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2025-11-01,202511,Oregon ODHS (Monthly Admin),5044,3056,306.83,937972,387,1345,0.053,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2025-12-01,202512,Oregon ODHS (Monthly Admin),5042,3051,306.88,936287.26,390,1341,0.054000000000000006,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-01-01,202601,Oregon ODHS (Monthly Admin),4991,3035,298.08,904668,399,1343,0.065,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-02-01,202602,Oregon ODHS (Monthly Admin),4913,3020,299.42,904258.8,396,1340,0.062,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-03-01,202603,Oregon ODHS (Monthly Admin),4849,2982,296.39,883825,385,1325,0.055,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-04-01,202604,Oregon ODHS (Monthly Admin),4698,2884,291.59,840952,371,1320,0.048,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-05-01,202605,Oregon ODHS (Monthly Admin),4622,2840,290.52,825080,370,1311,0.049,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-06-01,202606,Oregon ODHS (Monthly Admin),4550,2806,289.51,812377,353,1300,0.044000000000000004,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-07-01,202607,Oregon ODHS (Monthly Admin),4538,2782,288.86,803617,353,1300,0.040999999999999995,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-08-01,202608,Oregon ODHS (Monthly Admin),4460,2745,291.39,799852,339,1287,0.053,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-09-01,202609,Oregon ODHS (Monthly Admin),4392,2702,291.55,787778,347,1289,0.042,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-10-01,202610,Oregon ODHS (Monthly Admin),4378,2694,304.21,819553,336,1285,0.045,Wasco,Columbia Gorge & North Central,Micropolitan
+41065,2026-11-01,202611,Oregon ODHS (Monthly Admin),4346,2679,306.56,821267,342,1269,NA,Wasco,Columbia Gorge & North Central,Micropolitan
+41067,2019-07-01,201907,Census SAIPE (July Admin),47459,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2020-07-01,202007,Census SAIPE (July Admin),55170,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2021-07-01,202107,Census SAIPE (July Admin),57350,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2022-07-01,202207,Census SAIPE (July Admin),61063,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2023-07-01,202307,Census SAIPE (July Admin),62441,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2024-07-01,202407,Census SAIPE (July Admin),66340,NA,NA,NA,NA,NA,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2025-08-01,202508,Oregon ODHS (Monthly Admin),64520,36887,338.63,12494782.42,3882,14082,0.053,Washington,Portland Metro,Urban (Metropolitan)
+41067,2025-09-01,202509,Oregon ODHS (Monthly Admin),64348,36806,338.73,12471680,3912,14044,0.052000000000000005,Washington,Portland Metro,Urban (Metropolitan)
+41067,2025-10-01,202510,Oregon ODHS (Monthly Admin),63805,36496,353.09,12889162,3941,14039,NA,Washington,Portland Metro,Urban (Metropolitan)
+41067,2025-11-01,202511,Oregon ODHS (Monthly Admin),62554,35737,351.2,12554162,3847,13903,0.049,Washington,Portland Metro,Urban (Metropolitan)
+41067,2025-12-01,202512,Oregon ODHS (Monthly Admin),61853,35457,349.29,12388255,3816,13916,0.048,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-01-01,202601,Oregon ODHS (Monthly Admin),60817,34827,343.29,11959507,3743,13912,0.055999999999999994,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-02-01,202602,Oregon ODHS (Monthly Admin),60473,34755,343.27,11934324.85,3692,13816,0.054000000000000006,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-03-01,202603,Oregon ODHS (Monthly Admin),59509,34189,340.57,11648352,3442,13754,0.051,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-04-01,202604,Oregon ODHS (Monthly Admin),59396,34136,340.01,11611349,3413,13831,0.046,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-05-01,202605,Oregon ODHS (Monthly Admin),59339,34181,338.48,11574293,3385,13807,0.046,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-06-01,202606,Oregon ODHS (Monthly Admin),58754,33881,337.19,11429855,3322,13782,0.05,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-07-01,202607,Oregon ODHS (Monthly Admin),58343,33579,335.87,11283684,3269,13622,0.049,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-08-01,202608,Oregon ODHS (Monthly Admin),57618,33124,338.86,11229623,3254,13518,0.047,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-09-01,202609,Oregon ODHS (Monthly Admin),57040,32814,338.04,11096972,3234,13532,0.04,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-10-01,202610,Oregon ODHS (Monthly Admin),56548,32580,352.08,11472023,3201,13441,0.042,Washington,Portland Metro,Urban (Metropolitan)
+41067,2026-11-01,202611,Oregon ODHS (Monthly Admin),55209,31827,352.22,11213015,3147,13329,NA,Washington,Portland Metro,Urban (Metropolitan)
+41069,2019-07-01,201907,Census SAIPE (July Admin),168,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2020-07-01,202007,Census SAIPE (July Admin),195,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2021-07-01,202107,Census SAIPE (July Admin),187,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2022-07-01,202207,Census SAIPE (July Admin),219,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2023-07-01,202307,Census SAIPE (July Admin),200,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2024-07-01,202407,Census SAIPE (July Admin),194,NA,NA,NA,NA,NA,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2025-08-01,202508,Oregon ODHS (Monthly Admin),181,123,238.95,29391,5,60,0.042,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2025-09-01,202509,Oregon ODHS (Monthly Admin),174,115,255.89,29427,2,57,0.044000000000000004,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2025-10-01,202510,Oregon ODHS (Monthly Admin),172,112,263.89,29556,2,57,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2025-11-01,202511,Oregon ODHS (Monthly Admin),171,110,258.61,28447,3,54,0.048,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2025-12-01,202512,Oregon ODHS (Monthly Admin),173,112,265.61,29748.53,2,57,0.049,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-01-01,202601,Oregon ODHS (Monthly Admin),170,110,276.49,30414,2,55,0.057999999999999996,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-02-01,202602,Oregon ODHS (Monthly Admin),168,108,277.45,29965,2,53,0.052000000000000005,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-03-01,202603,Oregon ODHS (Monthly Admin),170,109,274.15,29882,2,54,0.05,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-04-01,202604,Oregon ODHS (Monthly Admin),173,111,261.88,29069,2,54,0.042,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-05-01,202605,Oregon ODHS (Monthly Admin),165,108,266.23,28753,2,54,0.039,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-06-01,202606,Oregon ODHS (Monthly Admin),181,113,280.3,31674,2,55,0.043,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-07-01,202607,Oregon ODHS (Monthly Admin),182,112,286.29,32065,2,54,0.036000000000000004,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-08-01,202608,Oregon ODHS (Monthly Admin),182,111,294.01,32635,3,54,0.038,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-09-01,202609,Oregon ODHS (Monthly Admin),192,116,294.33,34142,4,54,0.032,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-10-01,202610,Oregon ODHS (Monthly Admin),187,114,318.62,36323,4,54,0.033,Wheeler,Eastern Oregon,Rural-Frontier
+41069,2026-11-01,202611,Oregon ODHS (Monthly Admin),184,112,308.57,34560,4,53,NA,Wheeler,Eastern Oregon,Rural-Frontier
+41071,2019-07-01,201907,Census SAIPE (July Admin),14276,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2020-07-01,202007,Census SAIPE (July Admin),16595,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2021-07-01,202107,Census SAIPE (July Admin),16448,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2022-07-01,202207,Census SAIPE (July Admin),16832,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2023-07-01,202307,Census SAIPE (July Admin),16857,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2024-07-01,202407,Census SAIPE (July Admin),17347,NA,NA,NA,NA,NA,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2025-08-01,202508,Oregon ODHS (Monthly Admin),15914,9298,316.17,2939768,964,3870,0.053,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2025-09-01,202509,Oregon ODHS (Monthly Admin),15768,9230,315.88,2915569,963,3857,0.05,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2025-10-01,202510,Oregon ODHS (Monthly Admin),15605,9132,328.81,3002679,932,3816,NA,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2025-11-01,202511,Oregon ODHS (Monthly Admin),15233,8931,325.63,2908491,913,3741,0.046,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2025-12-01,202512,Oregon ODHS (Monthly Admin),15168,8903,324.31,2887313.03,929,3749,0.049,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-01-01,202601,Oregon ODHS (Monthly Admin),14860,8677,318.64,2765129,901,3707,0.055,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-02-01,202602,Oregon ODHS (Monthly Admin),14734,8617,318.64,2745999.2,890,3740,0.053,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-03-01,202603,Oregon ODHS (Monthly Admin),14521,8493,316.31,2686723,800,3731,0.049,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-04-01,202604,Oregon ODHS (Monthly Admin),14467,8451,314.84,2660724,794,3757,0.043,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-05-01,202605,Oregon ODHS (Monthly Admin),14402,8432,315.3,2658600,793,3737,0.045,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-06-01,202606,Oregon ODHS (Monthly Admin),14071,8259,314.56,2598262,772,3734,0.05,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-07-01,202607,Oregon ODHS (Monthly Admin),13858,8139,313.83,2554560,760,3708,0.049,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-08-01,202608,Oregon ODHS (Monthly Admin),13667,8020,316.23,2536816,746,3701,0.046,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-09-01,202609,Oregon ODHS (Monthly Admin),13513,7953,314.14,2499607,750,3703,0.039,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-10-01,202610,Oregon ODHS (Monthly Admin),13585,7987,327.31,2615198,741,3685,0.04,Yamhill,Willamette Valley,Urban (Metropolitan)
+41071,2026-11-01,202611,Oregon ODHS (Monthly Admin),13424,7886,327.99,2587534,725,3625,NA,Yamhill,Willamette Valley,Urban (Metropolitan)

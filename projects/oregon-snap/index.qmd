@@ -1,0 +1,479 @@
+---
+title: "SNAP Participation and Food Benefits Across Oregon's 36 Counties"
+pagetitle: "Oregon SNAP Participation by County"
+date: 2026-12-26
+categories:
+  - Families & Food Security
+topic: "Families & Food Security · ODHS / USDA FNS"
+track: a
+so_what: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."
+description: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."
+lead_summary: "Eight years of federal and state SNAP records trace two distinct contractions across all 36 Oregon counties, from the March 2023 Emergency Allotment expiration to 2025–26 work rules. Look up your county's rates and trends."
+image: ../../assets/og/oregon-snap.png
+highlight: "Nearly 1 in 4 Oregon children"
+cta: "Explore your county →"
+page-layout: full
+resources:
+  - oregon_snap_county.csv
+  - oregon_snap_county_history.csv
+  - oregon_snap_statewide_fns_monthly.csv
+  - food_bundle.js
+  - dashboard.js
+  - dashboard.css
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+source("build_data_bundle.R")
+
+if (!file.exists("food_bundle.js") ||
+    file.mtime("oregon_snap_county.csv") > file.mtime("food_bundle.js") ||
+    file.mtime("build_data_bundle.R") > file.mtime("food_bundle.js")) {
+  build_food_bundle()
+}
+
+cty   <- readr::read_csv("oregon_snap_county.csv",
+                         col_types = readr::cols(fips = readr::col_character()),
+                         show_col_types = FALSE)
+fns   <- readr::read_csv("oregon_snap_statewide_fns_monthly.csv", show_col_types = FALSE) |>
+  dplyr::filter(!shutdown_early_issuance_flag)
+audit <- readRDS("snap_audit.rds")
+
+sw_pop       <- sum(cty$pop_total_2025)
+sw_kids_pop  <- sum(cty$pop_0_17_2025)
+sw_u5_pop    <- sum(cty$pop_0_4_2025)
+sw_snap_ind  <- sum(cty$snap_ind_nov26)
+sw_snap_kids <- sum(cty$snap_kids_0_17_nov26)
+sw_snap_u5   <- sum(cty$snap_age0_4_nov26)
+sw_snap_60p  <- sum(cty$snap_age60p_nov26)
+sw_snap_ben  <- sum(cty$snap_ben_sum_nov26)
+sw_snap_annual <- sw_snap_ben * 12
+sw_snap_a25  <- sum(cty$snap_ind_aug25)
+sw_ben_a25   <- sum(cty$snap_ben_sum_aug25)
+
+sw_pop_pct   <- sw_snap_ind / sw_pop
+sw_kids_pct  <- sw_snap_kids / sw_kids_pop
+sw_u5_pct    <- sw_snap_u5 / sw_u5_pop
+sw_k60_share <- (sw_snap_kids + sw_snap_60p) / sw_snap_ind
+sw_drop_n    <- sw_snap_ind - sw_snap_a25
+sw_drop_pct  <- sw_drop_n / sw_snap_a25
+sw_ben_ann_drop <- 12 * (sw_snap_ben - sw_ben_a25)
+sw_work_pct  <- audit$acs_state$acs_snap_fam_working_pct
+
+feb23 <- fns |> dplyr::filter(yyyymm == 202302L)
+mar23 <- fns |> dplyr::filter(yyyymm == 202303L)
+s1_drop_m   <- (mar23$cost[1] - feb23$cost[1]) / 1e6
+s1_drop_pct <- (mar23$cost[1] - feb23$cost[1]) / feb23$cost[1]
+s1_drop_hh  <- mar23$cost_per_hh[1] - feb23$cost_per_hh[1]
+peak_fns    <- fns |> dplyr::slice_max(ind, n = 1, with_ties = FALSE)
+
+odhs_sw     <- audit$odhs_sw_monthly |> dplyr::arrange(yyyymm)
+dec25_ind   <- odhs_sw$ind[odhs_sw$yyyymm == 202512L][1]
+s2_2026_pct <- (sw_snap_ind - dec25_ind) / (sw_snap_ind - sw_snap_a25)
+s2_counties_down <- sum(cty$snap_ind_chg_aug25_nov26 < 0)
+```
+
+```{r}
+#| label: banner
+#| echo: false
+source_banner(
+  snapshot     = "Nov 2026 ODHS SNAP · FY 2019–2026 USDA FNS · 2020–2024 ACS & 2025 PEP",
+  sources      = paste0(
+    'Oregon DHS <a href="https://www.oregon.gov/odhs/data/Pages/snap-data.aspx" target="_blank">SNAP Public Dashboard</a>; ',
+    'USDA FNS <a href="https://www.fns.usda.gov/pd/supplemental-nutrition-assistance-program-snap" target="_blank">SNAP Data Tables</a>; ',
+    'U.S. Census Bureau <a href="https://www.census.gov/programs-surveys/saipe.html" target="_blank">SAIPE</a>, PEP Vintage 2025 &amp; ACS 2020–2024'
+  ),
+  csv          = "oregon_snap_county.csv",
+  data_slug    = "oregon-snap",
+  short_source = "Oregon ODHS, USDA FNS & U.S. Census Bureau (2019–2026)"
+)
+```
+
+In November 2026, **`r percent(sw_kids_pct, accuracy = 0.1)`** of Oregon children ages 0 to 17 and **`r percent(sw_pop_pct, accuracy = 0.1)`** of all residents received Supplemental Nutrition Assistance Program (SNAP) food benefits, including **`r percent(sw_u5_pct, accuracy = 0.1)`** of children under age 5. Just over half of Oregon's caseload consists of children or adults age 60 and older, **`r percent(sw_work_pct, accuracy = 0.1)`** of SNAP families include at least one working adult, and monthly benefits still channel **`r dollar(sw_snap_annual / 1e9, accuracy = 0.01)` billion per year** directly into Oregon grocery stores. Over the past four years, Oregon's SNAP system absorbed two distinct federal contractions: first a sharp drop in monthly dollars per household in March 2023, and then a broad caseload drop across `r s2_counties_down` of 36 counties in 2025 and 2026.
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="tk-title">Benefit Drop in March 2023: Monthly SNAP dollars fell &#36;`r sprintf("%.1f", abs(s1_drop_m))` million in a single month while enrollment kept rising.</div>
+<p class="tk-detail">When temporary pandemic Emergency Allotments expired in March 2023, Oregon's monthly SNAP issuance dropped <strong>`r percent(abs(s1_drop_pct), accuracy = 0.1)`</strong> in a single month, from &#36;`r sprintf("%.1f", feb23$cost[1] / 1e6)` million to &#36;`r sprintf("%.1f", mar23$cost[1] / 1e6)` million, cutting the average household benefit by <strong>&#36;`r round(abs(s1_drop_hh))` per month</strong> from &#36;`r round(feb23$cost_per_hh[1])` to &#36;`r round(mar23$cost_per_hh[1])`. Enrollment did not fall; recipients kept climbing to a peak of <strong>`r comma(round(peak_fns$ind[1]))`</strong> in `r format(as.Date(peak_fns$date[1]), "%B %Y")`.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Caseload Drop in 2025–26: Expanded federal work rules and eligibility updates cut enrollment by `r percent(abs(sw_drop_pct), accuracy = 0.1)`.</div>
+<p class="tk-detail">From August 2025 to November 2026, Oregon's general SNAP caseload fell by <strong>`r comma(abs(sw_drop_n))` people</strong> across <strong>`r s2_counties_down` of 36 counties</strong>, with <strong>`r percent(s2_2026_pct, accuracy = 0.1)` of the decline</strong> occurring in 2026 after expanded work rules took effect statewide. The contraction reduced annualized local grocery spending by <strong>&#36;`r round(abs(sw_ben_ann_drop) / 1e6)` million per year</strong>, showed no meaningful link to county unemployment, and left full statewide enrollment including SSI-SNAP roughly 10 percent above 2019 levels.</p>
+</div>
+</div>
+:::
+
+<details class="acronyms-box">
+<summary>Abbreviations &amp; Acronyms (ACS, FNS, MOE, ODHS, PEP, SAIPE, SNAP)</summary>
+
+- **ACS** American Community Survey (U.S. Census Bureau 5-year household estimates)
+- **FNS** Food and Nutrition Service (U.S. Department of Agriculture)
+- **MOE** Margin of Error (90% Census survey confidence interval)
+- **ODHS** Oregon Department of Human Services
+- **PEP** Population Estimates Program (U.S. Census Bureau)
+- **SAIPE** Small Area Income and Poverty Estimates (U.S. Census Bureau county SNAP administrative series)
+- **SNAP** Supplemental Nutrition Assistance Program
+
+</details>
+
+```{=html}
+<link rel="stylesheet" href="dashboard.css" />
+
+<div class="fs-app" id="fs-top">
+  <div class="fs-tabs-eyebrow">Explore 4 views of this data</div>
+  <div class="fs-tabs" role="tablist" aria-label="Oregon SNAP dashboard views">
+    <button type="button" class="fs-tab-btn active" data-tab="v1" role="tab" aria-selected="true" aria-controls="panel-v1">
+      <span class="tab-title">Timeline</span>
+      <span class="tab-sub">2019–2026 · Seven key policy shifts</span>
+    </button>
+    <button type="button" class="fs-tab-btn" data-tab="v2" role="tab" aria-selected="false" aria-controls="panel-v2">
+      <span class="tab-title">Benefit Drop</span>
+      <span class="tab-sub">Mar 2023 · Emergency allotments end</span>
+    </button>
+    <button type="button" class="fs-tab-btn" data-tab="v3" role="tab" aria-selected="false" aria-controls="panel-v3">
+      <span class="tab-title">Caseload Drop</span>
+      <span class="tab-sub">Aug 2025–Nov 2026 · Work rules &amp; who SNAP serves</span>
+    </button>
+    <button type="button" class="fs-tab-btn" data-tab="v4" role="tab" aria-selected="false" aria-controls="panel-v4">
+      <span class="tab-title">County Dashboard</span>
+      <span class="tab-sub">All 36 counties · Map, local profile &amp; table</span>
+    </button>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 1: POLICY TIMELINE (DEFAULT)                                   -->
+  <!-- =================================================================== -->
+  <section id="panel-v1" class="fs-panel active" role="tabpanel">
+    <div class="fs-card">
+      <div class="fs-card-head">
+        <div>
+          <h3 class="fs-card-title">Eight Years of Oregon SNAP Policy Changes (2019–2026)</h3>
+          <p class="fs-card-sub">Seven milestones explain why Oregon SNAP climbed during the pandemic, held a higher post-2023 floor than 2019, and absorbed two distinct federal contractions.</p>
+        </div>
+      </div>
+
+      <div class="tl-controls">
+        <div class="tl-ctrl-group" role="group" aria-label="Timeline backdrop curve">
+          <span class="tl-ctrl-label">Backdrop</span>
+          <button type="button" class="fs-seg-btn" data-tl-backdrop="none">Timeline Only</button>
+          <button type="button" class="fs-seg-btn active" data-tl-backdrop="cost_m">Monthly Dollars ($M)</button>
+          <button type="button" class="fs-seg-btn" data-tl-backdrop="ind">Total Recipients</button>
+        </div>
+        <span class="tl-hint">Toggle backdrop to compare dollars vs. enrollment · Hover any item to trace</span>
+      </div>
+
+      <div class="fs-legend" style="margin-bottom:0.65rem;">
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:var(--c-navy,#1E293B);"></span>Expansion Policy</span>
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:#64748B;"></span>Caseload Milestone</span>
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:var(--c-apricot,#C05621);"></span>Federal Contractions</span>
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:#EEF2F6;border:1px solid #CBD5E1;"></span>Emergency Allotments Era (Apr 2020–Feb 2023)</span>
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:#FFF0E8;border:1px solid #F3CBB6;"></span>2025–26 Contraction Window (Oct 2025–Nov 2026)</span>
+        <span class="fs-leg-item" id="tl-leg-curve"><span class="fs-leg-line" style="background:#94A3B8;"></span>USDA FNS · All SNAP (incl. ~44k SSI-SNAP) &nbsp;<span class="fs-leg-line" style="background:#C05621;margin-left:0.25rem;"></span>Oregon ODHS · General caseload (excl. SSI-SNAP)</span>
+      </div>
+      <div id="v1-scope-note" class="fs-scope-note"></div>
+
+      <div class="tl-mobile-hint">Swipe horizontally to view full 2019–2026 timeline →</div>
+      <div class="tl-canvas-wrap">
+        <div class="tl-stage" id="tl-stage">
+          <svg id="tl-connectors-svg" aria-hidden="true"></svg>
+          <div class="tl-band" id="tl-top-band"></div>
+          <div class="tl-band-gap" aria-hidden="true"></div>
+          <div class="tl-spine-zone" id="tl-spine-zone">
+            <svg id="tl-backdrop-svg" role="img" aria-label="Oregon SNAP timeline spine from 2019 through 2026"></svg>
+          </div>
+          <div class="tl-band-gap" aria-hidden="true"></div>
+          <div class="tl-band" id="tl-bottom-band"></div>
+        </div>
+      </div>
+
+      <div class="tl-explainer">
+        <div class="tl-explainer-head">
+          <h4 class="tl-explainer-title">What Each Milestone Means</h4>
+          <span class="tl-explainer-sub">In chronological order · Hover a row to highlight it on the timeline</span>
+        </div>
+        <div class="tl-def-list" id="tl-def-list"></div>
+      </div>
+
+      <div class="tl-next-bar">
+        <button type="button" class="tl-next-btn is-primary" data-jump-tab="v2">Explore the 2023 Benefit Drop →</button>
+        <button type="button" class="tl-next-btn" data-jump-tab="v4">Jump to your county →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 2: BENEFIT DROP                                                -->
+  <!-- =================================================================== -->
+  <section id="panel-v2" class="fs-panel" role="tabpanel">
+    <div class="fs-card">
+      <div class="fs-card-head">
+        <div>
+          <h3 class="fs-card-title">Oregon Monthly SNAP Benefits Over Eight Years (2018–2026)</h3>
+          <p class="fs-card-sub" id="v2-dollars-sub"></p>
+        </div>
+      </div>
+      <div class="fs-seg-group" role="group" aria-label="Select benefit metric">
+        <button type="button" class="fs-seg-btn active" data-s1-metric="cost_m">Monthly Dollars ($M)</button>
+        <button type="button" class="fs-seg-btn" data-s1-metric="per_hh">Avg Benefit / Household ($)</button>
+      </div>
+      <div class="fs-legend">
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:#FFF0E8;border:1px solid #F3CBB6;"></span>Pandemic Emergency Allotments (Apr 2020–Feb 2023)</span>
+        <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-slate-bar,#94A3B8);"></span>USDA FNS · All SNAP (incl. ~44k SSI-SNAP)</span>
+        <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-apricot,#C05621);"></span>Oregon ODHS · General caseload (excl. SSI-SNAP, +2 mos newer)</span>
+      </div>
+      <div id="v2-dollars-scope" class="fs-scope-note"></div>
+      <div id="v2-chart-dollars" class="fs-chart-wrap" data-export-chart="1"></div>
+      <div class="how-to-read">
+        The shaded band highlights the pandemic Emergency Allotment period from April 2020 through February 2023. When that temporary federal boost expired in March 2023, total monthly dollars issued dropped $73.5 million (-37.1%) and the average household benefit dropped $181 (from $474.76 to $294.07) between February and March 2023. Showing the full 2018–2026 timeline keeps both the 2020 pandemic expansion and the later 2025–26 caseload drop in view. January and February 2019 are excluded because a federal shutdown shifted February issuance into January.
+      </div>
+    </div>
+
+    <div class="fs-grid-2">
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title">Enrollment Kept Rising After the March 2023 Benefit Drop</h3>
+            <p class="fs-card-sub">Monthly SNAP recipients rose +8,127 in March 2023 (727,451 to 735,578) and climbed for two more years before peaking at 776,467 in April 2025.</p>
+          </div>
+        </div>
+        <div class="fs-legend">
+          <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-slate-bar,#94A3B8);"></span>USDA FNS · All SNAP (incl. ~44k SSI-SNAP)</span>
+          <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-apricot,#C05621);"></span>Oregon ODHS · General caseload (excl. SSI-SNAP)</span>
+        </div>
+        <div class="fs-scope-note"><strong>Why two lines?</strong> The gray federal series (USDA FNS) includes roughly 44,000 SSI-SNAP seniors and people with disabilities. The orange state series (Oregon ODHS) covers the general caseload only and extends two months newer through November 2026.</div>
+        <div id="v2-chart-enr" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div class="how-to-read">
+          Comparing this recipient chart directly with the benefit chart above highlights the defining feature of the 2023 shift: it reduced monthly food dollars per household while nearly the same families stayed enrolled.
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title">Before &amp; After March 2023</h3>
+            <p class="fs-card-sub">Statewide monthly SNAP milestones from pre-pandemic FY 2019 through November 2026.</p>
+          </div>
+        </div>
+        <div id="v2-snapshot"></div>
+        <div class="how-to-read">
+          <strong>Why 2023 dollars are statewide only:</strong> Neither USDA FNS nor Oregon ODHS publishes county-level monthly SNAP dollars for 2023. Annual Census SAIPE records show headcounts rose in all 36 Oregon counties between July 2019 and July 2024; explore individual county arcs in the County Dashboard tab.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 3: CASELOAD DROP                                               -->
+  <!-- =================================================================== -->
+  <section id="panel-v3" class="fs-panel" role="tabpanel">
+    <div class="fs-card">
+      <div class="fs-card-head">
+        <div>
+          <h3 class="fs-card-title">Oregon Monthly SNAP Enrollment Over Eight Years (2018–2026)</h3>
+          <p class="fs-card-sub" id="v3-caseload-sub"></p>
+        </div>
+      </div>
+      <div class="fs-seg-group" role="group" aria-label="Select caseload metric">
+        <button type="button" class="fs-seg-btn active" data-s2-metric="ind">Total Recipients</button>
+        <button type="button" class="fs-seg-btn" data-s2-metric="cost_m">Monthly Dollars ($M)</button>
+      </div>
+      <div class="fs-legend">
+        <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:#FFF0E8;border:1px solid #F3CBB6;"></span>2025–26 Contraction Window (Oct 2025–Nov 2026)</span>
+        <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-slate-bar,#94A3B8);"></span>USDA FNS · All SNAP (incl. ~44k SSI-SNAP)</span>
+        <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-apricot,#C05621);"></span>Oregon ODHS · General caseload (excl. SSI-SNAP, +2 mos newer)</span>
+      </div>
+      <div id="v3-caseload-scope" class="fs-scope-note"></div>
+      <div id="v3-chart-caseload" class="fs-chart-wrap" data-export-chart="1"></div>
+      <div class="how-to-read">
+        The shaded band marks the federal work-rule contraction window from October 2025 through November 2026. Between August 2025 and November 2026, Oregon's general caseload fell by 109,491 people: 29.0% in late 2025 and 71.0% in 2026 as expanded work rules reached all 36 counties and three-month limits began. Across counties, the percentage drop showed no meaningful statistical relationship with local unemployment (r = -0.06). See the Timeline tab for plain-language definitions of each rule change.
+      </div>
+    </div>
+
+    <div class="fs-grid-2">
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title" id="v3-comp-title">Who SNAP Serves &amp; Who Exited Most (Oregon Statewide, Nov 2026)</h3>
+            <p class="fs-card-sub" id="v3-comp-sub"></p>
+          </div>
+        </div>
+        <div id="v3-chart-comp" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div class="how-to-read">
+          Age, disability, and unhoused shares come from Oregon ODHS's November 2026 caseload snapshot (disability and unhoused flags overlap with age brackets and should not be summed). Unhoused participation dropped 20.6% over 15 months versus 6.2% among people with disabilities, reflecting differential exposure to federal work rules. Working SNAP family shares come from U.S. Census ACS 2020–2024 5-year estimates.
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title">Local Grocery Footprint by County Type</h3>
+            <p class="fs-card-sub">Annualized SNAP dollars per resident (Nov 2026 × 12 ÷ population). Small-city micropolitan hubs average $432 per resident, outpacing metropolitan counties ($335), while metropolitan counties hold 81% of all children on SNAP.</p>
+          </div>
+        </div>
+        <div id="v3-chart-peers" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div id="v3-peer-cards" class="fs-peer-grid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =================================================================== -->
+  <!-- VIEW 4: COUNTY DASHBOARD (UNIFIED MAP + PROFILE + TABLE)            -->
+  <!-- =================================================================== -->
+  <section id="panel-v4" class="fs-panel" role="tabpanel">
+    <div class="fs-controls" id="fs-controls-bar" data-deep-link-controls>
+      <div class="fs-ctrl-left">
+        <label class="fs-ctrl-label" for="fs-county-select">Choose County</label>
+        <select id="fs-county-select" class="fs-select" data-param="county"></select>
+      </div>
+      <div class="fs-context-pills" id="fs-context-pills"></div>
+    </div>
+
+    <div class="fs-tab3-top">
+      <div class="fs-card" style="margin-bottom:0;">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title" id="v4-map-title">Oregon 36-County SNAP Map</h3>
+            <p class="fs-card-sub" id="v4-map-sub"></p>
+          </div>
+        </div>
+        <div class="fs-seg-group" role="group" aria-label="Select map indicator">
+          <button type="button" class="fs-seg-btn active" data-map-metric="kids_pct">Children on SNAP (%)</button>
+          <button type="button" class="fs-seg-btn" data-map-metric="u5_pct">Under Age 5 (%)</button>
+          <button type="button" class="fs-seg-btn" data-map-metric="pop_pct">All Residents (%)</button>
+          <button type="button" class="fs-seg-btn" data-map-metric="ben_pc">SNAP Dollars / Res ($)</button>
+          <button type="button" class="fs-seg-btn" data-map-metric="drop_15m">15-Mo Shift (%)</button>
+        </div>
+        <div id="v4-tile-map" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div id="v4-map-legend" class="fs-legend"></div>
+      </div>
+
+      <div class="fs-tab3-profile">
+        <div id="v4-story" class="fs-story"></div>
+        <div id="v4-kpis" class="fs-kpis cols-2"></div>
+      </div>
+    </div>
+
+    <div class="fs-grid-2">
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title" id="v4-bench-title">SNAP Participation by Age Group (Nov 2026)</h3>
+            <p class="fs-card-sub" id="v4-bench-sub"></p>
+          </div>
+        </div>
+        <div class="fs-legend">
+          <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:var(--c-apricot-bar,#E2875E);"></span>Selected County</span>
+          <span class="fs-leg-item"><span class="fs-leg-swatch" style="background:var(--c-slate-bar,#94A3B8);"></span>Oregon Statewide</span>
+        </div>
+        <div id="v4-chart-bench" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div class="how-to-read">
+          Every bar uses the exact same SNAP measure and denominator: November 2026 Oregon ODHS SNAP recipients divided by U.S. Census PEP Vintage 2025 county population estimates for that age group.
+        </div>
+      </div>
+
+      <div class="fs-card">
+        <div class="fs-card-head">
+          <div>
+            <h3 class="fs-card-title" id="v4-trend-title">County SNAP Recipients (2019–2026)</h3>
+            <p class="fs-card-sub" id="v4-trend-sub"></p>
+          </div>
+        </div>
+        <div class="fs-legend">
+          <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-slate-bar,#94A3B8);"></span>Census SAIPE / USDA FNS · All SNAP (incl. ~44k SSI-SNAP)</span>
+          <span class="fs-leg-item"><span class="fs-leg-line" style="background:var(--c-apricot,#C05621);"></span>Oregon ODHS · General caseload (excl. SSI-SNAP)</span>
+        </div>
+        <div class="fs-scope-note"><strong>Why two lines?</strong> Federal SAIPE and USDA FNS counts include roughly 44,000 SSI-SNAP recipients tracked outside Oregon ODHS's general caseload table, creating an average 5.8% gap between the two series.</div>
+        <div id="v4-chart-trend" class="fs-chart-wrap" data-export-chart="1"></div>
+        <div class="how-to-read">
+          Both contractions appear on this timeline. Because 2023 county-level monthly dollars are not published, 2019–2024 county history shows annual July headcounts from Census SAIPE and 2025–2026 shows monthly ODHS counts. The slight step down between the two lines reflects a known ~5.8% scope difference: federal FNS and SAIPE include roughly 43,700 SSI-SNAP seniors and people with disabilities tracked outside ODHS's general caseload table.
+        </div>
+      </div>
+    </div>
+
+    <div class="fs-card">
+      <div class="fs-card-head">
+        <div>
+          <h3 class="fs-card-title">36-County Master Comparison Table</h3>
+          <p class="fs-card-sub">Click any column header to sort, or click any county name to update the map, KPIs, and charts above.</p>
+        </div>
+      </div>
+      <div class="fs-table-tools">
+        <input id="fs-table-search" class="fs-search-input" type="text" placeholder="Search county, region, or peer tier…" />
+        <div class="fs-seg-group" style="margin-bottom:0;" role="group" aria-label="Filter by peer tier">
+          <button type="button" class="fs-seg-btn active" data-tier-filter="all">All 36</button>
+          <button type="button" class="fs-seg-btn" data-tier-filter="Urban (Metropolitan)">Urban Metro (15)</button>
+          <button type="button" class="fs-seg-btn" data-tier-filter="Micropolitan">Micropolitan (13)</button>
+          <button type="button" class="fs-seg-btn" data-tier-filter="Rural-Frontier">Rural-Frontier (8)</button>
+        </div>
+      </div>
+      <div class="fs-table-scroll" data-export-table="1" data-export-title="Oregon 36 Counties SNAP Participation and Benefits">
+        <table class="fs-table" id="v4-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="name">County</th>
+              <th class="sortable" data-sort="peer">Tier</th>
+              <th class="sortable num" data-sort="kids_pct">Children %</th>
+              <th class="sortable num" data-sort="kids_n">Children #</th>
+              <th class="sortable num" data-sort="u5_pct">Under 5</th>
+              <th class="sortable num" data-sort="pop_pct">All SNAP</th>
+              <th class="sortable num" data-sort="drop_15m">15-Mo %</th>
+              <th class="sortable num" data-sort="ben_pc">$/Res</th>
+              <th class="sortable num" data-sort="avg_hh">Avg / HH</th>
+              <th class="sortable num" data-sort="work">Working</th>
+            </tr>
+          </thead>
+          <tbody id="v4-table-body"></tbody>
+        </table>
+      </div>
+      <p class="fs-table-note"><sup>†</sup> U.S. Census ACS 2020–2024 5-year margin of error exceeds ±10 percentage points due to small county sample size; hover or focus the value for exact bounds.</p>
+    </div>
+  </section>
+</div>
+
+<script src="food_bundle.js"></script>
+<script src="dashboard.js"></script>
+```
+
+## Notes and Data Limitations
+
+::: {style="font-size: 0.85em;"}
+- **SNAP data linkage across federal and state sources:** Because Oregon administers SNAP statewide, USDA's county file (`FNS-388A`) reports Oregon solely under code `4100005`. This dashboard pairs **USDA FNS monthly tables** (`Oct 2018 – Sep 2026`) for Oregon's 8-year statewide arc, **U.S. Census Bureau SAIPE** (`July 2019 – July 2024`) for annual county history, and **Oregon ODHS's SNAP Public Dashboard** (`Aug 2025 – Nov 2026`, generated December 7, 2026) for monthly 36-county caseloads, benefit dollars, and November 2026 age splits. Across the 14 overlapping months (`Aug 2025 – Sep 2026`), ODHS general caseload counts average `5.8%` below USDA FNS statewide totals while monthly benefit dollars match within `+0.4%`, because federal FNS and SAIPE include roughly `43,700` SSI-SNAP recipients (`4100005 OR SSI`) tracked outside ODHS's general caseload table. January and February 2019 are excluded because a federal shutdown shifted February issuance into January. Occasional single-month shifts in the FNS issuance line, such as May 2021 retroactive Emergency Allotments and an April 2024 timing adjustment, reflect federal accounting schedules rather than policy changes.
+- **Why historical SNAP age trends are not plotted:** Backfilled ODHS monthly records (`Aug 2025 – Nov 2026`) showed `age0_4` rising `18.3%` (`43,168` to `51,048`) even as total caseload fell `15.1%`, consistent with calculating client age as of the December 2026 extract date. Age brackets (`Under 5`, `5–17`, `18–59`, `60+`) are therefore shown only for the accurate **November 2026** snapshot.
+- **Denominators, unemployment timing, and margins of error:** Participation rates divide November 2026 ODHS counts by U.S. Census PEP Vintage 2025 county age-group populations (`July 1, 2025`). County unemployment rates used for the caseload-shift check (<code>r = -0.06</code>) reflect **October 2026**, the latest month published in ODHS's December 7, 2026 extract. Working-family SNAP shares (`82.5%` statewide) use strictly internal ACS 2020–2024 5-year ratios (`S2201` / `B22002`); county estimates with margins of error exceeding `±10` percentage points carry a `†` flag with hover bounds.
+- **Excluded ACS poverty non-enrollment measure:** ACS Table `B22003` ("below-poverty households not receiving SNAP") was excluded because ACS undercounts Oregon SNAP households by `28%–38%` relative to ODHS records, `20 of 36` counties exceed a `20%` relative margin of error, and college counties such as Benton (`66.9%`) skew artificially high due to student ineligibility rules.
+- **Downloads:** [County SNAP Master CSV](/data/oregon-snap/oregon-snap.csv) · [County History CSV](oregon_snap_county_history.csv) · [Statewide Monthly FNS CSV](oregon_snap_statewide_fns_monthly.csv)
+:::
+
+#### Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-26:** First published on 36 Counties using Oregon ODHS SNAP Public Dashboard (Aug 2025–Nov 2026), USDA FNS Monthly Tables (FY 2019–2026), and U.S. Census Bureau SAIPE, PEP Vintage 2025, and ACS 2020–2024 data.
+:::
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-snap",
+  title       = "Oregon SNAP Participation and Food Benefits by County (ODHS / USDA FNS / Census)",
+  grain       = "County (36 counties)",
+  coverage    = "2019–2026 (Nov 2026 SNAP snapshot)",
+  description = "Master 36-county SNAP participation, benefit dollars, and 2019–2026 shift dataset with standardized Oregon county FIPS codes, data dictionary, and R/Python load snippets."
+)
+```
+
+```{r}
+#| label: citation
+#| echo: false
+citation_box(
+  title   = "SNAP Participation and Food Benefits Across Oregon's 36 Counties",
+  sources = "Oregon Department of Human Services (SNAP Public Dashboard, Aug 2025–Nov 2026), USDA Food and Nutrition Service (FY 2019–2026 Monthly Tables), and U.S. Census Bureau (SAIPE, PEP Vintage 2025 & ACS 2020–2024)",
+  date    = "2026-12-26",
+  slug    = "oregon-snap"
+)
+```

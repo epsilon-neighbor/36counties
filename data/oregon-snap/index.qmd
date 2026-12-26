@@ -1,0 +1,121 @@
+---
+title: "Oregon SNAP Participation and Food Benefits by County (ODHS / USDA FNS / Census)"
+date: 2026-12-26
+topic: "Families & Food Security"
+agency: "Oregon DHS, USDA FNS & U.S. Census Bureau"
+grain: "County"
+coverage: "2019–2026 (Nov 2026 SNAP snapshot)"
+categories:
+  - "Families & Food Security"
+  - "Oregon DHS"
+  - "USDA FNS"
+  - "U.S. Census Bureau"
+  - "County"
+description: "Master 36-county Oregon SNAP participation, benefit dollars, 2019–2026 caseload shifts, age breakdowns, and Census working-family context across all 36 counties."
+image: ../../assets/og/oregon-snap.png
+page-layout: full
+resources:
+  - oregon-snap.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-snap.csv",
+  agency       = "Oregon DHS, USDA FNS & U.S. Census Bureau",
+  coverage     = "2019–2026 (Nov 2026 SNAP snapshot)",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-26",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "SNAP Participation and Food Benefits Across Oregon's 36 Counties",
+      url   = "/projects/oregon-snap/"
+    )
+  ),
+  script_path  = c(
+    "projects/oregon-snap/01_download_data.R",
+    "projects/oregon-snap/data_prep.R"
+  ),
+  source_url   = "https://www.oregon.gov/odhs/data/Pages/snap-data.aspx",
+  source_label = "Oregon DHS SNAP Public Dashboard, USDA FNS SNAP Data Tables & U.S. Census Bureau (SAIPE, PEP, ACS)",
+  source_date  = "Dec 2026 ODHS extract · FY 2019–2026 FNS · 2020–2024 ACS"
+)
+```
+
+## Overview
+
+This master 36-county dataset compiles Oregon Supplemental Nutrition Assistance Program (SNAP) participation, benefit issuance, and 15-month caseload shifts from Oregon Department of Human Services (ODHS) public records alongside historical county counts from U.S. Census Bureau SAIPE (July 2019–July 2024), population denominators from Census PEP Vintage 2025, OMB Bulletin No. 23-01 peer tiers, and working-family context from the 2020–2024 American Community Survey (ACS) 5-year estimates.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly to other county-level datasets on the site. Companion files in the [Oregon SNAP project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-snap) on GitHub include `oregon_snap_county_history.csv` (annual 2019–2024 SAIPE and monthly 2025–2026 ODHS county series) and `oregon_snap_statewide_fns_monthly.csv` (FY 2019–FY 2026 USDA FNS Oregon statewide monthly issuance and recipients).
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+snap <- read_csv(
+  "https://36counties.org/data/oregon-snap/oregon-snap.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+snap = pd.read_csv(
+    "https://36counties.org/data/oregon-snap/oregon-snap.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **ODHS general caseload vs. federal FNS / SAIPE totals:** Across the 14 overlapping months (`Aug 2025–Sep 2026`), ODHS county-level general caseload counts average `5.8%` below USDA FNS statewide totals while monthly benefit dollars match within `+0.4%`. Federal FNS and Census SAIPE include roughly `43,700` SSI-SNAP recipients (`4100005 OR SSI`) tracked outside ODHS's general caseload table.
+- **November 2026 age snapshots only:** ODHS's backfilled monthly series (`Aug 2025–Nov 2026`) exhibits an extract-date age artifact in historical months, so age brackets (`snap_age0_4_nov26`, `snap_age5_17_nov26`, `snap_age18_59_nov26`, `snap_age60p_nov26`) are included strictly for the November 2026 snapshot.
+- **Unemployment rate timing:** November 2026 county unemployment was not yet published in the December 7, 2026 ODHS extract, so `unemp_rate_oct26` (`unemp_latest_ym = 202610`) carries the latest available month.
+- **Small-county and survey margins of error:** Estimates flagged `acs_working_high_moe_flag == TRUE` carry ACS 90% margins of error of at least `±10` percentage points. Interpret percent changes carefully when `small_county_flag == TRUE` (population under `10,000`) or `homeless_small_cnt_flag == TRUE` (August 2025 unhoused SNAP baseline under `20`).
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-26:** Published canonical 36-county Oregon SNAP participation and food benefits dataset to the `36counties.org` Public Data Repository.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon SNAP Participation and Food Benefits by County (ODHS / USDA FNS / Census)",
+  sources = "Oregon Department of Human Services (SNAP Public Dashboard, Aug 2025–Nov 2026), USDA Food and Nutrition Service (FY 2019–2026 Monthly Tables), and U.S. Census Bureau (SAIPE, PEP Vintage 2025 & ACS 2020–2024)",
+  date    = "2026-12-26"
+)
+```

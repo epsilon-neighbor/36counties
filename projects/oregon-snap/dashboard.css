@@ -1,0 +1,1073 @@
+/* ==========================================================================
+   dashboard.css — Oregon SNAP Participation & Food Benefits Dashboard (36counties.org)
+   Warm Archival Paper · Track A Civic & Policy (#C05621 / #E2875E vs #94A3B8)
+   ========================================================================== */
+
+.fs-app {
+  --fs-ink: var(--c-ink, #18181B);
+  --fs-muted: var(--c-ink-muted, #52525B);
+  --fs-canvas: var(--c-canvas, #F8F7F4);
+  --fs-card: var(--c-card, #FFFFFF);
+  --fs-surface: var(--c-surface-alt, #F2F0EB);
+  --fs-border: var(--c-border, #E4E1DA);
+  --fs-navy: var(--c-navy, #1E293B);
+  --fs-slate: var(--c-slate, #475569);
+  --fs-slate-bar: var(--c-slate-bar, #94A3B8);
+  --fs-apricot: var(--c-apricot, #C05621);
+  --fs-apricot-bar: var(--c-apricot-bar, #E2875E);
+  --fs-context: var(--c-context, #D4D4D8);
+  color: var(--fs-ink);
+  margin-top: 0.75rem;
+}
+
+/* 4-View Navigation Cards */
+.fs-tabs-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--fs-muted);
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.fs-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+@media (max-width: 900px) {
+  .fs-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .fs-tabs { grid-template-columns: 1fr; }
+}
+
+.fs-tab-btn {
+  text-align: left;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--fs-border);
+  border-radius: 6px;
+  background: var(--fs-surface);
+  color: var(--fs-muted);
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.fs-tab-btn:hover {
+  border-color: var(--fs-apricot);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(24, 24, 27, 0.07);
+}
+
+.fs-tab-btn .tab-title {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--fs-ink);
+  line-height: 1.25;
+}
+
+.fs-tab-btn .tab-sub {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--fs-muted);
+  margin-top: 0.22rem;
+  line-height: 1.32;
+}
+
+.fs-tab-btn.active {
+  background: var(--fs-card);
+  border-color: var(--fs-navy);
+  border-top: 3px solid var(--fs-apricot);
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06);
+}
+
+.fs-tab-btn.active .tab-title {
+  color: var(--fs-apricot);
+}
+
+.fs-panel {
+  display: none;
+}
+
+.fs-panel.active {
+  display: block;
+}
+
+/* Persistent County Selector Bar */
+.fs-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem 1.25rem;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-top: 3px solid var(--fs-navy);
+  border-radius: 7px;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.fs-ctrl-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.fs-ctrl-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fs-slate);
+}
+
+.fs-select {
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--fs-border);
+  border-radius: 5px;
+  background: var(--fs-canvas);
+  color: var(--fs-ink);
+  min-width: 250px;
+}
+
+.fs-select:focus {
+  outline: 2px solid var(--fs-apricot);
+  outline-offset: 1px;
+}
+
+.fs-context-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.fs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.24rem 0.58rem;
+  border-radius: 999px;
+  background: var(--fs-surface);
+  color: var(--fs-slate);
+  border: 1px solid var(--fs-border);
+}
+
+.fs-pill.accent {
+  background: #FFF7F2;
+  color: var(--fs-apricot);
+  border-color: #F3CBB6;
+}
+
+/* County Story Lead Box */
+.fs-story {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-left: 4px solid var(--fs-apricot);
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin-bottom: 1.05rem;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--fs-ink);
+}
+
+.fs-story strong {
+  color: var(--fs-navy);
+}
+
+.fs-story .fs-hi {
+  color: var(--fs-apricot);
+  font-weight: 700;
+}
+
+/* 4 Headline KPI Cards */
+.fs-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.15rem;
+}
+
+.fs-kpis.cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 0;
+}
+
+@media (max-width: 1020px) {
+  .fs-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 540px) {
+  .fs-kpis,
+  .fs-kpis.cols-2 { grid-template-columns: 1fr; }
+}
+
+.fs-kpi {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-top: 3px solid var(--fs-navy);
+  border-radius: 7px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.fs-kpi.is-focal {
+  border-top-color: var(--fs-apricot);
+}
+
+.fs-kpi-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--fs-slate);
+  margin-bottom: 0.35rem;
+}
+
+.fs-kpi-val {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--fs-ink);
+  margin-bottom: 0.25rem;
+}
+
+.fs-kpi.is-focal .fs-kpi-val {
+  color: var(--fs-apricot);
+}
+
+.fs-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--fs-muted);
+  line-height: 1.4;
+}
+
+.fs-kpi-note {
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--fs-border);
+  font-size: 0.74rem;
+  color: var(--fs-slate);
+  line-height: 1.35;
+}
+
+/* Cards & Grids (Subtly Tinted Chart Cards per 36counties.org style) */
+.fs-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+@media (max-width: 960px) {
+  .fs-grid-2 { grid-template-columns: 1fr; }
+}
+
+.fs-card {
+  background: var(--fs-surface);
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.fs-grid-2 .fs-card {
+  margin-bottom: 0;
+}
+
+.fs-card-capped {
+  max-width: 920px;
+}
+
+.fs-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.fs-card-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--fs-ink);
+  margin: 0;
+  line-height: 1.28;
+}
+
+.fs-card-sub {
+  font-size: 0.82rem;
+  color: var(--fs-muted);
+  margin: 0.2rem 0 0;
+  line-height: 1.4;
+}
+
+.fs-chart-wrap {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.65rem 0.4rem;
+  overflow-x: auto;
+}
+
+.fs-chart-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Nested white .how-to-read box inside tinted chart cards */
+.fs-card .how-to-read {
+  background: var(--fs-card);
+  margin-top: 0.75rem;
+  margin-bottom: 0;
+}
+
+/* Toggle Buttons inside Cards */
+.fs-seg-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+
+.fs-seg-btn {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.34rem 0.68rem;
+  border-radius: 5px;
+  border: 1px solid var(--fs-border);
+  background: var(--fs-card);
+  color: var(--fs-slate);
+  cursor: pointer;
+}
+
+.fs-seg-btn:hover {
+  border-color: var(--fs-apricot);
+  color: var(--fs-apricot);
+}
+
+.fs-seg-btn.active {
+  background: var(--fs-navy);
+  border-color: var(--fs-navy);
+  color: #FFFFFF;
+}
+
+/* Legend Strip */
+.fs-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--fs-muted);
+  margin: 0.45rem 0 0.35rem;
+}
+
+.fs-leg-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fs-leg-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  display: inline-block;
+  flex: none;
+}
+
+.fs-leg-line {
+  width: 18px;
+  height: 3px;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+/* Compact inline "Why two lines?" scope note beneath dual-series legends */
+.fs-scope-note {
+  background: var(--fs-canvas);
+  border: 1px solid var(--fs-border);
+  border-left: 3px solid var(--fs-slate);
+  border-radius: 5px;
+  padding: 0.44rem 0.72rem;
+  margin: 0.35rem 0 0.6rem;
+  font-size: 0.77rem;
+  line-height: 1.44;
+  color: var(--fs-muted);
+}
+
+.fs-scope-note strong {
+  color: var(--fs-navy);
+}
+
+.fs-scope-note.is-hidden {
+  display: none;
+}
+
+/* Tab 1: 7-Point Policy Timeline & Plain-Language Explainer */
+.fs-app .tl-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 0.7rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.fs-app .tl-ctrl-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.fs-app .tl-ctrl-label {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.69rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fs-slate);
+  margin-right: 0.25rem;
+}
+
+.fs-app .tl-hint {
+  font-size: 0.76rem;
+  color: var(--fs-slate);
+  font-weight: 600;
+}
+
+.fs-app .tl-mobile-hint {
+  display: none;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--fs-apricot);
+  margin-bottom: 0.4rem;
+}
+
+@media (max-width: 900px) {
+  .fs-app .tl-mobile-hint { display: block; }
+}
+
+.fs-app .tl-canvas-wrap {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  padding: 0.9rem 0.9rem 0.95rem;
+  overflow-x: auto;
+}
+
+.fs-app .tl-stage {
+  position: relative;
+  min-width: 880px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Strict stacking order: spine/bands (1) < connectors & dots (3) < cards (4) */
+.fs-app .tl-spine-zone {
+  position: relative;
+  height: 162px;
+  z-index: 1;
+}
+
+.fs-app #tl-backdrop-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.fs-app #tl-connectors-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 3;
+  overflow: visible;
+}
+
+.fs-app .tl-dot {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.fs-app .tl-band {
+  position: relative;
+  z-index: 4;
+  display: grid;
+  align-items: stretch;
+  gap: 0.7rem;
+  padding: 0 0.2rem;
+}
+
+.fs-app .tl-band-gap {
+  height: 60px;
+  position: relative;
+  z-index: 1;
+}
+
+.fs-app .tl-note {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.78rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  height: 100%;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease, opacity 0.15s ease;
+}
+
+.fs-app .tl-note.is-top {
+  border-top: 3px solid var(--fs-navy);
+}
+
+.fs-app .tl-note.is-top.is-neutral {
+  border-top-color: #64748B;
+}
+
+.fs-app .tl-note.is-top.is-neutral .tl-note-date {
+  color: #475569;
+}
+
+.fs-app .tl-note.is-top.is-neutral.is-active {
+  border-color: #475569;
+  box-shadow: 0 6px 16px rgba(71, 85, 105, 0.16);
+}
+
+.fs-app .tl-note.is-bottom {
+  border-bottom: 3px solid var(--fs-apricot);
+}
+
+.fs-app .tl-note-date {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fs-navy);
+  margin-bottom: 0.18rem;
+}
+
+.fs-app .tl-note.is-bottom .tl-note-date {
+  color: var(--fs-apricot);
+}
+
+.fs-app .tl-note-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--fs-ink);
+  line-height: 1.24;
+  margin-bottom: 0.24rem;
+}
+
+.fs-app .tl-note-detail {
+  font-size: 0.74rem;
+  color: var(--fs-muted);
+  line-height: 1.36;
+}
+
+.fs-app .tl-note.is-dim {
+  opacity: 0.34;
+}
+
+.fs-app .tl-note.is-active {
+  border-color: var(--fs-apricot);
+  box-shadow: 0 6px 16px rgba(192, 86, 33, 0.14);
+  transform: translateY(-2px);
+  opacity: 1;
+}
+
+.fs-app .tl-note.is-top.is-active {
+  border-color: var(--fs-navy);
+  box-shadow: 0 6px 16px rgba(30, 41, 59, 0.16);
+}
+
+/* Chronological Plain-Language Explainer Card */
+.fs-app .tl-explainer {
+  margin-top: 0.95rem;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 8px;
+  padding: 0.95rem 1.1rem 0.55rem;
+}
+
+.fs-app .tl-explainer-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.35rem 1rem;
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.15rem;
+  border-bottom: 1px solid var(--fs-border);
+}
+
+.fs-app .tl-explainer-title {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--fs-navy);
+  margin: 0;
+}
+
+.fs-app .tl-explainer-sub {
+  font-size: 0.76rem;
+  color: var(--fs-muted);
+}
+
+.fs-app .tl-def-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.fs-app .tl-def-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.45rem 1rem;
+  padding: 0.68rem 0.45rem;
+  border-bottom: 1px solid var(--fs-border);
+  border-radius: 5px;
+  transition: background 0.12s ease;
+  cursor: pointer;
+}
+
+.fs-app .tl-def-row:last-child {
+  border-bottom: none;
+}
+
+.fs-app .tl-def-row:hover,
+.fs-app .tl-def-row.is-active {
+  background: var(--fs-surface);
+}
+
+@media (max-width: 600px) {
+  .fs-app .tl-def-row {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+}
+
+.fs-app .tl-def-date {
+  align-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.52rem;
+  border-radius: 999px;
+  width: fit-content;
+}
+
+.fs-app .tl-def-date::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.fs-app .tl-def-date.is-navy {
+  background: #EEF2F6;
+  color: var(--fs-navy);
+  border: 1px solid #CBD5E1;
+}
+.fs-app .tl-def-date.is-navy::before { background: var(--fs-navy); }
+
+.fs-app .tl-def-date.is-neutral {
+  background: #F4F4F5;
+  color: #475569;
+  border: 1px solid #D4D4D8;
+}
+.fs-app .tl-def-date.is-neutral::before { background: #64748B; }
+
+.fs-app .tl-def-date.is-apricot {
+  background: #FFF4EC;
+  color: var(--fs-apricot);
+  border: 1px solid #F3CBB6;
+}
+.fs-app .tl-def-date.is-apricot::before { background: var(--fs-apricot); }
+
+.fs-app .tl-def-heading {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--fs-ink);
+  margin: 0 0 0.18rem;
+  line-height: 1.25;
+}
+
+.fs-app .tl-def-body {
+  font-size: 0.83rem;
+  color: var(--fs-muted);
+  line-height: 1.48;
+  margin: 0;
+}
+
+/* Subtle next-step navigation bar at bottom of Tab 1 */
+.fs-app .tl-next-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.85rem;
+}
+
+.fs-app .tl-next-btn {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.42rem 0.85rem;
+  border-radius: 6px;
+  border: 1px solid var(--fs-border);
+  background: var(--fs-card);
+  color: var(--fs-navy);
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+
+.fs-app .tl-next-btn:hover {
+  border-color: var(--fs-apricot);
+  color: var(--fs-apricot);
+}
+
+.fs-app .tl-next-btn.is-primary {
+  background: var(--fs-navy);
+  border-color: var(--fs-navy);
+  color: #FFFFFF;
+}
+
+.fs-app .tl-next-btn.is-primary:hover {
+  background: var(--fs-apricot);
+  border-color: var(--fs-apricot);
+  color: #FFFFFF;
+}
+
+/* Before & After Milestone Strip (Tab 2 Right Card) */
+.fs-snapshot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+}
+
+@media (max-width: 540px) {
+  .fs-snapshot-grid { grid-template-columns: 1fr; }
+}
+
+.fs-snap-card {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-top: 3px solid var(--fs-slate-bar);
+  border-radius: 6px;
+  padding: 0.75rem 0.85rem;
+}
+
+.fs-snap-card.is-peak {
+  border-top-color: var(--fs-navy);
+}
+
+.fs-snap-card.is-cliff {
+  border-top-color: var(--fs-apricot);
+  background: #FFFBF8;
+}
+
+.fs-snap-eyebrow {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--fs-slate);
+  margin-bottom: 0.3rem;
+}
+
+.fs-snap-card.is-cliff .fs-snap-eyebrow {
+  color: var(--fs-apricot);
+}
+
+.fs-snap-val {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--fs-ink);
+  line-height: 1.15;
+}
+
+.fs-snap-card.is-cliff .fs-snap-val {
+  color: var(--fs-apricot);
+}
+
+.fs-snap-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.77rem;
+  color: var(--fs-muted);
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px solid var(--fs-border);
+}
+
+.fs-snap-row strong {
+  color: var(--fs-ink);
+}
+
+/* Unified Tab 4 Top Grid: Clickable Tile Map (Left) + County Profile & 2x2 KPIs (Right) */
+.fs-tab3-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .fs-tab3-top { grid-template-columns: 1fr; }
+}
+
+.fs-tab3-profile {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.fs-tab3-profile .fs-story {
+  margin-bottom: 0;
+}
+
+
+
+/* Tab 4 36-County Master Table */
+.fs-table-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.fs-search-input {
+  font-size: 0.86rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--fs-border);
+  border-radius: 5px;
+  background: var(--fs-card);
+  color: var(--fs-ink);
+  min-width: 220px;
+}
+
+.fs-table-scroll {
+  overflow-x: auto;
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-radius: 6px;
+}
+
+.fs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.fs-table th {
+  text-align: left;
+  font-size: 0.71rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--fs-slate);
+  background: var(--fs-surface);
+  padding: 0.52rem 0.48rem;
+  border-bottom: 2px solid var(--fs-border);
+  white-space: nowrap;
+}
+
+.fs-table th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.fs-table th.sortable:hover {
+  color: var(--fs-apricot);
+}
+
+.fs-table th.num,
+.fs-table td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.fs-table td {
+  padding: 0.46rem 0.48rem;
+  border-bottom: 1px solid var(--fs-border);
+  color: var(--fs-ink);
+  vertical-align: middle;
+}
+
+.fs-table tbody tr:hover {
+  background: #FAF8F5;
+}
+
+.fs-table tbody tr.is-selected {
+  background: #FFF7F2;
+  font-weight: 600;
+}
+
+.fs-link-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--fs-navy);
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--fs-border);
+  text-underline-offset: 2px;
+  font-size: inherit;
+}
+
+.fs-link-btn:hover {
+  color: var(--fs-apricot);
+  text-decoration-color: var(--fs-apricot);
+}
+
+.fs-badge {
+  display: inline-block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.12rem 0.42rem;
+  border-radius: 4px;
+  background: var(--fs-surface);
+  color: var(--fs-slate);
+  border: 1px solid var(--fs-border);
+  vertical-align: middle;
+  margin-left: 0.25rem;
+}
+
+.fs-moe-mark {
+  color: var(--fs-apricot);
+  font-weight: 700;
+  margin-left: 0.12rem;
+  cursor: help;
+}
+
+.fs-table-note {
+  font-size: 0.75rem;
+  color: var(--fs-muted);
+  margin: 0.5rem 0 0;
+  line-height: 1.4;
+}
+
+.fs-table-note sup {
+  color: var(--fs-apricot);
+  font-weight: 700;
+}
+
+/* Tile Map Interactive Polish */
+.fs-tile-g {
+  cursor: pointer;
+  transition: opacity 0.12s ease;
+}
+
+.fs-tile-g:hover rect {
+  stroke: var(--fs-navy);
+  stroke-width: 2.4;
+}
+
+.fs-tile-g.is-active rect {
+  stroke: var(--fs-navy);
+  stroke-width: 3;
+}
+
+/* Floating Tooltip */
+.fs-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: rgba(24, 24, 27, 0.94);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  line-height: 1.42;
+  padding: 0.5rem 0.7rem;
+  border-radius: 6px;
+  max-width: 270px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.fs-tooltip.visible {
+  opacity: 1;
+}
+
+/* Peer Tier Summary Strip (Tab 3) */
+.fs-peer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 760px) {
+  .fs-peer-grid { grid-template-columns: 1fr; }
+}
+
+.fs-peer-card {
+  background: var(--fs-card);
+  border: 1px solid var(--fs-border);
+  border-top: 3px solid var(--fs-slate);
+  border-radius: 6px;
+  padding: 0.7rem 0.85rem;
+}
+
+.fs-peer-card.is-hi {
+  border-top-color: var(--fs-apricot);
+}
+
+.fs-peer-name {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--fs-ink);
+}
+
+.fs-peer-sub {
+  font-size: 0.75rem;
+  color: var(--fs-muted);
+  margin-bottom: 0.45rem;
+}
+
+.fs-peer-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  padding: 0.16rem 0;
+  border-top: 1px dotted var(--fs-border);
+}
