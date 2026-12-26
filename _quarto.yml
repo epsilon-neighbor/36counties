@@ -34,7 +34,7 @@ execute:
 
 website:
   title: "36 Counties"
-  description: "Oregon public data, translated into plain-language briefs and cleaned, analysis-ready datasets."
+  description: "Public data for every Oregon county: interactive dashboards, visual summaries, and cleaned datasets built from state and federal records."
   site-url: "https://36counties.org"
   repo-url: https://github.com/epsilon-neighbor/36counties
   favicon: assets/favicon.svg
@@ -59,7 +59,7 @@ website:
         href: https://github.com/epsilon-neighbor/36counties
         aria-label: GitHub
   page-footer:
-    left: "36counties.org · Oregon public data, translated"
+    left: "36counties.org · Public data for every Oregon county"
     center:
       - text: Datasets
         href: data/index.qmd

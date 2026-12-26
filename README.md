@@ -1,6 +1,6 @@
 # 36 Counties
 
-Oregon public data, translated into plain language. Live at **https://36counties.org**.
+Public data for every Oregon county: interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Live at **https://36counties.org**.
 
 This is a static [Quarto](https://quarto.org) website built with R. Every chart, table, and derived metric is generated from documented public data sources and reproducible R/Python scripts.
 
