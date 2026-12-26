@@ -1,6 +1,6 @@
 ---
-pagetitle: "Oregon Public Data, Translated"
-description: "Oregon public data, translated into plain-language briefs, interactive county lookups, and cleaned, analysis-ready datasets."
+pagetitle: "Public Data for Every Oregon County"
+description: "Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community."
 image: assets/og/site-default.png
 page-layout: full
 listing:
@@ -13,15 +13,15 @@ listing:
   filter-ui: false
   feed:
     title: "36 Counties — Oregon Public Data Briefs"
-    description: "Oregon public data, translated into plain language."
+    description: "Public data for every Oregon county: interactive dashboards, visual summaries, and cleaned datasets."
     type: partial
 ---
 
 ::: {.hero-band}
 ::: {.hero}
-<p class="hero-kicker">Oregon Open Data · Plain-Language Briefs</p>
-<h1 class="hero-title">Oregon public data, translated into plain language.</h1>
-<p class="hero-sub">Oregon's agencies release data to the public every year. Raw numbers, spreadsheets, and databases can only take us so far without context and understanding. Each data brief below translates one publicly available data source into understandable language, graphics, and cleaned datasets for communities across Oregon's 36 counties.</p>
+<p class="hero-kicker">Oregon Public Records · Interactive Dashboards</p>
+<h1 class="hero-title">Public data for every Oregon county.</h1>
+<p class="hero-sub">Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community.</p>
 <p class="hero-cta-row"><a class="hero-secondary-cta" href="/data/">Browse cleaned datasets &amp; codebooks &rarr;</a></p>
 :::
 :::
