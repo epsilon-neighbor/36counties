@@ -1,0 +1,233 @@
+---
+pagetitle: "Marion County, Oregon"
+description: "Marion County, Oregon public data hub: PSU July 2026 population (353,682), SNAP participation (16.1%), child care access, kindergarten immunizations, juvenile referrals, state parks (11,569 acres), and all 12 public school districts."
+image: ../../assets/og/site-default.png
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="/counties/county-hub.css">
+---
+
+```{=html}
+<div id="ch-profile-root" class="ch-shell column-page" data-county-slug="marion" data-county-fips="41047">
+
+  <nav class="ch-top-bar no-print" aria-label="County navigation and exports">
+    <a href="/counties/" class="ch-back-link">&larr; All 36 Oregon Counties</a>
+    <div class="ch-actions">
+      <button type="button" class="ch-btn ch-btn-primary" id="ch-btn-csv">Download County CSV</button>
+      <button type="button" class="ch-btn" id="ch-btn-print">Print / Save PDF</button>
+      <button type="button" class="ch-btn" id="ch-btn-copy-link">Copy Link</button>
+    </div>
+  </nav>
+
+  <header class="ch-masthead">
+    <div class="ch-masthead-head">
+      <div>
+        <p class="ch-kicker">Oregon County Hub &middot; FIPS 41047 &middot; Willamette Valley</p>
+        <h1 class="ch-title">Marion County, Oregon</h1>
+        <p class="ch-subtitle">County seat: <strong>Salem</strong> · Includes Keizer, Woodburn, Silverton, Stayton</p>
+      </div>
+      <div class="ch-masthead-controls no-print">
+        <div class="ch-switchers">
+          <label class="ch-switcher">
+            <span>Switch county</span>
+            <select id="ch-county-select" class="ch-select" aria-label="Switch county"></select>
+          </label>
+          <label class="ch-switcher">
+            <span>Compare with</span>
+            <select id="ch-compare-select" class="ch-select" aria-label="Compare with another county">
+              <option value="">None</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="ch-geo-strip">
+      <span class="ch-geo-pill"><strong>Peer tier:</strong> Urban/Metropolitan</span>
+      <span class="ch-geo-pill"><strong>CBSA:</strong> Salem, OR</span>
+      <span class="ch-geo-pill"><strong>Early Learning Hub:</strong> Marion &amp; Polk Early Learning Hub</span>
+      <span class="ch-geo-pill"><strong>HUD CoC:</strong> OR-504 · Marion &amp; Polk Counties, 2 counties</span>
+    </div>
+  </header>
+
+  
+
+  <section class="ch-section" aria-label="County baseline context">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">County Baseline Context</span>
+      <span class="ch-eyebrow-meta">Annual state &amp; federal reference indicators</span>
+    </div>
+    <div class="ch-baseline-grid">
+<div class="ch-base-item" data-slot-id="population_10yr" title="Statutory official Oregon population estimate certified by Portland State University Population Research Center."><div class="ch-base-label">Population</div><div class="ch-base-val">353,682 <span class="ch-base-delta">+5.9%</span></div><div class="ch-base-meta">OR: 4,308,388 &middot; PSU PRC July 2026 Certified</div></div>
+<div class="ch-base-item" data-slot-id="median_hh_income" title="90% CI: $80,475 to $88,005 · Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Median Household Income</div><div class="ch-base-val">$84,240</div><div class="ch-base-meta">OR: $86,800 &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="poverty_rate" title="90% CI: 11.4% to 15.2% · Single-year small-area modeled poverty rate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Poverty Rate</div><div class="ch-base-val">13.3%</div><div class="ch-base-meta">OR: 11.6% &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="age_65_plus" title="Internal Census PEP Vintage 2025 ratio (AGE65PLUS_TOT / POPESTIMATE)."><div class="ch-base-label">Residents Age 65+</div><div class="ch-base-val">18.5%</div><div class="ch-base-meta">OR: 21.0% &middot; Census PEP Vintage 2025</div></div>
+<div class="ch-base-item" data-slot-id="unemployment_rate" title="BLS 2025 annual estimates are 11-month averages excluding October 2025 (not collected due to federal government shutdown)."><div class="ch-base-label">Unemployment Rate</div><div class="ch-base-val">5.0%</div><div class="ch-base-meta">OR: 5.2% &middot; BLS LAUS 2025 (11-mo avg)</div></div>
+    </div>
+  </section>
+
+  <section class="ch-section" aria-label="36-county benchmark strip">
+    <div class="ch-chart-card" id="ch-benchmark-card">
+      <div class="ch-chart-head">
+        <div>
+          <h2 class="ch-chart-title">Where Marion County sits across Oregon&rsquo;s 36 counties</h2>
+          <p class="ch-chart-sub">Actual linear scale across all 36 counties, paired with the Urban/Metropolitan peer median and Oregon benchmark. Extreme outliers appear in a marked right-edge overflow pin.</p>
+        </div>
+        <div class="no-print">
+          <button type="button" class="ch-btn" id="ch-btn-strip-png">Download PNG</button>
+        </div>
+      </div>
+      <div class="ch-svg-stage">
+        <div id="ch-benchmark-svg" class="ch-benchmark-mount"></div>
+        <div id="ch-benchmark-legend" class="ch-legend-row"></div>
+      </div>
+      <div class="how-to-read">
+        <p id="ch-benchmark-htr">Light gray ticks mark all 36 Oregon counties from lower values on the left to higher values on the right. The solid apricot circle marks Marion County, the hollow slate ring marks the Urban/Metropolitan peer median, and the navy diamond marks the Oregon benchmark. Click any row to jump to its indicator card below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Print-Only 1-2 Page County Fact Sheet Summary Table -->
+  <section class="ch-print-only" aria-label="Printable County Fact Sheet summary">
+    <h2 class="ch-print-h2">Published County Indicators Summary</h2>
+    <table class="ch-table ch-print-table">
+      <thead>
+        <tr>
+          <th>Indicator &amp; Vintage</th>
+          <th class="num">Value</th>
+          <th>Standing / Scope</th>
+          <th>Key Context</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><td><strong>SNAP Participation &amp; Food Benefits</strong><br><span class="ch-print-muted">Nov 2026 · ODHS / USDA FNS</span></td><td class="num"><strong>16.1%</strong></td><td>Rank 18 of 36</td><td>Children (0-17) on SNAP: 26.7% · Annualized local benefits: $135.2M</td></tr>
+<tr><td><strong>Child Care Supply &amp; Affordability</strong><br><span class="ch-print-muted">2024 · OSU OCCRP / DELC / ACS</span></td><td class="num"><strong>18%</strong></td><td>Rank 22 of 36</td><td>Preschool access (ages 3-5): 33% · Infant center cost burden: 19.2%</td></tr>
+<tr><td><strong>Kindergarten Immunizations (MMR2)</strong><br><span class="ch-print-muted">2025-26 · Oregon Health Authority</span></td><td class="num"><strong>90.2%</strong></td><td>Rank 14 of 36</td><td>Complete all vaccines: 86.3% · Non-medical exemption (any): 9.9%</td></tr>
+<tr><td><strong>Juvenile Referrals</strong><br><span class="ch-print-muted">2025 · Oregon Youth Authority (JJIS)</span></td><td class="num"><strong>24.9</strong></td><td>Rank 24 of 36</td><td>Total 2025 referrals: 939 · Criminal allegations: 762</td></tr>
+<tr><td><strong>Oregon State Parks &amp; Public Land</strong><br><span class="ch-print-muted">2026 GIS · OPRD</span></td><td class="num"><strong>11,569 ac</strong></td><td>Rank 2 of 36 by acres</td><td>OPRD park units: 18 · Camping / Day Use units: 4 / 4</td></tr>
+<tr><td><strong>Homelessness &amp; Shelter Beds</strong><br><span class="ch-print-muted">2024 · HUD PIT &amp; HIC</span></td><td class="num"><strong>65.3</strong></td><td>Regional (2 counties)</td><td>CoC total homeless (PIT): 1,755 · Year-round shelter beds: 1,146</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Screen Domain Cards Grid (Flat 2-Column in v1) -->
+  <section class="ch-section ch-screen-cards" aria-label="Published indicators by topic">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Published County Indicators</span>
+      <span class="ch-eyebrow-meta">5 county-spine datasets &middot; 1 regional CoC dataset</span>
+    </div>
+    <div class="ch-domain-grid">
+<article class="ch-domain-card" id="card-oregon-snap" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net</span><span class="ch-dc-rank">Rank 18 of 36</span></div><h3 class="ch-dc-title">SNAP Participation &amp; Food Benefits</h3><div class="ch-dc-vintage">Nov 2026 · ODHS / USDA FNS</div><div class="ch-dc-hero"><span class="ch-dc-num">16.1%</span> <span class="ch-dc-sub">of residents on SNAP (57,171 people)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Children (0-17) on SNAP</span><span class="ch-dc-stat-val">26.7%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Annualized local benefits</span><span class="ch-dc-stat-val">$135.2M</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">15-mo caseload change</span><span class="ch-dc-stat-val">-16.2%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Working SNAP families (ACS)</span><span class="ch-dc-stat-val">88%</span></div></div><p class="ch-dc-note">Oregon statewide SNAP share is 14.4% (22.9% of children ages 0-17).</p><div class="ch-dc-foot"><a href="/projects/oregon-snap/?county=Marion" class="ch-dc-link">Explore Marion SNAP dashboard &rarr;</a><a href="/data/oregon-snap/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-child-care" data-domain="education"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Education &amp; Families</span><span class="ch-dc-rank">Rank 22 of 36</span></div><h3 class="ch-dc-title">Child Care Supply &amp; Affordability</h3><div class="ch-dc-vintage">2024 · OSU OCCRP / DELC / ACS</div><div class="ch-dc-hero"><span class="ch-dc-num">18%</span> <span class="ch-dc-sub">infant &amp; toddler regulated access · Child care desert (0-2)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Preschool access (ages 3-5)</span><span class="ch-dc-stat-val">33%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Infant center cost burden</span><span class="ch-dc-stat-val">19.2%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Est. monthly center infant</span><span class="ch-dc-stat-val">$1,350</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Regulated slots (ages 0-5)</span><span class="ch-dc-stat-val">5,732</span></div></div><p class="ch-dc-note">Oregon statewide: 23% infant/toddler access and 19.3% median family income cost burden (HHS benchmark is 7%).</p><div class="ch-dc-foot"><a href="/projects/oregon-child-care/" class="ch-dc-link">Open Oregon Child Care report &rarr;</a><a href="/data/oregon-child-care/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-kindergarten-immunizations" data-domain="health"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Health</span><span class="ch-dc-rank">Rank 14 of 36</span></div><h3 class="ch-dc-title">Kindergarten Immunizations (MMR2)</h3><div class="ch-dc-vintage">2025-26 · Oregon Health Authority</div><div class="ch-dc-hero"><span class="ch-dc-num">90.2%</span> <span class="ch-dc-sub">kindergarteners with 2-dose measles (MMR2) vaccine</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Complete all vaccines</span><span class="ch-dc-stat-val">86.3%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Non-medical exemption (any)</span><span class="ch-dc-stat-val">9.9%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide MMR2</span><span class="ch-dc-stat-val">89.6%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide NME</span><span class="ch-dc-stat-val">10.9%</span></div></div><p class="ch-dc-note">OHA 2025-26 kindergarten cohort; 95% is the standard herd-immunity reference threshold for measles.</p><div class="ch-dc-foot"><a href="/projects/kindergarten-immunizations/?county=Marion#dashboard" class="ch-dc-link">Explore Marion immunization trends &rarr;</a><a href="/data/oregon-kindergarten-immunizations/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-juvenile-referrals" data-domain="safety-justice"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Safety &amp; Justice</span><span class="ch-dc-rank">Rank 24 of 36</span></div><h3 class="ch-dc-title">Juvenile Referrals</h3><div class="ch-dc-vintage">2025 · Oregon Youth Authority (JJIS)</div><div class="ch-dc-hero"><span class="ch-dc-num">24.9</span> <span class="ch-dc-sub">referrals per 1,000 youth ages 10-17 (939 total)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Total 2025 referrals</span><span class="ch-dc-stat-val">939</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Criminal allegations</span><span class="ch-dc-stat-val">762</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Felony referrals</span><span class="ch-dc-stat-val">263</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">2023-2025 total change</span><span class="ch-dc-stat-val">-24.7%</span></div></div><p class="ch-dc-note">Oregon statewide rate is 28.2 referrals per 1,000 youth. Small-county rates can swing year to year.</p><div class="ch-dc-foot"><a href="/projects/juvenile-referrals/?county=Marion" class="ch-dc-link">Explore Marion juvenile referrals &rarr;</a><a href="/data/oregon-juvenile-referrals/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-state-parks-map" data-domain="land-place"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Land &amp; Place</span><span class="ch-dc-rank">Rank 2 of 36 by acres</span></div><h3 class="ch-dc-title">Oregon State Parks &amp; Public Land</h3><div class="ch-dc-vintage">2026 GIS · OPRD</div><div class="ch-dc-hero"><span class="ch-dc-num">11,569 ac</span> <span class="ch-dc-sub">across 18 state-owned OPRD park units</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">OPRD park units</span><span class="ch-dc-stat-val">18</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Camping / Day Use units</span><span class="ch-dc-stat-val">4 / 4</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Greenway / Undeveloped</span><span class="ch-dc-stat-val">10 / 0</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Largest in-county park</span><span class="ch-dc-stat-val">Silver Falls State Park (9,171 ac)</span></div></div><p class="ch-dc-note">Covers state-owned OPRD park lands only; excludes federal USFS, BLM, NPS, and local parks.</p><div class="ch-dc-foot"><a href="/projects/oregon-state-parks-map/?county=Marion" class="ch-dc-link">Explore Marion on the State Parks Map &rarr;</a><a href="/data/oregon-state-parks-map/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card ch-domain-card--regional" id="card-oregon-shelter-beds" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net · Regional CoC</span><span class="ch-dc-rank">Regional (2 counties)</span></div><h3 class="ch-dc-title">Homelessness &amp; Shelter Beds</h3><div class="ch-dc-vintage">2024 · HUD PIT &amp; HIC</div><div class="ch-dc-hero"><span class="ch-dc-num">65.3</span> <span class="ch-dc-sub">year-round shelter beds per 100 people (OR-504)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">CoC total homeless (PIT)</span><span class="ch-dc-stat-val">1,755</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Year-round shelter beds</span><span class="ch-dc-stat-val">1,146</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Share unsheltered</span><span class="ch-dc-stat-val">50.0%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Per 10,000 CoC residents</span><span class="ch-dc-stat-val">39.6</span></div></div><p class="ch-dc-note">Regional scope: HUD reports homelessness for OR-504 (Marion &amp; Polk Counties), covering 2 counties together. Excluded from 36-county rankings.</p><div class="ch-dc-foot"><a href="/projects/shelter-beds/#cocs" class="ch-dc-link">Open Oregon Shelter Beds dashboard &rarr;</a><a href="/data/oregon-shelter-beds/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+    </div>
+  </section>
+
+  <!-- Dedicated Full-Width Public School Districts Section (Option B: No County Rollup) -->
+  <section class="ch-section" id="ch-school-districts" aria-label="Public school districts serving this county">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Public School Districts Serving Marion County</span>
+      <span class="ch-eyebrow-meta">ODE 2025&ndash;26 brick-and-mortar enrollment &middot; 12 districts (no county rollup)</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">Each public school district serving Marion County is shown individually so growing and shrinking communities are never hidden inside a county-wide average. Counts reflect brick-and-mortar schools; sponsored statewide virtual charters are noted separately. Cross-county Joint (&ldquo;J&rdquo;) districts are mapped using Census TIGER 2025 district boundaries.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-dist-table" id="ch-dist-table">
+          <thead>
+            <tr>
+              <th>School District</th>
+              <th class="num">2025&ndash;26 K&ndash;12</th>
+              <th class="num">5-Yr Chg</th>
+              <th class="num">2016&ndash;26 Chg</th>
+              <th class="num">Virtual Charter</th>
+              <th class="no-print">Dashboard</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2142">Salem-Keizer SD 24J</a></td><td class="num">36,837</td><td class="num">-7.7%</td><td class="num">-11.7%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2142">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2146">Woodburn SD 103</a></td><td class="num">5,156</td><td class="num">-3.9%</td><td class="num">-8.7%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2146">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2138">Silver Falls SD 4J</a></td><td class="num">3,658</td><td class="num">+1.2%</td><td class="num">-5.5%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2138">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2139">Cascade SD 5</a></td><td class="num">2,799</td><td class="num">+14.1%</td><td class="num">+18.2%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2139">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2143">North Santiam SD 29J</a></td><td class="num">1,981</td><td class="num">-0.3%</td><td class="num">-14.0%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+97 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2143">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2141">North Marion SD 15</a></td><td class="num">1,571</td><td class="num">-10.4%</td><td class="num">-17.4%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2141">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2137">Gervais SD 1</a></td><td class="num">904</td><td class="num">-1.2%</td><td class="num">-9.2%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+313 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2137">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2145">Mt Angel SD 91</a></td><td class="num">675</td><td class="num">+2.6%</td><td class="num">-9.6%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2145">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2140">Jefferson SD 14J</a></td><td class="num">656</td><td class="num">-16.0%</td><td class="num">-24.1%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2140">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2144">St Paul SD 45</a></td><td class="num">287</td><td class="num">-0.7%</td><td class="num">+17.1%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2144">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra ch-dist-cross-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2191">Central SD 13J</a> <span class="ch-dist-badge ch-dist-badge--cross">Cross-county district (ODE home: Polk)</span></td><td class="num">2,951</td><td class="num">-5.6%</td><td class="num">-10.8%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2191">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra ch-dist-cross-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2104">Santiam Canyon SD 129J</a> <span class="ch-dist-badge ch-dist-badge--cross">Cross-county district (ODE home: Linn)</span></td><td class="num">565</td><td class="num">+8.6%</td><td class="num">+6.6%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+2,511 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2104">Open &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ch-dist-expand-wrap"><button type="button" class="ch-btn" id="ch-btn-toggle-dists" data-total="12">Show all 12 school districts</button></div>
+    </div>
+  </section>
+
+  <!-- Peer-County Comparison Table (Hydrated from directory.json) -->
+  <section class="ch-section no-print" aria-label="Compare against peer counties">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Compare Against Peer Counties</span>
+      <span class="ch-eyebrow-meta">Click any county row to open its hub</span>
+    </div>
+    <div class="ch-table-card">
+      <div class="ch-table-toolbar">
+        <div class="ch-seg" id="ch-peer-tabs" role="group" aria-label="Peer group filter">
+          <button type="button" class="active" data-scope="tier">Same Peer Tier (Urban/Metropolitan)</button>
+          <button type="button" data-scope="region">Same Region (Willamette Valley)</button>
+          <button type="button" data-scope="hub">Same Early Learning Hub</button>
+          <button type="button" data-scope="all">All 36 Counties</button>
+        </div>
+        <button type="button" class="ch-btn" id="ch-btn-peer-csv">Download Table CSV</button>
+      </div>
+      <div class="ch-table-scroll" id="ch-peer-table-mount"></div>
+    </div>
+  </section>
+
+  <!-- Notes, Sources & Geographic Grain -->
+  <section class="ch-section" aria-label="Notes and sources">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Notes, Sources &amp; Geographic Grain</span>
+      <span class="ch-eyebrow-meta">CC-BY 4.0 &middot; Reproducible R Pipelines</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">All county indicators join on Oregon&rsquo;s canonical 5-digit FIPS spine (41001&ndash;41071) using PSU Population Research Center July 2026 estimates for baseline population and source-matched internal denominators for every rate. Regional HUD Continuum of Care figures and district-level ODE school figures remain at their native geographic grain.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-sources-table">
+          <thead>
+            <tr><th>Dataset</th><th>Source Agencies</th><th>Geographic Grain</th></tr>
+          </thead>
+          <tbody>
+<tr><td><a href="/data/">County Baseline Context</a></td><td>PSU PRC (2026), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-snap/">SNAP Participation &amp; Food Benefits</a></td><td>Oregon ODHS, USDA FNS, Census</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-child-care/">Child Care Supply &amp; Affordability</a></td><td>OSU OCCRP, Oregon DELC, Census ACS</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-kindergarten-immunizations/">Kindergarten Immunizations</a></td><td>Oregon Health Authority (OHA)</td><td>County / LPHA (36)</td></tr>
+<tr><td><a href="/data/oregon-juvenile-referrals/">Juvenile Referrals</a></td><td>Oregon Youth Authority (JJIS)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-state-parks-map/">Oregon State Parks Inventory</a></td><td>Oregon Parks &amp; Recreation Dept. (OPRD GIS)</td><td>County (36, OPRD only)</td></tr>
+<tr><td><a href="/data/oregon-school-enrollment/">Public K-12 School Enrollment</a></td><td>Oregon Dept. of Education (ODE) &amp; Census TIGER 2025</td><td>School District (196 geographic)</td></tr>
+<tr><td><a href="/data/oregon-shelter-beds/">Homelessness &amp; Shelter Beds</a></td><td>U.S. HUD PIT &amp; HIC</td><td>Regional Continuum of Care (8 CoCs)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-citation-box" aria-label="Suggested citation">
+    <div class="ch-cite-head">
+      <span class="ch-cite-label">Suggested citation</span>
+      <button type="button" class="ch-btn no-print" id="ch-btn-copy-cite">Copy citation</button>
+    </div>
+    <p class="ch-cite-text" id="ch-citation-text">36 Counties (36counties.org). &quot;Marion County, Oregon — County Data Hub.&quot; Data compiled from PSU PRC, U.S. Census Bureau, BLS, Oregon ODHS, ODE, OHA, OYA, DELC, OPRD, and HUD. Updated December 27, 2026. https://36counties.org/counties/marion/</p>
+    <p class="ch-cite-foot">36counties.org/counties/marion/ &middot; Updated December 27, 2026 &middot; Data &amp; charts reusable under CC-BY 4.0.</p>
+  </section>
+
+</div>
+<div id="ch-tooltip" class="ch-tooltip no-print" role="tooltip"></div>
+<script src="/counties/county-hub.js"></script>
+```
+

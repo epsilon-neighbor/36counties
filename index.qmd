@@ -1,6 +1,6 @@
 ---
 pagetitle: "Public Data for Every Oregon County"
-description: "Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community."
+description: "Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your community in Oregon's county hubs."
 image: assets/og/site-default.png
 page-layout: full
 listing:
@@ -24,7 +24,7 @@ listing:
 <h1 class="hero-title">Public data for every Oregon county.</h1>
 :::
 ::: {.hero-right}
-<p class="hero-sub">Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends or look up your own county, school district, and community.</p>
+<p class="hero-sub">Interactive dashboards, visual summaries, and cleaned datasets built directly from state and federal records. Explore statewide trends below or look up your community in <a href="/counties/">Oregon&rsquo;s county hubs</a>.</p>
 <p class="hero-cta-row"><a class="hero-secondary-cta" href="/data/">Browse cleaned datasets &amp; codebooks &rarr;</a></p>
 :::
 :::

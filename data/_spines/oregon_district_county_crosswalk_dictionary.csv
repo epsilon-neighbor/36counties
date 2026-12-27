@@ -1,0 +1,17 @@
+column_name,type,plain_language_description
+county_fips,character,Five-digit Oregon county FIPS code where this district physically serves students.
+county_name,character,County name matching county_fips.
+district_id,integer,Official Oregon Department of Education (ODE) district ID.
+district_name_clean,character,Clean ODE school district name matching oregon-school-enrollment.csv.
+nces_geoid,character,Seven-digit NCES/Census TIGER 2025 school district GEOID.
+tiger_type,character,"Census TIGER district layer: UNSD (Unified), ELSD (Elementary), or SCSD (Secondary)."
+home_fips,character,Five-digit FIPS code of the district's ODE administrative home county.
+home_county_name,character,Name of the district's ODE administrative home county.
+is_home_county,logical,TRUE when county_fips equals the district's ODE administrative home county.
+is_cross_county,logical,TRUE when the district physically serves two or more Oregon counties after sliver filtering.
+is_joint_ode_label,logical,TRUE when the ODE district name carries a Joint ('J') suffix.
+counties_served_count,integer,Total number of Oregon counties physically served by this district.
+counties_served_list,character,Pipe-separated list of all Oregon counties served by this district (home county first).
+overlap_sq_miles,numeric,District area inside county_fips in square miles (EPSG:2992 planar area).
+overlap_share,numeric,Share of total district area falling inside county_fips (decimal).
+cross_county_badge,character,Display badge for non-home county rows: 'Cross-county district (ODE home: <County>)'.

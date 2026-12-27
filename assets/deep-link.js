@@ -301,6 +301,13 @@
 
     for (var i = 0; i < selects.length; i++) {
       var sel = selects[i];
+      if (
+        sel.classList.contains("ch-select") ||
+        (sel.dataset && sel.dataset.noDeeplink === "1") ||
+        (sel.closest && sel.closest("#ch-dir-root, #ch-profile-root"))
+      ) {
+        continue;
+      }
       var paramName = inferParamName(sel, usedNames);
       if (!paramName) continue;
 

@@ -6,8 +6,11 @@ project:
     - "projects/*/index.qmd"
     - "data/index.qmd"
     - "data/*/index.qmd"
+    - "counties/index.qmd"
+    - "counties/*/index.qmd"
     - "!drafts/"
     - "!data/_template/"
+    - "!data/_spines/"
     - "!data/CONTRIBUTING_DATA.md"
     - "!_includes/"
     - "!AGENTS.md"
@@ -15,6 +18,7 @@ project:
     - python scripts/style_rss.py
     - python scripts/normalize_urls.py
     - python scripts/inject_jsonld.py
+    - python scripts/build_catalog_json.py
   resources:
     - CNAME
     - robots.txt
@@ -25,6 +29,9 @@ project:
     - assets/rss.xsl
     - assets/fonts/*.woff2
     - assets/og/*.png
+    - counties/county-hub.css
+    - counties/county-hub.js
+    - counties/data/*.json
 
 execute:
   freeze: auto              # only re-run R for projects you changed
@@ -49,6 +56,8 @@ website:
         text: Reports
       - href: data/index.qmd
         text: Datasets
+      - href: counties/index.qmd
+        text: County Hubs
       - href: about.qmd
         text: About
     right:
@@ -63,6 +72,8 @@ website:
     center:
       - text: Datasets
         href: data/index.qmd
+      - text: County Hubs
+        href: counties/index.qmd
       - text: About
         href: about.qmd
       - text: Corrections

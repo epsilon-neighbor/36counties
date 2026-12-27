@@ -1,0 +1,49 @@
+column_name,type,source,plain_language_description
+fips,character,Census / OMB,Five-digit Oregon county FIPS code (41001 to 41071); canonical join key.
+fips3,character,Census / OMB,Three-digit county FIPS suffix (001 to 071).
+county_name,character,Census / OMB,"Official Oregon county name in Title Case (e.g., Baker, Hood River)."
+slug,character,36counties.org,"URL-safe lowercase county slug (e.g., hood-river) for /counties/<slug>/."
+abbr,character,36counties.org,Four-letter abbreviation printed inside 8x6 cartogram tiles.
+county_seat,character,Oregon Blue Book,Official county seat city.
+notable_cities,character,36counties.org,Pipe-separated notable secondary cities for plain-language county search.
+region,character,36counties.org,Geographic Oregon region (7 regions).
+early_learning_hub,character,Oregon DELC,Assigned Oregon Early Learning Hub (16 hubs statewide).
+tile_x,integer,36counties.org,Column coordinate (1-8) in the 8x6 Oregon tile cartogram.
+tile_y,integer,36counties.org,"Row coordinate (1-6, bottom-to-top) in the 8x6 Oregon tile cartogram."
+coc_number,character,HUD CoC,Assigned HUD Continuum of Care code (OR-500 through OR-507).
+coc_short,character,HUD CoC,Plain-language Continuum of Care label.
+coc_county_count,integer,HUD CoC,Number of Oregon counties covered by this Continuum of Care.
+cbsa_code,character,OMB Bulletin 23-01,Core Based Statistical Area code (NA for rural noncore counties).
+cbsa_title,character,OMB Bulletin 23-01,CBSA title or 'Noncore (Outside CBSA)'.
+cbsa_type,character,OMB Bulletin 23-01,"Metropolitan Statistical Area, Micropolitan Statistical Area, or Noncore."
+peer_tier,character,OMB Bulletin 23-01,"36counties.org peer tier: Urban (Metropolitan), Micropolitan, or Rural-Frontier."
+pop_psu_2016,integer,PSU PRC (2016),"Certified July 1, 2016 Oregon county population estimate."
+pop_psu_2020_base,integer,PSU PRC (Vintage 2026),"April 1, 2020 Census-aligned PSU population base."
+pop_psu_2025,integer,PSU PRC (Vintage 2026),"Revised July 1, 2025 PSU population estimate."
+pop_psu_2026,integer,PSU PRC (Vintage 2026),"Certified July 1, 2026 PSU statutory official county population."
+pop_10yr_chg_psu,integer,PSU PRC (2016-2026),Ten-year population change (pop_psu_2026 minus pop_psu_2016).
+pop_10yr_pct_chg_psu,numeric,PSU PRC (2016-2026),"Ten-year percent population change as decimal (e.g., 0.125 = +12.5%)."
+pop_2020_2026_pct_chg_psu,numeric,PSU PRC (2020-2026),Post-2020 percent population change (April 2020 base to July 2026).
+small_county_flag,logical,PSU PRC (Vintage 2026),"TRUE when certified July 2026 population is under 15,000 residents."
+saipe_poverty_count_2025,integer,Census SAIPE 2025,"Estimated people in poverty, all ages."
+saipe_poverty_pct_2025,numeric,Census SAIPE 2025,"Poverty rate, all ages (decimal)."
+saipe_poverty_pct_ci90_lo_2025,numeric,Census SAIPE 2025,90% confidence interval lower bound for poverty rate (decimal).
+saipe_poverty_pct_ci90_hi_2025,numeric,Census SAIPE 2025,90% confidence interval upper bound for poverty rate (decimal).
+saipe_child_poverty_pct_2025,numeric,Census SAIPE 2025,"Poverty rate, ages 0-17 (decimal)."
+saipe_median_hh_income_2025,integer,Census SAIPE 2025,Median household income in dollars.
+saipe_income_ci90_lo_2025,integer,Census SAIPE 2025,90% CI lower bound for median household income in dollars.
+saipe_income_ci90_hi_2025,integer,Census SAIPE 2025,90% CI upper bound for median household income in dollars.
+pep_pop_2025,integer,Census PEP Vintage 2025,"July 1, 2025 Census PEP total resident population."
+pep_age65plus_2025,integer,Census PEP Vintage 2025,"July 1, 2025 Census PEP residents aged 65 and older."
+pep_pct_65plus_2025,numeric,Census PEP Vintage 2025,"Share of residents aged 65+ (internal PEP ratio, decimal)."
+bls_labor_force_2025,integer,BLS LAUS 2025,2025 civilian labor force (11-month average excluding Oct 2025 shutdown).
+bls_employed_2025,integer,BLS LAUS 2025,2025 employed residents (11-month average).
+bls_unemployed_2025,integer,BLS LAUS 2025,2025 unemployed residents (11-month average).
+bls_unemp_rate_2025,numeric,BLS LAUS 2025,2025 annual average unemployment rate (decimal; excludes Oct 2025).
+acs_housing_burden_pct_2024,numeric,ACS 2020-2024 5-Yr DP04,Share of households spending 30%+ of income on housing costs (decimal).
+acs_housing_burden_moe_2024,numeric,ACS 2020-2024 5-Yr DP04,90% margin of error for combined housing cost burden share (decimal).
+acs_housing_burden_high_moe,logical,ACS 2020-2024 5-Yr DP04,TRUE when housing cost burden MOE exceeds 20% of the estimate.
+acs_renter_burden_pct_2024,numeric,ACS 2020-2024 5-Yr DP04,Share of rent-paying households spending 30%+ of income on gross rent (decimal).
+acs_renter_burden_moe_2024,numeric,ACS 2020-2024 5-Yr DP04,90% margin of error for renter cost burden share (decimal).
+acs_median_rent_2024,integer,ACS 2020-2024 5-Yr DP04,Median monthly gross rent in dollars (DP04_0134E).
+acs_median_rent_moe_2024,integer,ACS 2020-2024 5-Yr DP04,90% margin of error for median gross rent in dollars.

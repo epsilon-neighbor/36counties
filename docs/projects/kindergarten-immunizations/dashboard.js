@@ -116,8 +116,17 @@
     const qCounty = params.get("county");
     const qYear = params.get("year");
 
-    if (qCounty && (qCounty === "Statewide" || DATA.county_list.some((c) => c.county_name === qCounty))) {
+    const hasValidCounty = Boolean(
+      qCounty && (qCounty === "Statewide" || DATA.county_list.some((c) => c.county_name === qCounty))
+    );
+    if (hasValidCounty) {
       countySel.value = qCounty;
+      if (!window.location.hash) {
+        const dashBtn = document.querySelector('.ki-tab-btn[data-tab="dashboard"]');
+        if (dashBtn && !dashBtn.classList.contains("active")) {
+          dashBtn.click();
+        }
+      }
     } else {
       countySel.value = "Multnomah";
     }

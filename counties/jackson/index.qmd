@@ -1,0 +1,231 @@
+---
+pagetitle: "Jackson County, Oregon"
+description: "Jackson County, Oregon public data hub: PSU July 2026 population (222,851), SNAP participation (18.2%), child care access, kindergarten immunizations, juvenile referrals, state parks (494 acres), and all 10 public school districts."
+image: ../../assets/og/site-default.png
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="/counties/county-hub.css">
+---
+
+```{=html}
+<div id="ch-profile-root" class="ch-shell column-page" data-county-slug="jackson" data-county-fips="41029">
+
+  <nav class="ch-top-bar no-print" aria-label="County navigation and exports">
+    <a href="/counties/" class="ch-back-link">&larr; All 36 Oregon Counties</a>
+    <div class="ch-actions">
+      <button type="button" class="ch-btn ch-btn-primary" id="ch-btn-csv">Download County CSV</button>
+      <button type="button" class="ch-btn" id="ch-btn-print">Print / Save PDF</button>
+      <button type="button" class="ch-btn" id="ch-btn-copy-link">Copy Link</button>
+    </div>
+  </nav>
+
+  <header class="ch-masthead">
+    <div class="ch-masthead-head">
+      <div>
+        <p class="ch-kicker">Oregon County Hub &middot; FIPS 41029 &middot; Southern Oregon</p>
+        <h1 class="ch-title">Jackson County, Oregon</h1>
+        <p class="ch-subtitle">County seat: <strong>Medford</strong> · Includes Ashland, Central Point, Eagle Point, Talent</p>
+      </div>
+      <div class="ch-masthead-controls no-print">
+        <div class="ch-switchers">
+          <label class="ch-switcher">
+            <span>Switch county</span>
+            <select id="ch-county-select" class="ch-select" aria-label="Switch county"></select>
+          </label>
+          <label class="ch-switcher">
+            <span>Compare with</span>
+            <select id="ch-compare-select" class="ch-select" aria-label="Compare with another county">
+              <option value="">None</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="ch-geo-strip">
+      <span class="ch-geo-pill"><strong>Peer tier:</strong> Urban/Metropolitan</span>
+      <span class="ch-geo-pill"><strong>CBSA:</strong> Medford, OR</span>
+      <span class="ch-geo-pill"><strong>Early Learning Hub:</strong> Southern Oregon Early Learning Hub</span>
+      <span class="ch-geo-pill"><strong>HUD CoC:</strong> OR-502 · Jackson County</span>
+    </div>
+  </header>
+
+  
+
+  <section class="ch-section" aria-label="County baseline context">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">County Baseline Context</span>
+      <span class="ch-eyebrow-meta">Annual state &amp; federal reference indicators</span>
+    </div>
+    <div class="ch-baseline-grid">
+<div class="ch-base-item" data-slot-id="population_10yr" title="Statutory official Oregon population estimate certified by Portland State University Population Research Center."><div class="ch-base-label">Population</div><div class="ch-base-val">222,851 <span class="ch-base-delta">+4.2%</span></div><div class="ch-base-meta">OR: 4,308,388 &middot; PSU PRC July 2026 Certified</div></div>
+<div class="ch-base-item" data-slot-id="median_hh_income" title="90% CI: $72,198 to $79,344 · Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Median Household Income</div><div class="ch-base-val">$75,771</div><div class="ch-base-meta">OR: $86,800 &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="poverty_rate" title="90% CI: 11.8% to 15.6% · Single-year small-area modeled poverty rate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Poverty Rate</div><div class="ch-base-val">13.7%</div><div class="ch-base-meta">OR: 11.6% &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="age_65_plus" title="Internal Census PEP Vintage 2025 ratio (AGE65PLUS_TOT / POPESTIMATE)."><div class="ch-base-label">Residents Age 65+</div><div class="ch-base-val">25.7%</div><div class="ch-base-meta">OR: 21.0% &middot; Census PEP Vintage 2025</div></div>
+<div class="ch-base-item" data-slot-id="unemployment_rate" title="BLS 2025 annual estimates are 11-month averages excluding October 2025 (not collected due to federal government shutdown)."><div class="ch-base-label">Unemployment Rate</div><div class="ch-base-val">5.7%</div><div class="ch-base-meta">OR: 5.2% &middot; BLS LAUS 2025 (11-mo avg)</div></div>
+    </div>
+  </section>
+
+  <section class="ch-section" aria-label="36-county benchmark strip">
+    <div class="ch-chart-card" id="ch-benchmark-card">
+      <div class="ch-chart-head">
+        <div>
+          <h2 class="ch-chart-title">Where Jackson County sits across Oregon&rsquo;s 36 counties</h2>
+          <p class="ch-chart-sub">Actual linear scale across all 36 counties, paired with the Urban/Metropolitan peer median and Oregon benchmark. Extreme outliers appear in a marked right-edge overflow pin.</p>
+        </div>
+        <div class="no-print">
+          <button type="button" class="ch-btn" id="ch-btn-strip-png">Download PNG</button>
+        </div>
+      </div>
+      <div class="ch-svg-stage">
+        <div id="ch-benchmark-svg" class="ch-benchmark-mount"></div>
+        <div id="ch-benchmark-legend" class="ch-legend-row"></div>
+      </div>
+      <div class="how-to-read">
+        <p id="ch-benchmark-htr">Light gray ticks mark all 36 Oregon counties from lower values on the left to higher values on the right. The solid apricot circle marks Jackson County, the hollow slate ring marks the Urban/Metropolitan peer median, and the navy diamond marks the Oregon benchmark. Click any row to jump to its indicator card below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Print-Only 1-2 Page County Fact Sheet Summary Table -->
+  <section class="ch-print-only" aria-label="Printable County Fact Sheet summary">
+    <h2 class="ch-print-h2">Published County Indicators Summary</h2>
+    <table class="ch-table ch-print-table">
+      <thead>
+        <tr>
+          <th>Indicator &amp; Vintage</th>
+          <th class="num">Value</th>
+          <th>Standing / Scope</th>
+          <th>Key Context</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><td><strong>SNAP Participation &amp; Food Benefits</strong><br><span class="ch-print-muted">Nov 2026 · ODHS / USDA FNS</span></td><td class="num"><strong>18.2%</strong></td><td>Rank 10 of 36</td><td>Children (0-17) on SNAP: 28.8% · Annualized local benefits: $96.7M</td></tr>
+<tr><td><strong>Child Care Supply &amp; Affordability</strong><br><span class="ch-print-muted">2024 · OSU OCCRP / DELC / ACS</span></td><td class="num"><strong>14%</strong></td><td>Rank 25 of 36</td><td>Preschool access (ages 3-5): 40% · Infant center cost burden: 19.1%</td></tr>
+<tr><td><strong>Kindergarten Immunizations (MMR2)</strong><br><span class="ch-print-muted">2025-26 · Oregon Health Authority</span></td><td class="num"><strong>84.8%</strong></td><td>Rank 30 of 36</td><td>Complete all vaccines: 79.8% · Non-medical exemption (any): 16.6%</td></tr>
+<tr><td><strong>Juvenile Referrals</strong><br><span class="ch-print-muted">2025 · Oregon Youth Authority (JJIS)</span></td><td class="num"><strong>35.4</strong></td><td>Rank 15 of 36</td><td>Total 2025 referrals: 751 · Criminal allegations: 512</td></tr>
+<tr><td><strong>Oregon State Parks &amp; Public Land</strong><br><span class="ch-print-muted">2026 GIS · OPRD</span></td><td class="num"><strong>494 ac</strong></td><td>Rank 30 of 36 by acres</td><td>OPRD park units: 7 · Camping / Day Use units: 1 / 4</td></tr>
+<tr><td><strong>Homelessness &amp; Shelter Beds</strong><br><span class="ch-print-muted">2024 · HUD PIT &amp; HIC</span></td><td class="num"><strong>71.5</strong></td><td>Single-county CoC</td><td>CoC total homeless (PIT): 1,163 · Year-round shelter beds: 831</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Screen Domain Cards Grid (Flat 2-Column in v1) -->
+  <section class="ch-section ch-screen-cards" aria-label="Published indicators by topic">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Published County Indicators</span>
+      <span class="ch-eyebrow-meta">5 county-spine datasets &middot; 1 regional CoC dataset</span>
+    </div>
+    <div class="ch-domain-grid">
+<article class="ch-domain-card" id="card-oregon-snap" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net</span><span class="ch-dc-rank">Rank 10 of 36</span></div><h3 class="ch-dc-title">SNAP Participation &amp; Food Benefits</h3><div class="ch-dc-vintage">Nov 2026 · ODHS / USDA FNS</div><div class="ch-dc-hero"><span class="ch-dc-num">18.2%</span> <span class="ch-dc-sub">of residents on SNAP (40,470 people)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Children (0-17) on SNAP</span><span class="ch-dc-stat-val">28.8%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Annualized local benefits</span><span class="ch-dc-stat-val">$96.7M</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">15-mo caseload change</span><span class="ch-dc-stat-val">-14.4%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Working SNAP families (ACS)</span><span class="ch-dc-stat-val">85%</span></div></div><p class="ch-dc-note">Oregon statewide SNAP share is 14.4% (22.9% of children ages 0-17).</p><div class="ch-dc-foot"><a href="/projects/oregon-snap/?county=Jackson" class="ch-dc-link">Explore Jackson SNAP dashboard &rarr;</a><a href="/data/oregon-snap/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-child-care" data-domain="education"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Education &amp; Families</span><span class="ch-dc-rank">Rank 25 of 36</span></div><h3 class="ch-dc-title">Child Care Supply &amp; Affordability</h3><div class="ch-dc-vintage">2024 · OSU OCCRP / DELC / ACS</div><div class="ch-dc-hero"><span class="ch-dc-num">14%</span> <span class="ch-dc-sub">infant &amp; toddler regulated access · Child care desert (0-2)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Preschool access (ages 3-5)</span><span class="ch-dc-stat-val">40%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Infant center cost burden</span><span class="ch-dc-stat-val">19.1%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Est. monthly center infant</span><span class="ch-dc-stat-val">$1,403</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Regulated slots (ages 0-5)</span><span class="ch-dc-stat-val">3,298</span></div></div><p class="ch-dc-note">Oregon statewide: 23% infant/toddler access and 19.3% median family income cost burden (HHS benchmark is 7%).</p><div class="ch-dc-foot"><a href="/projects/oregon-child-care/" class="ch-dc-link">Open Oregon Child Care report &rarr;</a><a href="/data/oregon-child-care/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-kindergarten-immunizations" data-domain="health"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Health</span><span class="ch-dc-rank">Rank 30 of 36</span></div><h3 class="ch-dc-title">Kindergarten Immunizations (MMR2)</h3><div class="ch-dc-vintage">2025-26 · Oregon Health Authority</div><div class="ch-dc-hero"><span class="ch-dc-num">84.8%</span> <span class="ch-dc-sub">kindergarteners with 2-dose measles (MMR2) vaccine</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Complete all vaccines</span><span class="ch-dc-stat-val">79.8%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Non-medical exemption (any)</span><span class="ch-dc-stat-val">16.6%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide MMR2</span><span class="ch-dc-stat-val">89.6%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide NME</span><span class="ch-dc-stat-val">10.9%</span></div></div><p class="ch-dc-note">OHA 2025-26 kindergarten cohort; 95% is the standard herd-immunity reference threshold for measles.</p><div class="ch-dc-foot"><a href="/projects/kindergarten-immunizations/?county=Jackson#dashboard" class="ch-dc-link">Explore Jackson immunization trends &rarr;</a><a href="/data/oregon-kindergarten-immunizations/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-juvenile-referrals" data-domain="safety-justice"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Safety &amp; Justice</span><span class="ch-dc-rank">Rank 15 of 36</span></div><h3 class="ch-dc-title">Juvenile Referrals</h3><div class="ch-dc-vintage">2025 · Oregon Youth Authority (JJIS)</div><div class="ch-dc-hero"><span class="ch-dc-num">35.4</span> <span class="ch-dc-sub">referrals per 1,000 youth ages 10-17 (751 total)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Total 2025 referrals</span><span class="ch-dc-stat-val">751</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Criminal allegations</span><span class="ch-dc-stat-val">512</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Felony referrals</span><span class="ch-dc-stat-val">158</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">2023-2025 total change</span><span class="ch-dc-stat-val">-15.3%</span></div></div><p class="ch-dc-note">Oregon statewide rate is 28.2 referrals per 1,000 youth. Small-county rates can swing year to year.</p><div class="ch-dc-foot"><a href="/projects/juvenile-referrals/?county=Jackson" class="ch-dc-link">Explore Jackson juvenile referrals &rarr;</a><a href="/data/oregon-juvenile-referrals/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-state-parks-map" data-domain="land-place"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Land &amp; Place</span><span class="ch-dc-rank">Rank 30 of 36 by acres</span></div><h3 class="ch-dc-title">Oregon State Parks &amp; Public Land</h3><div class="ch-dc-vintage">2026 GIS · OPRD</div><div class="ch-dc-hero"><span class="ch-dc-num">494 ac</span> <span class="ch-dc-sub">across 7 state-owned OPRD park units</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">OPRD park units</span><span class="ch-dc-stat-val">7</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Camping / Day Use units</span><span class="ch-dc-stat-val">1 / 4</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Greenway / Undeveloped</span><span class="ch-dc-stat-val">1 / 1</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Largest in-county park</span><span class="ch-dc-stat-val">Valley of the Rogue State Park (299 ac)</span></div></div><p class="ch-dc-note">Covers state-owned OPRD park lands only; excludes federal USFS, BLM, NPS, and local parks.</p><div class="ch-dc-foot"><a href="/projects/oregon-state-parks-map/?county=Jackson" class="ch-dc-link">Explore Jackson on the State Parks Map &rarr;</a><a href="/data/oregon-state-parks-map/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-shelter-beds" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net · Regional CoC</span><span class="ch-dc-rank">Single-county CoC</span></div><h3 class="ch-dc-title">Homelessness &amp; Shelter Beds</h3><div class="ch-dc-vintage">2024 · HUD PIT &amp; HIC</div><div class="ch-dc-hero"><span class="ch-dc-num">71.5</span> <span class="ch-dc-sub">year-round shelter beds per 100 people (OR-502)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">CoC total homeless (PIT)</span><span class="ch-dc-stat-val">1,163</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Year-round shelter beds</span><span class="ch-dc-stat-val">831</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Share unsheltered</span><span class="ch-dc-stat-val">47.8%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Per 10,000 CoC residents</span><span class="ch-dc-stat-val">52.5</span></div></div><p class="ch-dc-note">Single-county Continuum of Care (OR-502).</p><div class="ch-dc-foot"><a href="/projects/shelter-beds/#cocs" class="ch-dc-link">Open Oregon Shelter Beds dashboard &rarr;</a><a href="/data/oregon-shelter-beds/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+    </div>
+  </section>
+
+  <!-- Dedicated Full-Width Public School Districts Section (Option B: No County Rollup) -->
+  <section class="ch-section" id="ch-school-districts" aria-label="Public school districts serving this county">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Public School Districts Serving Jackson County</span>
+      <span class="ch-eyebrow-meta">ODE 2025&ndash;26 brick-and-mortar enrollment &middot; 10 districts (no county rollup)</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">Each public school district serving Jackson County is shown individually so growing and shrinking communities are never hidden inside a county-wide average. Counts reflect brick-and-mortar schools; sponsored statewide virtual charters are noted separately. Cross-county Joint (&ldquo;J&rdquo;) districts are mapped using Census TIGER 2025 district boundaries.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-dist-table" id="ch-dist-table">
+          <thead>
+            <tr>
+              <th>School District</th>
+              <th class="num">2025&ndash;26 K&ndash;12</th>
+              <th class="num">5-Yr Chg</th>
+              <th class="num">2016&ndash;26 Chg</th>
+              <th class="num">Virtual Charter</th>
+              <th class="no-print">Dashboard</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2048">Medford SD 549C</a></td><td class="num">13,602</td><td class="num">+1.2%</td><td class="num">-3.4%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2048">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2042">Central Point SD 6</a></td><td class="num">4,747</td><td class="num">+0.3%</td><td class="num">+2.8%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2042">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2043">Eagle Point SD 9</a></td><td class="num">3,850</td><td class="num">+0.1%</td><td class="num">-4.6%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+224 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2043">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2041">Ashland SD 5</a></td><td class="num">2,454</td><td class="num">-3.8%</td><td class="num">-16.1%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2041">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2039">Phoenix-Talent SD 4</a></td><td class="num">2,226</td><td class="num">-7.0%</td><td class="num">-16.0%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+23 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2039">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2044">Rogue River SD 35</a></td><td class="num">939</td><td class="num">-3.4%</td><td class="num">-5.1%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+80 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2044">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2045">Prospect SD 59</a></td><td class="num">224</td><td class="num">+13.1%</td><td class="num">-3.9%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2045">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2046">Butte Falls SD 91</a></td><td class="num">100</td><td class="num">-56.9%</td><td class="num">-47.1%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2046">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2047">Pinehurst SD 94</a></td><td class="num">16</td><td class="num">-11.1%</td><td class="num">+77.8%</td><td class="num ch-dist-virt-cell">—</td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2047">Open &rarr;</a></td></tr>
+<tr class="ch-dist-row ch-dist-extra ch-dist-cross-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=2055">Three Rivers/Josephine County SD</a> <span class="ch-dist-badge ch-dist-badge--cross">Cross-county district (ODE home: Josephine)</span></td><td class="num">4,231</td><td class="num">-2.2%</td><td class="num">-12.1%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+287 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=2055">Open &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="ch-dist-expand-wrap"><button type="button" class="ch-btn" id="ch-btn-toggle-dists" data-total="10">Show all 10 school districts</button></div>
+    </div>
+  </section>
+
+  <!-- Peer-County Comparison Table (Hydrated from directory.json) -->
+  <section class="ch-section no-print" aria-label="Compare against peer counties">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Compare Against Peer Counties</span>
+      <span class="ch-eyebrow-meta">Click any county row to open its hub</span>
+    </div>
+    <div class="ch-table-card">
+      <div class="ch-table-toolbar">
+        <div class="ch-seg" id="ch-peer-tabs" role="group" aria-label="Peer group filter">
+          <button type="button" class="active" data-scope="tier">Same Peer Tier (Urban/Metropolitan)</button>
+          <button type="button" data-scope="region">Same Region (Southern Oregon)</button>
+          <button type="button" data-scope="hub">Same Early Learning Hub</button>
+          <button type="button" data-scope="all">All 36 Counties</button>
+        </div>
+        <button type="button" class="ch-btn" id="ch-btn-peer-csv">Download Table CSV</button>
+      </div>
+      <div class="ch-table-scroll" id="ch-peer-table-mount"></div>
+    </div>
+  </section>
+
+  <!-- Notes, Sources & Geographic Grain -->
+  <section class="ch-section" aria-label="Notes and sources">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Notes, Sources &amp; Geographic Grain</span>
+      <span class="ch-eyebrow-meta">CC-BY 4.0 &middot; Reproducible R Pipelines</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">All county indicators join on Oregon&rsquo;s canonical 5-digit FIPS spine (41001&ndash;41071) using PSU Population Research Center July 2026 estimates for baseline population and source-matched internal denominators for every rate. Regional HUD Continuum of Care figures and district-level ODE school figures remain at their native geographic grain.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-sources-table">
+          <thead>
+            <tr><th>Dataset</th><th>Source Agencies</th><th>Geographic Grain</th></tr>
+          </thead>
+          <tbody>
+<tr><td><a href="/data/">County Baseline Context</a></td><td>PSU PRC (2026), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-snap/">SNAP Participation &amp; Food Benefits</a></td><td>Oregon ODHS, USDA FNS, Census</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-child-care/">Child Care Supply &amp; Affordability</a></td><td>OSU OCCRP, Oregon DELC, Census ACS</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-kindergarten-immunizations/">Kindergarten Immunizations</a></td><td>Oregon Health Authority (OHA)</td><td>County / LPHA (36)</td></tr>
+<tr><td><a href="/data/oregon-juvenile-referrals/">Juvenile Referrals</a></td><td>Oregon Youth Authority (JJIS)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-state-parks-map/">Oregon State Parks Inventory</a></td><td>Oregon Parks &amp; Recreation Dept. (OPRD GIS)</td><td>County (36, OPRD only)</td></tr>
+<tr><td><a href="/data/oregon-school-enrollment/">Public K-12 School Enrollment</a></td><td>Oregon Dept. of Education (ODE) &amp; Census TIGER 2025</td><td>School District (196 geographic)</td></tr>
+<tr><td><a href="/data/oregon-shelter-beds/">Homelessness &amp; Shelter Beds</a></td><td>U.S. HUD PIT &amp; HIC</td><td>Regional Continuum of Care (8 CoCs)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-citation-box" aria-label="Suggested citation">
+    <div class="ch-cite-head">
+      <span class="ch-cite-label">Suggested citation</span>
+      <button type="button" class="ch-btn no-print" id="ch-btn-copy-cite">Copy citation</button>
+    </div>
+    <p class="ch-cite-text" id="ch-citation-text">36 Counties (36counties.org). &quot;Jackson County, Oregon — County Data Hub.&quot; Data compiled from PSU PRC, U.S. Census Bureau, BLS, Oregon ODHS, ODE, OHA, OYA, DELC, OPRD, and HUD. Updated December 27, 2026. https://36counties.org/counties/jackson/</p>
+    <p class="ch-cite-foot">36counties.org/counties/jackson/ &middot; Updated December 27, 2026 &middot; Data &amp; charts reusable under CC-BY 4.0.</p>
+  </section>
+
+</div>
+<div id="ch-tooltip" class="ch-tooltip no-print" role="tooltip"></div>
+<script src="/counties/county-hub.js"></script>
+```
+

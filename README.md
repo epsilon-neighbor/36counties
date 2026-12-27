@@ -17,19 +17,24 @@ Each project lives in its own folder under `projects/` with its data preparation
 - **`projects/juvenile-referrals/`** — *Oregon Juvenile Justice Referrals* (Oregon Youth Authority JJIS & U.S. Census population estimates)
 - **`projects/oregon-school-enrollment/`** — *Oregon K–12 School Enrollment* (Oregon Department of Education Fall Membership)
 
+## Oregon County Hubs
+
+All 36 Oregon counties have an evergreen data hub at **https://36counties.org/counties/** pairing annual state and federal baselines (PSU PRC, Census SAIPE/PEP, BLS LAUS) with published 36 Counties datasets, 3-county comparison overlays, un-collapsed public school districts (TIGER 2025 + ODE), and printable 2-page County Fact Sheets.
+
 ## Public Data Repository
 
-Cleaned, analysis-ready datasets with plain-language data dictionaries and copy-paste R/Python load snippets live in `data/` and are published at **https://36counties.org/data/**.
+Cleaned, analysis-ready datasets with plain-language data dictionaries, copy-paste R/Python load snippets, and a machine-readable catalog (`data/catalog.json`) live in `data/` and are published at **https://36counties.org/data/**.
 
 ## Repository Structure
 
 - `index.qmd`, `about.qmd` — Homepage and About page source files
 - `projects/` — Published data briefs
-- `data/` — Public Data Repository entries (`<slug>.csv`, `dictionary.csv`, `index.qmd`) and `data/_template/`
+- `counties/` — Generated Oregon County Hubs (`/counties/` directory, 36 county pages, JSON payloads, CSS/JS)
+- `data/` — Public Data Repository entries (`<slug>.csv`, `dictionary.csv`, `index.qmd`), canonical spines (`data/_spines/`), `catalog.json`, and `data/_template/`
 - `R/` — Shared UI helpers (`components.R`) and house ggplot2 theme (`theme_36counties.R`)
 - `styles/` — Site stylesheet (`theme.scss`) and homepage card template (`statement-cards.ejs`)
 - `assets/` — Client-side helpers (`deep-link.js`, `export-helpers.js`), favicons, RSS stylesheet, and OpenGraph cards (`assets/og/`)
-- `scripts/` — Post-render and OG card automation (`generate_og_cards.py`, `inject_jsonld.py`, `normalize_urls.py`, `style_rss.py`)
+- `scripts/` — County Hub & catalog builders (`build_county_spine.R`, `build_district_crosswalk.R`, `build_county_hubs.R`, `build_catalog_json.py`) and post-render automation (`generate_og_cards.py`, `inject_jsonld.py`, `normalize_urls.py`, `style_rss.py`)
 - `docs/` — Rendered static website served by GitHub Pages
 
 ## Reproducing Locally

@@ -30,7 +30,7 @@
   </url>
   <url>
     <loc>https://36counties.org/data/oregon-school-enrollment/</loc>
-    <lastmod>2026-12-19T18:31:49.060Z</lastmod>
+    <lastmod>2026-12-27T22:09:18.435Z</lastmod>
   </url>
   <url>
     <loc>https://36counties.org/data/oregon-juvenile-referrals/</loc>
@@ -41,8 +41,156 @@
     <lastmod>2026-12-22T04:32:10.819Z</lastmod>
   </url>
   <url>
+    <loc>https://36counties.org/counties/wheeler/</loc>
+    <lastmod>2026-12-27T23:54:56.033Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/wasco/</loc>
+    <lastmod>2026-12-27T23:54:55.996Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/union/</loc>
+    <lastmod>2026-12-27T23:54:55.965Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/tillamook/</loc>
+    <lastmod>2026-12-27T23:54:55.926Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/polk/</loc>
+    <lastmod>2026-12-27T23:54:55.898Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/morrow/</loc>
+    <lastmod>2026-12-27T23:54:55.859Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/malheur/</loc>
+    <lastmod>2026-12-27T23:54:55.826Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/lincoln/</loc>
+    <lastmod>2026-12-27T23:54:55.787Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/lake/</loc>
+    <lastmod>2026-12-27T23:54:55.745Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/josephine/</loc>
+    <lastmod>2026-12-27T23:54:55.718Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/jackson/</loc>
+    <lastmod>2026-12-27T23:54:55.690Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/hood-river/</loc>
+    <lastmod>2026-12-27T23:54:55.671Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/grant/</loc>
+    <lastmod>2026-12-27T23:54:55.640Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/douglas/</loc>
+    <lastmod>2026-12-27T23:54:55.609Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/curry/</loc>
+    <lastmod>2026-12-27T23:54:55.571Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/coos/</loc>
+    <lastmod>2026-12-27T23:54:55.544Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/clatsop/</loc>
+    <lastmod>2026-12-27T23:54:55.513Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/benton/</loc>
+    <lastmod>2026-12-27T23:54:55.473Z</lastmod>
+  </url>
+  <url>
     <loc>https://36counties.org/about.html</loc>
     <lastmod>2026-12-26T18:20:05.195Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/baker/</loc>
+    <lastmod>2026-12-27T23:54:55.455Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/clackamas/</loc>
+    <lastmod>2026-12-27T23:54:55.496Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/columbia/</loc>
+    <lastmod>2026-12-27T23:54:55.530Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/crook/</loc>
+    <lastmod>2026-12-27T23:54:55.558Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/deschutes/</loc>
+    <lastmod>2026-12-27T23:54:55.587Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/gilliam/</loc>
+    <lastmod>2026-12-27T23:54:55.624Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/harney/</loc>
+    <lastmod>2026-12-27T23:54:55.658Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/</loc>
+    <lastmod>2026-12-27T23:54:56.073Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/jefferson/</loc>
+    <lastmod>2026-12-27T23:54:55.704Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/klamath/</loc>
+    <lastmod>2026-12-27T23:54:55.732Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/lane/</loc>
+    <lastmod>2026-12-27T23:54:55.775Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/linn/</loc>
+    <lastmod>2026-12-27T23:54:55.806Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/marion/</loc>
+    <lastmod>2026-12-27T23:54:55.847Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/multnomah/</loc>
+    <lastmod>2026-12-27T23:54:55.880Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/sherman/</loc>
+    <lastmod>2026-12-27T23:54:55.912Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/umatilla/</loc>
+    <lastmod>2026-12-27T23:54:55.946Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/wallowa/</loc>
+    <lastmod>2026-12-27T23:54:55.981Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/washington/</loc>
+    <lastmod>2026-12-27T23:54:56.016Z</lastmod>
+  </url>
+  <url>
+    <loc>https://36counties.org/counties/yamhill/</loc>
+    <lastmod>2026-12-27T23:54:56.052Z</lastmod>
   </url>
   <url>
     <loc>https://36counties.org/data/oregon-child-care/</loc>
@@ -62,7 +210,7 @@
   </url>
   <url>
     <loc>https://36counties.org/</loc>
-    <lastmod>2026-12-27T05:49:14.225Z</lastmod>
+    <lastmod>2026-12-27T23:54:48.254Z</lastmod>
   </url>
   <url>
     <loc>https://36counties.org/projects/kindergarten-immunizations/</loc>
@@ -74,7 +222,7 @@
   </url>
   <url>
     <loc>https://36counties.org/projects/oregon-state-parks-map/</loc>
-    <lastmod>2026-12-27T05:57:15.804Z</lastmod>
+    <lastmod>2026-12-27T22:09:18.286Z</lastmod>
   </url>
   <url>
     <loc>https://36counties.org/projects/shelter-beds/</loc>

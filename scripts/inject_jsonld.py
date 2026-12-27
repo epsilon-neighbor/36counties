@@ -223,6 +223,72 @@ def build_dataset_schema(qmd_path: Path, html_path: Path, slug: str) -> dict[str
     return schema
 
 
+def build_counties_directory_schema(qmd_path: Path, html_path: Path) -> dict[str, object]:
+    fm = parse_front_matter(qmd_path)
+    html_text = html_path.read_text(encoding="utf-8")
+    canonical = extract_meta(html_text, CANONICAL_RE) or f"{SITE_URL}/counties/"
+    return {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": str(fm.get("title") or fm.get("pagetitle") or "Oregon County Hubs — All 36 Counties"),
+        "description": str(fm.get("description") or ""),
+        "url": canonical,
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+        "about": {
+            "@type": "AdministrativeArea",
+            "name": "Oregon",
+        },
+        "isAccessibleForFree": True,
+    }
+
+
+def build_county_hub_schema(qmd_path: Path, html_path: Path, slug: str) -> dict[str, object]:
+    fm = parse_front_matter(qmd_path)
+    html_text = html_path.read_text(encoding="utf-8")
+    canonical = extract_meta(html_text, CANONICAL_RE) or f"{SITE_URL}/counties/{slug}/"
+    county_json_path = ROOT / "counties" / "data" / f"{slug}.json"
+    county_meta: dict[str, object] = {}
+    if county_json_path.exists():
+        county_meta = json.loads(county_json_path.read_text(encoding="utf-8"))
+
+    county_name = str(county_meta.get("county") or slug.replace("-", " ").title())
+    fips = str(county_meta.get("fips") or "")
+    updated = str(county_meta.get("generated_at") or "")
+
+    place_obj: dict[str, object] = {
+        "@type": ["AdministrativeArea", "Place"],
+        "@id": f"{canonical}#place",
+        "name": f"{county_name} County, Oregon",
+        "containedInPlace": {
+            "@type": "State",
+            "name": "Oregon",
+        },
+    }
+    if fips:
+        place_obj["identifier"] = f"FIPS:{fips}"
+
+    page_obj: dict[str, object] = {
+        "@type": "WebPage",
+        "@id": canonical,
+        "url": canonical,
+        "name": str(fm.get("title") or fm.get("pagetitle") or f"{county_name} County, Oregon — Public Data Hub"),
+        "description": str(fm.get("description") or ""),
+        "isPartOf": {"@id": f"{SITE_URL}/#website"},
+        "publisher": {"@id": f"{SITE_URL}/#organization"},
+        "about": {"@id": f"{canonical}#place"},
+        "isAccessibleForFree": True,
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+    }
+    if updated:
+        page_obj["dateModified"] = updated
+
+    return {
+        "@context": "https://schema.org",
+        "@graph": [page_obj, place_obj],
+    }
+
+
 def main() -> None:
     count = 0
 
@@ -252,6 +318,22 @@ def main() -> None:
             html_path = DOCS_DIR / "data" / slug / "index.html"
             if html_path.exists():
                 inject_into_html(html_path, build_dataset_schema(qmd_path, html_path, slug))
+                count += 1
+
+    counties_dir = ROOT / "counties"
+    if counties_dir.exists():
+        dir_qmd = counties_dir / "index.qmd"
+        dir_html = DOCS_DIR / "counties" / "index.html"
+        if dir_qmd.exists() and dir_html.exists():
+            inject_into_html(dir_html, build_counties_directory_schema(dir_qmd, dir_html))
+            count += 1
+        for qmd_path in sorted(counties_dir.glob("*/index.qmd")):
+            slug = qmd_path.parent.name
+            if slug.startswith("_"):
+                continue
+            html_path = DOCS_DIR / "counties" / slug / "index.html"
+            if html_path.exists():
+                inject_into_html(html_path, build_county_hub_schema(qmd_path, html_path, slug))
                 count += 1
 
     print(f"Injected JSON-LD structured data into {count} HTML page(s)")

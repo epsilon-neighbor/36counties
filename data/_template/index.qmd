@@ -2,6 +2,9 @@
 title: "<Dataset Title>"
 date: 2026-12-16
 topic: "<Topic>"
+domain: "<education | health | housing | safety-justice | economy | land-place>"
+subtopic: "<Subtopic>"
+hub_tier: "<flagship | standard | none>"
 agency: "<Source Agency>"
 grain: "<County | School District | Statewide>"
 coverage: "<YYYY–YYYY>"

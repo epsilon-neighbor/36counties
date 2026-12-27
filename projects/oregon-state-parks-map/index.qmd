@@ -7,7 +7,7 @@ categories:
 topic: "Land & Place · State Parks"
 track: b
 body-classes: track-b
-so_what: "Oregon Parks and Recreation Department manages 342 State Park Sites covering 133,197 acres across 35 of 36 counties, including 31 sites that cross county lines."
+so_what: "Oregon Parks and Recreation Department manages 342 State Park Sites covering 133,197 acres across 35 of 36 counties, including 32 sites that cross county lines."
 description: "Explore a proportional dot map of all 342 Oregon State Park units, then select any county for a zoomed park map and searchable directory of sites, use types, designations, and acreage."
 lead_summary: "A geographic reference for Oregon's 342 state-owned park units. View the statewide proportional dot map, then select any county to inspect its parks, classifications, and acreage."
 highlight: "342 State Park Sites covering 133,197 acres"

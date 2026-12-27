@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts.">
+
+<title>Oregon County Hubs – 36 Counties</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../">
+<link href="../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-1ff33f6f0a21a1123e00f4c72d1a3566.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-4c27b8e45dbd82322326ea771b51e32c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="stylesheet" href="../counties/county-hub.css">
+
+
+<meta property="og:title" content="Oregon County Hubs">
+<meta property="og:description" content="Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts.">
+<meta property="og:image" content="https://36counties.org/assets/og/site-default.png">
+<meta property="og:site_name" content="36 Counties">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Oregon County Hubs">
+<meta name="twitter:description" content="Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts.">
+<meta name="twitter:image" content="https://36counties.org/assets/og/site-default.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<link rel="canonical" href="https://36counties.org/counties/">
+<script type="application/ld+json" data-36c-jsonld="1">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "Oregon County Hubs",
+  "description": "Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts.",
+  "url": "https://36counties.org/counties/",
+  "isPartOf": {
+    "@id": "https://36counties.org/#website"
+  },
+  "publisher": {
+    "@id": "https://36counties.org/#organization"
+  },
+  "about": {
+    "@type": "AdministrativeArea",
+    "name": "Oregon"
+  },
+  "isAccessibleForFree": true
+}
+</script>
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../" class="navbar-brand navbar-brand-logo">
+    <img src="../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../">
+    <span class="navbar-title">36 Counties</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../"> 
+<span class="menu-text">Reports</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../data/"> 
+<span class="menu-text">Datasets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link active" href="../counties/" aria-current="page"> 
+<span class="menu-text">County Hubs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../rss.html"> <i class="bi bi-rss" role="img" aria-label="RSS Feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/epsilon-neighbor/36counties"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content page-columns page-full column-body" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<div id="ch-dir-root" class="ch-shell column-page">
+
+  <header class="ch-dir-hero">
+    <p class="ch-kicker">Oregon County Hubs · All 36 Counties</p>
+    <h1 class="ch-title">Public data for every Oregon county.</h1>
+    <p class="ch-subtitle">Look up any of Oregon’s 36 counties to review annual state and federal baselines alongside published 36 Counties datasets, peer-tier benchmarks, and un-collapsed local school districts.</p>
+
+    <div class="ch-search-wrap">
+      <input type="search" id="ch-dir-search" class="ch-search-input" placeholder="Search by county, city, Early Learning Hub, or region (e.g., Bend, Baker, Burns, Klamath)..." autocomplete="off" aria-label="Search Oregon counties">
+      <div id="ch-dir-search-results" class="ch-search-results" role="listbox"></div>
+    </div>
+
+    <div class="ch-dir-hero-stats">
+      <div class="ch-hero-stat"><span class="ch-hs-val">36</span><span class="ch-hs-lbl">County hubs</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">4,308,388</span><span class="ch-hs-lbl">Oregon population (PSU 2026)</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">7</span><span class="ch-hs-lbl">Integrated datasets</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">196</span><span class="ch-hs-lbl">Public school districts</span></div>
+    </div>
+  </header>
+
+  <section class="ch-section" aria-label="Interactive Oregon 8x6 tile cartogram">
+    <div class="ch-chart-card">
+      <div class="ch-chart-head">
+        <div>
+          <h2 class="ch-chart-title anchored">Select any county on the Oregon tile cartogram</h2>
+          <p class="ch-chart-sub">Equal-weight tiles keep urban metros and frontier counties equally legible, with values printed directly inside every tile.</p>
+        </div>
+        <div class="ch-chart-controls">
+          <label for="ch-map-metric" class="ch-ctrl-lbl">Overlay:</label>
+          <select id="ch-map-metric" class="ch-select"></select>
+        </div>
+      </div>
+      <div class="ch-svg-stage">
+        <div id="ch-tile-map" class="ch-tile-map-mount"></div>
+        <div id="ch-tile-legend" class="ch-legend-row"></div>
+      </div>
+      <div class="how-to-read">
+        <p>Tiles preserve Oregon’s approximate north–south and east–west layout while giving every county an equal click target. Click any tile to open its full county hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-section" aria-label="Browse all 36 Oregon counties">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Browse All 36 Counties</span>
+      <span class="ch-eyebrow-meta" id="ch-dir-count">Showing 36 counties</span>
+    </div>
+
+    <div class="ch-dir-toolbar">
+      <div class="ch-tier-pills" id="ch-tier-pills" role="group" aria-label="Filter by OMB peer tier">
+        <button type="button" class="ch-pill active" data-tier="all">All 36 Counties</button>
+        <button type="button" class="ch-pill" data-tier="Urban (Metropolitan)">Urban (15)</button>
+        <button type="button" class="ch-pill" data-tier="Micropolitan">Micropolitan (13)</button>
+        <button type="button" class="ch-pill" data-tier="Rural-Frontier">Rural-Frontier (8)</button>
+      </div>
+      <div class="ch-dir-actions">
+        <label class="ch-switcher">
+          <span>Region</span>
+          <select id="ch-region-filter" class="ch-select" aria-label="Filter by Oregon region">
+            <option value="all">All Regions (36)</option>
+            <option value="Oregon Coast">Oregon Coast (5)</option>
+            <option value="Portland Metro">Portland Metro (4)</option>
+            <option value="Willamette Valley">Willamette Valley (6)</option>
+            <option value="Central Oregon">Central Oregon (3)</option>
+            <option value="Southern Oregon">Southern Oregon (4)</option>
+            <option value="Columbia Gorge &amp; North Central">Columbia Gorge &amp; North Central (4)</option>
+            <option value="Eastern Oregon">Eastern Oregon (10)</option>
+          </select>
+        </label>
+        <div class="ch-seg" role="group" aria-label="Display mode">
+          <button type="button" id="ch-mode-cards" class="active">Cards</button>
+          <button type="button" id="ch-mode-table">Comparison Table</button>
+        </div>
+        <button type="button" class="ch-btn" id="ch-btn-dir-csv">Download 36-County CSV</button>
+      </div>
+    </div>
+
+    <div id="ch-dir-cards" class="ch-dir-cards-grid">
+<a class="ch-dir-card" href="../counties/baker/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="baker"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Baker</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Baker City · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>16,667</strong> pop</span><span><strong>17.0%</strong> SNAP</span><span><strong>255</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/benton/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="benton"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Benton</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Corvallis · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>97,997</strong> pop</span><span><strong>11.3%</strong> SNAP</span><span><strong>634</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/clackamas/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="clackamas"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Clackamas</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Oregon City · Portland Metro</div><div class="ch-dir-card-stats"><span><strong>432,719</strong> pop</span><span><strong>9.8%</strong> SNAP</span><span><strong>2,064</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/clatsop/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="clatsop"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Clatsop</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Astoria · Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>41,668</strong> pop</span><span><strong>14.2%</strong> SNAP</span><span><strong>10,774</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/columbia/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="columbia"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Columbia</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">St. Helens · Portland Metro</div><div class="ch-dir-card-stats"><span><strong>53,978</strong> pop</span><span><strong>15.0%</strong> SNAP</span><span><strong>377</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/coos/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="coos"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Coos</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Coquille · Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>64,944</strong> pop</span><span><strong>21.2%</strong> SNAP</span><span><strong>4,393</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/crook/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="crook"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Crook</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Prineville · Central Oregon</div><div class="ch-dir-card-stats"><span><strong>28,288</strong> pop</span><span><strong>14.9%</strong> SNAP</span><span><strong>9,049</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/curry/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="curry"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Curry</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Gold Beach · Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>23,175</strong> pop</span><span><strong>19.9%</strong> SNAP</span><span><strong>9,908</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/deschutes/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="deschutes"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Deschutes</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Bend · Central Oregon</div><div class="ch-dir-card-stats"><span><strong>216,593</strong> pop</span><span><strong>9.7%</strong> SNAP</span><span><strong>3,909</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/douglas/" data-tier="Micropolitan" data-region="Southern Oregon" data-slug="douglas"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Douglas</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Roseburg · Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>110,054</strong> pop</span><span><strong>21.2%</strong> SNAP</span><span><strong>1,247</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/gilliam/" data-tier="Rural-Frontier" data-region="Columbia Gorge &amp; North Central" data-slug="gilliam"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Gilliam</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Condon · Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>2,072</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>13,168</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/grant/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="grant"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Grant</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Canyon City · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,124</strong> pop</span><span><strong>15.7%</strong> SNAP</span><span><strong>194</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/harney/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="harney"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Harney</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Burns · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,400</strong> pop</span><span><strong>16.1%</strong> SNAP</span><span><strong>36</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/hood-river/" data-tier="Micropolitan" data-region="Columbia Gorge &amp; North Central" data-slug="hood-river"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Hood River</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Hood River · Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>24,427</strong> pop</span><span><strong>9.6%</strong> SNAP</span><span><strong>2,151</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/jackson/" data-tier="Urban (Metropolitan)" data-region="Southern Oregon" data-slug="jackson"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Jackson</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Medford · Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>222,851</strong> pop</span><span><strong>18.2%</strong> SNAP</span><span><strong>494</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/jefferson/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="jefferson"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Jefferson</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Madras · Central Oregon</div><div class="ch-dir-card-stats"><span><strong>25,751</strong> pop</span><span><strong>21.7%</strong> SNAP</span><span><strong>7,372</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/josephine/" data-tier="Urban (Metropolitan)" data-region="Southern Oregon" data-slug="josephine"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Josephine</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Grants Pass · Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>89,352</strong> pop</span><span><strong>24.7%</strong> SNAP</span><span><strong>1,302</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/klamath/" data-tier="Micropolitan" data-region="Southern Oregon" data-slug="klamath"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Klamath</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Klamath Falls · Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>69,200</strong> pop</span><span><strong>24.6%</strong> SNAP</span><span><strong>1,770</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/lake/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="lake"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lake</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Lakeview · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>8,220</strong> pop</span><span><strong>21.3%</strong> SNAP</span><span><strong>880</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/lane/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="lane"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lane</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Eugene · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>384,490</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>5,605</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/lincoln/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="lincoln"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lincoln</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Newport · Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>50,348</strong> pop</span><span><strong>15.9%</strong> SNAP</span><span><strong>3,584</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/linn/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="linn"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Linn</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Albany · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>130,623</strong> pop</span><span><strong>17.4%</strong> SNAP</span><span><strong>1,262</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/malheur/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="malheur"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Malheur</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Vale · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>31,456</strong> pop</span><span><strong>22.2%</strong> SNAP</span><span><strong>3,761</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/marion/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="marion"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Marion</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Salem · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>353,682</strong> pop</span><span><strong>16.1%</strong> SNAP</span><span><strong>11,569</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/morrow/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="morrow"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Morrow</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Heppner · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>14,730</strong> pop</span><span><strong>14.3%</strong> SNAP</span><span><strong>0</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/multnomah/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="multnomah"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Multnomah</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Portland · Portland Metro</div><div class="ch-dir-card-stats"><span><strong>807,393</strong> pop</span><span><strong>15.0%</strong> SNAP</span><span><strong>6,074</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/polk/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="polk"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Polk</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Dallas · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>89,542</strong> pop</span><span><strong>14.5%</strong> SNAP</span><span><strong>1,618</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/sherman/" data-tier="Rural-Frontier" data-region="Columbia Gorge &amp; North Central" data-slug="sherman"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Sherman</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Moro · Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>1,981</strong> pop</span><span><strong>14.7%</strong> SNAP</span><span><strong>5,859</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/tillamook/" data-tier="Rural-Frontier" data-region="Oregon Coast" data-slug="tillamook"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Tillamook</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Tillamook · Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>27,422</strong> pop</span><span><strong>14.5%</strong> SNAP</span><span><strong>7,516</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/umatilla/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="umatilla"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Umatilla</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Pendleton · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>82,036</strong> pop</span><span><strong>16.4%</strong> SNAP</span><span><strong>5,921</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/union/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="union"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Union</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">La Grande · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>26,203</strong> pop</span><span><strong>18.9%</strong> SNAP</span><span><strong>1,861</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/wallowa/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="wallowa"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wallowa</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Enterprise · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,531</strong> pop</span><span><strong>12.6%</strong> SNAP</span><span><strong>1,242</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/wasco/" data-tier="Micropolitan" data-region="Columbia Gorge &amp; North Central" data-slug="wasco"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wasco</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">The Dalles · Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>26,272</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>1,779</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/washington/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="washington"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Washington</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Hillsboro · Portland Metro</div><div class="ch-dir-card-stats"><span><strong>620,068</strong> pop</span><span><strong>9.0%</strong> SNAP</span><span><strong>2,338</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/wheeler/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="wheeler"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wheeler</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Fossil · Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>1,492</strong> pop</span><span><strong>12.5%</strong> SNAP</span><span><strong>216</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="../counties/yamhill/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="yamhill"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Yamhill</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">McMinnville · Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>110,639</strong> pop</span><span><strong>12.2%</strong> SNAP</span><span><strong>654</strong> park ac</span></div></a>
+    </div>
+
+    <div id="ch-dir-table-wrap" class="ch-table-card" style="display:none;">
+      <div class="ch-table-scroll" id="ch-dir-table-mount"></div>
+    </div>
+  </section>
+
+</div>
+<div id="ch-tooltip" class="ch-tooltip" role="tooltip"></div>
+<script src="../counties/county-hub.js"></script>
+
+
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/36counties\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>36counties.org · Public data for every Oregon county</p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../data/">
+<p>Datasets</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../counties/">
+<p>County Hubs</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../about.html#corrections-policy">
+<p>Corrections</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../rss.html">
+<p>RSS</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:contact@36counties.org">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto &amp; R · Data CC-BY 4.0</p>
+</div>
+  </div>
+</footer>
+<script src="../assets/deep-link.js"></script>
+<script src="../assets/export-helpers.js"></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4db2f705f7e543ddaee580e57759f67d&quot;}"></script><!-- End Cloudflare Web Analytics -->
+
+
+
+
+<script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

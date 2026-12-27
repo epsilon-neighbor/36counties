@@ -1,0 +1,222 @@
+---
+pagetitle: "Crook County, Oregon"
+description: "Crook County, Oregon public data hub: PSU July 2026 population (28,288), SNAP participation (14.9%), child care access, kindergarten immunizations, juvenile referrals, state parks (9,049 acres), and all 1 public school districts."
+image: ../../assets/og/site-default.png
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="/counties/county-hub.css">
+---
+
+```{=html}
+<div id="ch-profile-root" class="ch-shell column-page" data-county-slug="crook" data-county-fips="41013">
+
+  <nav class="ch-top-bar no-print" aria-label="County navigation and exports">
+    <a href="/counties/" class="ch-back-link">&larr; All 36 Oregon Counties</a>
+    <div class="ch-actions">
+      <button type="button" class="ch-btn ch-btn-primary" id="ch-btn-csv">Download County CSV</button>
+      <button type="button" class="ch-btn" id="ch-btn-print">Print / Save PDF</button>
+      <button type="button" class="ch-btn" id="ch-btn-copy-link">Copy Link</button>
+    </div>
+  </nav>
+
+  <header class="ch-masthead">
+    <div class="ch-masthead-head">
+      <div>
+        <p class="ch-kicker">Oregon County Hub &middot; FIPS 41013 &middot; Central Oregon</p>
+        <h1 class="ch-title">Crook County, Oregon</h1>
+        <p class="ch-subtitle">County seat: <strong>Prineville</strong></p>
+      </div>
+      <div class="ch-masthead-controls no-print">
+        <div class="ch-switchers">
+          <label class="ch-switcher">
+            <span>Switch county</span>
+            <select id="ch-county-select" class="ch-select" aria-label="Switch county"></select>
+          </label>
+          <label class="ch-switcher">
+            <span>Compare with</span>
+            <select id="ch-compare-select" class="ch-select" aria-label="Compare with another county">
+              <option value="">None</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="ch-geo-strip">
+      <span class="ch-geo-pill"><strong>Peer tier:</strong> Urban/Metropolitan</span>
+      <span class="ch-geo-pill"><strong>CBSA:</strong> Bend, OR</span>
+      <span class="ch-geo-pill"><strong>Early Learning Hub:</strong> Early Learning Hub of Central Oregon</span>
+      <span class="ch-geo-pill"><strong>HUD CoC:</strong> OR-503 · Central Oregon, 3 counties</span>
+    </div>
+  </header>
+
+  
+
+  <section class="ch-section" aria-label="County baseline context">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">County Baseline Context</span>
+      <span class="ch-eyebrow-meta">Annual state &amp; federal reference indicators</span>
+    </div>
+    <div class="ch-baseline-grid">
+<div class="ch-base-item" data-slot-id="population_10yr" title="Statutory official Oregon population estimate certified by Portland State University Population Research Center."><div class="ch-base-label">Population</div><div class="ch-base-val">28,288 <span class="ch-base-delta">+31.1%</span></div><div class="ch-base-meta">OR: 4,308,388 &middot; PSU PRC July 2026 Certified</div></div>
+<div class="ch-base-item" data-slot-id="median_hh_income" title="90% CI: $70,498 to $87,846 · Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Median Household Income</div><div class="ch-base-val">$79,172</div><div class="ch-base-meta">OR: $86,800 &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="poverty_rate" title="90% CI: 6.3% to 11.7% · Single-year small-area modeled poverty rate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Poverty Rate</div><div class="ch-base-val">9.0%</div><div class="ch-base-meta">OR: 11.6% &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="age_65_plus" title="Internal Census PEP Vintage 2025 ratio (AGE65PLUS_TOT / POPESTIMATE)."><div class="ch-base-label">Residents Age 65+</div><div class="ch-base-val">27.3%</div><div class="ch-base-meta">OR: 21.0% &middot; Census PEP Vintage 2025</div></div>
+<div class="ch-base-item" data-slot-id="unemployment_rate" title="BLS 2025 annual estimates are 11-month averages excluding October 2025 (not collected due to federal government shutdown)."><div class="ch-base-label">Unemployment Rate</div><div class="ch-base-val">5.8%</div><div class="ch-base-meta">OR: 5.2% &middot; BLS LAUS 2025 (11-mo avg)</div></div>
+    </div>
+  </section>
+
+  <section class="ch-section" aria-label="36-county benchmark strip">
+    <div class="ch-chart-card" id="ch-benchmark-card">
+      <div class="ch-chart-head">
+        <div>
+          <h2 class="ch-chart-title">Where Crook County sits across Oregon&rsquo;s 36 counties</h2>
+          <p class="ch-chart-sub">Actual linear scale across all 36 counties, paired with the Urban/Metropolitan peer median and Oregon benchmark. Extreme outliers appear in a marked right-edge overflow pin.</p>
+        </div>
+        <div class="no-print">
+          <button type="button" class="ch-btn" id="ch-btn-strip-png">Download PNG</button>
+        </div>
+      </div>
+      <div class="ch-svg-stage">
+        <div id="ch-benchmark-svg" class="ch-benchmark-mount"></div>
+        <div id="ch-benchmark-legend" class="ch-legend-row"></div>
+      </div>
+      <div class="how-to-read">
+        <p id="ch-benchmark-htr">Light gray ticks mark all 36 Oregon counties from lower values on the left to higher values on the right. The solid apricot circle marks Crook County, the hollow slate ring marks the Urban/Metropolitan peer median, and the navy diamond marks the Oregon benchmark. Click any row to jump to its indicator card below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compact Print-Only 1-2 Page County Fact Sheet Summary Table -->
+  <section class="ch-print-only" aria-label="Printable County Fact Sheet summary">
+    <h2 class="ch-print-h2">Published County Indicators Summary</h2>
+    <table class="ch-table ch-print-table">
+      <thead>
+        <tr>
+          <th>Indicator &amp; Vintage</th>
+          <th class="num">Value</th>
+          <th>Standing / Scope</th>
+          <th>Key Context</th>
+        </tr>
+      </thead>
+      <tbody>
+<tr><td><strong>SNAP Participation &amp; Food Benefits</strong><br><span class="ch-print-muted">Nov 2026 · ODHS / USDA FNS</span></td><td class="num"><strong>14.9%</strong></td><td>Rank 23 of 36</td><td>Children (0-17) on SNAP: 22.6% · Annualized local benefits: $9.6M</td></tr>
+<tr><td><strong>Child Care Supply &amp; Affordability</strong><br><span class="ch-print-muted">2024 · OSU OCCRP / DELC / ACS</span></td><td class="num"><strong>9%</strong></td><td>Rank 30 of 36</td><td>Preschool access (ages 3-5): 43% · Infant center cost burden: 18.0%</td></tr>
+<tr><td><strong>Kindergarten Immunizations (MMR2)</strong><br><span class="ch-print-muted">2025-26 · Oregon Health Authority</span></td><td class="num"><strong>84.2%</strong></td><td>Rank 31 of 36</td><td>Complete all vaccines: 81.0% · Non-medical exemption (any): 17.4%</td></tr>
+<tr><td><strong>Juvenile Referrals</strong><br><span class="ch-print-muted">2025 · Oregon Youth Authority (JJIS)</span></td><td class="num"><strong>45.0</strong></td><td>Rank 9 of 36</td><td>Total 2025 referrals: 113 · Criminal allegations: 74</td></tr>
+<tr><td><strong>Oregon State Parks &amp; Public Land</strong><br><span class="ch-print-muted">2026 GIS · OPRD</span></td><td class="num"><strong>9,049 ac</strong></td><td>Rank 5 of 36 by acres</td><td>OPRD park units: 2 · Camping / Day Use units: 1 / 1</td></tr>
+<tr><td><strong>Homelessness &amp; Shelter Beds</strong><br><span class="ch-print-muted">2024 · HUD PIT &amp; HIC</span></td><td class="num"><strong>40.0</strong></td><td>Regional (3 counties)</td><td>CoC total homeless (PIT): 1,799 · Year-round shelter beds: 719</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Screen Domain Cards Grid (Flat 2-Column in v1) -->
+  <section class="ch-section ch-screen-cards" aria-label="Published indicators by topic">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Published County Indicators</span>
+      <span class="ch-eyebrow-meta">5 county-spine datasets &middot; 1 regional CoC dataset</span>
+    </div>
+    <div class="ch-domain-grid">
+<article class="ch-domain-card" id="card-oregon-snap" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net</span><span class="ch-dc-rank">Rank 23 of 36</span></div><h3 class="ch-dc-title">SNAP Participation &amp; Food Benefits</h3><div class="ch-dc-vintage">Nov 2026 · ODHS / USDA FNS</div><div class="ch-dc-hero"><span class="ch-dc-num">14.9%</span> <span class="ch-dc-sub">of residents on SNAP (4,120 people)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Children (0-17) on SNAP</span><span class="ch-dc-stat-val">22.6%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Annualized local benefits</span><span class="ch-dc-stat-val">$9.6M</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">15-mo caseload change</span><span class="ch-dc-stat-val">-16.1%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Working SNAP families (ACS)</span><span class="ch-dc-stat-val">70%</span></div></div><p class="ch-dc-note">Oregon statewide SNAP share is 14.4% (22.9% of children ages 0-17).</p><div class="ch-dc-foot"><a href="/projects/oregon-snap/?county=Crook" class="ch-dc-link">Explore Crook SNAP dashboard &rarr;</a><a href="/data/oregon-snap/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-child-care" data-domain="education"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Education &amp; Families</span><span class="ch-dc-rank">Rank 30 of 36</span></div><h3 class="ch-dc-title">Child Care Supply &amp; Affordability</h3><div class="ch-dc-vintage">2024 · OSU OCCRP / DELC / ACS</div><div class="ch-dc-hero"><span class="ch-dc-num">9%</span> <span class="ch-dc-sub">infant &amp; toddler regulated access · Child care desert (0-2)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Preschool access (ages 3-5)</span><span class="ch-dc-stat-val">43%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Infant center cost burden</span><span class="ch-dc-stat-val">18.0%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Est. monthly center infant</span><span class="ch-dc-stat-val">$1,300</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Regulated slots (ages 0-5)</span><span class="ch-dc-stat-val">390</span></div></div><p class="ch-dc-note">Oregon statewide: 23% infant/toddler access and 19.3% median family income cost burden (HHS benchmark is 7%).</p><div class="ch-dc-foot"><a href="/projects/oregon-child-care/" class="ch-dc-link">Open Oregon Child Care report &rarr;</a><a href="/data/oregon-child-care/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-kindergarten-immunizations" data-domain="health"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Health</span><span class="ch-dc-rank">Rank 31 of 36</span></div><h3 class="ch-dc-title">Kindergarten Immunizations (MMR2)</h3><div class="ch-dc-vintage">2025-26 · Oregon Health Authority</div><div class="ch-dc-hero"><span class="ch-dc-num">84.2%</span> <span class="ch-dc-sub">kindergarteners with 2-dose measles (MMR2) vaccine</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Complete all vaccines</span><span class="ch-dc-stat-val">81.0%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Non-medical exemption (any)</span><span class="ch-dc-stat-val">17.4%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide MMR2</span><span class="ch-dc-stat-val">89.6%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Oregon statewide NME</span><span class="ch-dc-stat-val">10.9%</span></div></div><p class="ch-dc-note">OHA 2025-26 kindergarten cohort; 95% is the standard herd-immunity reference threshold for measles.</p><div class="ch-dc-foot"><a href="/projects/kindergarten-immunizations/?county=Crook#dashboard" class="ch-dc-link">Explore Crook immunization trends &rarr;</a><a href="/data/oregon-kindergarten-immunizations/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-juvenile-referrals" data-domain="safety-justice"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Safety &amp; Justice</span><span class="ch-dc-rank">Rank 9 of 36</span></div><h3 class="ch-dc-title">Juvenile Referrals</h3><div class="ch-dc-vintage">2025 · Oregon Youth Authority (JJIS)</div><div class="ch-dc-hero"><span class="ch-dc-num">45.0</span> <span class="ch-dc-sub">referrals per 1,000 youth ages 10-17 (113 total)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Total 2025 referrals</span><span class="ch-dc-stat-val">113</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Criminal allegations</span><span class="ch-dc-stat-val">74</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Felony referrals</span><span class="ch-dc-stat-val">18</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">2023-2025 total change</span><span class="ch-dc-stat-val">+2.7%</span></div></div><p class="ch-dc-note">Oregon statewide rate is 28.2 referrals per 1,000 youth. Small-county rates can swing year to year.</p><div class="ch-dc-foot"><a href="/projects/juvenile-referrals/?county=Crook" class="ch-dc-link">Explore Crook juvenile referrals &rarr;</a><a href="/data/oregon-juvenile-referrals/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card" id="card-oregon-state-parks-map" data-domain="land-place"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Land &amp; Place</span><span class="ch-dc-rank">Rank 5 of 36 by acres</span></div><h3 class="ch-dc-title">Oregon State Parks &amp; Public Land</h3><div class="ch-dc-vintage">2026 GIS · OPRD</div><div class="ch-dc-hero"><span class="ch-dc-num">9,049 ac</span> <span class="ch-dc-sub">across 2 state-owned OPRD park units</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">OPRD park units</span><span class="ch-dc-stat-val">2</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Camping / Day Use units</span><span class="ch-dc-stat-val">1 / 1</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Greenway / Undeveloped</span><span class="ch-dc-stat-val">0 / 0</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Largest in-county park</span><span class="ch-dc-stat-val">Prineville Reservoir State Park (8,800 ac)</span></div></div><p class="ch-dc-note">Covers state-owned OPRD park lands only; excludes federal USFS, BLM, NPS, and local parks.</p><div class="ch-dc-foot"><a href="/projects/oregon-state-parks-map/?county=Crook" class="ch-dc-link">Explore Crook on the State Parks Map &rarr;</a><a href="/data/oregon-state-parks-map/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+<article class="ch-domain-card ch-domain-card--regional" id="card-oregon-shelter-beds" data-domain="housing"><div class="ch-dc-head"><span class="ch-dc-eyebrow">Housing &amp; Safety Net · Regional CoC</span><span class="ch-dc-rank">Regional (3 counties)</span></div><h3 class="ch-dc-title">Homelessness &amp; Shelter Beds</h3><div class="ch-dc-vintage">2024 · HUD PIT &amp; HIC</div><div class="ch-dc-hero"><span class="ch-dc-num">40.0</span> <span class="ch-dc-sub">year-round shelter beds per 100 people (OR-503)</span></div><div class="ch-dc-stats"><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">CoC total homeless (PIT)</span><span class="ch-dc-stat-val">1,799</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Year-round shelter beds</span><span class="ch-dc-stat-val">719</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Share unsheltered</span><span class="ch-dc-stat-val">69.2%</span></div><div class="ch-dc-stat"><span class="ch-dc-stat-lbl">Per 10,000 CoC residents</span><span class="ch-dc-stat-val">68.1</span></div></div><p class="ch-dc-note">Regional scope: HUD reports homelessness for OR-503 (Central Oregon), covering 3 counties together. Excluded from 36-county rankings.</p><div class="ch-dc-foot"><a href="/projects/shelter-beds/#cocs" class="ch-dc-link">Open Oregon Shelter Beds dashboard &rarr;</a><a href="/data/oregon-shelter-beds/" class="ch-dc-data-link">Dataset &amp; Codebook</a></div></article>
+    </div>
+  </section>
+
+  <!-- Dedicated Full-Width Public School Districts Section (Option B: No County Rollup) -->
+  <section class="ch-section" id="ch-school-districts" aria-label="Public school districts serving this county">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Public School Districts Serving Crook County</span>
+      <span class="ch-eyebrow-meta">ODE 2025&ndash;26 brick-and-mortar enrollment &middot; 1 district (no county rollup)</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">Each public school district serving Crook County is shown individually so growing and shrinking communities are never hidden inside a county-wide average. Counts reflect brick-and-mortar schools; sponsored statewide virtual charters are noted separately. Cross-county Joint (&ldquo;J&rdquo;) districts are mapped using Census TIGER 2025 district boundaries.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-dist-table" id="ch-dist-table">
+          <thead>
+            <tr>
+              <th>School District</th>
+              <th class="num">2025&ndash;26 K&ndash;12</th>
+              <th class="num">5-Yr Chg</th>
+              <th class="num">2016&ndash;26 Chg</th>
+              <th class="num">Virtual Charter</th>
+              <th class="no-print">Dashboard</th>
+            </tr>
+          </thead>
+          <tbody>
+<tr class="ch-dist-row"><td class="ch-dist-name-cell"><a href="/projects/oregon-school-enrollment/?district=1970">Crook County SD</a></td><td class="num">2,619</td><td class="num">-0.4%</td><td class="num">+9.0%</td><td class="num ch-dist-virt-cell"> <span class="ch-dist-badge ch-dist-badge--virt">+672 virtual</span></td><td class="ch-dist-action"><a href="/projects/oregon-school-enrollment/?district=1970">Open &rarr;</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      
+    </div>
+  </section>
+
+  <!-- Peer-County Comparison Table (Hydrated from directory.json) -->
+  <section class="ch-section no-print" aria-label="Compare against peer counties">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Compare Against Peer Counties</span>
+      <span class="ch-eyebrow-meta">Click any county row to open its hub</span>
+    </div>
+    <div class="ch-table-card">
+      <div class="ch-table-toolbar">
+        <div class="ch-seg" id="ch-peer-tabs" role="group" aria-label="Peer group filter">
+          <button type="button" class="active" data-scope="tier">Same Peer Tier (Urban/Metropolitan)</button>
+          <button type="button" data-scope="region">Same Region (Central Oregon)</button>
+          <button type="button" data-scope="hub">Same Early Learning Hub</button>
+          <button type="button" data-scope="all">All 36 Counties</button>
+        </div>
+        <button type="button" class="ch-btn" id="ch-btn-peer-csv">Download Table CSV</button>
+      </div>
+      <div class="ch-table-scroll" id="ch-peer-table-mount"></div>
+    </div>
+  </section>
+
+  <!-- Notes, Sources & Geographic Grain -->
+  <section class="ch-section" aria-label="Notes and sources">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Notes, Sources &amp; Geographic Grain</span>
+      <span class="ch-eyebrow-meta">CC-BY 4.0 &middot; Reproducible R Pipelines</span>
+    </div>
+    <div class="ch-table-card">
+      <p class="ch-table-note">All county indicators join on Oregon&rsquo;s canonical 5-digit FIPS spine (41001&ndash;41071) using PSU Population Research Center July 2026 estimates for baseline population and source-matched internal denominators for every rate. Regional HUD Continuum of Care figures and district-level ODE school figures remain at their native geographic grain.</p>
+      <div class="ch-table-scroll">
+        <table class="ch-table ch-sources-table">
+          <thead>
+            <tr><th>Dataset</th><th>Source Agencies</th><th>Geographic Grain</th></tr>
+          </thead>
+          <tbody>
+<tr><td><a href="/data/">County Baseline Context</a></td><td>PSU PRC (2026), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-snap/">SNAP Participation &amp; Food Benefits</a></td><td>Oregon ODHS, USDA FNS, Census</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-child-care/">Child Care Supply &amp; Affordability</a></td><td>OSU OCCRP, Oregon DELC, Census ACS</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-kindergarten-immunizations/">Kindergarten Immunizations</a></td><td>Oregon Health Authority (OHA)</td><td>County / LPHA (36)</td></tr>
+<tr><td><a href="/data/oregon-juvenile-referrals/">Juvenile Referrals</a></td><td>Oregon Youth Authority (JJIS)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/oregon-state-parks-map/">Oregon State Parks Inventory</a></td><td>Oregon Parks &amp; Recreation Dept. (OPRD GIS)</td><td>County (36, OPRD only)</td></tr>
+<tr><td><a href="/data/oregon-school-enrollment/">Public K-12 School Enrollment</a></td><td>Oregon Dept. of Education (ODE) &amp; Census TIGER 2025</td><td>School District (196 geographic)</td></tr>
+<tr><td><a href="/data/oregon-shelter-beds/">Homelessness &amp; Shelter Beds</a></td><td>U.S. HUD PIT &amp; HIC</td><td>Regional Continuum of Care (8 CoCs)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-citation-box" aria-label="Suggested citation">
+    <div class="ch-cite-head">
+      <span class="ch-cite-label">Suggested citation</span>
+      <button type="button" class="ch-btn no-print" id="ch-btn-copy-cite">Copy citation</button>
+    </div>
+    <p class="ch-cite-text" id="ch-citation-text">36 Counties (36counties.org). &quot;Crook County, Oregon — County Data Hub.&quot; Data compiled from PSU PRC, U.S. Census Bureau, BLS, Oregon ODHS, ODE, OHA, OYA, DELC, OPRD, and HUD. Updated December 27, 2026. https://36counties.org/counties/crook/</p>
+    <p class="ch-cite-foot">36counties.org/counties/crook/ &middot; Updated December 27, 2026 &middot; Data &amp; charts reusable under CC-BY 4.0.</p>
+  </section>
+
+</div>
+<div id="ch-tooltip" class="ch-tooltip no-print" role="tooltip"></div>
+<script src="/counties/county-hub.js"></script>
+```
+

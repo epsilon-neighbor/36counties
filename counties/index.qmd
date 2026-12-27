@@ -1,0 +1,140 @@
+---
+pagetitle: "Oregon County Hubs"
+description: "Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts."
+image: ../assets/og/site-default.png
+page-layout: full
+toc: false
+format:
+  html:
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="/counties/county-hub.css">
+---
+
+```{=html}
+<div id="ch-dir-root" class="ch-shell column-page">
+
+  <header class="ch-dir-hero">
+    <p class="ch-kicker">Oregon County Hubs &middot; All 36 Counties</p>
+    <h1 class="ch-title">Public data for every Oregon county.</h1>
+    <p class="ch-subtitle">Look up any of Oregon&rsquo;s 36 counties to review annual state and federal baselines alongside published 36 Counties datasets, peer-tier benchmarks, and un-collapsed local school districts.</p>
+
+    <div class="ch-search-wrap">
+      <input type="search" id="ch-dir-search" class="ch-search-input" placeholder="Search by county, city, Early Learning Hub, or region (e.g., Bend, Baker, Burns, Klamath)..." autocomplete="off" aria-label="Search Oregon counties" />
+      <div id="ch-dir-search-results" class="ch-search-results" role="listbox"></div>
+    </div>
+
+    <div class="ch-dir-hero-stats">
+      <div class="ch-hero-stat"><span class="ch-hs-val">36</span><span class="ch-hs-lbl">County hubs</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">4,308,388</span><span class="ch-hs-lbl">Oregon population (PSU 2026)</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">7</span><span class="ch-hs-lbl">Integrated datasets</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">196</span><span class="ch-hs-lbl">Public school districts</span></div>
+    </div>
+  </header>
+
+  <section class="ch-section" aria-label="Interactive Oregon 8x6 tile cartogram">
+    <div class="ch-chart-card">
+      <div class="ch-chart-head">
+        <div>
+          <h2 class="ch-chart-title">Select any county on the Oregon tile cartogram</h2>
+          <p class="ch-chart-sub">Equal-weight tiles keep urban metros and frontier counties equally legible, with values printed directly inside every tile.</p>
+        </div>
+        <div class="ch-chart-controls">
+          <label for="ch-map-metric" class="ch-ctrl-lbl">Overlay:</label>
+          <select id="ch-map-metric" class="ch-select"></select>
+        </div>
+      </div>
+      <div class="ch-svg-stage">
+        <div id="ch-tile-map" class="ch-tile-map-mount"></div>
+        <div id="ch-tile-legend" class="ch-legend-row"></div>
+      </div>
+      <div class="how-to-read">
+        <p>Tiles preserve Oregon&rsquo;s approximate north&ndash;south and east&ndash;west layout while giving every county an equal click target. Click any tile to open its full county hub.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ch-section" aria-label="Browse all 36 Oregon counties">
+    <div class="ch-eyebrow-row">
+      <span class="ch-eyebrow">Browse All 36 Counties</span>
+      <span class="ch-eyebrow-meta" id="ch-dir-count">Showing 36 counties</span>
+    </div>
+
+    <div class="ch-dir-toolbar">
+      <div class="ch-tier-pills" id="ch-tier-pills" role="group" aria-label="Filter by OMB peer tier">
+        <button type="button" class="ch-pill active" data-tier="all">All 36 Counties</button>
+        <button type="button" class="ch-pill" data-tier="Urban (Metropolitan)">Urban (15)</button>
+        <button type="button" class="ch-pill" data-tier="Micropolitan">Micropolitan (13)</button>
+        <button type="button" class="ch-pill" data-tier="Rural-Frontier">Rural-Frontier (8)</button>
+      </div>
+      <div class="ch-dir-actions">
+        <label class="ch-switcher">
+          <span>Region</span>
+          <select id="ch-region-filter" class="ch-select" aria-label="Filter by Oregon region">
+            <option value="all">All Regions (36)</option>
+            <option value="Oregon Coast">Oregon Coast (5)</option>
+            <option value="Portland Metro">Portland Metro (4)</option>
+            <option value="Willamette Valley">Willamette Valley (6)</option>
+            <option value="Central Oregon">Central Oregon (3)</option>
+            <option value="Southern Oregon">Southern Oregon (4)</option>
+            <option value="Columbia Gorge &amp; North Central">Columbia Gorge &amp; North Central (4)</option>
+            <option value="Eastern Oregon">Eastern Oregon (10)</option>
+          </select>
+        </label>
+        <div class="ch-seg" role="group" aria-label="Display mode">
+          <button type="button" id="ch-mode-cards" class="active">Cards</button>
+          <button type="button" id="ch-mode-table">Comparison Table</button>
+        </div>
+        <button type="button" class="ch-btn" id="ch-btn-dir-csv">Download 36-County CSV</button>
+      </div>
+    </div>
+
+    <div id="ch-dir-cards" class="ch-dir-cards-grid">
+<a class="ch-dir-card" href="/counties/baker/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="baker"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Baker</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Baker City &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>16,667</strong> pop</span><span><strong>17.0%</strong> SNAP</span><span><strong>255</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/benton/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="benton"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Benton</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Corvallis &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>97,997</strong> pop</span><span><strong>11.3%</strong> SNAP</span><span><strong>634</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/clackamas/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="clackamas"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Clackamas</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Oregon City &middot; Portland Metro</div><div class="ch-dir-card-stats"><span><strong>432,719</strong> pop</span><span><strong>9.8%</strong> SNAP</span><span><strong>2,064</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/clatsop/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="clatsop"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Clatsop</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Astoria &middot; Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>41,668</strong> pop</span><span><strong>14.2%</strong> SNAP</span><span><strong>10,774</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/columbia/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="columbia"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Columbia</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">St. Helens &middot; Portland Metro</div><div class="ch-dir-card-stats"><span><strong>53,978</strong> pop</span><span><strong>15.0%</strong> SNAP</span><span><strong>377</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/coos/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="coos"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Coos</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Coquille &middot; Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>64,944</strong> pop</span><span><strong>21.2%</strong> SNAP</span><span><strong>4,393</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/crook/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="crook"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Crook</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Prineville &middot; Central Oregon</div><div class="ch-dir-card-stats"><span><strong>28,288</strong> pop</span><span><strong>14.9%</strong> SNAP</span><span><strong>9,049</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/curry/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="curry"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Curry</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Gold Beach &middot; Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>23,175</strong> pop</span><span><strong>19.9%</strong> SNAP</span><span><strong>9,908</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/deschutes/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="deschutes"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Deschutes</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Bend &middot; Central Oregon</div><div class="ch-dir-card-stats"><span><strong>216,593</strong> pop</span><span><strong>9.7%</strong> SNAP</span><span><strong>3,909</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/douglas/" data-tier="Micropolitan" data-region="Southern Oregon" data-slug="douglas"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Douglas</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Roseburg &middot; Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>110,054</strong> pop</span><span><strong>21.2%</strong> SNAP</span><span><strong>1,247</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/gilliam/" data-tier="Rural-Frontier" data-region="Columbia Gorge &amp; North Central" data-slug="gilliam"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Gilliam</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Condon &middot; Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>2,072</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>13,168</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/grant/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="grant"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Grant</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Canyon City &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,124</strong> pop</span><span><strong>15.7%</strong> SNAP</span><span><strong>194</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/harney/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="harney"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Harney</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Burns &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,400</strong> pop</span><span><strong>16.1%</strong> SNAP</span><span><strong>36</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/hood-river/" data-tier="Micropolitan" data-region="Columbia Gorge &amp; North Central" data-slug="hood-river"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Hood River</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Hood River &middot; Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>24,427</strong> pop</span><span><strong>9.6%</strong> SNAP</span><span><strong>2,151</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/jackson/" data-tier="Urban (Metropolitan)" data-region="Southern Oregon" data-slug="jackson"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Jackson</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Medford &middot; Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>222,851</strong> pop</span><span><strong>18.2%</strong> SNAP</span><span><strong>494</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/jefferson/" data-tier="Urban (Metropolitan)" data-region="Central Oregon" data-slug="jefferson"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Jefferson</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Madras &middot; Central Oregon</div><div class="ch-dir-card-stats"><span><strong>25,751</strong> pop</span><span><strong>21.7%</strong> SNAP</span><span><strong>7,372</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/josephine/" data-tier="Urban (Metropolitan)" data-region="Southern Oregon" data-slug="josephine"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Josephine</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Grants Pass &middot; Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>89,352</strong> pop</span><span><strong>24.7%</strong> SNAP</span><span><strong>1,302</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/klamath/" data-tier="Micropolitan" data-region="Southern Oregon" data-slug="klamath"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Klamath</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Klamath Falls &middot; Southern Oregon</div><div class="ch-dir-card-stats"><span><strong>69,200</strong> pop</span><span><strong>24.6%</strong> SNAP</span><span><strong>1,770</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/lake/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="lake"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lake</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Lakeview &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>8,220</strong> pop</span><span><strong>21.3%</strong> SNAP</span><span><strong>880</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/lane/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="lane"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lane</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Eugene &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>384,490</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>5,605</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/lincoln/" data-tier="Micropolitan" data-region="Oregon Coast" data-slug="lincoln"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Lincoln</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Newport &middot; Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>50,348</strong> pop</span><span><strong>15.9%</strong> SNAP</span><span><strong>3,584</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/linn/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="linn"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Linn</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Albany &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>130,623</strong> pop</span><span><strong>17.4%</strong> SNAP</span><span><strong>1,262</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/malheur/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="malheur"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Malheur</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Vale &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>31,456</strong> pop</span><span><strong>22.2%</strong> SNAP</span><span><strong>3,761</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/marion/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="marion"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Marion</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Salem &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>353,682</strong> pop</span><span><strong>16.1%</strong> SNAP</span><span><strong>11,569</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/morrow/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="morrow"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Morrow</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Heppner &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>14,730</strong> pop</span><span><strong>14.3%</strong> SNAP</span><span><strong>0</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/multnomah/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="multnomah"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Multnomah</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Portland &middot; Portland Metro</div><div class="ch-dir-card-stats"><span><strong>807,393</strong> pop</span><span><strong>15.0%</strong> SNAP</span><span><strong>6,074</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/polk/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="polk"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Polk</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Dallas &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>89,542</strong> pop</span><span><strong>14.5%</strong> SNAP</span><span><strong>1,618</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/sherman/" data-tier="Rural-Frontier" data-region="Columbia Gorge &amp; North Central" data-slug="sherman"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Sherman</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Moro &middot; Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>1,981</strong> pop</span><span><strong>14.7%</strong> SNAP</span><span><strong>5,859</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/tillamook/" data-tier="Rural-Frontier" data-region="Oregon Coast" data-slug="tillamook"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Tillamook</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Tillamook &middot; Oregon Coast</div><div class="ch-dir-card-stats"><span><strong>27,422</strong> pop</span><span><strong>14.5%</strong> SNAP</span><span><strong>7,516</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/umatilla/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="umatilla"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Umatilla</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">Pendleton &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>82,036</strong> pop</span><span><strong>16.4%</strong> SNAP</span><span><strong>5,921</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/union/" data-tier="Micropolitan" data-region="Eastern Oregon" data-slug="union"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Union</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">La Grande &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>26,203</strong> pop</span><span><strong>18.9%</strong> SNAP</span><span><strong>1,861</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/wallowa/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="wallowa"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wallowa</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Enterprise &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>7,531</strong> pop</span><span><strong>12.6%</strong> SNAP</span><span><strong>1,242</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/wasco/" data-tier="Micropolitan" data-region="Columbia Gorge &amp; North Central" data-slug="wasco"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wasco</span><span class="ch-dir-card-tier">Micropolitan</span></div><div class="ch-dir-card-meta">The Dalles &middot; Columbia Gorge &amp; North Central</div><div class="ch-dir-card-stats"><span><strong>26,272</strong> pop</span><span><strong>16.5%</strong> SNAP</span><span><strong>1,779</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/washington/" data-tier="Urban (Metropolitan)" data-region="Portland Metro" data-slug="washington"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Washington</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">Hillsboro &middot; Portland Metro</div><div class="ch-dir-card-stats"><span><strong>620,068</strong> pop</span><span><strong>9.0%</strong> SNAP</span><span><strong>2,338</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/wheeler/" data-tier="Rural-Frontier" data-region="Eastern Oregon" data-slug="wheeler"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Wheeler</span><span class="ch-dir-card-tier">Rural-Frontier</span></div><div class="ch-dir-card-meta">Fossil &middot; Eastern Oregon</div><div class="ch-dir-card-stats"><span><strong>1,492</strong> pop</span><span><strong>12.5%</strong> SNAP</span><span><strong>216</strong> park ac</span></div></a>
+<a class="ch-dir-card" href="/counties/yamhill/" data-tier="Urban (Metropolitan)" data-region="Willamette Valley" data-slug="yamhill"><div class="ch-dir-card-head"><span class="ch-dir-card-name">Yamhill</span><span class="ch-dir-card-tier">Urban/Metropolitan</span></div><div class="ch-dir-card-meta">McMinnville &middot; Willamette Valley</div><div class="ch-dir-card-stats"><span><strong>110,639</strong> pop</span><span><strong>12.2%</strong> SNAP</span><span><strong>654</strong> park ac</span></div></a>
+    </div>
+
+    <div id="ch-dir-table-wrap" class="ch-table-card" style="display:none;">
+      <div class="ch-table-scroll" id="ch-dir-table-mount"></div>
+    </div>
+  </section>
+
+</div>
+<div id="ch-tooltip" class="ch-tooltip" role="tooltip"></div>
+<script src="/counties/county-hub.js"></script>
+```
+
