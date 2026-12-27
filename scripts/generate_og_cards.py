@@ -7,10 +7,15 @@ Reads YAML front matter (`title`, `so_what`, `topic`) from each
 a clean editorial PNG to `assets/og/<slug>.png`.
 """
 
+import argparse
 from pathlib import Path
 import re
-import yaml
 from PIL import Image, ImageDraw, ImageFont
+
+try:
+    import yaml
+except ImportError:
+    yaml = None
 
 ROOT = Path(__file__).resolve().parent.parent
 PROJECTS_DIR = ROOT / "projects"
@@ -22,6 +27,7 @@ HEIGHT = 630
 # 36 Counties palette (warm off-white canvas, deep civic navy ink, apricot accent)
 BG_COLOR = "#F8F7F4"
 NAVY = "#1B2A4A"
+HEX_NAVY = "#1E293B"
 SLATE = "#334155"
 MUTED = "#64748B"
 APRICOT = "#C05621"
@@ -158,23 +164,94 @@ def render_card(slug: str, meta: dict) -> Path:
     return out_path
 
 
-def render_favicon_180() -> Path:
-    size = 180
-    img = Image.new("RGB", (size, size), NAVY)
+def render_hex_icon(
+    size: int,
+    out_path: Path,
+    *,
+    padding_ratio: float = 0.08,
+    transparent: bool = False,
+) -> Path:
+    """Render the Floating Full-Bleed Hex mark (matching assets/favicon.svg) at 4x supersampling."""
+    scale = 4
+    hi = size * scale
+    mode = "RGBA" if transparent else "RGB"
+    bg = (0, 0, 0, 0) if transparent else BG_COLOR
+    img = Image.new(mode, (hi, hi), bg)
     draw = ImageDraw.Draw(img)
-    # Subtle apricot top accent bar
-    draw.rectangle([0, 0, size, 12], fill=APRICOT)
-    font_num = load_font(FONT_BOLD, 96)
-    txt = "36"
-    tb = draw.textbbox((0, 0), txt, font=font_num)
-    tw, th = tb[2] - tb[0], tb[3] - tb[1]
-    draw.text(((size - tw) // 2 - tb[0], (size - th) // 2 - tb[1] + 4), txt, font=font_num, fill=BG_COLOR)
-    out_path = ROOT / "assets" / "favicon-180.png"
-    img.save(out_path, format="PNG", optimize=True)
+
+    # Map SVG viewBox (0..64) into padded square canvas
+    pad = hi * padding_ratio
+    span = hi - (2.0 * pad)
+
+    def pt(x: float, y: float) -> tuple[float, float]:
+        return (pad + (x / 64.0) * span, pad + (y / 64.0) * span)
+
+    top_poly = [pt(32, 2), pt(58, 17), pt(32, 32), pt(6, 17)]
+    left_poly = [pt(6, 17), pt(32, 32), pt(32, 62), pt(6, 47)]
+    right_poly = [pt(58, 17), pt(58, 47), pt(32, 62), pt(32, 32)]
+
+    draw.polygon(top_poly, fill=APRICOT)
+    draw.polygon(left_poly, fill=HEX_NAVY)
+    draw.polygon(right_poly, fill=PINE)
+
+    # Crisp internal Y-seam matching SVG stroke-width="2.8" in 64-unit space
+    # Extend endpoints slightly beyond outer vertices to avoid 1px corner notches
+    seam_w = max(2, int(round((2.8 / 64.0) * span)))
+    seam_color = (0, 0, 0, 0) if transparent else BG_COLOR
+    center = pt(32, 32)
+    for endpoint in (pt(3.5, 15.5), pt(60.5, 15.5), pt(32, 64.5)):
+        draw.line([center, endpoint], fill=seam_color, width=seam_w)
+
+    # Center join cap so the three internal seams meet smoothly
+    r = seam_w * 0.5
+    draw.ellipse([center[0] - r, center[1] - r, center[0] + r, center[1] + r], fill=seam_color)
+
+    out_img = img.resize((size, size), resample=Image.Resampling.LANCZOS)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_img.save(out_path, format="PNG", optimize=True)
     return out_path
 
 
+def render_favicon_180() -> Path:
+    """180x180 Apple touch icon & JSON-LD publisher logo on Warm Paper background."""
+    return render_hex_icon(
+        180,
+        ROOT / "assets" / "favicon-180.png",
+        padding_ratio=0.09,
+        transparent=False,
+    )
+
+
+def render_favicon_512() -> Path:
+    """512x512 high-resolution transparent PNG for Buttondown and social profiles."""
+    return render_hex_icon(
+        512,
+        ROOT / "assets" / "favicon-512.png",
+        padding_ratio=0.04,
+        transparent=True,
+    )
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate OG social cards and Hex favicon PNGs.")
+    parser.add_argument(
+        "--favicons-only",
+        action="store_true",
+        help="Only regenerate assets/favicon-180.png and assets/favicon-512.png",
+    )
+    args = parser.parse_args()
+
+    fav180 = render_favicon_180()
+    print(f"Generated {fav180.relative_to(ROOT)}")
+    fav512 = render_favicon_512()
+    print(f"Generated {fav512.relative_to(ROOT)}")
+
+    if args.favicons_only:
+        return
+
+    if yaml is None:
+        raise RuntimeError("PyYAML is required to generate OpenGraph cards.")
+
     site_card = render_card(
         "site-default",
         {
@@ -184,9 +261,6 @@ def main() -> None:
         },
     )
     print(f"Generated {site_card.relative_to(ROOT)}")
-
-    fav = render_favicon_180()
-    print(f"Generated {fav.relative_to(ROOT)}")
 
     qmd_files = sorted(PROJECTS_DIR.glob("*/index.qmd"))
     generated = []
