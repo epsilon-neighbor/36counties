@@ -570,8 +570,8 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
         "<tr>"
         f'<td style="border-radius:6px;background-color:{PALETTE["navy"]};">'
         f'<a href="{safe_url}" style="display:inline-block;padding:11px 20px;font-size:14px;'
-        f'font-weight:600;color:#FFFFFF;text-decoration:none;border-radius:6px;'
-        f'background-color:{PALETTE["navy"]};">{safe_cta}</a>'
+        f'font-weight:600;color:#FFFFFF !important;text-decoration:none;border-radius:6px;'
+        f'background-color:{PALETTE["navy"]};"><span style="color:#FFFFFF !important;">{safe_cta}</span></a>'
         "</td>"
         "</tr>"
         "</table>"
@@ -583,9 +583,9 @@ def build_email_payload(meta: dict[str, Any], is_update: bool) -> dict[str, str]
         f'font-size:13px;line-height:1.55;color:{PALETTE["ink_muted"]};">'
         f'<strong style="color:{PALETTE["ink"]};">Open data &amp; code:</strong> '
         f'Download the cleaned CSV and data dictionary on the '
-        f'<a href="{safe_data_repo_url}" style="color:{accent};text-decoration:underline;font-weight:500;">{data_label}</a> '
+        f'<a href="{safe_data_repo_url}" style="color:{accent};text-decoration:underline;font-weight:500;"><span style="color:{accent};">{data_label}</span></a> '
         f'or inspect the R preparation scripts on '
-        f'<a href="{safe_github_url}" style="color:{accent};text-decoration:underline;font-weight:500;">GitHub</a>.'
+        f'<a href="{safe_github_url}" style="color:{accent};text-decoration:underline;font-weight:500;"><span style="color:{accent};">GitHub</span></a>.'
         f"</div>"
     )
 
