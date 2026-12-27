@@ -21,8 +21,11 @@ const leadDeck = (item) => {
   if (desc && desc !== sw) return desc;
   return String(item.title ?? "").trim();
 };
-const lead = items.length > 0 ? items[0] : null;
-const rest = items.slice(1);
+const featuredIdx = items.findIndex((it) => it.featured === true || String(it.featured ?? "").trim().toLowerCase() === "true");
+const leadIdx = featuredIdx >= 0 ? featuredIdx : 0;
+const lead = items.length > 0 ? items[leadIdx] : null;
+const rest = lead ? items.filter((_, i) => i !== leadIdx) : [];
+const leadBadge = featuredIdx >= 0 ? "Featured Brief" : "Latest Brief";
 %>
 ```{=html}
 <% if (lead) { %>
@@ -30,7 +33,7 @@ const rest = items.slice(1);
 <div class="sl-main">
 <div class="sl-meta-row">
 <% if (lead.topic) { %><span class="sc-topic"><%- lead.topic %></span><% } %>
-<span class="sl-badge">Latest Brief</span>
+<span class="sl-badge"><%- leadBadge %></span>
 </div>
 <p class="sc-statement"><%= statement(lead) %></p>
 </div>

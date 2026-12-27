@@ -29,6 +29,15 @@
   <media:content url="https://36counties.org/assets/og/oregon-snap.png" medium="image" type="image/png" height="76" width="144"/>
 </item>
 <item>
+  <title>Mapping All 342 Oregon State Park Sites</title>
+  <link>https://36counties.org/projects/oregon-state-parks-map/</link>
+  <description><![CDATA[ Explore a proportional dot map of all 342 Oregon State Park units, then select any county for a zoomed park map and searchable directory of sites, use types, designations, and acreage. ]]></description>
+  <category>Land &amp; Place</category>
+  <guid>https://36counties.org/projects/oregon-state-parks-map/</guid>
+  <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+  <media:content url="https://36counties.org/assets/og/oregon-state-parks-map.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
+<item>
   <title>Kindergarten Measles Coverage and Vaccine Exemptions in Oregon</title>
   <link>https://36counties.org/projects/kindergarten-immunizations/</link>
   <description><![CDATA[ Only 4 of 36 Oregon counties meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%. ]]></description>

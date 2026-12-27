@@ -1,0 +1,37 @@
+fips,county_name,region,peer_tier,pop_total_2025,small_county_flag,unit_count,total_acres,acres_per_1k_pop,camping_units,camping_acres,dayuse_units,dayuse_acres,greenway_units,greenway_acres,undeveloped_units,undeveloped_acres,other_units,other_acres,multi_county_units,largest_park_name,largest_park_acres,rank_acres,rank_units
+41001,Baker,Eastern Oregon,Micropolitan,16658,FALSE,4,255.3,15.3,2,131.5,1,97.3,0,0,1,26.5,0,0,0,Sumpter Valley Dredge State Heritage Area,97.3,32,24
+41003,Benton,Willamette Valley,Urban (Metropolitan),97728,FALSE,15,634.2,6.5,1,239.8,0,0,14,394.4,0,0,0,0,4,Luckiamute State Natural Area,239.8,29,7
+41005,Clackamas,Portland Metro,Urban (Metropolitan),426280,FALSE,15,2063.6,4.8,1,974,4,930.2,9,89.4,1,70,0,0,1,Milo McIver State Park,974,18,7
+41007,Clatsop,Oregon Coast,Micropolitan,40926,FALSE,15,10774.3,263.3,1,3727.3,10,5234.4,0,0,4,1812.6,0,0,2,Fort Stevens State Park,3727.3,3,7
+41009,Columbia,Portland Metro,Urban (Metropolitan),54091,FALSE,3,377.4,7,0,0,2,77.8,1,299.6,0,0,0,0,1,Scappoose Landing Willamette River Greenway,299.6,31,30
+41011,Coos,Oregon Coast,Micropolitan,63992,FALSE,15,4392.7,68.6,3,2146.4,10,2188.5,0,0,2,57.8,0,0,1,Bullards Beach State Park,1280.9,12,7
+41013,Crook,Central Oregon,Urban (Metropolitan),27564,FALSE,2,9049.2,328.3,1,8799.7,1,249.5,0,0,0,0,0,0,0,Prineville Reservoir State Park,8799.7,5,34
+41015,Curry,Oregon Coast,Micropolitan,22621,FALSE,20,9907.5,438,5,4169.3,12,4024.8,0,0,3,1713.4,0,0,0,Cape Blanco State Park,1801.4,4,4
+41017,Deschutes,Central Oregon,Urban (Metropolitan),213072,FALSE,9,3908.9,18.3,3,3374.9,3,179.5,0,0,2,353.5,1,1,1,LaPine State Park,2349.8,13,16
+41019,Douglas,Southern Oregon,Micropolitan,111951,FALSE,8,1247.3,11.1,2,720.4,3,175.9,0,0,3,351,0,0,2,Umpqua Lighthouse State Park,366.9,25,17
+41021,Gilliam,Columbia Gorge & North Central,Rural-Frontier,1971,TRUE,4,13168.2,6681,1,12935.5,2,19,0,0,1,213.7,0,0,2,Cottonwood Canyon State Park,12935.5,1,24
+41023,Grant,Eastern Oregon,Rural-Frontier,7075,TRUE,4,193.7,27.4,3,189.6,1,4.1,0,0,0,0,0,0,1,Bates State Park,137.3,34,24
+41025,Harney,Eastern Oregon,Rural-Frontier,7380,TRUE,3,36.1,4.9,0,0,1,2,0,0,1,28.2,1,5.9,0,Frenchglen Corral,28.2,35,30
+41027,Hood River,Columbia Gorge & North Central,Micropolitan,23720,FALSE,11,2151,90.7,1,257.2,10,1893.8,0,0,0,0,0,0,2,Wygant State Natural Area,703.1,17,13
+41029,Jackson,Southern Oregon,Urban (Metropolitan),221795,FALSE,7,494.5,2.2,1,298.8,4,115.7,1,54.3,1,25.7,0,0,0,Valley of the Rogue State Park,298.8,30,18
+41031,Jefferson,Central Oregon,Urban (Metropolitan),25740,FALSE,4,7371.7,286.4,1,7265.9,2,43,0,0,1,62.8,0,0,1,The Cove Palisades State Park,7265.9,7,24
+41033,Josephine,Southern Oregon,Urban (Metropolitan),87867,FALSE,7,1301.7,14.8,0,0,3,409.9,0,0,3,878.9,1,12.9,1,Eight Dollar Mountain State Natural Area,651.2,23,18
+41035,Klamath,Southern Oregon,Micropolitan,70274,FALSE,3,1769.7,25.2,2,598.6,1,1171.1,0,0,0,0,0,0,1,OC&E Woods Line State Trail,1171.1,21,30
+41037,Lake,Eastern Oregon,Rural-Frontier,8187,TRUE,6,880,107.5,1,63.2,5,816.8,0,0,0,0,0,0,1,Fort Rock State Natural Area,349.6,27,20
+41039,Lane,Willamette Valley,Urban (Metropolitan),381584,FALSE,55,5605.2,14.7,4,1847.7,19,2370.7,29,1099.1,3,287.7,0,0,2,Carl G. Washburne Memorial State Park,1292.9,11,1
+41041,Lincoln,Oregon Coast,Micropolitan,50636,FALSE,31,3584.3,70.8,4,803.7,23,2725.7,0,0,4,54.9,0,0,1,Brian Booth State Park,1613.3,15,2
+41043,Linn,Willamette Valley,Urban (Metropolitan),132843,FALSE,13,1261.9,9.5,0,0,3,638.1,10,623.8,0,0,0,0,6,Bowers Rock State Park,550,24,11
+41045,Malheur,Eastern Oregon,Micropolitan,32261,FALSE,4,3761,116.6,2,3103.2,1,93.6,0,0,1,564.2,0,0,0,Succor Creek State Natural Area,2239.9,14,24
+41047,Marion,Willamette Valley,Urban (Metropolitan),355777,FALSE,18,11568.7,32.5,4,11176.1,4,56.8,10,335.8,0,0,0,0,6,Silver Falls State Park,9171.3,2,6
+41049,Morrow,Eastern Oregon,Micropolitan,12602,FALSE,0,0,0,0,0,0,0,0,0,0,0,0,0,0,NA,0,36,36
+41051,Multnomah,Portland Metro,Urban (Metropolitan),795391,FALSE,23,6074.5,7.6,1,176.9,16,5456.7,4,208.1,2,232.8,0,0,1,Government Island State Recreation Area,1937.7,8,3
+41053,Polk,Willamette Valley,Urban (Metropolitan),90037,FALSE,13,1617.8,18,1,703.8,3,595.9,9,318.1,0,0,0,0,5,Luckiamute State Natural Area,703.8,22,11
+41055,Sherman,Columbia Gorge & North Central,Rural-Frontier,2051,TRUE,6,5858.6,2856.5,2,5784.2,2,7.3,0,0,2,67.1,0,0,5,Cottonwood Canyon State Park,5112.6,10,20
+41057,Tillamook,Oregon Coast,Rural-Frontier,27384,FALSE,19,7516.3,274.5,2,2419.6,13,4644,0,0,4,452.7,0,0,3,Oswald West State Park,2253.4,6,5
+41059,Umatilla,Eastern Oregon,Micropolitan,81119,FALSE,5,5920.6,73,2,3409.4,3,2511.2,0,0,0,0,0,0,2,Ukiah-Dale Forest State Scenic Corridor,3105.7,9,22
+41061,Union,Eastern Oregon,Micropolitan,25900,FALSE,5,1861,71.9,4,1374.3,1,486.7,0,0,0,0,0,0,2,Hilgard Junction State Park,1169.3,19,22
+41063,Wallowa,Eastern Oregon,Rural-Frontier,7595,TRUE,4,1241.6,163.5,2,860.1,2,381.5,0,0,0,0,0,0,1,Minam State Recreation Area,607.8,26,24
+41065,Wasco,Columbia Gorge & North Central,Micropolitan,26310,FALSE,10,1778.8,67.6,2,555.9,5,1145.4,0,0,3,77.5,0,0,6,Mayer State Park,552.4,20,14
+41067,Washington,Portland Metro,Urban (Metropolitan),611708,FALSE,3,2338.4,3.8,1,1853,1,264.6,0,0,1,220.8,0,0,2,"L.L. ""Stub"" Stewart State Park",1853,16,30
+41069,Wheeler,Eastern Oregon,Rural-Frontier,1472,TRUE,2,215.9,146.7,0,0,0,0,0,0,2,215.9,0,0,1,"John Day, Chaparral Recreation Association",139.5,33,34
+41071,Yamhill,Willamette Valley,Urban (Metropolitan),110024,FALSE,10,653.9,5.9,1,0.3,3,58.6,6,595,0,0,0,0,2,Grand Island Willamette River Greenway,478.5,28,14

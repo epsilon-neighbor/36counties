@@ -1,0 +1,786 @@
+/* ==========================================================================
+   dashboard.css — Oregon State Parks Map Dashboard (36counties.org)
+   Warm Archival Paper · Track B Land & Place (#1B5E3F / #2E7353 vs #94A3B8)
+   Zero Apricot (#C05621) accents inside Track B reports.
+   Full-width .sp-card containers per user preference.
+   ========================================================================== */
+
+.sp-app {
+  --sp-ink: var(--c-ink, #18181B);
+  --sp-muted: var(--c-ink-muted, #52525B);
+  --sp-canvas: var(--c-canvas, #F8F7F4);
+  --sp-card: var(--c-card, #FFFFFF);
+  --sp-surface: var(--c-surface-alt, #F2F0EB);
+  --sp-border: var(--c-border, #E4E1DA);
+  --sp-navy: var(--c-navy, #1E293B);
+  --sp-slate: var(--c-slate, #475569);
+  --sp-slate-bar: var(--c-slate-bar, #94A3B8);
+  --sp-pine: var(--c-pine, #1B5E3F);
+  --sp-pine-bar: var(--c-pine-bar, #2E7353);
+  --sp-pine-tint: #ECF5F0;
+  --sp-pine-fill: #DCECE4;
+  color: var(--sp-ink);
+  margin-top: 0.75rem;
+}
+
+/* Section Divider Eyebrows */
+.sp-section-head {
+  margin: 1.75rem 0 0.7rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--sp-border);
+  scroll-margin-top: 1.25rem;
+}
+
+/* Visible Track B Jump Callout */
+.sp-jump-callout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.85rem;
+  background: var(--sp-pine-tint, #ECF5F0);
+  border: 1.5px solid var(--sp-pine, #1B5E3F);
+  border-radius: 6px;
+  color: var(--sp-pine, #1B5E3F);
+  font-size: 0.84rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  align-self: center;
+  transition: background 0.12s ease, color 0.12s ease, transform 0.12s ease;
+}
+
+.sp-jump-callout:hover,
+.sp-jump-callout:focus-visible {
+  background: var(--sp-pine, #1B5E3F);
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-1px);
+  outline: 2px solid var(--sp-pine, #1B5E3F);
+  outline-offset: 2px;
+}
+
+.sp-section-eyebrow {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: var(--sp-pine);
+  margin-bottom: 0.25rem;
+}
+
+.sp-section-title {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.45rem;
+  line-height: 1.2;
+  color: var(--sp-navy);
+}
+
+.sp-section-sub {
+  margin: 0.28rem 0 0;
+  font-size: 0.89rem;
+  color: var(--sp-muted);
+}
+
+/* Control Bars */
+.sp-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-top: 3px solid var(--sp-pine);
+  border-radius: 7px;
+  padding: 0.82rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.sp-controls-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.85rem 1.15rem;
+}
+
+.sp-controls-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.72rem;
+}
+
+.sp-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  width: 100%;
+}
+
+.sp-ctrl {
+  display: flex;
+  flex-direction: column;
+  gap: 0.24rem;
+}
+
+.sp-ctrl-label {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--sp-muted);
+}
+
+.sp-select {
+  padding: 0.42rem 0.72rem;
+  border: 1px solid var(--sp-border);
+  border-radius: 5px;
+  background: var(--sp-canvas);
+  color: var(--sp-ink);
+  font-size: 0.88rem;
+  font-family: inherit;
+  min-width: 210px;
+}
+
+.sp-select:focus {
+  outline: 2px solid var(--sp-pine);
+  outline-offset: 1px;
+}
+
+.sp-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  font-size: 0.84rem;
+  color: var(--sp-ink);
+  padding-bottom: 0.35rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sp-check input {
+  accent-color: var(--sp-pine);
+  width: 15px;
+  height: 15px;
+}
+
+/* Quick Jump Chips */
+.sp-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sp-chip {
+  padding: 0.32rem 0.66rem;
+  border: 1px solid var(--sp-border);
+  border-radius: 999px;
+  background: var(--sp-surface);
+  color: var(--sp-slate);
+  font-size: 0.78rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.sp-chip:hover {
+  border-color: var(--sp-pine);
+  color: var(--sp-pine);
+  background: var(--sp-pine-tint);
+}
+
+.sp-chip.active {
+  background: var(--sp-pine);
+  border-color: var(--sp-pine);
+  color: #FFFFFF;
+}
+
+/* Full-width Cards (tinting matches AGENTS.md report chart cards, full width) */
+.sp-card {
+  width: 100%;
+  max-width: 100%;
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: 8px;
+  padding: 1rem 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.sp-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem 1.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.sp-card-head > div {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.sp-card-title {
+  margin: 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.15rem;
+  line-height: 1.25;
+  color: var(--sp-navy);
+}
+
+.sp-card-sub {
+  margin: 0.2rem 0 0;
+  font-size: 0.83rem;
+  color: var(--sp-muted);
+}
+
+.sp-plot-surface {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-radius: 6px;
+  padding: 0.65rem 0.75rem;
+}
+
+.sp-map-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+#sp-county-map svg {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.sp-card .how-to-read {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-left: 3px solid var(--sp-pine);
+  border-radius: 5px;
+  padding: 0.65rem 0.85rem;
+  margin-top: 0.75rem;
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: var(--sp-muted);
+}
+
+.sp-card .how-to-read strong {
+  color: var(--sp-ink);
+}
+
+/* County Story Banner */
+.sp-story-banner {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-left: 4px solid var(--sp-pine);
+  border-radius: 6px;
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--sp-ink);
+}
+
+.sp-story-banner strong {
+  color: var(--sp-navy);
+}
+
+/* 4-Column KPI Grid */
+.sp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 900px) {
+  .sp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 520px) {
+  .sp-kpi-grid { grid-template-columns: 1fr; }
+}
+
+.sp-kpi {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-top: 2px solid var(--sp-navy);
+  border-radius: 7px;
+  padding: 0.8rem 0.95rem;
+}
+
+.sp-kpi-label {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sp-muted);
+  margin-bottom: 0.25rem;
+}
+
+.sp-kpi-value {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--sp-navy);
+}
+
+.sp-kpi-note {
+  margin-top: 0.25rem;
+  font-size: 0.76rem;
+  color: var(--sp-muted);
+  line-height: 1.35;
+}
+
+/* 2-Column County Split (Map + Breakdown) */
+.sp-county-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 880px) {
+  .sp-county-grid { grid-template-columns: 1fr; }
+}
+
+.sp-county-grid .sp-card {
+  margin-bottom: 0;
+  height: 100%;
+}
+
+/* Breakdown Bars */
+.sp-bk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.68rem;
+  margin-top: 0.25rem;
+}
+
+.sp-bk-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.82rem;
+  margin-bottom: 0.22rem;
+}
+
+.sp-bk-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--sp-ink);
+}
+
+.sp-bk-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sp-bk-val {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.76rem;
+  color: var(--sp-muted);
+}
+
+.sp-bk-track {
+  width: 100%;
+  height: 8px;
+  background: var(--sp-surface);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sp-bk-fill {
+  height: 100%;
+  border-radius: 999px;
+}
+
+.sp-facts-list {
+  margin: 0.9rem 0 0;
+  padding: 0.8rem 0 0;
+  border-top: 1px solid var(--sp-border);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 0.9rem;
+}
+
+.sp-fact-k {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sp-muted);
+}
+
+.sp-fact-v {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--sp-navy);
+}
+
+.sp-empty-panel {
+  background: var(--sp-card);
+  border: 1px dashed var(--sp-border);
+  border-radius: 6px;
+  padding: 1rem 1.05rem;
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: var(--sp-muted);
+}
+
+.sp-empty-panel strong {
+  color: var(--sp-navy);
+}
+
+/* SVG Map Layers */
+.cty-poly {
+  fill: #F5F3EE;
+  stroke: #C8C3B8;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.12s ease, stroke 0.12s ease;
+}
+
+.cty-poly:hover {
+  fill: #E7EFEA;
+  stroke: #2E7353;
+}
+
+.cty-poly.is-selected {
+  fill: var(--sp-pine-fill);
+  stroke: var(--sp-pine);
+  stroke-width: 1.9;
+}
+
+.cty-neighbor-poly {
+  fill: #EEEDE8;
+  stroke: #D6D2C9;
+  stroke-width: 1;
+  cursor: pointer;
+  transition: fill 0.12s ease;
+}
+
+.cty-neighbor-poly:hover {
+  fill: #E4E8E5;
+}
+
+.cty-neighbor-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 9.5px;
+  font-weight: 500;
+  fill: #8B8E94;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.cty-local-poly {
+  fill: #F8F7F4;
+  stroke: #1B5E3F;
+  stroke-width: 1.8;
+}
+
+.cty-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 9px;
+  font-weight: 600;
+  fill: #475569;
+  text-anchor: middle;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #F5F3EE;
+  stroke-width: 2.6px;
+  stroke-linejoin: round;
+}
+
+.cty-label.is-selected {
+  fill: #1B5E3F;
+  font-weight: 700;
+  stroke: #DCECE4;
+}
+
+.park-dot {
+  cursor: pointer;
+  transition: fill-opacity 0.12s ease, stroke-width 0.12s ease;
+}
+
+.park-dot.is-highlighted {
+  fill-opacity: 0.72 !important;
+  stroke-width: 2.8px !important;
+  stroke: #0F172A !important;
+}
+
+.park-dot.is-dimmed {
+  fill-opacity: 0.06 !important;
+  stroke-opacity: 0.16 !important;
+}
+
+.park-local-label {
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  fill: #18181B;
+  pointer-events: none;
+  paint-order: stroke;
+  stroke: #FFFFFF;
+  stroke-width: 3px;
+  stroke-linejoin: round;
+  transition: opacity 0.12s ease;
+}
+
+.park-local-label.is-dimmed {
+  opacity: 0.16;
+}
+
+/* Legend Bar */
+.sp-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.8rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 0.65rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--sp-border);
+  font-size: 0.79rem;
+  color: var(--sp-muted);
+}
+
+.sp-legend-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.1rem;
+}
+
+.sp-legend-title {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.67rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sp-slate);
+}
+
+/* Table Controls & Sortable Sites Table */
+.sp-table-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.sp-search {
+  padding: 0.4rem 0.68rem;
+  border: 1px solid var(--sp-border);
+  border-radius: 5px;
+  background: var(--sp-card);
+  color: var(--sp-ink);
+  font-size: 0.85rem;
+  font-family: inherit;
+  min-width: 185px;
+  flex: 1 1 185px;
+  max-width: 240px;
+}
+
+.sp-search:focus {
+  outline: 2px solid var(--sp-pine);
+  outline-offset: 1px;
+}
+
+.sp-use-checks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sp-table-controls .sp-use-checks {
+  gap: 0.32rem;
+}
+
+.sp-use-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.32rem 0.6rem;
+  border: 1px solid var(--sp-border);
+  border-radius: 5px;
+  background: var(--sp-card);
+  font-size: 0.81rem;
+  color: var(--sp-ink);
+  cursor: pointer;
+  user-select: none;
+  transition: border-color 0.12s ease;
+}
+
+.sp-table-controls .sp-use-check {
+  padding: 0.28rem 0.48rem;
+  font-size: 0.78rem;
+}
+
+.sp-use-check:hover {
+  border-color: var(--sp-pine);
+}
+
+.sp-use-check input {
+  accent-color: var(--sp-pine);
+  margin: 0;
+}
+
+.sp-use-check-all {
+  font-weight: 600;
+  background: var(--sp-surface);
+}
+
+.sp-table-status {
+  margin-left: auto;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  color: var(--sp-muted);
+  white-space: nowrap;
+}
+
+.sp-table-wrap {
+  background: var(--sp-card);
+  border: 1px solid var(--sp-border);
+  border-radius: 6px;
+  overflow-x: auto;
+}
+
+.sp-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84rem;
+}
+
+.sp-table thead th {
+  text-align: left;
+  padding: 0.62rem 0.75rem;
+  background: var(--sp-surface);
+  color: var(--sp-navy);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1.5px solid var(--sp-border);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+
+.sp-table thead th:hover {
+  color: var(--sp-pine);
+}
+
+.sp-table thead th[data-sort]:focus-visible {
+  outline: 2px solid var(--sp-pine);
+  outline-offset: -2px;
+}
+
+.sp-table thead th.num,
+.sp-table tbody td.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.sp-table tbody td {
+  padding: 0.56rem 0.75rem;
+  border-bottom: 1px solid var(--sp-border);
+  vertical-align: top;
+  color: var(--sp-ink);
+}
+
+.sp-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sp-table tbody tr:hover {
+  background: var(--sp-pine-tint);
+}
+
+.sp-park-name {
+  font-weight: 600;
+  color: var(--sp-navy);
+}
+
+.sp-badge {
+  display: inline-block;
+  margin-left: 0.4rem;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: var(--sp-slate);
+  vertical-align: middle;
+}
+
+.sp-subtext {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--sp-muted);
+  margin-top: 0.1rem;
+}
+
+.sp-use-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  white-space: nowrap;
+}
+
+.sp-sort-ind {
+  margin-left: 0.25rem;
+  font-size: 0.68rem;
+  color: var(--sp-pine);
+}
+
+.sp-table-note {
+  margin: 0.55rem 0 0;
+  font-size: 0.76rem;
+  color: var(--sp-muted);
+  line-height: 1.42;
+}
+
+/* Tooltip appended to document.body (uses site-level CSS vars with fallbacks) */
+.sp-tooltip {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  background: var(--c-card, #FFFFFF);
+  color: var(--c-ink, #18181B);
+  border: 1px solid var(--c-border, #E4E1DA);
+  border-radius: 6px;
+  padding: 0.5rem 0.72rem;
+  font-size: 0.79rem;
+  line-height: 1.42;
+  max-width: 280px;
+  box-shadow: 0 8px 22px rgba(24, 24, 27, 0.14);
+  opacity: 0;
+  transition: opacity 0.08s ease;
+}
+
+.sp-tooltip.show {
+  opacity: 1;
+}
+
+.sp-tooltip strong {
+  color: var(--c-navy, #1E293B);
+}

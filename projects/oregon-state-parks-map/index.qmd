@@ -1,0 +1,270 @@
+---
+title: "Mapping All 342 Oregon State Park Sites"
+pagetitle: "Oregon State Parks Map"
+date: 2026-12-26
+categories:
+  - Land & Place
+topic: "Land & Place · State Parks"
+track: b
+body-classes: track-b
+so_what: "Oregon Parks and Recreation Department manages 342 state park units covering 133,197 acres across 35 of 36 counties, including 31 units that cross county lines."
+description: "Explore a proportional dot map of all 342 Oregon State Park units, then select any county for a zoomed park map and searchable directory of sites, use types, designations, and acreage."
+lead_summary: "A geographic reference for Oregon's 342 state-owned park units. View the statewide proportional dot map, then select any county to inspect its parks, classifications, and acreage."
+highlight: "342 state park units across 35 counties"
+cta: "Explore a county →"
+image: ../../assets/og/oregon-state-parks-map.png
+page-layout: full
+execute:
+  echo: false
+  warning: false
+  message: false
+resources:
+  - oregon_state_parks_county.csv
+  - oregon_state_parks_sites.csv
+  - state_parks_bundle.js
+  - dashboard.js
+  - dashboard.css
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+source("build_data_bundle.R")
+
+has_raw <- file.exists("raw/oprd_state_parks.geojson") &&
+  file.exists("raw/oregon_counties.geojson")
+needs_rebuild <- !file.exists("state_parks_bundle.js") ||
+  !file.exists("oregon_state_parks_summary.rds") ||
+  (has_raw && (
+    file.mtime("build_data_bundle.R") > file.mtime("state_parks_bundle.js") ||
+    file.mtime("raw/oprd_state_parks.geojson") > file.mtime("state_parks_bundle.js") ||
+    file.mtime("raw/oregon_counties.geojson") > file.mtime("state_parks_bundle.js")
+  ))
+if (isTRUE(needs_rebuild)) {
+  build_state_parks_bundle()
+}
+
+sp_sum <- readRDS("oregon_state_parks_summary.rds")
+```
+
+```{r}
+#| label: banner
+#| echo: false
+source_banner(
+  snapshot     = "OPRD Oregon_State_Parks GIS · Oregon Counties · PEP Vintage 2025",
+  sources      = paste0(
+    'Oregon Parks and Recreation Department <a href="https://www.oregon.gov/oprd/Pages/default.aspx" target="_blank">Oregon_State_Parks</a> ',
+    '&amp; Oregon_Counties ArcGIS boundary layers; U.S. Census PEP Vintage 2025'
+  ),
+  csv          = NULL,
+  data_slug    = "oregon-state-parks-map",
+  short_source = "OPRD Oregon_State_Parks GIS & U.S. Census PEP 2025"
+)
+```
+
+Oregon's state park system spans **`r scales::comma(sp_sum$total_units)` named units** covering **`r scales::comma(round(sp_sum$total_acres_statewide))` acres** statewide, from small scenic viewpoints and boat landings to multi-thousand-acre canyons and coastal forests. Start with the statewide dot map to see where units cluster and how their sizes compare, then select any county to inspect a zoomed map and table of every state-owned park site inside its border.
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid">
+<div class="takeaway-card">
+<div class="tk-title">Most counties have state parks, and one county has none.</div>
+<p class="tk-detail"><strong>`r sp_sum$counties_with_units` of 36 counties</strong> contain at least one Oregon Parks and Recreation Department (OPRD) unit, and <strong>`r sp_sum$counties_with_camping` counties</strong> include a camping park. <strong>`r sp_sum$zero_unit_county` County</strong> contains zero OPRD units, though it still has national forest, county, and federal river recreation lands outside this inventory.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Unit count and total acreage highlight different places.</div>
+<p class="tk-detail"><strong>`r sp_sum$top_units_county` County</strong> leads in number of units with <strong>`r sp_sum$top_units_value` sites</strong>, reflecting many Willamette River greenway parcels and coastal stops. <strong>`r sp_sum$top_acres_county` County</strong> leads in land area with <strong>`r scales::comma(round(sp_sum$top_acres_value))` acres</strong>, anchored by <strong>`r sp_sum$largest_park_name`</strong> at `r scales::comma(round(sp_sum$largest_park_acres))` acres shared with Sherman County.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Thirty-one park units cross county boundaries.</div>
+<p class="tk-detail">Linear corridors, river greenways, and large parks span more than one county, including Oswald West, Tryon Creek, and the Historic Columbia River Highway State Trail. About <strong>`r scales::comma(round(sp_sum$shoreline_diff_total))` acres</strong> of coastal and riverfront park land extend slightly beyond official county lines.</p>
+</div>
+</div>
+:::
+
+```{=html}
+<link rel="stylesheet" href="dashboard.css" />
+
+<div class="sp-app" id="sp-top">
+  <!-- =================================================================== -->
+  <!-- SECTION 1: STATEWIDE MAP                                            -->
+  <!-- =================================================================== -->
+  <div class="sp-controls sp-controls-stack">
+    <div class="sp-controls-row">
+      <div class="sp-ctrl">
+        <label class="sp-ctrl-label" for="sp-size-mode">Park Dot Sizing</label>
+        <select id="sp-size-mode" class="sp-select">
+          <option value="strict_acres" selected>Proportional to Acreage (strict &radic;acres)</option>
+          <option value="true_scale">True 1:1 Physical Map Scale</option>
+          <option value="uniform">Uniform Dots</option>
+        </select>
+      </div>
+      <label class="sp-check">
+        <input type="checkbox" id="sp-show-labels" checked />
+        Show County Labels
+      </label>
+    </div>
+    <div class="sp-ctrl" style="width:100%;">
+      <span class="sp-ctrl-label">Use Type</span>
+      <div class="sp-use-checks" id="sp-use-filter" role="group" aria-label="Filter statewide map by use type">
+        <label class="sp-use-check sp-use-check-all"><input type="checkbox" value="all" checked />All 342 Sites</label>
+        <label class="sp-use-check"><input type="checkbox" value="Camping" checked /><span class="sp-bk-dot" style="background:#1B5E3F;"></span>Camping</label>
+        <label class="sp-use-check"><input type="checkbox" value="Day Use" checked /><span class="sp-bk-dot" style="background:#3D6B7E;"></span>Day Use</label>
+        <label class="sp-use-check"><input type="checkbox" value="Greenway" checked /><span class="sp-bk-dot" style="background:#C9923B;"></span>Greenway</label>
+        <label class="sp-use-check"><input type="checkbox" value="Undeveloped" checked /><span class="sp-bk-dot" style="background:#7C4D6B;"></span>Undeveloped</label>
+        <label class="sp-use-check"><input type="checkbox" value="Other" checked /><span class="sp-bk-dot" style="background:#6B7294;"></span>Other</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="sp-card">
+    <div class="sp-card-head">
+      <div>
+        <h3 class="sp-card-title">Statewide Oregon State Parks Dot Map</h3>
+        <p class="sp-card-sub">All 342 OPRD units plotted at their geographic centers, sized by acreage and colored by primary use type. Click any county to inspect it below.</p>
+      </div>
+      <a href="#sp-county-section" class="sp-jump-callout" id="sp-jump-county">Jump to County Explorer &darr;</a>
+    </div>
+    <div class="sp-plot-surface">
+      <div class="sp-map-wrap" id="sp-state-map" data-export-chart data-export-title="Oregon State Parks Statewide Dot Map"></div>
+      <div class="sp-legend-bar" id="sp-state-legend"></div>
+    </div>
+    <div class="how-to-read">
+      <strong>How to read this map:</strong> Each circle represents one named OPRD unit placed inside its boundary using polygon center placement (<code>st_point_on_surface()</code>). Circle area scales directly with acreage in the default view, with translucent fills so overlapping parks remain visible. Switch to <strong>True 1:1 Physical Map Scale</strong> to compare circle area directly against Oregon's map area, or click any county to jump to its zoomed view and site list.
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- SECTION 2: COUNTY SELECTOR, ZOOMED MAP & SITES TABLE                -->
+  <!-- =================================================================== -->
+  <div class="sp-section-head" id="sp-county-section">
+    <div class="sp-section-eyebrow">Inspect a County</div>
+    <h2 class="sp-section-title">County Map and Park Directory</h2>
+    <p class="sp-section-sub">Choose any Oregon county to view its zoomed park map, use-type mix, and complete table of state-owned OPRD units inside the county boundary.</p>
+  </div>
+
+  <div class="sp-controls" data-deep-link-controls>
+    <div class="sp-ctrl">
+      <label class="sp-ctrl-label" for="county-select">County</label>
+      <select id="county-select" class="sp-select" data-param="county" aria-label="Select Oregon county"></select>
+    </div>
+    <div class="sp-chips" id="sp-county-chips" aria-label="Notable county examples">
+      <span class="sp-ctrl-label">Notable examples:</span>
+    </div>
+  </div>
+
+  <div class="sp-story-banner" id="sp-county-banner" aria-live="polite"></div>
+  <div class="sp-kpi-grid" id="sp-kpi-grid"></div>
+
+  <div class="sp-county-grid">
+    <div class="sp-card">
+      <div class="sp-card-head">
+        <div>
+          <h3 class="sp-card-title" id="sp-county-map-title">County State Parks Map</h3>
+          <p class="sp-card-sub" id="sp-county-map-sub"></p>
+        </div>
+      </div>
+      <div class="sp-plot-surface">
+        <div class="sp-map-wrap" id="sp-county-map" data-export-chart data-export-title="County Oregon State Parks Map"></div>
+        <div class="sp-legend-bar" id="sp-county-legend"></div>
+      </div>
+      <div class="how-to-read">
+        <strong>How to read this county map:</strong> Dots are scaled relative to the largest park unit in this county so both large parks and small viewpoints remain visible. Colors match the statewide Use Type legend above. Hover a dot for details, or hover a row in the table below to highlight its dot.
+      </div>
+    </div>
+
+    <div class="sp-card">
+      <div class="sp-card-head">
+        <div>
+          <h3 class="sp-card-title">Acreage by Use Type</h3>
+          <p class="sp-card-sub">In-county OPRD acres grouped by primary park use.</p>
+        </div>
+      </div>
+      <div class="sp-plot-surface" id="sp-county-breakdown"></div>
+    </div>
+  </div>
+
+  <div class="sp-card" style="margin-top: 1rem;">
+    <div class="sp-card-head">
+      <div>
+        <h3 class="sp-card-title" id="sp-table-title">County OPRD Park Sites</h3>
+        <p class="sp-card-sub" id="sp-table-sub"></p>
+      </div>
+    </div>
+    <div class="sp-table-controls" id="sp-table-controls">
+      <input type="search" id="sp-table-search" class="sp-search" placeholder="Search park name, designation, or county..." aria-label="Search county park sites" />
+      <div class="sp-use-checks" id="sp-table-use" role="group" aria-label="Filter table by use type">
+        <label class="sp-use-check"><input type="checkbox" value="Camping" checked /><span class="sp-bk-dot" style="background:#1B5E3F;"></span>Camping</label>
+        <label class="sp-use-check"><input type="checkbox" value="Day Use" checked /><span class="sp-bk-dot" style="background:#3D6B7E;"></span>Day Use</label>
+        <label class="sp-use-check"><input type="checkbox" value="Greenway" checked /><span class="sp-bk-dot" style="background:#C9923B;"></span>Greenway</label>
+        <label class="sp-use-check"><input type="checkbox" value="Undeveloped" checked /><span class="sp-bk-dot" style="background:#7C4D6B;"></span>Undeveloped</label>
+        <label class="sp-use-check"><input type="checkbox" value="Other" checked /><span class="sp-bk-dot" style="background:#6B7294;"></span>Other</label>
+      </div>
+      <span class="sp-table-status" id="sp-table-status" aria-live="polite"></span>
+    </div>
+    <div id="sp-table-export-wrap" data-export-table data-export-title="County OPRD State Park Sites">
+      <div class="sp-table-wrap">
+        <table class="sp-table" id="sp-county-table">
+          <thead>
+            <tr>
+              <th data-sort="name" tabindex="0" aria-sort="none">Park Name <span class="sp-sort-ind"></span></th>
+              <th data-sort="use" tabindex="0" aria-sort="none">Use Type <span class="sp-sort-ind"></span></th>
+              <th data-sort="designation" tabindex="0" aria-sort="none">Designation <span class="sp-sort-ind"></span></th>
+              <th data-sort="in_acres" class="num" tabindex="0" aria-sort="descending">Acres in County <span class="sp-sort-ind"></span></th>
+              <th data-sort="details" tabindex="0" aria-sort="none">Unit Details <span class="sp-sort-ind"></span></th>
+            </tr>
+          </thead>
+          <tbody id="sp-county-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sp-table-note"><strong>Note:</strong> Acreage is computed from planar Oregon Statewide Lambert (EPSG:2992) GIS polygons. For parks that cross county lines, <em>Acres in County</em> reflects only the portion inside the selected county boundary; <em>Unit Details</em> lists neighboring counties and total unit acreage.</p>
+  </div>
+</div>
+
+<script src="state_parks_bundle.js"></script>
+<script src="dashboard.js"></script>
+```
+
+## Notes and Data Limitations
+
+::: {style="font-size: 0.85em;"}
+- **Scope and exclusions:** This dataset includes only state-owned lands in the Oregon Parks and Recreation Department (OPRD) `Oregon_State_Parks` GIS boundary layer. It excludes federal parks and forests such as Crater Lake National Park, Bureau of Land Management lands, and U.S. Forest Service sites, as well as county, city, and port parks. Zero OPRD units in a county does not indicate an absence of public parks or open space.
+- **Boundary and acreage calculations:** Raw source data contains `r sp_sum$total_raw_polygons` polygons dissolved into `r sp_sum$total_units` named park units. Areas are calculated in planar Oregon Statewide Lambert projection (`EPSG:2992`, international feet). Summing county-clipped polygons yields **`r scales::comma(round(sp_sum$total_acres_in_counties))` acres**, about **`r scales::comma(round(sp_sum$shoreline_diff_total))` acres** less than the **`r scales::comma(round(sp_sum$total_acres_statewide))`-acre** statewide union because some coastal and Columbia River parcels (for example Fort Stevens, Rooster Rock, and Pistol River) extend slightly outside official county boundary lines. Two river islands outside clipped county shorelines are assigned to their nearest county via `sf::st_nearest_feature()`: `Government Island State Recreation Area` (`1,938` acres, assigned to Multnomah County) and `Bolon Island Tideways State Scenic Corridor` (`10.2` acres, assigned to Douglas County).
+- **Use Type grouping:** Official OPRD `USE_TYPE` values are grouped into five map categories: `Camping`, `Day Use`, `Greenway`, `Undeveloped`, and `Other` (which combines Historic Hotel, Historic Inn, and Maintenance). Two Deschutes River units carry two `USE_TYPE` values across component parcels; the map assigns their highest-activity category (`Camping` over `Day Use` for Deschutes River State Recreation Area, and `Day Use` over `Undeveloped` for Deschutes River State Scenic Waterway), while the county table notes the combined official values.
+- **Missing designations:** Twenty-one raw polygons have blank or placeholder (`{ }`) values in OPRD's `DESIGNATION` field; those are labeled `Not specified` in the directory table.
+- **Multi-county units:** `r sp_sum$multi_county_unit_count` named units intersect two or three counties. In county summaries, each county counts the unit once and includes only the acreage intersecting that county's boundary.
+- **Downloads:** [County summary CSV](/data/oregon-state-parks-map/oregon-state-parks-map.csv) · [County park sites CSV](oregon_state_parks_sites.csv)
+:::
+
+## Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-26:** First published on 36 Counties using Oregon Parks and Recreation Department (OPRD) `Oregon_State_Parks` and `Oregon_Counties` GIS boundary layers alongside U.S. Census PEP Vintage 2025 county population estimates.
+:::
+
+```{r}
+#| label: data-repo-callout
+data_repo_box(
+  slug        = "oregon-state-parks-map",
+  title       = "Oregon State Park Units and Acreage by County (OPRD GIS / Census)",
+  grain       = "County (36 counties)",
+  coverage    = "Current OPRD GIS · 2025 Census PEP",
+  description = "County-level inventory of all 342 state-owned Oregon Parks and Recreation Department units with acreage by use type, camping counts, and standardized Oregon county FIPS codes."
+)
+```
+
+```{r}
+#| label: citation
+#| echo: false
+citation_box(
+  title   = "Mapping All 342 Oregon State Park Sites",
+  sources = "Oregon Parks and Recreation Department (Oregon_State_Parks & Oregon_Counties GIS) and U.S. Census Bureau PEP Vintage 2025",
+  date    = "2026-12-26",
+  slug    = "oregon-state-parks-map"
+)
+```

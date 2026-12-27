@@ -88,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary','listing-featured',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-track","listing-lead_summary","listing-body-classes"],
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-track","listing-lead_summary","listing-featured","listing-body-classes"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -256,7 +256,7 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 <div class="sl-main">
 <div class="sl-meta-row">
 <span class="sc-topic">Families &amp; Food Security · ODHS / USDA FNS</span>
-<span class="sl-badge">Latest Brief</span>
+<span class="sl-badge">Featured Brief</span>
 </div>
 <p class="sc-statement"><span class="sc-hl">Nearly 1 in 4 Oregon children</span> receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26.</p>
 </div>
@@ -270,6 +270,17 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 </a>
 
 <div class="statement-grid">
+
+<a class="statement-card track-b" href="./projects/oregon-state-parks-map/" aria-label="Mapping All 342 Oregon State Park Sites">
+<div>
+<div class="sc-topic">Land &amp; Place · State Parks</div>
+<p class="sc-statement">Oregon Parks and Recreation Department manages 342 state park units covering 133,197 acres across 35 of 36 counties, including 31 units that cross county lines.</p>
+</div>
+<div class="sc-footer">
+<span class="sc-date">Dec 26, 2026</span>
+<span class="sc-cta">Explore a county →</span>
+</div>
+</a>
 
 <a class="statement-card" href="./projects/kindergarten-immunizations/" aria-label="Kindergarten Measles Coverage and Vaccine Exemptions in Oregon">
 <div>

@@ -8,7 +8,7 @@ listing:
   contents: "projects/*/index.qmd"
   sort: "date desc"
   template: styles/statement-cards.ejs
-  fields: [title, date, topic, so_what, highlight, cta, track, path, description, lead_summary]
+  fields: [title, date, topic, so_what, highlight, cta, track, path, description, lead_summary, featured]
   sort-ui: false
   filter-ui: false
   feed:

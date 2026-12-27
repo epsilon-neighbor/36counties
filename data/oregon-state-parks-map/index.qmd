@@ -1,0 +1,119 @@
+---
+title: "Oregon State Park Units and Acreage by County (OPRD GIS / Census)"
+date: 2026-12-26
+topic: "Land & Place"
+agency: "Oregon Parks and Recreation Department & U.S. Census Bureau"
+grain: "County"
+coverage: "Current OPRD GIS · 2025 Census PEP"
+categories:
+  - "Land & Place"
+  - "Oregon Parks and Recreation Department"
+  - "U.S. Census Bureau"
+  - "County"
+description: "County-level inventory of all 342 state-owned Oregon Parks and Recreation Department units with in-county acreage by use type, camping counts, rankings, and 2025 population context across all 36 Oregon counties."
+image: ../../assets/og/oregon-state-parks-map.png
+page-layout: full
+resources:
+  - oregon-state-parks-map.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-state-parks-map.csv",
+  agency       = "Oregon Parks and Recreation Department & U.S. Census Bureau",
+  coverage     = "Current OPRD GIS · 2025 Census PEP",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-26",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Mapping All 342 Oregon State Park Sites",
+      url   = "/projects/oregon-state-parks-map/"
+    )
+  ),
+  script_path  = "projects/oregon-state-parks-map/build_data_bundle.R",
+  source_url   = "https://www.oregon.gov/oprd/Pages/default.aspx",
+  source_label = "Oregon Parks and Recreation Department (Oregon_State_Parks & Oregon_Counties GIS) & U.S. Census Bureau PEP Vintage 2025",
+  source_date  = "OPRD GIS boundary layer · 2025 Census PEP"
+)
+```
+
+## Overview
+
+This county-level dataset summarizes all 342 state-owned Oregon Parks and Recreation Department (OPRD) State Park units intersected with Oregon's 36 county boundaries in planar Oregon Statewide Lambert projection (`EPSG:2992`, international feet). It reports unit counts, in-county acreage, camping counts, acreage grouped into five use categories, multi-county unit counts, rankings, and 2025 Census population denominators.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly with other county-level datasets on the site. A companion 376-row site-level directory (`oregon_state_parks_sites.csv`) listing each county-intersected park unit, designation, official `USE_TYPE`, and neighboring counties is available in the [project folder on GitHub](https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-state-parks-map).
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+parks <- read_csv(
+  "https://36counties.org/data/oregon-state-parks-map/oregon-state-parks-map.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+parks = pd.read_csv(
+    "https://36counties.org/data/oregon-state-parks-map/oregon-state-parks-map.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **State-owned OPRD lands only:** This dataset includes only units in OPRD's `Oregon_State_Parks` GIS boundary layer. It excludes federal parks and forests (such as Crater Lake National Park, U.S. Forest Service, and Bureau of Land Management lands) as well as county, city, and port parks. Zero OPRD units in Morrow County does not indicate an absence of public parks or open space.
+- **Boundary and acreage calculations:** Raw source data contains `422` polygons dissolved into `342` named park units projected in `EPSG:2992`. Summing county-clipped polygons yields `130,835` acres, about `2,362` acres less than the `133,197`-acre statewide union because coastal and Columbia River parcels (such as Fort Stevens, Rooster Rock, and Pistol River) extend slightly outside official county lines.
+- **River-island fallback:** Two river islands falling outside clipped county shorelines are assigned to their nearest county via `sf::st_nearest_feature()`: `Government Island State Recreation Area` (`1,938` acres, assigned to Multnomah County) and `Bolon Island Tideways State Scenic Corridor` (`10.2` acres, assigned to Douglas County).
+- **Use Type grouping & missing designations:** Official OPRD `USE_TYPE` values are grouped into `Camping`, `Day Use`, `Greenway`, `Undeveloped`, and `Other` (combining Historic Hotel, Historic Inn, and Maintenance). Two Deschutes River units carry two `USE_TYPE` values across component parcels and are assigned their highest-activity category (`Camping` over `Day Use` for Deschutes River State Recreation Area, and `Day Use` over `Undeveloped` for Deschutes River State Scenic Waterway). Twenty-one raw polygons have blank or placeholder `{ }` values in `DESIGNATION` and are labeled `Not specified` in the companion site directory.
+- **Multi-county units:** `31` named units intersect two or three counties; each county counts the unit once and includes only the acreage inside its boundary.
+- **Zero / missing values:** `Morrow` County has `0` OPRD units (`NA` for `largest_park_name`, `0` for counts and acreage).
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-26:** Published initial 36-county OPRD State Park units and acreage dataset to the `36counties.org` Public Data Repository.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon State Park Units and Acreage by County (OPRD GIS / Census)",
+  sources = "Oregon Parks and Recreation Department (Oregon_State_Parks & Oregon_Counties GIS) and U.S. Census Bureau PEP Vintage 2025",
+  date    = "2026-12-26"
+)
+```
