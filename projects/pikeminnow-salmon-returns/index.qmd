@@ -4,6 +4,10 @@ pagetitle: "Pikeminnow Harvest & Columbia River Salmon Returns"
 date: 2026-12-19
 track: b
 body-classes: track-b
+domain: land-place
+subtopic: "Columbia River Fisheries"
+geography: basin
+evergreen: false
 categories:
   - Environment & Wildlife
 topic: "Wildlife & Rivers · PSMFC / ODFW / WDFW / DART"

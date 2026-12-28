@@ -13,6 +13,12 @@ const trackClassFor = (item) => {
   const t = String(item.track ?? "").trim().toLowerCase();
   return (t === "b" || t === "track-b" || t === "pine" || t === "green") ? " track-b" : "";
 };
+const isEvergreen = (item) =>
+  item.evergreen === true || String(item.evergreen ?? "").trim().toLowerCase() === "true";
+const hrefFor = (item) => String(item.path ?? "").replace(/index\.html$/, "");
+const trackerLabel = (item) => String(item.evergreen_label ?? item.title ?? "").trim();
+const trackerKicker = (item) => String(item.subtopic ?? item.topic ?? "").trim();
+const trackerSummary = (item) => String(item.so_what ?? item.description ?? "").trim();
 const leadDeck = (item) => {
   const ls = String(item.lead_summary ?? "").trim();
   if (ls) return ls;
@@ -21,19 +27,36 @@ const leadDeck = (item) => {
   if (desc && desc !== sw) return desc;
   return String(item.title ?? "").trim();
 };
+
+const INITIAL_GRID = 6;
+const BATCH_SIZE = 6;
+const expandLabel = (remaining, batch) => {
+  if (remaining === 1) return "Show 1 more brief";
+  if (remaining <= batch) return `Show all ${remaining} remaining briefs`;
+  return `Show ${batch} more briefs (${remaining} remaining)`;
+};
+
 const featuredIdx = items.findIndex((it) => it.featured === true || String(it.featured ?? "").trim().toLowerCase() === "true");
 const leadIdx = featuredIdx >= 0 ? featuredIdx : 0;
 const lead = items.length > 0 ? items[leadIdx] : null;
 const rest = lead ? items.filter((_, i) => i !== leadIdx) : [];
+const hasExpand = rest.length > INITIAL_GRID;
 const leadBadge = featuredIdx >= 0 ? "Featured Brief" : "Latest Brief";
+
+const trackers = items
+  .filter(isEvergreen)
+  .sort((a, b) => (Number(a.evergreen_order || 999) - Number(b.evergreen_order || 999)));
 %>
 ```{=html}
 <% if (lead) { %>
-<a class="statement-card statement-lead<%= trackClassFor(lead) %>" href="<%= String(lead.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- lead.title %>">
+<a class="statement-card statement-lead<%= trackClassFor(lead) %>" href="<%= hrefFor(lead) %>" aria-label="<%- lead.title %>">
 <div class="sl-main">
 <div class="sl-meta-row">
-<% if (lead.topic) { %><span class="sc-topic"><%- lead.topic %></span><% } %>
+<span class="sl-badges">
 <span class="sl-badge"><%- leadBadge %></span>
+<% if (isEvergreen(lead)) { %><span class="sc-tracker-badge">Core Tracker</span><% } %>
+</span>
+<% if (lead.topic) { %><span class="sc-topic"><%- lead.topic %></span><% } %>
 </div>
 <p class="sc-statement"><%= statement(lead) %></p>
 </div>
@@ -47,16 +70,88 @@ const leadBadge = featuredIdx >= 0 ? "Featured Brief" : "Latest Brief";
 </a>
 <% } %>
 <% if (rest.length > 0) { %>
-<div class="statement-grid">
-<% for (const item of rest) { %>
-<a class="statement-card<%= trackClassFor(item) %>" href="<%= String(item.path ?? "").replace(/index\.html$/, "") %>" aria-label="<%- item.title %>">
+<div class="statement-grid<%= hasExpand ? ' has-expand' : '' %>" data-sc-grid>
+<% rest.forEach((item, idx) => { const isOverflow = idx >= INITIAL_GRID; %>
+<a class="statement-card<%= trackClassFor(item) %><%= isOverflow ? ' sc-hidden' : '' %>"<% if (isOverflow) { %> data-sc-overflow="true"<% } %> href="<%= hrefFor(item) %>" aria-label="<%- item.title %>">
 <div>
-<% if (item.topic) { %><div class="sc-topic"><%- item.topic %></div><% } %>
+<div class="sc-meta-row">
+<% if (isEvergreen(item)) { %><span class="sc-tracker-badge">Core Tracker</span><% } %>
+<% if (item.topic) { %><span class="sc-topic"><%- item.topic %></span><% } %>
+</div>
 <p class="sc-statement"><%= statement(item) %></p>
 </div>
 <div class="sc-footer">
 <span class="sc-date"><%- item.date ?? "" %></span>
 <span class="sc-cta"><%- item.cta ?? "Explore the data →" %></span>
+</div>
+</a>
+<% }); %>
+</div>
+<% } %>
+<% if (hasExpand) { %>
+<div class="sc-expand-bar" data-sc-expand-bar data-initial="<%= INITIAL_GRID %>" data-batch="<%= BATCH_SIZE %>" data-total-all="<%= items.length %>">
+<button type="button" class="sc-expand-btn" data-sc-expand-btn aria-expanded="false"><%= expandLabel(rest.length - INITIAL_GRID, BATCH_SIZE) %></button>
+<span class="sc-expand-count" data-sc-expand-count>Showing <%= INITIAL_GRID + 1 %> of <%= items.length %> briefs</span>
+</div>
+<script>
+(function () {
+var bar = document.querySelector("[data-sc-expand-bar]");
+if (!bar) return;
+var btn = bar.querySelector("[data-sc-expand-btn]");
+var count = bar.querySelector("[data-sc-expand-count]");
+var initial = Number(bar.dataset.initial || 6);
+var batch = Number(bar.dataset.batch || 6);
+var totalAll = Number(bar.dataset.totalAll || 0);
+var overflow = Array.from(document.querySelectorAll('[data-sc-overflow="true"]'));
+function labelFor(rem) {
+if (rem === 1) return "Show 1 more brief";
+if (rem <= batch) return "Show all " + rem + " remaining briefs";
+return "Show " + batch + " more briefs (" + rem + " remaining)";
+}
+function sync() {
+var hidden = overflow.filter(function (el) { return el.classList.contains("sc-hidden"); });
+var shownAll = totalAll - hidden.length;
+if (hidden.length === 0) {
+btn.textContent = "Show fewer briefs";
+btn.setAttribute("aria-expanded", "true");
+count.textContent = "Showing all " + totalAll + " briefs";
+} else {
+btn.textContent = labelFor(hidden.length);
+btn.setAttribute("aria-expanded", "false");
+count.textContent = "Showing " + shownAll + " of " + totalAll + " briefs";
+}
+}
+btn.addEventListener("click", function () {
+var hidden = overflow.filter(function (el) { return el.classList.contains("sc-hidden"); });
+if (hidden.length === 0) {
+overflow.forEach(function (el) { el.classList.add("sc-hidden"); });
+} else {
+hidden.slice(0, batch).forEach(function (el) { el.classList.remove("sc-hidden"); });
+}
+sync();
+});
+})();
+</script>
+<% } %>
+<% if (trackers.length > 0) { %>
+<div class="section-eyebrow tracker-eyebrow" id="core-trackers">
+<span class="eyebrow-title">Core Oregon Trackers</span>
+<span class="eyebrow-meta">Updated on agency release schedules</span>
+</div>
+<div class="tracker-list">
+<% for (const t of trackers) { %>
+<a class="tracker-card<%= trackClassFor(t) %>" href="<%= hrefFor(t) %>" aria-label="<%- trackerLabel(t) %>">
+<div class="tc-main">
+<div class="tc-kicker-row">
+<span class="tc-domain"><%- trackerKicker(t) %></span>
+<% if (t.evergreen_cadence) { %><span class="tc-sep" aria-hidden="true">·</span><span class="tc-cadence"><%- t.evergreen_cadence %></span><% } %>
+</div>
+<h3 class="tc-title"><%- trackerLabel(t) %></h3>
+<p class="tc-summary"><%- trackerSummary(t) %></p>
+</div>
+<div class="tc-aside">
+<% if (t.evergreen_scope) { %><span class="tc-scope"><%- t.evergreen_scope %></span><% } %>
+<span class="tc-cta"><%- t.cta ?? "Explore tracker →" %></span>
 </div>
 </a>
 <% } %>

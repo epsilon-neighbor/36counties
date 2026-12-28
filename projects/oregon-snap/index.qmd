@@ -6,6 +6,14 @@ categories:
   - Families & Food Security
 topic: "Families & Food Security · ODHS / USDA FNS"
 track: a
+domain: housing
+subtopic: "Food Security & SNAP"
+geography: county
+evergreen: true
+evergreen_order: 2
+evergreen_label: "SNAP Participation"
+evergreen_scope: "36 counties · Nov 2026"
+evergreen_cadence: "Quarterly / Annual (ODHS & FNS)"
 featured: true
 so_what: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."
 description: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."

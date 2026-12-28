@@ -50,7 +50,7 @@ ul.task-list li input[type="checkbox"] {
 <link href="site_libs/quarto-html/quarto-syntax-highlighting-1ff33f6f0a21a1123e00f4c72d1a3566.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-826a26de31b0006773ba4add4f36947c.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-bce97e399915f5f264dc3000c6821e31.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -88,9 +88,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-date','listing-topic','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary','listing-featured',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
+      valueNames: ['listing-title','listing-date','listing-topic','listing-domain','listing-subtopic','listing-geography','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary','listing-featured','listing-evergreen','listing-evergreen_order','listing-evergreen_label','listing-evergreen_scope','listing-evergreen_cadence',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-track","listing-lead_summary","listing-featured","listing-body-classes"],
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-track","listing-domain","listing-subtopic","listing-geography","listing-evergreen","listing-so_what","listing-description","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-lead_summary","listing-evergreen_order","listing-evergreen_label","listing-evergreen_scope","listing-evergreen_cadence","listing-featured","listing-body-classes"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -259,8 +259,11 @@ Interactive dashboards, visual summaries, and open records built directly from s
 <a class="statement-card statement-lead" href="./projects/oregon-snap/" aria-label="SNAP Participation and Food Benefits Across Oregon's 36 Counties">
 <div class="sl-main">
 <div class="sl-meta-row">
-<span class="sc-topic">Families &amp; Food Security · ODHS / USDA FNS</span>
+<span class="sl-badges">
 <span class="sl-badge">Featured Brief</span>
+<span class="sc-tracker-badge">Core Tracker</span>
+</span>
+<span class="sc-topic">Families &amp; Food Security · ODHS / USDA FNS</span>
 </div>
 <p class="sc-statement"><span class="sc-hl">Nearly 1 in 4 Oregon children</span> receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26.</p>
 </div>
@@ -273,11 +276,14 @@ Interactive dashboards, visual summaries, and open records built directly from s
 </div>
 </a>
 
-<div class="statement-grid">
+<div class="statement-grid has-expand" data-sc-grid="">
 
 <a class="statement-card track-b" href="./projects/oregon-state-parks-map/" aria-label="Mapping All 342 Oregon State Park Sites">
 <div>
-<div class="sc-topic">Land &amp; Place · State Parks</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Land &amp; Place · State Parks</span>
+</div>
 <p class="sc-statement">Oregon Parks and Recreation Department manages <span class="sc-hl">342 State Park Sites covering 133,197 acres</span> across 35 of 36 counties, including 32 sites that cross county lines.</p>
 </div>
 <div class="sc-footer">
@@ -288,7 +294,10 @@ Interactive dashboards, visual summaries, and open records built directly from s
 
 <a class="statement-card" href="./projects/kindergarten-immunizations/" aria-label="Kindergarten Measles Coverage and Vaccine Exemptions in Oregon">
 <div>
-<div class="sc-topic">Public Health · OHA</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Public Health · OHA</span>
+</div>
 <p class="sc-statement"><span class="sc-hl">Only 4 of 36 Oregon counties</span> meet the 95% kindergarten measles target as vaccine exemptions hit a record 10.9%.</p>
 </div>
 <div class="sc-footer">
@@ -299,7 +308,10 @@ Interactive dashboards, visual summaries, and open records built directly from s
 
 <a class="statement-card track-b" href="./projects/pikeminnow-salmon-returns/" aria-label="Northern Pikeminnow Harvest and Columbia River Salmon Returns">
 <div>
-<div class="sc-topic">Wildlife &amp; Rivers · PSMFC / ODFW / WDFW / DART</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Wildlife &amp; Rivers · PSMFC / ODFW / WDFW / DART</span>
+</div>
 <p class="sc-statement">Anglers have removed <span class="sc-hl">over 6 million pikeminnow</span> since 1991, while adult Chinook rose and steelhead fell at key dams.</p>
 </div>
 <div class="sc-footer">
@@ -310,7 +322,10 @@ Interactive dashboards, visual summaries, and open records built directly from s
 
 <a class="statement-card" href="./projects/oregon-child-care/" aria-label="Oregon's Child Care Landscape: Two Bottlenecks Across 36 Counties">
 <div>
-<div class="sc-topic">Early Learning · OSU OCCRP / DELC / ACS</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Early Learning · OSU OCCRP / DELC / ACS</span>
+</div>
 <p class="sc-statement"><span class="sc-hl">34 of 36 Oregon counties</span> are infant care deserts, and zero meet the federal 7% affordability benchmark.</p>
 </div>
 <div class="sc-footer">
@@ -321,7 +336,10 @@ Interactive dashboards, visual summaries, and open records built directly from s
 
 <a class="statement-card" href="./projects/shelter-beds/" aria-label="Assessing the Shelter Bed Deficit Among Individuals Experiencing Homelessness in Oregon">
 <div>
-<div class="sc-topic">Housing &amp; Homelessness · HUD PIT &amp; HIC</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Housing &amp; Homelessness · HUD PIT &amp; HIC</span>
+</div>
 <p class="sc-statement">Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, <span class="sc-hl">a shortfall of 12,400 beds</span>.</p>
 </div>
 <div class="sc-footer">
@@ -332,7 +350,10 @@ Interactive dashboards, visual summaries, and open records built directly from s
 
 <a class="statement-card" href="./projects/juvenile-referrals/" aria-label="Demographic Breakdown of Oregon's Juvenile Referrals by County">
 <div>
-<div class="sc-topic">Juvenile Justice · OYA JJIS</div>
+<div class="sc-meta-row">
+
+<span class="sc-topic">Juvenile Justice · OYA JJIS</span>
+</div>
 <p class="sc-statement">In 2025, Black and Native American youth were referred to juvenile justice at <span class="sc-hl">4.5 and 2.9 times the rate</span> of White youth, respectively, across 11,099 referrals.</p>
 </div>
 <div class="sc-footer">
@@ -341,14 +362,99 @@ Interactive dashboards, visual summaries, and open records built directly from s
 </div>
 </a>
 
-<a class="statement-card" href="./projects/oregon-school-enrollment/" aria-label="Oregon's Neighborhood Schools Are Changing">
+<a class="statement-card sc-hidden" data-sc-overflow="true" href="./projects/oregon-school-enrollment/" aria-label="Oregon's Neighborhood Schools Are Changing">
 <div>
-<div class="sc-topic">Education · K–12 Enrollment</div>
+<div class="sc-meta-row">
+<span class="sc-tracker-badge">Core Tracker</span>
+<span class="sc-topic">Education · K–12 Enrollment</span>
+</div>
 <p class="sc-statement">Oregon public K–12 enrollment is <span class="sc-hl">down over 43,000 students</span> since 2019–20.</p>
 </div>
 <div class="sc-footer">
 <span class="sc-date">Dec 11, 2026</span>
 <span class="sc-cta">Look up your district &amp; schools →</span>
+</div>
+</a>
+
+</div>
+
+<div class="sc-expand-bar" data-sc-expand-bar="" data-initial="6" data-batch="6" data-total-all="8">
+<button type="button" class="sc-expand-btn" data-sc-expand-btn="" aria-expanded="false">Show 1 more brief</button>
+<span class="sc-expand-count" data-sc-expand-count="">Showing 7 of 8 briefs</span>
+</div>
+<script>
+(function () {
+var bar = document.querySelector("[data-sc-expand-bar]");
+if (!bar) return;
+var btn = bar.querySelector("[data-sc-expand-btn]");
+var count = bar.querySelector("[data-sc-expand-count]");
+var initial = Number(bar.dataset.initial || 6);
+var batch = Number(bar.dataset.batch || 6);
+var totalAll = Number(bar.dataset.totalAll || 0);
+var overflow = Array.from(document.querySelectorAll('[data-sc-overflow="true"]'));
+function labelFor(rem) {
+if (rem === 1) return "Show 1 more brief";
+if (rem <= batch) return "Show all " + rem + " remaining briefs";
+return "Show " + batch + " more briefs (" + rem + " remaining)";
+}
+function sync() {
+var hidden = overflow.filter(function (el) { return el.classList.contains("sc-hidden"); });
+var shownAll = totalAll - hidden.length;
+if (hidden.length === 0) {
+btn.textContent = "Show fewer briefs";
+btn.setAttribute("aria-expanded", "true");
+count.textContent = "Showing all " + totalAll + " briefs";
+} else {
+btn.textContent = labelFor(hidden.length);
+btn.setAttribute("aria-expanded", "false");
+count.textContent = "Showing " + shownAll + " of " + totalAll + " briefs";
+}
+}
+btn.addEventListener("click", function () {
+var hidden = overflow.filter(function (el) { return el.classList.contains("sc-hidden"); });
+if (hidden.length === 0) {
+overflow.forEach(function (el) { el.classList.add("sc-hidden"); });
+} else {
+hidden.slice(0, batch).forEach(function (el) { el.classList.remove("sc-hidden"); });
+}
+sync();
+});
+})();
+</script>
+
+<div class="section-eyebrow tracker-eyebrow" id="core-trackers">
+<span class="eyebrow-title">Core Oregon Trackers</span>
+<span class="eyebrow-meta">Updated on agency release schedules</span>
+</div>
+<div class="tracker-list">
+
+<a class="tracker-card" href="./projects/oregon-school-enrollment/" aria-label="K–12 School Enrollment">
+<div class="tc-main">
+<div class="tc-kicker-row">
+<span class="tc-domain">Public K-12 Enrollment</span>
+<span class="tc-sep" aria-hidden="true">·</span><span class="tc-cadence">Annual (ODE)</span>
+</div>
+<h3 class="tc-title anchored">K–12 School Enrollment</h3>
+<p class="tc-summary">Oregon public K–12 enrollment is down over 43,000 students since 2019–20.</p>
+</div>
+<div class="tc-aside">
+<span class="tc-scope">196 districts · 2025–26</span>
+<span class="tc-cta">Look up your district &amp; schools →</span>
+</div>
+</a>
+
+<a class="tracker-card" href="./projects/oregon-snap/" aria-label="SNAP Participation">
+<div class="tc-main">
+<div class="tc-kicker-row">
+<span class="tc-domain">Food Security &amp; SNAP</span>
+<span class="tc-sep" aria-hidden="true">·</span><span class="tc-cadence">Quarterly / Annual (ODHS &amp; FNS)</span>
+</div>
+<h3 class="tc-title anchored">SNAP Participation</h3>
+<p class="tc-summary">Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26.</p>
+</div>
+<div class="tc-aside">
+<span class="tc-scope">36 counties · Nov 2026</span>
+<span class="tc-cta">Explore your county →</span>
 </div>
 </a>
 

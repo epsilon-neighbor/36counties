@@ -406,10 +406,17 @@ def build_dataset_entry(dataset_dir: Path) -> dict[str, object]:
     primary_brief_url = briefs[0]["url"] if briefs else None
     primary_brief_title = briefs[0]["title"] if briefs else None
 
-    # Pull track & so_what from linked project index.qmd if present
+    # Pull track, taxonomy & Core Tracker metadata from linked project index.qmd if present
     track = "a"
     so_what = None
     project_domain = None
+    project_subtopic = None
+    project_geography = None
+    evergreen = False
+    evergreen_order = None
+    evergreen_label = None
+    evergreen_scope = None
+    evergreen_cadence = None
     if primary_brief_url and primary_brief_url.startswith("/projects/"):
         proj_slug = primary_brief_url.strip("/").split("/")[-1]
         proj_qmd = PROJECTS_DIR / proj_slug / "index.qmd"
@@ -418,6 +425,15 @@ def build_dataset_entry(dataset_dir: Path) -> dict[str, object]:
             track = str(proj_fm.get("track", "a")).lower()
             so_what = proj_fm.get("so_what")
             project_domain = proj_fm.get("domain")
+            project_subtopic = proj_fm.get("subtopic")
+            project_geography = proj_fm.get("geography")
+            evergreen = str(proj_fm.get("evergreen", "")).strip().lower() == "true"
+            raw_order = str(proj_fm.get("evergreen_order", "")).strip()
+            if raw_order.isdigit():
+                evergreen_order = int(raw_order)
+            evergreen_label = proj_fm.get("evergreen_label") or None
+            evergreen_scope = proj_fm.get("evergreen_scope") or None
+            evergreen_cadence = proj_fm.get("evergreen_cadence") or None
 
     spec = COUNTY_HUB_SPECS.get(slug, {})
     topic = str(fm.get("topic", ""))
@@ -445,7 +461,7 @@ def build_dataset_entry(dataset_dir: Path) -> dict[str, object]:
 
     hub_mode = str(spec.get("hub_mode") or ("county" if county_spine_flag else "none"))
     hub_tier = str(fm.get("hub_tier") or spec.get("hub_tier") or ("standard" if county_spine_flag else "none"))
-    subtopic = str(fm.get("subtopic") or spec.get("subtopic") or topic)
+    subtopic = str(fm.get("subtopic") or project_subtopic or spec.get("subtopic") or topic)
 
     return {
         "slug": slug,
@@ -454,6 +470,12 @@ def build_dataset_entry(dataset_dir: Path) -> dict[str, object]:
         "domain": domain,
         "domain_label": DOMAIN_BY_SLUG[domain]["label"],
         "subtopic": subtopic,
+        "geography": project_geography,
+        "evergreen": evergreen,
+        "evergreen_order": evergreen_order if evergreen else None,
+        "evergreen_label": evergreen_label if evergreen else None,
+        "evergreen_scope": evergreen_scope if evergreen else None,
+        "evergreen_cadence": evergreen_cadence if evergreen else None,
         "topic": topic,
         "track": track,
         "agency": str(fm.get("agency", "")),
@@ -533,6 +555,7 @@ def main() -> int:
         "county_hub_regional_datasets": sum(1 for d in datasets if d["hub_mode"] == "regional_coc"),
         "track_a_datasets": sum(1 for d in datasets if d["track"] == "a"),
         "track_b_datasets": sum(1 for d in datasets if d["track"] == "b"),
+        "evergreen_datasets": sum(1 for d in datasets if d["evergreen"]),
     }
 
     payload = {
