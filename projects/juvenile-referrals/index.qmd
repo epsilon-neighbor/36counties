@@ -12,6 +12,7 @@ geography: county
 evergreen: false
 so_what: "In 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals."
 description: "In 2025, Black and Native American youth were referred to juvenile justice at 4.5 and 2.9 times the rate of White youth, respectively, across 11,099 referrals."
+lead_summary: "Oregon Youth Authority records from 2023 through 2025 pair county juvenile referral counts with Census youth population estimates across all 36 counties. Explore your county's referral rates, offense groups, and demographic comparisons with small-population context."
 image: ../../assets/og/juvenile-referrals.png
 highlight: "4.5 and 2.9 times the rate"
 cta: "Explore your county →"

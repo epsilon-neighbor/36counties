@@ -12,6 +12,7 @@ geography: county
 evergreen: false
 so_what: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
 description: "34 of 36 Oregon counties are infant care deserts, and zero meet the federal 7% affordability benchmark."
+lead_summary: "State supply records, 2024 market price data, and Census family income estimates track regulated child care access and tuition burden across all 36 Oregon counties. Compare infant and preschool supply, provider mix, and affordability benchmarks for your county and region."
 image: ../../assets/og/oregon-child-care.png
 highlight: "34 of 36 Oregon counties"
 cta: "Explore your county & region →"

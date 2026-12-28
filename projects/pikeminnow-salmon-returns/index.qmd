@@ -13,6 +13,7 @@ categories:
 topic: "Wildlife & Rivers · PSMFC / ODFW / WDFW / DART"
 so_what: "Anglers have removed over 6 million pikeminnow since 1991, while adult Chinook rose and steelhead fell at key dams."
 description: "Anglers have removed over 6 million pikeminnow since 1991, while adult Chinook rose and steelhead fell at key dams."
+lead_summary: "Annual Columbia River Sport-Reward harvest records from 1991 through 2026 are paired with multi-decade adult Chinook and steelhead counts at key basin dams. Compare pikeminnow removals alongside long-term salmon and steelhead passage trends."
 image: ../../assets/og/pikeminnow-salmon-returns.png
 highlight: "over 6 million pikeminnow"
 cta: "Compare harvest and dam counts →"

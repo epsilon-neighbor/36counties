@@ -15,6 +15,7 @@ evergreen_scope: "196 districts · 2025–26"
 evergreen_cadence: "Annual (ODE)"
 so_what: "Oregon public K–12 enrollment is down over 43,000 students since 2019–20."
 description: "Oregon public K–12 enrollment fell by over 43,000 students since 2019–20. Explore 10-year ODE enrollment trends across all 36 counties and 197 school districts."
+lead_summary: "Ten years of Oregon Department of Education fall membership records from 2016–17 through 2025–26 show shrinking kindergarten classes stepping upward through neighborhood schools. Look up your district and individual school buildings, compare pre-pandemic baselines, and track local cohort trends."
 image: ../../assets/og/oregon-school-enrollment.png
 highlight: "down over 43,000 students"
 cta: "Look up your district & schools →"

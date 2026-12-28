@@ -12,6 +12,7 @@ geography: coc
 evergreen: false
 so_what: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
 description: "Oregon has roughly 10,500 year-round shelter beds for almost 23,000 people experiencing homelessness, a shortfall of 12,400 beds."
+lead_summary: "Federal Point-in-Time counts and Housing Inventory Count records from 2007 through 2024 compare homelessness totals against year-round and seasonal shelter capacity across Oregon's eight regional Continuums of Care. Explore regional bed deficits, occupancy rates, and county-level shelter distribution."
 image: ../../assets/og/shelter-beds.png
 highlight: "a shortfall of 12,400 beds"
 cta: "Explore Oregon's shelter gap →"
