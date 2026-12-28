@@ -28,6 +28,12 @@ SITEMAP_SUBSCRIBED_RE = re.compile(
     r'\s*<url>\s*<loc>https://36counties\.org/subscribed\.html</loc>.*?</url>',
     re.DOTALL | re.IGNORECASE,
 )
+SITEMAP_URL_BLOCK_RE = re.compile(
+    r'([ \t]*<url>.*?</url>)',
+    re.DOTALL | re.IGNORECASE,
+)
+SITEMAP_LOC_TEXT_RE = re.compile(r'<loc>(.*?)</loc>', re.DOTALL | re.IGNORECASE)
+SITEMAP_LASTMOD_TEXT_RE = re.compile(r'<lastmod>(.*?)</lastmod>', re.DOTALL | re.IGNORECASE)
 INDEX_SUFFIX_RE = re.compile(
     r'^(.*?)(?:^|(?<=/))index\.html([?#].*)?$',
     re.IGNORECASE,
@@ -90,26 +96,72 @@ def normalize_html_files() -> tuple[int, int]:
     return (canonical_updated, href_updated)
 
 
-def normalize_sitemap() -> tuple[int, int]:
+def dedupe_sitemap_blocks(text: str) -> tuple[str, int]:
+    matches = list(SITEMAP_URL_BLOCK_RE.finditer(text))
+    if not matches:
+        return (text, 0)
+
+    best_by_loc: dict[str, tuple[int, str, str]] = {}
+    ordered_blocks: list[str] = []
+    loc_to_pos: dict[str, int] = {}
+
+    for match in matches:
+        block = match.group(1)
+        loc_match = SITEMAP_LOC_TEXT_RE.search(block)
+        if not loc_match:
+            ordered_blocks.append(block)
+            continue
+        loc = loc_match.group(1).strip()
+        lastmod_match = SITEMAP_LASTMOD_TEXT_RE.search(block)
+        lastmod = lastmod_match.group(1).strip() if lastmod_match else ""
+
+        if loc not in best_by_loc:
+            pos = len(ordered_blocks)
+            loc_to_pos[loc] = pos
+            best_by_loc[loc] = (pos, lastmod, block)
+            ordered_blocks.append(block)
+        else:
+            pos, prev_lastmod, _ = best_by_loc[loc]
+            if lastmod >= prev_lastmod:
+                best_by_loc[loc] = (pos, lastmod, block)
+                ordered_blocks[pos] = block
+
+    deduped = len(matches) - len(ordered_blocks)
+    if deduped == 0:
+        return (text, 0)
+
+    prefix = text[: matches[0].start()]
+    suffix = text[matches[-1].end() :]
+    new_text = prefix + "\n".join(ordered_blocks) + suffix
+    if not new_text.endswith("\n"):
+        new_text += "\n"
+    return (new_text, deduped)
+
+
+def normalize_sitemap() -> tuple[int, int, int]:
     if not SITEMAP_PATH.exists():
-        return (0, 0)
+        return (0, 0, 0)
 
     text = SITEMAP_PATH.read_text(encoding="utf-8")
     new_text, count = SITEMAP_LOC_RE.subn(r"\1\3", text)
     new_text, removed = SITEMAP_SUBSCRIBED_RE.subn("", new_text)
+    new_text, deduped = dedupe_sitemap_blocks(new_text)
     if new_text != text:
+        if not new_text.endswith("\n"):
+            new_text += "\n"
         SITEMAP_PATH.write_text(new_text, encoding="utf-8")
-    return (count, removed)
+    return (count, removed, deduped)
 
 
 def main() -> None:
     canon_count, href_count = normalize_html_files()
-    sitemap_count, removed_count = normalize_sitemap()
+    sitemap_count, removed_count, deduped_count = normalize_sitemap()
     print(
         f"Normalized canonical URLs in {canon_count} HTML file(s), "
         f"internal links in {href_count} HTML file(s), "
         f"{sitemap_count} sitemap <loc> entry/entries, "
-        f"and removed {removed_count} excluded sitemap entry/entries"
+        f"removed {removed_count} excluded sitemap entry/entries, "
+        f"and deduplicated {deduped_count} sitemap entry/entries"
     )
 
 
