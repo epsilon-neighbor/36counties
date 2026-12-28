@@ -10,7 +10,7 @@
 
 | File | Description |
 | :--- | :--- |
-| `ode_school_enrollment_panel.csv` | Cleaned wide panel (14,618 rows × 64 columns), reconciled to 0 students against official ODE statewide totals |
+| `../../data/oregon-school-enrollment/oregon-school-enrollment.csv` | Canonical cleaned wide panel (14,618 rows × 64 columns), reconciled to 0 students against official ODE statewide totals (published at `/data/oregon-school-enrollment/`) |
 | `ode_school_enrollment_panel.rds` | Native R binary version with preserved column types |
 | `scripts/01_download_ode_enrollment.R` | Downloads the 10 official ODE Fall Membership `.xlsx` workbooks |
 | `scripts/02_clean_ode_enrollment.R` | Tidyverse standardization, school-level classification, and `stopifnot()` reconciliation checks |

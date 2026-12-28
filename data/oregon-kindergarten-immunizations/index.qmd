@@ -14,6 +14,7 @@ image: ../../assets/og/kindergarten-immunizations.png
 page-layout: full
 resources:
   - oregon-kindergarten-immunizations.csv
+  - dictionary.csv
 ---
 
 ```{r}

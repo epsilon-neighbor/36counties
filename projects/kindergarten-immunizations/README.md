@@ -1,6 +1,6 @@
 # Oregon Kindergarten Immunizations & Non-Medical Exemptions (2019-20 to 2025-26)
 
-Draft brief and 36-county interactive explorer for `36counties.org` tracking county-level kindergarten immunization coverage and non-medical exemptions across Oregon.
+Published brief and 36-county interactive explorer for `36counties.org` tracking county-level kindergarten immunization coverage and non-medical exemptions across Oregon.
 
 ## Data Provenance
 
@@ -27,9 +27,11 @@ Draft brief and 36-county interactive explorer for `36counties.org` tracking cou
 
 ## Refresh
 
+Run from the repository root:
+
 ```powershell
 $env:FORCE_REFRESH = "1"
-Rscript data_prep.R
-Rscript build_data_bundle.R
-quarto render index.qmd
+Rscript projects/kindergarten-immunizations/data_prep.R
+Rscript projects/kindergarten-immunizations/build_data_bundle.R
+quarto render
 ```

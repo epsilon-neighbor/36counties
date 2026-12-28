@@ -16,6 +16,7 @@ image: ../../assets/og/pikeminnow-salmon-returns.png
 page-layout: full
 resources:
   - pikeminnow-salmon-returns.csv
+  - dictionary.csv
 ---
 
 ```{r}

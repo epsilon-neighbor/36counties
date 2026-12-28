@@ -14,6 +14,7 @@ image: ../../assets/og/shelter-beds.png
 page-layout: full
 resources:
   - oregon-shelter-beds.csv
+  - dictionary.csv
 ---
 
 ```{r}

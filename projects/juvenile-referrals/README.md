@@ -8,13 +8,15 @@
 
 | File | What it is |
 | --- | --- |
-| `jjis_referrals_tidy.csv` | Long tidy dataset of leaf-level referral counts across all 36 Oregon counties (no offense subtotal/total rows) |
+| `../../data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv` | Canonical long tidy dataset of leaf-level referral counts across all 36 Oregon counties (published at `/data/oregon-juvenile-referrals/`) |
 | `oregon_youth_pop_10_17.csv` | Oregon county youth population (ages 10–17) by sex and Hispanic-exclusive race/ethnicity for 2023–2025 (U.S. Census PEP Vintage 2025) |
 | `data_prep.R` | Pure-R script that downloads (if missing), parses, cross-checks, and tidies the JJIS county PDFs |
 | `census_pop_prep.R` | R script that downloads and tidies Census PEP Vintage 2025 county youth population (ages 10–17) |
-| `raw/<year>/` | Downloaded source PDFs from OYA JJIS (cached locally) |
+| `build_data_bundle.R` / `referrals_bundle.js` | Pre-computes all rates, relative rate indices, and client-side data bundle for the dashboard |
+| `index.qmd`, `dashboard.js`, `dashboard.css` | Quarto brief and interactive 36-county dashboard |
+| `raw/<year>/` | Downloaded source PDFs from OYA JJIS (cached locally, gitignored) |
 
-## Columns (`jjis_referrals_tidy.csv`)
+## Columns (`oregon-juvenile-referrals.csv`)
 
 | Column | Description |
 | --- | --- |

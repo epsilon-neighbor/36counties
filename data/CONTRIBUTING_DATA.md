@@ -16,7 +16,7 @@ If the dataset is reported at the Oregon county level, include the standard `36c
 ## 3. Fill Out Documentation & Metadata
 1. Update `data/<dataset-slug>/dictionary.csv` with every column in the CSV (`column_name`, `type`, `plain_language_description`, `notes_or_caveats`).
 2. Update `data/<dataset-slug>/index.qmd`:
-   - Frontmatter: `title`, `date`, `topic`, `agency`, `grain`, `coverage`, `categories`, `description`, and `resources: [<dataset-slug>.csv]`.
+   - Frontmatter: `title`, `date`, `topic`, `agency`, `grain`, `coverage`, `categories`, `description`, and `resources: [<dataset-slug>.csv, dictionary.csv]`.
    - `dataset_meta_bar(...)`: set `county_spine = TRUE` if the CSV uses `fips` and `county_name`.
    - `dataset_links_box(...)`: link to every `36counties.org` brief using the dataset, the exact cleaning script path(s) in GitHub (pass a character vector `c("...", "...")` for multi-script pipelines), and the original public agency source URL and release date.
    - Direct R and Python load snippets, Known Limitations and Caveats, Changelog, and `dataset_citation_box(...)`.
@@ -30,5 +30,5 @@ In `projects/<project-slug>/index.qmd`:
 ## 5. Render and Verify
 Run `quarto render` from the repository root and confirm:
 - `docs/data/index.html` lists the new dataset and filters cleanly.
-- `docs/data/<dataset-slug>/index.html` and `docs/data/<dataset-slug>/<dataset-slug>.csv` exist in `docs/`.
+- `docs/data/<dataset-slug>/index.html`, `docs/data/<dataset-slug>/<dataset-slug>.csv`, and `docs/data/<dataset-slug>/dictionary.csv` exist in `docs/`.
 - `docs/data/_template/` and `docs/data/CONTRIBUTING_DATA.md` are not rendered into `docs/`.

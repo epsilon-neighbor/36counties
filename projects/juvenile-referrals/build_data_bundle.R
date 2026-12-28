@@ -1,6 +1,6 @@
 # build_data_bundle.R
 # Pre-computes a compact, self-contained browser data bundle (referrals_bundle.js)
-# from jjis_referrals_tidy.csv and oregon_youth_pop_10_17.csv so the Oregon Juvenile
+# from data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv and oregon_youth_pop_10_17.csv so the Oregon Juvenile
 # Referrals dashboard runs instantaneously in the browser with zero R server.
 
 build_referrals_bundle <- function(
@@ -245,7 +245,7 @@ build_referrals_bundle <- function(
 # Allow running directly via Rscript
 if (sys.nframe() == 0) {
   build_referrals_bundle(
-    ref_csv = "projects/juvenile-referrals/jjis_referrals_tidy.csv",
+    ref_csv = "data/oregon-juvenile-referrals/oregon-juvenile-referrals.csv",
     pop_csv = "projects/juvenile-referrals/oregon_youth_pop_10_17.csv",
     out_js  = "projects/juvenile-referrals/referrals_bundle.js"
   )

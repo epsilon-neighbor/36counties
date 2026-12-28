@@ -16,6 +16,7 @@ image: ../../assets/og/oregon-snap.png
 page-layout: full
 resources:
   - oregon-snap.csv
+  - dictionary.csv
 ---
 
 ```{r}

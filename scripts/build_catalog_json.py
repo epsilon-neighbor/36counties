@@ -22,6 +22,7 @@ import datetime as dt
 import json
 from pathlib import Path
 import re
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -577,15 +578,25 @@ def main() -> int:
     out_data.write_text(serialized, encoding="utf-8")
 
     out_docs = DOCS_DATA_DIR / "catalog.json"
+    copied_dicts = 0
     if DOCS_DATA_DIR.exists():
         out_docs.write_text(serialized, encoding="utf-8")
+        # Ensure every published dataset's dictionary.csv is present in docs/data/<slug>/
+        # so catalog.json dictionary_url links never 404 on static hosting.
+        for d in dataset_dirs:
+            src_dict = d / "dictionary.csv"
+            dst_dir = DOCS_DATA_DIR / d.name
+            if src_dict.exists() and dst_dir.exists():
+                shutil.copy2(src_dict, dst_dir / "dictionary.csv")
+                copied_dicts += 1
 
     print(
         f"build_catalog_json: wrote {len(datasets)} datasets "
         f"({summary['county_spine_datasets']} county-spine, "
         f"{summary['county_hub_benchmark_datasets']} benchmark-strip, "
         f"{summary['county_hub_district_datasets']} district, "
-        f"{summary['county_hub_regional_datasets']} regional CoC) -> "
+        f"{summary['county_hub_regional_datasets']} regional CoC; "
+        f"synced {copied_dicts} dictionary.csv file(s)) -> "
         f"{out_data.relative_to(ROOT)}"
         + (f" & {out_docs.relative_to(ROOT)}" if DOCS_DATA_DIR.exists() else "")
     )

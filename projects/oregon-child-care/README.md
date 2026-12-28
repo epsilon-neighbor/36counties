@@ -43,7 +43,8 @@ By default, `data_prep.R` uses OSU OCCRP's official December 2024 DELC/R&R compi
 
 ## Reproducing the Pipeline
 
-```powershell
-$env:R_LIBS_USER = "C:/Users/brian/AppData/Local/R/win-library/4.6"
-& "C:\Program Files\R\R-4.6.1\bin\x64\Rscript.exe" projects/oregon-child-care/data_prep.R
+Run from the repository root:
+
+```bash
+Rscript projects/oregon-child-care/data_prep.R
 ```

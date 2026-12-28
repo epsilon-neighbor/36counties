@@ -14,6 +14,7 @@ image: ../../assets/og/juvenile-referrals.png
 page-layout: full
 resources:
   - oregon-juvenile-referrals.csv
+  - dictionary.csv
 ---
 
 ```{r}

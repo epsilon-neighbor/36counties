@@ -16,6 +16,7 @@ description: "<One-sentence plain-language summary of the dataset.>"
 page-layout: full
 resources:
   - <dataset-slug>.csv
+  - dictionary.csv
 ---
 
 ```{r}

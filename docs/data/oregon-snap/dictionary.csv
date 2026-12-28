@@ -1,0 +1,100 @@
+column_name,type,plain_language_description,notes_or_caveats
+fips,character,5-digit Oregon county FIPS code,Zero-padded text code from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve standard formatting.
+county_name,character,Oregon county name,Title Case county name across all 36 Oregon counties.
+region,character,Oregon geographic region label,Grouped into regional buckets for dashboard summaries.
+cbsa_title,character,OMB Core Based Statistical Area (CBSA) title,Metropolitan or micropolitan statistical area name from OMB Bulletin No. 23-01; NA for Rural-Frontier noncore counties.
+cbsa_type,character,OMB CBSA classification type,Metropolitan Statistical Area or Micropolitan Statistical Area; NA for noncore counties.
+peer_tier,character,County population density tier,"One of: Urban (Metropolitan), Micropolitan, or Rural-Frontier based on OMB Bulletin No. 23-01."
+pop_total_2025,integer,Total estimated county population,U.S. Census Bureau Population Estimates Program (PEP) Vintage 2025 as of July 1 2025.
+pop_0_4_2025,integer,Estimated population ages 0 to 4,Census PEP Vintage 2025 July 1 2025. Used as denominator for under-5 SNAP participation.
+pop_5_17_2025,integer,Estimated population ages 5 to 17,Census PEP Vintage 2025 July 1 2025. Used as denominator for school-age SNAP participation.
+pop_0_17_2025,integer,Estimated population ages 0 to 17,Census PEP Vintage 2025 July 1 2025. Sum of ages 0 to 4 and 5 to 17.
+pop_18_59_2025,integer,Estimated population ages 18 to 59,Census PEP Vintage 2025 July 1 2025. Used as denominator for working-age adult SNAP participation.
+pop_60p_2025,integer,Estimated population age 60 and older,Census PEP Vintage 2025 July 1 2025. Used as denominator for older-adult SNAP participation.
+snap_hh_nov26,integer,SNAP households (Nov 2026),Oregon ODHS general caseload snapshot excluding ~43.7k SSI-SNAP recipients.
+snap_ind_nov26,integer,Total SNAP recipients (Nov 2026),Oregon ODHS general caseload snapshot excluding ~43.7k SSI-SNAP recipients.
+snap_age0_4_nov26,integer,SNAP recipients ages 0 to 4 (Nov 2026),Reported for Nov 2026 snapshot only; historical ODHS age series exhibits an extract-date artifact.
+snap_age5_17_nov26,integer,SNAP recipients ages 5 to 17 (Nov 2026),Reported for Nov 2026 snapshot only.
+snap_kids_0_17_nov26,integer,SNAP recipients ages 0 to 17 (Nov 2026),Sum of snap_age0_4_nov26 and snap_age5_17_nov26.
+snap_age18_59_nov26,integer,SNAP recipients ages 18 to 59 (Nov 2026),Reported for Nov 2026 snapshot only.
+snap_age60p_nov26,integer,SNAP recipients age 60 and older (Nov 2026),Reported for Nov 2026 snapshot only. Excludes SSI-SNAP seniors tracked separately by USDA FNS.
+snap_students_nov26,integer,SNAP recipients flagged as students (Nov 2026),Oregon ODHS student flag count; overlaps with age brackets.
+snap_homeless_nov26,integer,SNAP recipients experiencing homelessness (Nov 2026),Oregon ODHS unhoused flag count; overlaps with age brackets. See homeless_small_cnt_flag for small counties.
+snap_disabled_nov26,integer,SNAP recipients with a disability flag (Nov 2026),Oregon ODHS disability flag count; overlaps with age brackets and excludes SSI-SNAP.
+snap_ben_avg_hh_nov26,numeric,Average monthly SNAP benefit per household in USD (Nov 2026),Oregon ODHS general caseload average.
+snap_ben_sum_nov26,integer,Total monthly SNAP benefits issued in USD (Nov 2026),Oregon ODHS general caseload monthly issuance.
+snap_annualized_dollars_nov26,integer,Annualized SNAP benefits in USD (Nov 2026),Calculated as snap_ben_sum_nov26 multiplied by 12.
+snap_ben_per_person_nov26,numeric,Average monthly SNAP benefit per recipient in USD (Nov 2026),Calculated as snap_ben_sum_nov26 divided by snap_ind_nov26.
+snap_kids_share_of_caseload,numeric,Share of SNAP recipients who are children ages 0 to 17 (Nov 2026),Proportion (0 to 1); snap_kids_0_17_nov26 divided by snap_ind_nov26.
+snap_kids_60p_share_nov26,numeric,Share of SNAP recipients who are children or age 60+ (Nov 2026),Proportion (0 to 1); sum of ages 0 to 17 and 60+ divided by snap_ind_nov26.
+unemp_rate_oct26,numeric,County unemployment rate (Oct 2026),Proportion (0 to 1). Latest published month in the Dec 7 2026 ODHS extract; Nov 2026 unemployment was not yet released.
+unemp_latest_ym,integer,Year-month code for latest unemployment rate,Integer YYYYMM (202610 = October 2026).
+snap_hh_aug25,integer,SNAP households (Aug 2025),Oregon ODHS baseline month prior to the 2025-26 federal work-rule rollout.
+snap_ind_aug25,integer,Total SNAP recipients (Aug 2025),Oregon ODHS baseline month prior to the 2025-26 federal work-rule rollout.
+snap_homeless_aug25,integer,SNAP recipients experiencing homelessness (Aug 2025),Oregon ODHS unhoused baseline count prior to work-rule rollout.
+snap_disabled_aug25,integer,SNAP recipients with a disability flag (Aug 2025),Oregon ODHS disability flag baseline count.
+snap_ben_avg_aug25,numeric,Average monthly SNAP benefit per household in USD (Aug 2025),Oregon ODHS baseline monthly household benefit.
+snap_ben_sum_aug25,integer,Total monthly SNAP benefits issued in USD (Aug 2025),Oregon ODHS baseline monthly issuance.
+unemp_rate_aug25,numeric,County unemployment rate (Aug 2025),Proportion (0 to 1) from ODHS extract.
+saipe_snap_2019,integer,SNAP recipients in July 2019,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_snap_2020,integer,SNAP recipients in July 2020,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_snap_2021,integer,SNAP recipients in July 2021,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_snap_2022,integer,SNAP recipients in July 2022,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_snap_2023,integer,SNAP recipients in July 2023,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_snap_2024,integer,SNAP recipients in July 2024,U.S. Census Bureau SAIPE administrative count (includes SSI-SNAP).
+saipe_pct_chg_2019_2024,numeric,Percent change in SAIPE SNAP recipients (Jul 2019 to Jul 2024),Proportion (e.g. 0.20 = +20%).
+acs_hh_total,integer,Total county households (ACS 2020-2024),U.S. Census ACS 5-year estimate (Table S2201).
+acs_hh_total_moe,integer,90% margin of error for total households,ACS 2020-2024 5-year estimate (Table S2201).
+acs_hh_snap,integer,Estimated households receiving SNAP (ACS 2020-2024),ACS 5-year survey estimate (Table S2201); typically undercounts administrative caseloads by 28%-38%.
+acs_hh_snap_moe,integer,90% margin of error for SNAP households,ACS 2020-2024 5-year estimate (Table S2201).
+acs_hh_snap_pct,numeric,Share of households receiving SNAP (ACS 2020-2024),Proportion (0 to 1) from ACS Table S2201.
+acs_hh_snap_pct_moe,numeric,90% margin of error for household SNAP share,Proportion (0 to 1) from ACS Table S2201.
+acs_all_median_income,integer,Median household income in USD (all households),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_median_income,integer,Median household income in USD (SNAP households),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_hh_60p_share,numeric,Share of SNAP households with an adult age 60+ (ACS),Proportion (0 to 1) from ACS Table S2201.
+acs_snap_hh_disabled_share,numeric,Share of SNAP households with a person with a disability (ACS),Proportion (0 to 1) from ACS Table S2201.
+acs_snap_fam_total,integer,Estimated SNAP families (ACS 2020-2024),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_total_moe,integer,90% margin of error for SNAP families,ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_no_worker,integer,SNAP families with no workers in past 12 months (ACS),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_1_worker,integer,SNAP families with 1 worker in past 12 months (ACS),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_2p_worker,integer,SNAP families with 2+ workers in past 12 months (ACS),ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_1_worker_moe,integer,90% margin of error for 1-worker SNAP families,ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_2p_worker_moe,integer,90% margin of error for 2+-worker SNAP families,ACS 2020-2024 5-year estimate (Table S2201).
+acs_snap_fam_working,integer,SNAP families with at least 1 worker in past 12 months,Sum of acs_snap_fam_1_worker and acs_snap_fam_2p_worker.
+acs_snap_fam_working_moe,numeric,Derived 90% margin of error for working SNAP families,Propagated root-sum-of-squares MOE of 1-worker and 2+-worker counts.
+acs_snap_fam_working_pct,numeric,Share of SNAP families with at least 1 worker (ACS),Internal ACS ratio (0 to 1); acs_snap_fam_working divided by acs_snap_fam_total.
+acs_snap_fam_working_pct_moe,numeric,Derived 90% margin of error for working SNAP family share,Proportion (0 to 1) propagated using Census ratio MOE formula.
+acs_hh_snap_rel_moe,numeric,Relative margin of error for ACS SNAP households,Calculated as acs_hh_snap_moe divided by acs_hh_snap.
+acs_hh_kids_snap,integer,Households with children receiving SNAP (ACS),ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_snap_moe,integer,90% margin of error for households with children on SNAP,ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_snap_married,integer,Married-couple households with children receiving SNAP (ACS),ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_snap_single_m,integer,Single-mother households with children receiving SNAP (ACS),ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_no_snap,integer,Households with children not receiving SNAP (ACS),ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_no_snap_moe,integer,90% margin of error for households with children not on SNAP,ACS 2020-2024 5-year estimate (Table B22002).
+acs_hh_kids_total,integer,Total households with children under 18 (ACS),Sum of acs_hh_kids_snap and acs_hh_kids_no_snap (Table B22002).
+acs_hh_kids_total_moe,numeric,Derived 90% margin of error for total households with children,Propagated root-sum-of-squares MOE.
+acs_hh_kids_snap_pct,numeric,Share of households with children receiving SNAP (ACS),Internal ACS ratio (0 to 1) from Table B22002.
+acs_hh_kids_snap_pct_moe,numeric,Derived 90% margin of error for child-household SNAP share,Proportion (0 to 1) propagated using Census ratio MOE formula.
+acs_hh_kids_snap_rel_moe,numeric,Relative MOE for households with children receiving SNAP,Calculated as acs_hh_kids_snap_moe divided by acs_hh_kids_snap.
+acs_snap_hh_with_kids_share,numeric,Share of SNAP households that include children under 18 (ACS),Internal ACS ratio (0 to 1); acs_hh_kids_snap divided by acs_hh_snap.
+acs_working_high_moe_flag,logical,High margin-of-error flag for working SNAP family share,TRUE when acs_snap_fam_working_pct_moe >= 0.10 (10 percentage points); flagged with dagger on dashboard.
+odhs_wave1_workrule_county,logical,Wave 1 federal work-rule county flag,"TRUE for the 6 counties where 80 hr/mo work rules resumed Oct 2025: Multnomah, Washington, Clackamas, Yamhill, Benton, and Hood River."
+snap_pop_pct_nov26,numeric,All-resident SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_ind_nov26 divided by pop_total_2025.
+snap_kids_pct_nov26,numeric,Child (ages 0-17) SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_kids_0_17_nov26 divided by pop_0_17_2025.
+snap_age0_4_pct_nov26,numeric,Under-age-5 SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_age0_4_nov26 divided by pop_0_4_2025.
+snap_age5_17_pct_nov26,numeric,School-age (5-17) SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_age5_17_nov26 divided by pop_5_17_2025.
+snap_18_59_pct_nov26,numeric,Working-age adult (18-59) SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_age18_59_nov26 divided by pop_18_59_2025.
+snap_60p_pct_nov26,numeric,Older-adult (60+) SNAP participation rate (Nov 2026),Proportion (0 to 1); snap_age60p_nov26 divided by pop_60p_2025.
+snap_annual_pc_nov26,numeric,Annualized SNAP benefit dollars per resident (USD),Calculated as snap_annualized_dollars_nov26 divided by pop_total_2025.
+snap_ind_chg_aug25_nov26,integer,15-month change in SNAP recipients (Aug 2025 to Nov 2026),Calculated as snap_ind_nov26 minus snap_ind_aug25.
+snap_ind_pct_chg_aug25_nov26,numeric,15-month percent change in SNAP recipients (Aug 2025 to Nov 2026),Proportion (e.g. -0.15 = -15%).
+snap_hh_pct_chg_aug25_nov26,numeric,15-month percent change in SNAP households (Aug 2025 to Nov 2026),Proportion (e.g. -0.15 = -15%).
+snap_ben_sum_chg_aug25_nov26,integer,15-month change in monthly SNAP benefits in USD,Calculated as snap_ben_sum_nov26 minus snap_ben_sum_aug25.
+snap_ben_sum_pct_chg_aug25_nov26,numeric,15-month percent change in monthly SNAP benefits,Proportion (e.g. -0.12 = -12%).
+snap_homeless_pct_chg_aug25_nov26,numeric,15-month percent change in unhoused SNAP recipients,Proportion; interpret with caution when homeless_small_cnt_flag is TRUE.
+small_county_flag,logical,Small-population county flag,TRUE when pop_total_2025 is under 10000 residents (7 Oregon counties).
+homeless_small_cnt_flag,logical,Small-count flag for unhoused SNAP baseline,TRUE when snap_homeless_aug25 is under 20 individuals (raw counts preferred over percent change).
+rank_snap_kids_pct,integer,County rank on child SNAP participation rate (1 = highest),Rank 1 to 36 across Oregon counties.
+rank_snap_pop_pct,integer,County rank on all-resident SNAP participation rate (1 = highest),Rank 1 to 36 across Oregon counties.
+rank_ben_pc,integer,County rank on annualized SNAP dollars per resident (1 = highest),Rank 1 to 36 across Oregon counties.
+rank_drop_15m,integer,County rank on 15-month caseload drop (1 = steepest decline),Rank 1 to 36 ordered from steepest percent drop to smallest/positive change.

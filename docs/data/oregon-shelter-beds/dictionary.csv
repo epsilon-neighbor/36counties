@@ -1,0 +1,58 @@
+column_name,type,plain_language_description,notes_or_caveats
+year,integer,Point-in-Time and Housing Inventory reporting year,Covers 2007 through 2024 (January counts).
+coc_number,character,HUD Continuum of Care identifier,One of Oregon's 8 CoCs: OR-500 through OR-507.
+coc_name_hud,character,Official HUD Continuum of Care name,As published in HUD AHAR workbooks.
+coc_category,character,HUD CoC geographic classification,Available in recent years; NA in earlier AHAR years.
+count_types,character,PIT count scope reported by the CoC,Indicates whether both sheltered and unsheltered counts were conducted (for example Sheltered and Unsheltered vs. Sheltered Only).
+overall_homeless,integer,Total Point-in-Time count of people experiencing homelessness,Sum of sheltered_total and unsheltered.
+sheltered_es,integer,People in Emergency Shelter on the PIT night,Subset of sheltered_total.
+sheltered_th,integer,People in Transitional Housing on the PIT night,Subset of sheltered_total.
+sheltered_sh,integer,People in Safe Haven programs on the PIT night,NA where CoC has no Safe Haven beds.
+sheltered_total,integer,Total sheltered people experiencing homelessness,Sum of sheltered_es, sheltered_th, and sheltered_sh.
+unsheltered,integer,Total unsheltered people experiencing homelessness,People sleeping in places not meant for human habitation on the PIT night.
+individuals,integer,Homeless individuals (single adults or adult-only households),Subset of overall_homeless.
+people_in_families,integer,People in homeless families with children,Subset of overall_homeless.
+family_households,integer,Number of homeless family households with children,Household count rather than person count.
+chronically_homeless,integer,People experiencing chronic homelessness,NA in early years before HUD standardized reporting.
+veterans,integer,Veterans experiencing homelessness,NA prior to 2011.
+unaccompanied_youth,integer,Unaccompanied youth (under age 25) experiencing homelessness,NA prior to 2013.
+age_under_18,integer,People experiencing homelessness under age 18,NA in early AHAR years.
+age_18_24,integer,People experiencing homelessness ages 18 to 24,NA in early AHAR years.
+age_25_34,integer,People experiencing homelessness ages 25 to 34,Reported in recent HUD age bands; NA in earlier years.
+age_35_44,integer,People experiencing homelessness ages 35 to 44,Reported in recent HUD age bands; NA in earlier years.
+age_45_54,integer,People experiencing homelessness ages 45 to 54,Reported in recent HUD age bands; NA in earlier years.
+age_55_64,integer,People experiencing homelessness ages 55 to 64,Reported in recent HUD age bands; NA in earlier years.
+age_65_plus,integer,People experiencing homelessness age 65 and older,Reported in recent HUD age bands; NA in earlier years.
+gender_woman,integer,People identifying as woman/girl in PIT count,NA in early AHAR years or prior to HUD gender category updates.
+gender_man,integer,People identifying as man/boy in PIT count,NA in early AHAR years or prior to HUD gender category updates.
+race_hispanic,integer,Hispanic or Latino people in PIT count,NA in early AHAR years.
+race_aian,integer,American Indian or Alaska Native people in PIT count,NA in early AHAR years.
+race_asian,integer,Asian people in PIT count,NA in early AHAR years.
+race_black,integer,Black or African American people in PIT count,NA in early AHAR years.
+race_nhpi,integer,Native Hawaiian or Pacific Islander people in PIT count,NA in early AHAR years.
+race_white,integer,White people in PIT count,NA in early AHAR years.
+race_multi,integer,Multiracial people in PIT count,NA in early AHAR years.
+coc_short,character,Plain-language regional label for the CoC,Used for 36 Counties charts and tables (for example Balance of State (26 counties)).
+hic_shelter_yr_beds,integer,Year-round shelter beds (ES + TH + SH) from HUD HIC,NA prior to 2014 where CoC HIC series starts.
+hic_hmis_rate,numeric,Share of year-round shelter beds participating in HMIS,Percentage (0 to 100) from HUD HIC; NA prior to 2014.
+hic_es_yr_beds,integer,Year-round Emergency Shelter beds,Subset of hic_shelter_yr_beds.
+hic_th_yr_beds,integer,Year-round Transitional Housing beds,Subset of hic_shelter_yr_beds.
+hic_sh_yr_beds,integer,Year-round Safe Haven beds,Subset of hic_shelter_yr_beds.
+hic_es_seasonal_beds,integer,Seasonal Emergency Shelter beds,Beds open only part of the year (for example winter warming shelters).
+hic_es_overflow_beds,integer,Overflow or voucher Emergency Shelter beds,Temporary overflow or hotel/motel voucher capacity.
+hic_rrh_beds,integer,Rapid Re-Housing beds in HUD HIC,Permanent housing category; excluded from shelter-bed capacity.
+hic_psh_beds,integer,Permanent Supportive Housing beds in HUD HIC,Permanent housing category; excluded from shelter-bed capacity.
+hic_oph_beds,integer,Other Permanent Housing beds in HUD HIC,Permanent housing category; excluded from shelter-bed capacity.
+hic_perm_yr_beds,integer,Total year-round permanent housing beds (RRH + PSH + OPH),Sum of hic_rrh_beds, hic_psh_beds, and hic_oph_beds.
+coc_population,integer,Total resident population inside CoC boundaries,Aggregated from U.S. Census PEP Vintage 2025 county estimates (2020–2024; NA prior to 2020).
+is_full_count,logical,Whether CoC conducted a full sheltered and unsheltered PIT count,FALSE when a CoC conducted a sheltered-only count (for example during COVID-19 in 2021).
+overall_per_10k,numeric,Overall homelessness rate per 10,000 residents,Computed as (overall_homeless / coc_population) * 10000; NA prior to 2020.
+sheltered_per_10k,numeric,Sheltered homelessness rate per 10,000 residents,Computed as (sheltered_total / coc_population) * 10000; NA prior to 2020.
+unsheltered_per_10k,numeric,Unsheltered homelessness rate per 10,000 residents,Computed as (unsheltered / coc_population) * 10000; NA prior to 2020.
+pct_unsheltered,numeric,Percentage of homeless population that is unsheltered,(unsheltered / overall_homeless) * 100.
+pct_chronic,numeric,Percentage of homeless population experiencing chronic homelessness,(chronically_homeless / overall_homeless) * 100.
+pct_families,numeric,Percentage of homeless population in families with children,(people_in_families / overall_homeless) * 100.
+pct_55_plus,numeric,Percentage of homeless population age 55 and older,((age_55_64 + age_65_plus) / overall_homeless) * 100.
+pct_under_18,numeric,Percentage of homeless population under age 18,(age_under_18 / overall_homeless) * 100.
+shelter_beds_per_100,numeric,Year-round shelter beds per 100 people experiencing homelessness,(hic_shelter_yr_beds / overall_homeless) * 100.
+perm_beds_per_100,numeric,Permanent housing beds per 100 people experiencing homelessness,(hic_perm_yr_beds / overall_homeless) * 100.

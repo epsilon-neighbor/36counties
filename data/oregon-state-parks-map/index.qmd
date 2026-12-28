@@ -15,6 +15,7 @@ image: ../../assets/og/oregon-state-parks-map.png
 page-layout: full
 resources:
   - oregon-state-parks-map.csv
+  - dictionary.csv
 ---
 
 ```{r}

@@ -1,0 +1,66 @@
+column_name,type,plain_language_description,notes_or_caveats
+school_year,character,School year label (for example 2025-26),Ten school years from 2016-17 through 2025-26.
+fall_year,integer,Calendar year of the October Fall Membership snapshot,2016 through 2025.
+spring_year,integer,Calendar year of the end of the school year,2017 through 2026.
+fips,character,5-digit Oregon county FIPS code,Zero-padded string from 41001 (Baker) through 41071 (Yamhill). Read as text.
+county_name,character,Oregon county name,Title Case county name across all 36 Oregon counties.
+district_id,integer,ODE institutional identifier for the school district,Unique numeric district ID assigned by the Oregon Department of Education.
+district_name,character,Official ODE district name,As printed in the source Fall Membership workbook for that year.
+district_name_clean,character,Standardized district name,Normalized across years so longitudinal district lookups match consistently.
+district_type,character,District governance category,For example School District or Education Service District.
+school_id,integer,ODE institutional identifier for the school or program,Unique numeric institution ID assigned by ODE.
+school_name,character,Official ODE school or program name,As printed in the source Fall Membership workbook for that year.
+school_name_clean,character,Standardized school or program name,Normalized across years for consistent longitudinal tracking.
+institution_level,character,Broad institution classification,Distinguishes School buildings from District or special programs.
+is_district_program,logical,Whether row represents a district or special program rather than a school building,TRUE for district-level programs, ESDs, private placements, JDEP/YCEP, or hospital programs.
+school_level,character,Detailed grade-configuration level,For example Elementary, Middle, High, K-8, K-12, 6-12, or District / Program.
+school_level_simple,character,Simplified school level grouping,Groups multi-grade configurations into Elementary, Middle, High, Combined / Multi-Level, or District / Program.
+lowest_grade,character,Lowest grade served at the institution,For example K, 1, 6, or 9.
+highest_grade,character,Highest grade served at the institution,For example 5, 8, or 12.
+grade_span,character,Grade range served (for example K-5 or 9-12),Derived from lowest_grade and highest_grade.
+school_type,character,School type reported by ODE,For example Regular School, Charter School, Alternative School, or Not Reported (Pre-2025).
+is_charter,logical,Whether the school is a public charter school,TRUE for charter schools.
+is_virtual,logical,Whether the school is a virtual or online school,TRUE for virtual or online schools.
+is_active_enrollment,logical,Whether the institution reported active enrollment that year,TRUE when total_enrollment is reported and active.
+enrollment_status_note,character,Enrollment reporting status note,Reported or note from ODE (such as No enrollment data submitted).
+prior_year_status_note,character,Prior-year enrollment reporting status note,Reported or No prior-year data.
+total_enrollment,integer,Total K-12 headcount on the first school day of October,Primary official ODE Fall Membership enrollment count.
+prior_year_total_enrollment,integer,Total enrollment in the prior school year,Backfilled from ODE prior-year column where available.
+yoy_enrollment_change,integer,Year-over-year change in total enrollment,total_enrollment minus prior_year_total_enrollment.
+yoy_enrollment_pct_change,numeric,Year-over-year percentage change in total enrollment,Stored as a decimal proportion (for example -0.05 equals -5.0%).
+enrollment_k_05,integer,Combined enrollment in Kindergarten through Grade 5,Sum of grade_k through grade_05.
+enrollment_06_08,integer,Combined enrollment in Grades 6 through 8,Sum of grade_06 through grade_08.
+enrollment_09_12,integer,Combined enrollment in Grades 9 through 12,Sum of grade_09 through grade_12.
+grade_k,integer,Kindergarten enrollment,October headcount.
+grade_01,integer,Grade 1 enrollment,October headcount.
+grade_02,integer,Grade 2 enrollment,October headcount.
+grade_03,integer,Grade 3 enrollment,October headcount.
+grade_04,integer,Grade 4 enrollment,October headcount.
+grade_05,integer,Grade 5 enrollment,October headcount.
+grade_06,integer,Grade 6 enrollment,October headcount.
+grade_07,integer,Grade 7 enrollment,October headcount.
+grade_08,integer,Grade 8 enrollment,October headcount.
+grade_09,integer,Grade 9 enrollment,October headcount.
+grade_10,integer,Grade 10 enrollment,October headcount.
+grade_11,integer,Grade 11 enrollment,October headcount.
+grade_12,integer,Grade 12 enrollment,October headcount.
+n_aian,integer,American Indian or Alaska Native student count,October headcount.
+pct_aian,numeric,American Indian or Alaska Native student share,Decimal proportion of total_enrollment.
+n_asian,integer,Asian student count,October headcount.
+pct_asian,numeric,Asian student share,Decimal proportion of total_enrollment.
+n_nhpi,integer,Native Hawaiian or Pacific Islander student count,October headcount.
+pct_nhpi,numeric,Native Hawaiian or Pacific Islander student share,Decimal proportion of total_enrollment.
+n_black,integer,Black or African American student count,October headcount.
+pct_black,numeric,Black or African American student share,Decimal proportion of total_enrollment.
+n_hispanic,integer,Hispanic or Latino student count,October headcount.
+pct_hispanic,numeric,Hispanic or Latino student share,Decimal proportion of total_enrollment.
+n_white,integer,White student count,October headcount.
+pct_white,numeric,White student share,Decimal proportion of total_enrollment.
+n_multiracial,integer,Multiracial student count,October headcount.
+pct_multiracial,numeric,Multiracial student share,Decimal proportion of total_enrollment.
+n_students_of_color,integer,Combined count of students of color,Sum of all race/ethnicity groups other than White.
+pct_students_of_color,numeric,Combined share of students of color,Decimal proportion of total_enrollment.
+n_male,integer,Male student count (2016-17 and 2017-18 only),NA from 2018-19 onward because ODE stopped reporting binary gender in Fall Membership tables.
+pct_male,numeric,Male student share (2016-17 and 2017-18 only),NA from 2018-19 onward.
+n_female,integer,Female student count (2016-17 and 2017-18 only),NA from 2018-19 onward because ODE stopped reporting binary gender in Fall Membership tables.
+pct_female,numeric,Female student share (2016-17 and 2017-18 only),NA from 2018-19 onward.

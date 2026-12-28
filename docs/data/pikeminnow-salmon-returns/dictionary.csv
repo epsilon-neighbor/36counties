@@ -1,0 +1,16 @@
+column_name,type,plain_language_description,notes_or_caveats
+dam_code,character,Three-letter federal dam code,BON (Bonneville), TDA (The Dalles), JDA (John Day), MCN (McNary), or LWG (Lower Granite).
+dam_name,character,Dam name,Plain-language name of the federal hydroelectric dam.
+region_label,character,Dam corridor label,Descriptive river-corridor label used in 36 Counties charts.
+year,integer,Calendar year,Four-digit year from 1980 through 2026.
+chinook,numeric,Adult Chinook salmon counted passing the dam,Includes hatchery-raised and wild adult Chinook (excludes jacks).
+jack_chinook,numeric,Jack Chinook salmon counted passing the dam,Early-returning small Chinook counted separately at dam fish ladders.
+steelhead,numeric,Total adult steelhead counted passing the dam,Includes both hatchery-raised and wild adult steelhead.
+wild_steelhead,numeric,Wild adult steelhead counted passing the dam,Unclipped/wild adult steelhead; NA prior to 1994 when separate wild counts began.
+sockeye,numeric,Adult sockeye salmon counted passing the dam,Annual adult sockeye passage count from UW Columbia River DART.
+coho,numeric,Adult coho salmon counted passing the dam,Annual adult coho passage count from UW Columbia River DART.
+total_salmonids,numeric,Combined adult Chinook, steelhead, sockeye, and coho count,Sum of chinook, steelhead, sockeye, and coho for that dam and year (excludes jack_chinook).
+basin_pikeminnow_catch,numeric,Total northern pikeminnow harvested basin-wide,Basin-wide annual Sport-Reward Program total (repeated across all 5 dams for that year). NA for 1980–1990 before the fishery opened.
+basin_pikeminnow_effort,numeric,Total angler-days fished basin-wide,Basin-wide annual angler effort from pikeminnow.org All-Stations logs. NA for 1980–1999.
+basin_pikeminnow_cpue,numeric,Basin-wide catch per unit effort (fish per angler-day),Calculated as basin_pikeminnow_catch / basin_pikeminnow_effort. NA for 1980–1999.
+basin_pikeminnow_cumulative,numeric,Cumulative northern pikeminnow harvested since 1991,Running sum of basin_pikeminnow_catch from 1991 through the given year. NA for 1980–1990.

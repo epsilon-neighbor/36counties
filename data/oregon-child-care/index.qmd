@@ -16,6 +16,7 @@ image: ../../assets/og/oregon-child-care.png
 page-layout: full
 resources:
   - oregon-child-care.csv
+  - dictionary.csv
 ---
 
 ```{r}
