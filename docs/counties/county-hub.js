@@ -618,12 +618,141 @@
     }
 
     // 2. Render Unified 36-County Benchmark Strip (Actual Linear Scale + R Outlier Overflow)
-    function renderBenchmarkStrip() {
-      if (!stripMount) return;
+    //    Responsive: 3-column wide SVG (>= 680px) vs. stacked full-width track SVG (<= 680px).
+    const compactMq = window.matchMedia ? window.matchMedia("(max-width: 680px)") : null;
+
+    function buildBenchmarkSvgMarkup(forceWide) {
       const compareCounties = compareSlugs
         .map((s) => dir.counties.find((c) => c.slug === s))
         .filter(Boolean);
       const rows = dir.benchmarks;
+      const isCompact = !forceWide && Boolean(compactMq ? compactMq.matches : window.innerWidth <= 680);
+
+      if (isCompact) {
+        const svgW = 360;
+        const hasCmp = compareCounties.length > 0;
+        const rowH = hasCmp ? 116 : 100;
+        const topPad = 8;
+        const trackX0 = 10;
+        const overflowW = 52;
+        const svgH = topPad + rows.length * rowH + 6;
+
+        const rowsSvg = rows
+          .map((bm, idx) => {
+            const yTop = topPad + idx * rowH;
+            const cy = yTop + (hasCmp ? 72 : 56);
+            const hasOv = Boolean(bm.has_overflow && bm.axis_cap != null);
+            const trackX1 = hasOv ? svgW - 10 - overflowW : svgW - 10;
+            const xMin = bm.axis_min;
+            const xCap = hasOv ? bm.axis_cap : bm.axis_max;
+            const span = xCap > xMin ? xCap - xMin : 1;
+
+            function xPos(v) {
+              if (v == null) return null;
+              if (hasOv && v > xCap) return trackX1 + 26;
+              const t = Math.max(0, Math.min(1, (v - xMin) / span));
+              return trackX0 + t * (trackX1 - trackX0);
+            }
+
+            const myTick = bm.ticks.find((t) => t.slug === slug);
+            const cmpEntries = compareCounties.map((cc, cIdx) => ({
+              county: cc,
+              tick: bm.ticks.find((t) => t.slug === cc.slug),
+              style: COMPARE_STYLES[cIdx]
+            }));
+            const cmpSlugSet = new Set(compareSlugs);
+            const peerMed = bm.peer_medians[countyData.peer_tier];
+            const swVal = bm.statewide_val;
+
+            const ticksSvg = bm.ticks
+              .filter((t) => t.value != null && t.slug !== slug && !cmpSlugSet.has(t.slug))
+              .map((t) => {
+                const x = xPos(t.value);
+                return `<line x1="${x.toFixed(1)}" y1="${cy - 7}" x2="${x.toFixed(1)}" y2="${cy + 7}" stroke="${COLORS.context}" stroke-width="1.5"/>`;
+              })
+              .join("");
+
+            const overflowSvg = hasOv
+              ? `<line x1="${(trackX1 + 8).toFixed(1)}" y1="${cy - 12}" x2="${(trackX1 + 8).toFixed(1)}" y2="${cy + 12}" stroke="${COLORS.slate}" stroke-width="1.2" stroke-dasharray="3,2"/>
+                 <rect x="${(trackX1 + 13).toFixed(1)}" y="${cy - 10}" width="26" height="20" rx="4" fill="#F8F7F4" stroke="${COLORS.border}"/>
+                 <text x="${(trackX1 + 26).toFixed(1)}" y="${cy - 14}" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="9" fill="${COLORS.slate}">&gt;${esc(fmt(xCap, bm.format))}</text>`
+              : "";
+
+            const xPeer = xPos(peerMed);
+            const peerSvg =
+              xPeer != null
+                ? `<circle cx="${xPeer.toFixed(1)}" cy="${cy}" r="5.5" fill="#FFFFFF" stroke="${COLORS.slate}" stroke-width="2"/>`
+                : "";
+
+            const xSw = xPos(swVal);
+            const swSvg =
+              xSw != null
+                ? `<polygon points="${xSw.toFixed(1)},${cy - 6.5} ${(xSw + 6.5).toFixed(1)},${cy} ${xSw.toFixed(1)},${cy + 6.5} ${(xSw - 6.5).toFixed(1)},${cy}" fill="${COLORS.navy}"/>`
+                : "";
+
+            const cmpMarkersSvg = cmpEntries
+              .map(({ tick, style }) => {
+                const xCmp = tick && tick.value != null ? xPos(tick.value) : null;
+                if (xCmp == null) return "";
+                if (style.shape === "square") {
+                  return `<rect x="${(xCmp - 5.5).toFixed(1)}" y="${cy - 5.5}" width="11" height="11" rx="1.5" fill="${style.color}" stroke="#FFFFFF" stroke-width="1.4"/>`;
+                }
+                return `<polygon points="${xCmp.toFixed(1)},${(cy - 6.8).toFixed(1)} ${(xCmp + 6.4).toFixed(1)},${(cy + 5.2).toFixed(1)} ${(xCmp - 6.4).toFixed(1)},${(cy + 5.2).toFixed(1)}" fill="${style.color}" stroke="#FFFFFF" stroke-width="1.4"/>`;
+              })
+              .join("");
+
+            const xMy = myTick && myTick.value != null ? xPos(myTick.value) : null;
+            const mySvg =
+              xMy != null
+                ? `<circle cx="${xMy.toFixed(1)}" cy="${cy}" r="7" fill="${COLORS.apricot}" stroke="#FFFFFF" stroke-width="1.8"/>`
+                : "";
+
+            const myValStr = myTick && myTick.value != null ? fmt(myTick.value, bm.format) : "Suppressed";
+            const myRankStr =
+              myTick && myTick.rank != null
+                ? `#${myTick.rank} of ${bm.n_reported}${myTick.is_outlier ? " · outlier" : ""}`
+                : "Small cohort";
+
+            const cmpLineSvg = cmpEntries
+              .map(({ county, tick, style }, cIdx) => {
+                const valTxt = tick && tick.value != null ? fmt(tick.value, bm.format) : "Suppressed";
+                const cx = cIdx === 0 ? 4 : 186;
+                const yC = yTop + 46;
+                const sym = style.shape === "square" ? "■" : "▲";
+                return `<text x="${cx}" y="${yC}" font-family="IBM Plex Mono,monospace" font-size="9.8" fill="${style.color}">${sym} ${esc(county.county)}: ${esc(valTxt)}</text>`;
+              })
+              .join("");
+
+            const sepSvg =
+              idx < rows.length - 1
+                ? `<line x1="4" y1="${yTop + rowH - 3}" x2="${svgW - 4}" y2="${yTop + rowH - 3}" stroke="${COLORS.border}" stroke-width="1"/>`
+                : "";
+
+            return `<g class="ch-bm-row" data-bm-id="${esc(bm.id)}" data-card-id="${esc(bm.card_id)}" style="cursor:pointer">
+              <rect x="0" y="${yTop}" width="${svgW}" height="${rowH - 4}" rx="4" fill="transparent" class="ch-bm-hit"/>
+              <text x="4" y="${yTop + 16}" font-family="Inter,system-ui,sans-serif" font-size="12.5" font-weight="600" fill="${COLORS.ink}">${esc(bm.label)}</text>
+              <text x="4" y="${yTop + 31}" font-family="IBM Plex Mono,monospace" font-size="9.6" fill="${COLORS.muted}">${esc(bm.unit)} · ${esc(bm.vintage)}</text>
+              <text x="${svgW - 4}" y="${yTop + 17}" text-anchor="end" font-family="Fraunces,Georgia,serif" font-size="15.5" font-weight="600" fill="${COLORS.apricot}">${esc(myValStr)}</text>
+              <text x="${svgW - 4}" y="${yTop + 31}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.6" fill="${COLORS.muted}">${esc(myRankStr)}</text>
+              ${cmpLineSvg}
+
+              <line x1="${trackX0}" y1="${cy}" x2="${trackX1}" y2="${cy}" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+              <text x="${trackX0}" y="${cy + 21}" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="9.4" fill="${COLORS.muted}">${esc(fmt(xMin, bm.format))} · ${esc(bm.low_label)}</text>
+              <text x="${trackX1}" y="${cy + 21}" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="9.4" fill="${COLORS.muted}">${esc(bm.high_label)} · ${esc(fmt(xCap, bm.format))}${hasOv ? "+" : ""}</text>
+
+              ${overflowSvg}
+              ${ticksSvg}
+              ${peerSvg}
+              ${swSvg}
+              ${cmpMarkersSvg}
+              ${mySvg}
+              ${sepSvg}
+            </g>`;
+          })
+          .join("");
+
+        return `<svg id="ch-strip-svg-el" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="36-county benchmark dot plot for ${esc(countyData.county)} County">${rowsSvg}</svg>`;
+      }
 
       const svgW = 860;
       const rowH = compareCounties.length === 2 ? 78 : 66;
@@ -746,7 +875,17 @@
         })
         .join("");
 
-      stripMount.innerHTML = `<svg id="ch-strip-svg-el" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="36-county benchmark dot plot for ${esc(countyData.county)} County">${rowsSvg}</svg>`;
+      return `<svg id="ch-strip-svg-el" viewBox="0 0 ${svgW} ${svgH}" role="img" aria-label="36-county benchmark dot plot for ${esc(countyData.county)} County">${rowsSvg}</svg>`;
+    }
+
+    function renderBenchmarkStrip(forceWide) {
+      if (!stripMount) return;
+      const compareCounties = compareSlugs
+        .map((s) => dir.counties.find((c) => c.slug === s))
+        .filter(Boolean);
+      const rows = dir.benchmarks;
+
+      stripMount.innerHTML = buildBenchmarkSvgMarkup(Boolean(forceWide));
 
       stripMount.querySelectorAll(".ch-bm-row").forEach((g) => {
         const bm = rows.find((x) => x.id === g.dataset.bmId);
@@ -947,13 +1086,23 @@
     const btnStripPng = document.getElementById("ch-btn-strip-png");
     if (btnStripPng) {
       btnStripPng.addEventListener("click", () => {
+        const tmp = document.createElement("div");
+        tmp.innerHTML = buildBenchmarkSvgMarkup(true);
         exportSvgAsPng(
-          document.getElementById("ch-strip-svg-el"),
+          tmp.firstElementChild,
           `36counties-${slug}-benchmark-strip.png`,
           `Source: Oregon ODHS, DELC/OSU OCCRP, OHA, OYA, OPRD | 36counties.org/counties/${slug}/`
         );
       });
     }
+
+    if (compactMq) {
+      const onMqChange = () => renderBenchmarkStrip(false);
+      if (compactMq.addEventListener) compactMq.addEventListener("change", onMqChange);
+      else if (compactMq.addListener) compactMq.addListener(onMqChange);
+    }
+    window.addEventListener("beforeprint", () => renderBenchmarkStrip(true));
+    window.addEventListener("afterprint", () => renderBenchmarkStrip(false));
 
     const btnPrint = document.getElementById("ch-btn-print");
     if (btnPrint) btnPrint.addEventListener("click", () => window.print());

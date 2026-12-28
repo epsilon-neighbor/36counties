@@ -1302,6 +1302,13 @@ body.data-repo-page {
 }
 
 // ---------- Print & PDF stylesheet ----------
+// Allow multi-link site footer to wrap cleanly on narrow mobile screens
+.nav-footer-center .footer-items {
+  flex-wrap: wrap;
+  justify-content: center;
+  row-gap: 0.25rem;
+}
+
 @media print {
   @page {
     margin: 0.65in;

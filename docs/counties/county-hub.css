@@ -7,6 +7,7 @@
 .ch-shell {
   width: 100%;
   max-width: 1120px;
+  min-width: 0;
   margin: 0 auto;
   padding: 1.15rem 0 2.75rem;
   color: var(--c-ink, #18181B);
@@ -635,6 +636,9 @@
   border: 1px solid var(--c-border, #E4E1DA);
   border-radius: 8px;
   padding: 0.95rem 1.05rem;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
 }
 
 .ch-table-note {
@@ -654,7 +658,10 @@
 }
 
 .ch-table-scroll {
+  width: 100%;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .ch-table {
@@ -771,10 +778,13 @@
 /* Segmented controls & filter pills */
 .ch-seg {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   background: var(--c-surface-alt, #F2F0EB);
   border: 1px solid var(--c-border, #E4E1DA);
   border-radius: 6px;
   padding: 2px;
+  gap: 2px;
 }
 
 .ch-seg button {
@@ -1067,6 +1077,26 @@
 }
 
 @media (max-width: 680px) {
+  .ch-masthead-controls {
+    align-items: flex-start;
+    width: 100%;
+  }
+  .ch-compare-chips {
+    justify-content: flex-start;
+  }
+  .ch-chart-card {
+    padding: 0.85rem 0.7rem 0.8rem;
+  }
+  .ch-svg-stage {
+    padding: 0.65rem 0.45rem 0.55rem;
+  }
+  .ch-tile-map-mount {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .ch-tile-map-mount svg {
+    min-width: 560px;
+  }
   .ch-baseline-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
