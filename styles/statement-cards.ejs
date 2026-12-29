@@ -18,7 +18,6 @@ const isEvergreen = (item) =>
 const hrefFor = (item) => String(item.path ?? "").replace(/index\.html$/, "");
 const trackerLabel = (item) => String(item.evergreen_label ?? item.title ?? "").trim();
 const trackerKicker = (item) => String(item.subtopic ?? item.topic ?? "").trim();
-const trackerSummary = (item) => String(item.so_what ?? item.description ?? "").trim();
 const leadDeck = (item) => {
   const ls = String(item.lead_summary ?? "").trim();
   if (ls) return ls;
@@ -147,7 +146,6 @@ sync();
 <% if (t.evergreen_cadence) { %><span class="tc-sep" aria-hidden="true">·</span><span class="tc-cadence"><%- t.evergreen_cadence %></span><% } %>
 </div>
 <h3 class="tc-title"><%- trackerLabel(t) %></h3>
-<p class="tc-summary"><%- trackerSummary(t) %></p>
 </div>
 <div class="tc-aside">
 <% if (t.evergreen_scope) { %><span class="tc-scope"><%- t.evergreen_scope %></span><% } %>
