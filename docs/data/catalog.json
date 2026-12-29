@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-28T21:55:41Z",
+  "generated_at": "2026-12-29T01:46:26Z",
   "site_url": "https://36counties.org",
   "repo_url": "https://github.com/epsilon-neighbor/36counties",
   "license": "CC-BY-4.0",
@@ -50,14 +50,14 @@
     "oregon_county_spine": {
       "rel_path": "data/_spines/oregon_county_spine.csv",
       "rows": 36,
-      "cols": 48,
-      "file_bytes": 15385
+      "cols": 51,
+      "file_bytes": 16088
     },
     "oregon_statewide_baseline": {
       "rel_path": "data/_spines/oregon_statewide_baseline.csv",
       "rows": 1,
-      "cols": 30,
-      "file_bytes": 840
+      "cols": 32,
+      "file_bytes": 906
     },
     "oregon_district_county_crosswalk": {
       "rel_path": "data/_spines/oregon_district_county_crosswalk.csv",

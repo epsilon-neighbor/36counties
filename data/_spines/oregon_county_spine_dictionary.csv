@@ -40,6 +40,9 @@ bls_labor_force_2025,integer,BLS LAUS 2025,2025 civilian labor force (11-month a
 bls_employed_2025,integer,BLS LAUS 2025,2025 employed residents (11-month average).
 bls_unemployed_2025,integer,BLS LAUS 2025,2025 unemployed residents (11-month average).
 bls_unemp_rate_2025,numeric,BLS LAUS 2025,2025 annual average unemployment rate (decimal; excludes Oct 2025).
+acs_median_hh_income_2024,integer,ACS 2020-2024 5-Yr B19013,Five-year pooled median household income in dollars (B19013_001E).
+acs_median_hh_income_moe_2024,integer,ACS 2020-2024 5-Yr B19013,90% margin of error for median household income in dollars (B19013_001M).
+acs_median_hh_income_high_moe,logical,ACS 2020-2024 5-Yr B19013,TRUE when median household income MOE exceeds 20% of the estimate.
 acs_housing_burden_pct_2024,numeric,ACS 2020-2024 5-Yr DP04,Share of households spending 30%+ of income on housing costs (decimal).
 acs_housing_burden_moe_2024,numeric,ACS 2020-2024 5-Yr DP04,90% margin of error for combined housing cost burden share (decimal).
 acs_housing_burden_high_moe,logical,ACS 2020-2024 5-Yr DP04,TRUE when housing cost burden MOE exceeds 20% of the estimate.

@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-27",
+  "generated_at": "2026-12-28",
   "description": "Modular 5-slot County Baseline context strip config. Slots 1-3 are fixed anchors; slots 4-5 are swappable flex slots selected from available_slots.",
   "active_slots": ["population_10yr", "median_hh_income", "poverty_rate", "age_65_plus", "unemployment_rate"],
   "available_slots": {
@@ -24,17 +24,18 @@
       "id": "median_hh_income",
       "role": "fixed",
       "label": "Median Household Income",
-      "sub_label": "90% CI shown on hover",
-      "field": "saipe_median_hh_income_2025",
+      "sub_label": "90% MOE shown on hover",
+      "field": "acs_median_hh_income_2024",
       "secondary_field": {},
       "format": "currency_0",
       "secondary_format": {},
-      "source": "Census SAIPE",
-      "vintage": "2025",
-      "ci_lo_field": "saipe_income_ci90_lo_2025",
-      "ci_hi_field": "saipe_income_ci90_hi_2025",
-      "moe_field": {},
-      "note": "Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."
+      "source": "Census ACS 5-Yr",
+      "vintage": "2020-2024",
+      "ci_lo_field": {},
+      "ci_hi_field": {},
+      "moe_field": "acs_median_hh_income_moe_2024",
+      "high_moe_field": "acs_median_hh_income_high_moe",
+      "note": "Five-year pooled median household income from U.S. Census Bureau ACS 2020-2024 (Table B19013), used instead of single-year SAIPE MHI to avoid small-county sampling spikes."
     },
     "poverty_rate": {
       "id": "poverty_rate",

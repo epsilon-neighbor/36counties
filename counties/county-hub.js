@@ -449,7 +449,7 @@
       btnDirCsv.addEventListener("click", () => {
         const headers = [
           "fips", "county", "region", "peer_tier", "county_seat",
-          "pop_psu_2026", "pop_10yr_pct_chg", "saipe_median_hh_income_2025", "saipe_poverty_pct_2025",
+          "pop_psu_2026", "pop_10yr_pct_chg", "acs_median_hh_income_2024", "saipe_poverty_pct_2025",
           "pep_pct_65plus_2025", "bls_unemp_rate_2025", "snap_pop_pct", "child_care_access_0_2",
           "kinder_mmr2_pct", "juvenile_referral_rate", "state_parks_total_acres", "school_districts_serving"
         ];

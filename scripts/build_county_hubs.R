@@ -653,7 +653,7 @@ dir_counties <- lapply(seq_len(nrow(master)), function(i) {
     small_county_flag  = isTRUE(r$small_county_flag),
     pop_psu_2026       = as.integer(r$pop_psu_2026),
     pop_10yr_pct_chg   = r$pop_10yr_pct_chg_psu,
-    median_hh_income   = as.integer(r$saipe_median_hh_income_2025),
+    median_hh_income   = as.integer(r$acs_median_hh_income_2024),
     poverty_pct        = r$saipe_poverty_pct_2025,
     pct_65plus         = r$pep_pct_65plus_2025,
     unemp_rate         = r$bls_unemp_rate_2025,
@@ -684,7 +684,7 @@ map_overlays <- list(
   list(id = "state_parks_total_acres", source = "metrics", label = "State Park Land — OPRD Acres (2026)",  format = "integer",    unit = "OPRD acres"),
   list(id = "pop_psu_2026",            source = "root",    label = "Certified Population (PSU July 2026)", format = "integer",    unit = "residents"),
   list(id = "pop_10yr_pct_chg",        source = "root",    label = "10-Year Population Change (2016-26)",  format = "signed_pct_1", unit = "10-yr % change"),
-  list(id = "median_hh_income",        source = "root",    label = "Median Household Income (SAIPE 2025)", format = "currency_0", unit = "USD")
+  list(id = "median_hh_income",        source = "root",    label = "Median Household Income (ACS 2020-2024)", format = "currency_0", unit = "USD")
 )
 
 directory_payload <- list(
@@ -700,7 +700,7 @@ directory_payload <- list(
   statewide = list(
     pop_psu_2026            = as.integer(statewide_base$pop_psu_2026[1]),
     pop_10yr_pct_chg        = statewide_base$pop_10yr_pct_chg_psu[1],
-    median_hh_income        = as.integer(statewide_base$saipe_median_hh_income_2025[1]),
+    median_hh_income        = as.integer(statewide_base$acs_median_hh_income_2024[1]),
     poverty_pct             = statewide_base$saipe_poverty_pct_2025[1],
     pct_65plus              = statewide_base$pep_pct_65plus_2025[1],
     unemp_rate              = statewide_base$bls_unemp_rate_2025[1],
@@ -727,7 +727,7 @@ write_json(
 # 5. Build Per-County JSON + Pre-Rendered SEO Quarto Pages (36 Counties)
 # ------------------------------------------------------------------------------
 sources_ledger <- list(
-  list(name = "County Baseline Context", agency = "PSU PRC (2026), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)", grain = "County (36)", url = "/data/"),
+  list(name = "County Baseline Context", agency = "PSU PRC (2026), Census ACS 5-Yr (2020-2024), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)", grain = "County (36)", url = "/data/"),
   list(name = "SNAP Participation & Food Benefits", agency = "Oregon ODHS, USDA FNS, Census", grain = "County (36)", url = "/data/oregon-snap/"),
   list(name = "Child Care Supply & Affordability", agency = "OSU OCCRP, Oregon DELC, Census ACS", grain = "County (36)", url = "/data/oregon-child-care/"),
   list(name = "Kindergarten Immunizations", agency = "Oregon Health Authority (OHA)", grain = "County / LPHA (36)", url = "/data/oregon-kindergarten-immunizations/"),

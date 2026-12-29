@@ -13,11 +13,12 @@
 #   - Oregon DELC 16 Early Learning Hubs & HUD Continuum of Care Crosswalk
 #   - PSU Population Research Center (PRC): Vintage 2026 Certified Population
 #     Estimates (July 1, 2026) & July 1, 2016 Certified Population Estimates
-#   - U.S. Census Bureau SAIPE 2025 (Median Household Income & Poverty Rate)
+#   - U.S. Census Bureau SAIPE 2025 (Poverty Rate; MHI retained for cross-check)
 #   - U.S. Census Bureau PEP Vintage 2025 (Age 65+ Population Share)
 #   - U.S. Bureau of Labor Statistics LAUS 2025 County Annual Averages
 #     (11-month average excluding October 2025 federal shutdown)
-#   - U.S. Census Bureau ACS 2020-2024 5-Year (DP04 Housing Cost Burden & Rent)
+#   - U.S. Census Bureau ACS 2020-2024 5-Year (B19013 Median Household Income;
+#     DP04 Housing Cost Burden & Rent)
 #
 # Run from repo root:
 #   Rscript scripts/build_county_spine.R
@@ -315,9 +316,43 @@ bls_state <- bls_cty |>
   )
 
 # ------------------------------------------------------------------------------
-# 7. U.S. Census Bureau ACS 2020-2024 5-Year (DP04 Housing Cost Burden & Rent)
+# 7. U.S. Census Bureau ACS 2020-2024 5-Year (B19013 MHI; DP04 Housing & Rent)
 #    Strictly internal ACS ratios + Census-standard derived MOEs.
 # ------------------------------------------------------------------------------
+acs_mhi_cty_path <- download_cached(
+  id           = "acs_2024_b19013_counties",
+  source_group = "U.S. Census Bureau ACS 2020-2024 5-Year",
+  url          = "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=040XX00US41$0500000",
+  filename     = "acs_2024_b19013_counties.json"
+)
+
+acs_mhi_state_path <- download_cached(
+  id           = "acs_2024_b19013_state",
+  source_group = "U.S. Census Bureau ACS 2020-2024 5-Year",
+  url          = "https://data.census.gov/api/access/data/table?id=ACSDT5Y2024.B19013&g=040XX00US41",
+  filename     = "acs_2024_b19013_state.json"
+)
+
+parse_b19013 <- function(json_path) {
+  raw_j <- fromJSON(json_path, simplifyVector = TRUE)
+  mat   <- raw_j$response$data
+  hdr   <- mat[1, ]
+  df    <- as_tibble(mat[-1, , drop = FALSE], .name_repair = "minimal")
+  names(df) <- hdr
+
+  df |>
+    transmute(
+      fips                         = str_extract(GEO_ID, "[0-9]+$"),
+      acs_median_hh_income_2024    = as.integer(round(as.numeric(B19013_001E))),
+      acs_median_hh_income_moe_2024 = as.integer(round(as.numeric(B19013_001M))),
+      acs_median_hh_income_high_moe = (acs_median_hh_income_moe_2024 / acs_median_hh_income_2024) > 0.20
+    )
+}
+
+acs_mhi_cty   <- parse_b19013(acs_mhi_cty_path)
+acs_mhi_state <- parse_b19013(acs_mhi_state_path)
+stopifnot(nrow(acs_mhi_cty) == 36L, nrow(acs_mhi_state) == 1L)
+
 acs_cty_path <- download_cached(
   id           = "acs_2024_dp04_counties",
   source_group = "U.S. Census Bureau ACS 2020-2024 5-Year",
@@ -402,14 +437,15 @@ stopifnot(nrow(acs_cty) == 36L, nrow(acs_state) == 1L)
 # 8. Assemble Canonical 36-County Spine & Statewide Baseline
 # ------------------------------------------------------------------------------
 county_spine <- spine_struct |>
-  left_join(coc_tbl,   by = "fips") |>
-  left_join(omb_or,    by = "fips") |>
-  left_join(psu26_cty, by = "county_name") |>
-  left_join(psu16_cty, by = "county_name") |>
-  left_join(saipe_cty, by = "fips") |>
-  left_join(pep_cty,   by = "fips") |>
-  left_join(bls_cty,   by = "fips") |>
-  left_join(acs_cty,   by = "fips") |>
+  left_join(coc_tbl,     by = "fips") |>
+  left_join(omb_or,      by = "fips") |>
+  left_join(psu26_cty,   by = "county_name") |>
+  left_join(psu16_cty,   by = "county_name") |>
+  left_join(saipe_cty,   by = "fips") |>
+  left_join(pep_cty,     by = "fips") |>
+  left_join(bls_cty,     by = "fips") |>
+  left_join(acs_mhi_cty, by = "fips") |>
+  left_join(acs_cty,     by = "fips") |>
   mutate(
     cbsa_title = coalesce(cbsa_title, "Noncore (Outside CBSA)"),
     cbsa_type  = coalesce(cbsa_type,  "Noncore"),
@@ -444,10 +480,40 @@ stopifnot(
   !anyNA(county_spine$saipe_poverty_pct_2025),
   !anyNA(county_spine$pep_pct_65plus_2025),
   !anyNA(county_spine$bls_unemp_rate_2025),
+  !anyNA(county_spine$acs_median_hh_income_2024),
+  !anyNA(county_spine$acs_median_hh_income_moe_2024),
   !anyNA(county_spine$acs_housing_burden_pct_2024),
   !anyNA(county_spine$tile_x),
   !anyNA(county_spine$tile_y)
 )
+
+# Build-time SAIPE single-year volatility check vs. ACS 5-Year B19013
+mhi_check <- county_spine |>
+  mutate(
+    mhi_div_pct = (saipe_median_hh_income_2025 - acs_median_hh_income_2024) / acs_median_hh_income_2024
+  ) |>
+  filter(abs(mhi_div_pct) > 0.20)
+
+if (nrow(mhi_check) > 0L) {
+  flagged_str <- paste(
+    sprintf(
+      "%s (SAIPE $%s vs ACS 5-Yr $%s, %+.1f%%)",
+      mhi_check$county_name,
+      format(mhi_check$saipe_median_hh_income_2025, big.mark = ","),
+      format(mhi_check$acs_median_hh_income_2024, big.mark = ","),
+      mhi_check$mhi_div_pct * 100
+    ),
+    collapse = "; "
+  )
+  warning(
+    sprintf(
+      "SAIPE 2025 MHI single-year volatility check: %d county(ies) diverge >20%% from ACS 2020-2024 5-Year B19013: %s. Displaying ACS 5-Year B19013 in baseline_slots.json.",
+      nrow(mhi_check),
+      flagged_str
+    ),
+    call. = FALSE
+  )
+}
 
 # Verify PSU county sum equals official Oregon total
 psu_county_sum_2026 <- sum(county_spine$pop_psu_2026)
@@ -483,6 +549,8 @@ statewide_baseline <- tibble(
   bls_employed_2025              = bls_state$bls_employed_2025[1],
   bls_unemployed_2025            = bls_state$bls_unemployed_2025[1],
   bls_unemp_rate_2025            = bls_state$bls_unemp_rate_2025[1],
+  acs_median_hh_income_2024      = acs_mhi_state$acs_median_hh_income_2024[1],
+  acs_median_hh_income_moe_2024  = acs_mhi_state$acs_median_hh_income_moe_2024[1],
   acs_housing_burden_pct_2024    = acs_state$acs_housing_burden_pct_2024[1],
   acs_housing_burden_moe_2024    = acs_state$acs_housing_burden_moe_2024[1],
   acs_renter_burden_pct_2024     = acs_state$acs_renter_burden_pct_2024[1],
@@ -527,17 +595,18 @@ baseline_slots_cfg <- list(
       id                = "median_hh_income",
       role              = "fixed",
       label             = "Median Household Income",
-      sub_label         = "90% CI shown on hover",
-      field             = "saipe_median_hh_income_2025",
+      sub_label         = "90% MOE shown on hover",
+      field             = "acs_median_hh_income_2024",
       secondary_field   = NULL,
       format            = "currency_0",
       secondary_format  = NULL,
-      source            = "Census SAIPE",
-      vintage           = "2025",
-      ci_lo_field       = "saipe_income_ci90_lo_2025",
-      ci_hi_field       = "saipe_income_ci90_hi_2025",
-      moe_field         = NULL,
-      note              = "Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."
+      source            = "Census ACS 5-Yr",
+      vintage           = "2020-2024",
+      ci_lo_field       = NULL,
+      ci_hi_field       = NULL,
+      moe_field         = "acs_median_hh_income_moe_2024",
+      high_moe_field    = "acs_median_hh_income_high_moe",
+      note              = "Five-year pooled median household income from U.S. Census Bureau ACS 2020-2024 (Table B19013), used instead of single-year SAIPE MHI to avoid small-county sampling spikes."
     ),
     poverty_rate = list(
       id                = "poverty_rate",
@@ -669,6 +738,9 @@ spine_dict <- tribble(
   "bls_employed_2025",             "integer",   "BLS LAUS 2025",           "2025 employed residents (11-month average).",
   "bls_unemployed_2025",           "integer",   "BLS LAUS 2025",           "2025 unemployed residents (11-month average).",
   "bls_unemp_rate_2025",           "numeric",   "BLS LAUS 2025",           "2025 annual average unemployment rate (decimal; excludes Oct 2025).",
+  "acs_median_hh_income_2024",     "integer",   "ACS 2020-2024 5-Yr B19013", "Five-year pooled median household income in dollars (B19013_001E).",
+  "acs_median_hh_income_moe_2024", "integer",   "ACS 2020-2024 5-Yr B19013", "90% margin of error for median household income in dollars (B19013_001M).",
+  "acs_median_hh_income_high_moe", "logical",   "ACS 2020-2024 5-Yr B19013", "TRUE when median household income MOE exceeds 20% of the estimate.",
   "acs_housing_burden_pct_2024",   "numeric",   "ACS 2020-2024 5-Yr DP04", "Share of households spending 30%+ of income on housing costs (decimal).",
   "acs_housing_burden_moe_2024",   "numeric",   "ACS 2020-2024 5-Yr DP04", "90% margin of error for combined housing cost burden share (decimal).",
   "acs_housing_burden_high_moe",   "logical",   "ACS 2020-2024 5-Yr DP04", "TRUE when housing cost burden MOE exceeds 20% of the estimate.",
@@ -693,8 +765,9 @@ message(sprintf("Counties: %d | Small-county (<15k): %d | Peer tiers: 15 Urban /
 message(sprintf("Oregon PSU July 2026 pop: %s (10-yr chg: %+.1f%%)",
                 format(psu_state_2026, big.mark = ","),
                 statewide_baseline$pop_10yr_pct_chg_psu * 100))
-message(sprintf("Oregon SAIPE 2025: Median HH Income $%s | Poverty %.1f%%",
-                format(statewide_baseline$saipe_median_hh_income_2025, big.mark = ","),
+message(sprintf("Oregon ACS 2020-2024 B19013: Median HH Income $%s (±$%s) | SAIPE 2025 Poverty: %.1f%%",
+                format(statewide_baseline$acs_median_hh_income_2024, big.mark = ","),
+                format(statewide_baseline$acs_median_hh_income_moe_2024, big.mark = ","),
                 statewide_baseline$saipe_poverty_pct_2025 * 100))
 message(sprintf("Oregon PEP 2025 Age 65+: %.1f%% | BLS LAUS 2025 Unemp: %.1f%% | ACS Housing Burden: %.1f%%",
                 statewide_baseline$pep_pct_65plus_2025 * 100,

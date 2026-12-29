@@ -62,7 +62,7 @@ format:
     </div>
     <div class="ch-baseline-grid">
 <div class="ch-base-item" data-slot-id="population_10yr" title="Statutory official Oregon population estimate certified by Portland State University Population Research Center."><div class="ch-base-label">Population</div><div class="ch-base-val">23,175 <span class="ch-base-delta">+2.5%</span></div><div class="ch-base-meta">OR: 4,308,388 &middot; PSU PRC July 2026 Certified</div></div>
-<div class="ch-base-item" data-slot-id="median_hh_income" title="90% CI: $55,111 to $69,995 · Single-year small-area modeled estimate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Median Household Income</div><div class="ch-base-val">$62,553</div><div class="ch-base-meta">OR: $86,800 &middot; Census SAIPE 2025</div></div>
+<div class="ch-base-item" data-slot-id="median_hh_income" title="90% MOE: ±$8,210 · Five-year pooled median household income from U.S. Census Bureau ACS 2020-2024 (Table B19013), used instead of single-year SAIPE MHI to avoid small-county sampling spikes."><div class="ch-base-label">Median Household Income</div><div class="ch-base-val">$62,244</div><div class="ch-base-meta">OR: $83,011 &middot; Census ACS 5-Yr 2020-2024</div></div>
 <div class="ch-base-item" data-slot-id="poverty_rate" title="90% CI: 9.9% to 17.3% · Single-year small-area modeled poverty rate from U.S. Census Bureau SAIPE."><div class="ch-base-label">Poverty Rate</div><div class="ch-base-val">13.6%</div><div class="ch-base-meta">OR: 11.6% &middot; Census SAIPE 2025</div></div>
 <div class="ch-base-item" data-slot-id="age_65_plus" title="Internal Census PEP Vintage 2025 ratio (AGE65PLUS_TOT / POPESTIMATE)."><div class="ch-base-label">Residents Age 65+</div><div class="ch-base-val">40.0%</div><div class="ch-base-meta">OR: 21.0% &middot; Census PEP Vintage 2025</div></div>
 <div class="ch-base-item" data-slot-id="unemployment_rate" title="BLS 2025 annual estimates are 11-month averages excluding October 2025 (not collected due to federal government shutdown)."><div class="ch-base-label">Unemployment Rate</div><div class="ch-base-val">6.4%</div><div class="ch-base-meta">OR: 5.2% &middot; BLS LAUS 2025 (11-mo avg)</div></div>
@@ -194,7 +194,7 @@ format:
             <tr><th>Dataset</th><th>Source Agencies</th><th>Geographic Grain</th></tr>
           </thead>
           <tbody>
-<tr><td><a href="/data/">County Baseline Context</a></td><td>PSU PRC (2026), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)</td><td>County (36)</td></tr>
+<tr><td><a href="/data/">County Baseline Context</a></td><td>PSU PRC (2026), Census ACS 5-Yr (2020-2024), Census SAIPE (2025), Census PEP (2025), BLS LAUS (2025)</td><td>County (36)</td></tr>
 <tr><td><a href="/data/oregon-snap/">SNAP Participation &amp; Food Benefits</a></td><td>Oregon ODHS, USDA FNS, Census</td><td>County (36)</td></tr>
 <tr><td><a href="/data/oregon-child-care/">Child Care Supply &amp; Affordability</a></td><td>OSU OCCRP, Oregon DELC, Census ACS</td><td>County (36)</td></tr>
 <tr><td><a href="/data/oregon-kindergarten-immunizations/">Kindergarten Immunizations</a></td><td>Oregon Health Authority (OHA)</td><td>County / LPHA (36)</td></tr>
@@ -213,8 +213,8 @@ format:
       <span class="ch-cite-label">Suggested citation</span>
       <button type="button" class="ch-btn no-print" id="ch-btn-copy-cite">Copy citation</button>
     </div>
-    <p class="ch-cite-text" id="ch-citation-text">36 Counties (36counties.org). &quot;Curry County, Oregon — County Data Hub.&quot; Data compiled from PSU PRC, U.S. Census Bureau, BLS, Oregon ODHS, ODE, OHA, OYA, DELC, OPRD, and HUD. Updated December 27, 2026. https://36counties.org/counties/curry/</p>
-    <p class="ch-cite-foot">36counties.org/counties/curry/ &middot; Updated December 27, 2026 &middot; Data &amp; charts reusable under CC-BY 4.0.</p>
+    <p class="ch-cite-text" id="ch-citation-text">36 Counties (36counties.org). &quot;Curry County, Oregon — County Data Hub.&quot; Data compiled from PSU PRC, U.S. Census Bureau, BLS, Oregon ODHS, ODE, OHA, OYA, DELC, OPRD, and HUD. Updated December 28, 2026. https://36counties.org/counties/curry/</p>
+    <p class="ch-cite-foot">36counties.org/counties/curry/ &middot; Updated December 28, 2026 &middot; Data &amp; charts reusable under CC-BY 4.0.</p>
   </section>
 
 </div>
