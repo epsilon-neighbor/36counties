@@ -147,10 +147,11 @@ sync();
 </div>
 <h3 class="tc-title"><%- trackerLabel(t) %></h3>
 </div>
+<% if (t.evergreen_scope) { %>
 <div class="tc-aside">
-<% if (t.evergreen_scope) { %><span class="tc-scope"><%- t.evergreen_scope %></span><% } %>
-<span class="tc-cta"><%- t.cta ?? "Explore tracker →" %></span>
+<span class="tc-scope"><%- t.evergreen_scope %></span>
 </div>
+<% } %>
 </a>
 <% } %>
 </div>
