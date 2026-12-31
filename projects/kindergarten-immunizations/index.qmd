@@ -164,8 +164,8 @@ mmr_df <- lpha26 |>
     ),
     gap_lbl = dplyr::if_else(
       abs(mmr2_gap_to_95_pp) < 0.05 & abs(mmr2_gap_to_95_pp) > 1e-6,
-      sprintf("%+.2f pp", mmr2_gap_to_95_pp),
-      sprintf("%+.1f pp", mmr2_gap_to_95_pp)
+      sprintf("%+.2f pct. pts.", mmr2_gap_to_95_pp),
+      sprintf("%+.1f pct. pts.", mmr2_gap_to_95_pp)
     ),
     tip = sprintf(
       "<strong>%s</strong><br/>MMR (2 doses): %s (%s vs. 95%%)<br/>Complete (all vaccines): %s<br/>Any non-medical exemption: %s<br/>2025-26 kindergarteners: %s",
@@ -250,7 +250,7 @@ lpha_shift <- lpha26 |>
         percent(nme_any_pct, accuracy = 0.1)
       ),
       sprintf(
-        "<strong>%s</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pp)",
+        "<strong>%s</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pct. pts.)",
         dplyr::if_else(is_combined_lpha, "North Central (NCPHD)", lpha_name),
         percent(nme_any_2020, accuracy = 0.1),
         percent(nme_any_pct, accuracy = 0.1),
@@ -275,7 +275,7 @@ trend_hi <- lpha_ann |> dplyr::filter(lpha_name %in% focus_high)
 trend_lo <- lpha_ann |> dplyr::filter(lpha_name %in% focus_low)
 
 sw_line_tip <- sprintf(
-  "<strong>Oregon Statewide</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pp)",
+  "<strong>Oregon Statewide</strong><br/>2019-20: %s &rarr; 2025-26: %s (%+.1f pct. pts.)",
   percent(sw20$nme_any_pct, accuracy = 0.1),
   percent(sw26$nme_any_pct, accuracy = 0.1),
   (sw26$nme_any_pct - sw20$nme_any_pct) * 100
@@ -559,7 +559,7 @@ girafe_36(p3, width_svg = 7.8, height_svg = 5.1)
               <th>Vaccine / Series</th>
               <th class="ki-num">Selected Coverage</th>
               <th class="ki-num">Oregon Coverage</th>
-              <th class="ki-num">Gap vs. Oregon</th>
+              <th class="ki-num">Gap vs. Oregon (pct. pts.)</th>
               <th class="ki-num">Selected NME</th>
               <th class="ki-num">Oregon NME</th>
             </tr>
@@ -584,7 +584,7 @@ girafe_36(p3, width_svg = 7.8, height_svg = 5.1)
               <th class="ki-num">Varicella</th>
               <th class="ki-num">Any NME</th>
               <th class="ki-num">All-Vaccine NME</th>
-              <th class="ki-num">vs. Oregon NME</th>
+              <th class="ki-num">vs. Oregon NME (pct. pts.)</th>
             </tr>
           </thead>
           <tbody id="ki-trend-body"></tbody>
@@ -637,6 +637,7 @@ girafe_36(p3, width_svg = 7.8, height_svg = 5.1)
       <li><strong>NCPHD</strong> North Central Public Health District (Wasco and Sherman counties)</li>
       <li><strong>NME</strong> Non-Medical Exemption</li>
       <li><strong>OHA</strong> Oregon Health Authority</li>
+      <li><strong>pct. pts. / pts</strong> Percentage points (arithmetic difference between two percentage rates)</li>
     </ul>
   </details>
 </section>

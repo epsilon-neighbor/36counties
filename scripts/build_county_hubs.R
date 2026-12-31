@@ -888,7 +888,7 @@ for (i in seq_len(nrow(master))) {
   snap_note <- paste0(
     "Oregon statewide SNAP share is ", fmt_val(snap_or_pop_pct, "pct_1"), " (", fmt_val(snap_or_kids_pct, "pct_1"), " of children ages 0-17).",
     if (snap_wf_hi_moe && !is.na(r$acs_snap_fam_working_pct_moe)) {
-      paste0(" *ACS working-family share has a wide margin of error (±", sprintf("%.1f", r$acs_snap_fam_working_pct_moe * 100), " pp) in this county.")
+      paste0(" *ACS working-family share has a wide margin of error (±", sprintf("%.1f", r$acs_snap_fam_working_pct_moe * 100), " percentage points) in this county.")
     } else ""
   )
 

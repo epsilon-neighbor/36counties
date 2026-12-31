@@ -72,12 +72,19 @@
     const nearCut = Math.abs(num - 0.95) < 0.0005 || Math.abs(num - 0.85) < 0.0005;
     return (num * 100).toFixed(nearCut ? 2 : 1) + "%";
   };
-  const fmtPP = (v) => {
+  const fmtPts = (v) => {
     if (v === null || v === undefined || Number.isNaN(v)) return "—";
     const num = Number(v);
     const sign = num >= 0 ? "+" : "";
     const digits = Math.abs(num) > 1e-6 && Math.abs(num) < 0.05 ? 2 : 1;
-    return `${sign}${num.toFixed(digits)} pp`;
+    return `${sign}${num.toFixed(digits)} pts`;
+  };
+  const fmtPctPoints = (v) => {
+    if (v === null || v === undefined || Number.isNaN(v)) return "—";
+    const num = Number(v);
+    const sign = num >= 0 ? "+" : "";
+    const digits = Math.abs(num) > 1e-6 && Math.abs(num) < 0.05 ? 2 : 1;
+    return `${sign}${num.toFixed(digits)} percentage points`;
   };
   const esc = (s) =>
     String(s ?? "")
@@ -257,7 +264,7 @@
         yrRow.nme_any_pct
       )}</strong> non-medical exemption rate and <strong>${fmtPct(
         yrRow.mmr2_pct
-      )}</strong> two-dose MMR coverage (${fmtPP(mmrGap95)} vs. the 95% community-protection benchmark). Select any county above to compare local coverage.`;
+      )}</strong> two-dose MMR coverage (${fmtPctPoints(mmrGap95)} vs. the 95% community-protection benchmark). Select any county above to compare local coverage.`;
     } else {
       const notes = [];
       if (c26.is_combined_lpha) {
@@ -297,13 +304,13 @@
         const chgTxt =
           countyName === "Gilliam"
             ? ""
-            : ` From 2019-20 to 2025-26, non-medical exemptions shifted ${fmtPP(
+            : ` From 2019-20 to 2025-26, non-medical exemptions shifted ${fmtPctPoints(
                 c26.nme_change_2020_2026_pp
               )} (${fmtPct(c26.nme_any_2020)} to ${fmtPct(c26.nme_any_pct)}).`;
         notes.push(
           `<strong>${esc(countyName)} County (${esc(schoolYear)}):</strong> Two-dose MMR coverage ${threshTxt}, and non-medical exemptions stand at <strong>${fmtPct(
             yrRow.nme_any_pct
-          )}</strong> (${fmtPP(nmeDiff)} vs. Oregon).${chgTxt}`
+          )}</strong> (${fmtPctPoints(nmeDiff)} vs. Oregon).${chgTxt}`
         );
       }
       calloutEl.className = !suppressed && yrRow.mmr2_pct >= 0.95 && !c26.small_cohort_flag ? "ki-callout is-neutral" : "ki-callout";
@@ -588,7 +595,7 @@
               <td><strong>${esc(vm.label)}</strong></td>
               <td class="ki-num">${covDisp}</td>
               <td class="ki-num">${fmtPct(swCov)}</td>
-              <td class="ki-num ${gapCls}">${isStatewide ? "—" : fmtPP(gap)}</td>
+              <td class="ki-num ${gapCls}">${isStatewide ? "—" : fmtPts(gap)}</td>
               <td class="ki-num">${fmtPct(nme)}</td>
               <td class="ki-num">${fmtPct(swNme)}</td>
             </tr>`;
@@ -599,7 +606,7 @@
     const trendTableTitle = `${isStatewide ? "Oregon Statewide" : countyName + " County"} — 7-Year Log (2019-20 to 2025-26)`;
     trendTableTitleEl.textContent = trendTableTitle;
     if (trendTableWrapEl) trendTableWrapEl.dataset.exportTitle = trendTableTitle;
-    trendTableSubEl.innerHTML = "Annual coverage, non-medical exemption <strong>(NME)</strong> rates, and comparison to the Oregon average (in percentage points, pp).";
+    trendTableSubEl.innerHTML = "Annual coverage, non-medical exemption <strong>(NME)</strong> rates, and comparison to the Oregon average (in percentage points).";
 
     trendBodyEl.innerHTML = series
       .map((r) => {
@@ -624,7 +631,7 @@
             <td class="ki-num">${fmtPct(r.varicella_pct)}</td>
             <td class="ki-num">${fmtPct(r.nme_any_pct)}</td>
             <td class="ki-num">${fmtPct(r.nme_all_pct)}</td>
-            <td class="ki-num ${diffCls}">${isStatewide ? "—" : fmtPP(diff)}</td>
+            <td class="ki-num ${diffCls}">${isStatewide ? "—" : fmtPts(diff)}</td>
           </tr>`;
       })
       .join("");
