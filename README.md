@@ -8,6 +8,7 @@ This is a static [Quarto](https://quarto.org) website built with R. Every chart,
 
 Each brief lives in its own folder under `projects/` with its data preparation script(s), supporting tables, source notes, and Quarto report (`index.qmd`):
 
+- **[`projects/oregon-unemployment/`](projects/oregon-unemployment/)** — *Unemployment Across Oregon's 36 Counties* (U.S. Bureau of Labor Statistics LAUS & State Alternative Measures, and FRED, 1990–2026)
 - **[`projects/oregon-snap/`](projects/oregon-snap/)** — *SNAP Participation and Food Benefits Across Oregon's 36 Counties* (Oregon DHS, USDA FNS & U.S. Census Bureau, 2019–2026)
 - **[`projects/oregon-state-parks-map/`](projects/oregon-state-parks-map/)** — *Mapping All 342 Oregon State Park Sites* (Oregon Parks and Recreation Department GIS & U.S. Census Bureau PEP Vintage 2025)
 - **[`projects/kindergarten-immunizations/`](projects/kindergarten-immunizations/)** — *Kindergarten Measles Coverage and Vaccine Exemptions in Oregon* (OHA Oregon Immunization Program, 2019–20 to 2025–26)
@@ -19,7 +20,7 @@ Each brief lives in its own folder under `projects/` with its data preparation s
 
 ## Oregon County Hubs
 
-All 36 Oregon counties have an evergreen data hub at **https://36counties.org/counties/** pairing annual state and federal baselines (PSU PRC, Census SAIPE/PEP, BLS LAUS) with 7 integrated 36 Counties datasets, 3-county comparison overlays, all 196 public school districts (TIGER 2025 + ODE), and printable 2-page County Fact Sheets.
+All 36 Oregon counties have an evergreen data hub at **https://36counties.org/counties/** pairing annual state and federal baselines (PSU PRC, Census SAIPE/PEP, BLS LAUS) with 8 integrated 36 Counties datasets, 3-county comparison overlays, all 196 public school districts (TIGER 2025 + ODE), and printable 2-page County Fact Sheets.
 
 ## Public Data Repository
 

@@ -380,6 +380,31 @@ county_districts <- dist_xwalk |>
 
 stopifnot(n_distinct(county_districts$district_id) == 196L)
 
+# 2H. Oregon Unemployment (BLS LAUS 1990-2026)
+unemp_df <- read_csv(
+  file.path(repo_root, "data", "oregon-unemployment", "oregon-unemployment.csv"),
+  col_types = cols(fips = col_character()),
+  show_col_types = FALSE
+) |>
+  mutate(
+    unemp_12mo_dec   = round(latest_12mo_avg_pct / 100, 4),
+    unemp_latest_dec = round(latest_unemp_rate_pct / 100, 4)
+  )
+unemp_st <- read_csv(
+  file.path(repo_root, "projects", "oregon-unemployment", "clean", "oregon_state_us_monthly.csv"),
+  show_col_types = FALSE
+) |>
+  arrange(date)
+unemp_latest_cty_dt <- max(unemp_df$latest_month, na.rm = TRUE)
+unemp_or_12mo_dec <- round(
+  mean(tail(unemp_st$or_nsa_unemp_rate_pct[unemp_st$date <= unemp_latest_cty_dt], 12), na.rm = TRUE) / 100,
+  4
+)
+unemp_or_sa_latest_dec <- round(
+  tail(na.omit(unemp_st$or_sa_unemp_rate_pct), 1) / 100,
+  4
+)
+
 # ------------------------------------------------------------------------------
 # 3. Assemble Unified 36-County Analytic Table & Benchmark Strip Specs (R-Audited)
 # ------------------------------------------------------------------------------
@@ -431,6 +456,14 @@ master <- spine |>
       coc_pct_unsheltered = pct_unsheltered_dec, coc_overall_per_10k = overall_per_10k
     ),
     by = "coc_number"
+  ) |>
+  left_join(
+    unemp_df |> select(
+      fips, unemp_12mo_dec, unemp_latest_dec, unemp_latest_lf = latest_labor_force,
+      unemp_chg_2019_pp = chg_2019_to_latest12mo_pp, unemp_swing_pp = typical_seasonal_swing_pp,
+      unemp_lf_10yr_pct = lf_10yr_pct_chg_2015_2025
+    ),
+    by = "fips"
   )
 
 # Benchmark Strip Indicator Definitions (5 live county-spine indicators; K-12 omitted per Option B)
@@ -519,6 +552,23 @@ benchmark_defs <- list(
     vintage         = "2026 GIS",
     statewide_val   = parks_or_median_acres,
     statewide_label = "OR 36-County Median"
+  ),
+  list(
+    id              = "unemp_12mo_avg_pct",
+    dataset_slug    = "oregon-unemployment",
+    card_id         = "card-oregon-unemployment",
+    domain          = "economy",
+    domain_label    = "Economy",
+    label           = "Unemployment Rate (12-Mo Avg)",
+    short_label     = "Unemployment",
+    col             = "unemp_12mo_dec",
+    format          = "pct_1",
+    low_label       = "Lower rate",
+    high_label      = "Higher rate",
+    unit            = "% of labor force",
+    vintage         = "Nov 2025–Oct 2026",
+    statewide_val   = unemp_or_12mo_dec,
+    statewide_label = "Oregon Statewide"
   )
 )
 
@@ -663,14 +713,16 @@ dir_counties <- lapply(seq_len(nrow(master)), function(i) {
       child_care_access_0_2   = if (is.na(r$access_0_2_dec)) NULL else round(r$access_0_2_dec, 4),
       kinder_mmr2_pct         = if (is.na(r$mmr2_pct)) NULL else round(r$mmr2_pct, 4),
       juvenile_referral_rate  = if (is.na(r$jr_rate_per_1k)) NULL else round(r$jr_rate_per_1k, 1),
-      state_parks_total_acres = if (is.na(r$parks_total_acres)) NULL else round(r$parks_total_acres, 1)
+      state_parks_total_acres = if (is.na(r$parks_total_acres)) NULL else round(r$parks_total_acres, 1),
+      unemp_12mo_avg_pct      = if (is.na(r$unemp_12mo_dec)) NULL else round(r$unemp_12mo_dec, 4)
     ),
     ranks = list(
       snap_pop_pct            = if (is.na(r$rank_snap_pop_pct)) NULL else as.integer(r$rank_snap_pop_pct),
       child_care_access_0_2   = if (is.na(r$rank_child_care_access_0_2)) NULL else as.integer(r$rank_child_care_access_0_2),
       kinder_mmr2_pct         = if (is.na(r$rank_kinder_mmr2_pct)) NULL else as.integer(r$rank_kinder_mmr2_pct),
       juvenile_referral_rate  = if (is.na(r$rank_juvenile_referral_rate)) NULL else as.integer(r$rank_juvenile_referral_rate),
-      state_parks_total_acres = if (is.na(r$rank_state_parks_total_acres)) NULL else as.integer(r$rank_state_parks_total_acres)
+      state_parks_total_acres = if (is.na(r$rank_state_parks_total_acres)) NULL else as.integer(r$rank_state_parks_total_acres),
+      unemp_12mo_avg_pct      = if (is.na(r$rank_unemp_12mo_avg_pct)) NULL else as.integer(r$rank_unemp_12mo_avg_pct)
     )
   )
 })
@@ -682,6 +734,7 @@ map_overlays <- list(
   list(id = "kinder_mmr2_pct",         source = "metrics", label = "Kindergarten Measles MMR2 (2025-26)",  format = "pct_1",      unit = "% of kindergarteners"),
   list(id = "juvenile_referral_rate",  source = "metrics", label = "Juvenile Referrals per 1k Youth (2025)", format = "dec_1",    unit = "per 1k youth"),
   list(id = "state_parks_total_acres", source = "metrics", label = "State Park Land — OPRD Acres (2026)",  format = "integer",    unit = "OPRD acres"),
+  list(id = "unemp_12mo_avg_pct",      source = "metrics", label = "Unemployment 12-Mo Avg (Nov 2025–Oct 2026)", format = "pct_1", unit = "% of labor force"),
   list(id = "pop_psu_2026",            source = "root",    label = "Certified Population (PSU July 2026)", format = "integer",    unit = "residents"),
   list(id = "pop_10yr_pct_chg",        source = "root",    label = "10-Year Population Change (2016-26)",  format = "signed_pct_1", unit = "10-yr % change"),
   list(id = "median_hh_income",        source = "root",    label = "Median Household Income (ACS 2020-2024)", format = "currency_0", unit = "USD")
@@ -691,11 +744,11 @@ directory_payload <- list(
   generated_at = format(Sys.Date(), "%Y-%m-%d"),
   site_url     = "https://36counties.org",
   dataset_counts = list(
-    county_spine  = 6L,
-    benchmark     = 5L,
+    county_spine  = 7L,
+    benchmark     = 6L,
     district      = 1L,
     regional_coc  = 1L,
-    total_hub     = 7L
+    total_hub     = 8L
   ),
   statewide = list(
     pop_psu_2026            = as.integer(statewide_base$pop_psu_2026[1]),
@@ -708,7 +761,8 @@ directory_payload <- list(
     child_care_access_0_2   = cc_or_access_0_2,
     kinder_mmr2_pct         = imm_or_mmr2,
     juvenile_referral_rate  = jr_or_rate,
-    state_parks_total_acres = parks_or_median_acres
+    state_parks_total_acres = parks_or_median_acres,
+    unemp_12mo_avg_pct      = unemp_or_12mo_dec
   ),
   map_overlays = map_overlays,
   benchmarks   = unname(benchmark_meta),
@@ -734,6 +788,7 @@ sources_ledger <- list(
   list(name = "Juvenile Referrals", agency = "Oregon Youth Authority (JJIS)", grain = "County (36)", url = "/data/oregon-juvenile-referrals/"),
   list(name = "Oregon State Parks Inventory", agency = "Oregon Parks & Recreation Dept. (OPRD GIS)", grain = "County (36, OPRD only)", url = "/data/oregon-state-parks-map/"),
   list(name = "Public K-12 School Enrollment", agency = "Oregon Dept. of Education (ODE) & Census TIGER 2025", grain = "School District (196 geographic)", url = "/data/oregon-school-enrollment/"),
+  list(name = "Unemployment & Seasonal Swings", agency = "U.S. Bureau of Labor Statistics (LAUS & U-6) & FRED", grain = "County (36) & Statewide", url = "/data/oregon-unemployment/"),
   list(name = "Homelessness & Shelter Beds", agency = "U.S. HUD PIT & HIC", grain = "Regional Continuum of Care (8 CoCs)", url = "/data/oregon-shelter-beds/")
 )
 
@@ -787,6 +842,7 @@ for (i in seq_len(nrow(master))) {
   imm_link   <- paste0("/projects/kindergarten-immunizations/?county=", URLencode(county_name, reserved = TRUE), "#dashboard")
   jr_link    <- paste0("/projects/juvenile-referrals/?county=", URLencode(county_name, reserved = TRUE))
   parks_link <- paste0("/projects/oregon-state-parks-map/?county=", URLencode(county_name, reserved = TRUE))
+  unemp_link <- paste0("/projects/oregon-unemployment/?county=", URLencode(county_name, reserved = TRUE))
 
   parks_use_parts <- list(
     list(label = "Camping",     n = as.integer(r$parks_camping_units)),
@@ -969,6 +1025,32 @@ for (i in seq_len(nrow(master))) {
       report_url    = parks_link,
       report_cta    = paste0("Explore ", county_name, " on the State Parks Map"),
       data_url      = "/data/oregon-state-parks-map/"
+    ),
+    list(
+      id            = "card-oregon-unemployment",
+      slug          = "oregon-unemployment",
+      domain        = "economy",
+      domain_label  = "Economy",
+      title         = "Unemployment & Seasonal Swings",
+      vintage       = "Nov 2025–Oct 2026 · BLS LAUS",
+      headline      = fmt_val(r$unemp_12mo_dec, "pct_1"),
+      headline_sub  = paste0("trailing 12-month avg (Oct 2026 prelim: ", fmt_val(r$unemp_latest_dec, "pct_1"), ")"),
+      rank_text     = paste0("Rank ", r$rank_unemp_12mo_avg_pct, " of 36"),
+      stats = list(
+        list(label = "Latest labor force (Oct 2026)", value = fmt_val(r$unemp_latest_lf, "integer")),
+        list(label = "Change vs. 2019 avg", value = if (is.na(r$unemp_chg_2019_pp)) "—" else sprintf("%+.1f pts", r$unemp_chg_2019_pp)),
+        list(label = "Normal-year seasonal swing", value = if (is.na(r$unemp_swing_pp)) "—" else sprintf("%.1f pts", r$unemp_swing_pp)),
+        list(label = "10-yr labor force (2015–25)", value = if (is.na(r$unemp_lf_10yr_pct)) "—" else sprintf("%+.1f%%", r$unemp_lf_10yr_pct))
+      ),
+      note          = paste0(
+        "Oregon trailing 12-month NSA average is ", fmt_val(unemp_or_12mo_dec, "pct_1"),
+        " (Nov 2026 seasonally adjusted: ", fmt_val(unemp_or_sa_latest_dec, "pct_1"), "). ",
+        "County BLS rates are not seasonally adjusted, so 12-month averages are preferred for comparisons."
+      ),
+      regional_flag = FALSE,
+      report_url    = unemp_link,
+      report_cta    = paste0("Explore ", county_name, " unemployment trends"),
+      data_url      = "/data/oregon-unemployment/"
     ),
     list(
       id            = "card-oregon-shelter-beds",
@@ -1189,7 +1271,8 @@ for (i in seq_len(nrow(master))) {
 
   meta_desc <- paste0(
     county_name, " County, Oregon public data hub: PSU July 2026 population (",
-    fmt_val(r$pop_psu_2026, "integer"), "), SNAP participation (", fmt_val(r$snap_pop_pct_nov26, "pct_1"),
+    fmt_val(r$pop_psu_2026, "integer"), "), unemployment (", fmt_val(r$unemp_12mo_dec, "pct_1"),
+    " 12-mo avg), SNAP participation (", fmt_val(r$snap_pop_pct_nov26, "pct_1"),
     "), child care access, kindergarten immunizations, juvenile referrals, state parks (",
     fmt_val(r$parks_total_acres, "integer"), " acres), and all ", nrow(cty_dists), " public school districts."
   )
@@ -1310,7 +1393,7 @@ format:
   <section class="ch-section ch-screen-cards" aria-label="Published indicators by topic">
     <div class="ch-eyebrow-row">
       <span class="ch-eyebrow">Published County Indicators</span>
-      <span class="ch-eyebrow-meta">5 county-spine datasets &middot; 1 regional CoC dataset</span>
+      <span class="ch-eyebrow-meta">6 county-spine datasets &middot; 1 regional CoC dataset</span>
     </div>
     <div class="ch-domain-grid">
 ', cards_html, '
@@ -1431,7 +1514,7 @@ static_dir_cards <- paste(vapply(seq_len(nrow(master)), function(i) {
 dir_qmd <- paste0(
 '---
 pagetitle: "Oregon County Hubs"
-description: "Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts."
+description: "Browse evergreen public data hubs for all 36 Oregon counties: population, income, unemployment, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts."
 image: ../assets/og/site-default.png
 page-layout: full
 toc: false
@@ -1458,7 +1541,7 @@ format:
     <div class="ch-dir-hero-stats">
       <div class="ch-hero-stat"><span class="ch-hs-val">36</span><span class="ch-hs-lbl">County hubs</span></div>
       <div class="ch-hero-stat"><span class="ch-hs-val">', fmt_val(statewide_base$pop_psu_2026[1], "integer"), '</span><span class="ch-hs-lbl">Oregon population (PSU 2026)</span></div>
-      <div class="ch-hero-stat"><span class="ch-hs-val">7</span><span class="ch-hs-lbl">Integrated datasets</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">8</span><span class="ch-hs-lbl">Integrated datasets</span></div>
       <div class="ch-hero-stat"><span class="ch-hs-val">196</span><span class="ch-hs-lbl">Public school districts</span></div>
     </div>
   </header>

@@ -1,0 +1,124 @@
+---
+title: "Oregon Unemployment Rates, Underutilization & Seasonal Swings by County (BLS LAUS / FRED)"
+date: 2026-12-31
+topic: "Economy"
+domain: "economy"
+subtopic: "Unemployment & Labor Force"
+hub_tier: "flagship"
+agency: "U.S. Bureau of Labor Statistics & FRED"
+grain: "County"
+coverage: "1990–2026 (Oct 2026 prelim counties)"
+categories:
+  - "Economy"
+  - "U.S. Bureau of Labor Statistics"
+  - "FRED"
+  - "County"
+description: "Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts."
+image: ../../assets/og/oregon-unemployment.png
+page-layout: full
+resources:
+  - oregon-unemployment.csv
+  - dictionary.csv
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+```
+
+```{r}
+#| label: meta-bar
+dataset_meta_bar(
+  csv_path     = "oregon-unemployment.csv",
+  agency       = "U.S. Bureau of Labor Statistics & FRED",
+  coverage     = "1990–2026 (Oct 2026 prelim counties)",
+  grain        = "County (36 Oregon counties)",
+  updated      = "2026-12-31",
+  county_spine = TRUE
+)
+```
+
+```{r}
+#| label: links-box
+dataset_links_box(
+  briefs = list(
+    list(
+      title = "Unemployment Across Oregon's 36 Counties",
+      url   = "/projects/oregon-unemployment/"
+    )
+  ),
+  script_path  = c(
+    "projects/oregon-unemployment/01_download_data.R",
+    "projects/oregon-unemployment/data_prep.R"
+  ),
+  source_url   = "https://www.bls.gov/lau/",
+  source_label = "U.S. Bureau of Labor Statistics (LAUS & State Alternative Measures) & Federal Reserve Bank of St. Louis (FRED)",
+  source_date  = "Nov 2026 Oregon SA · Oct 2026 prelim counties · 2026 Q3 U-6"
+)
+```
+
+## Overview
+
+This master 36-county dataset compiles Oregon county unemployment rates, trailing 12-month averages, labor force totals, 1990–2026 historical cycle milestones, normal-year January-through-December seasonal curves, and post-2019 shifts from U.S. Bureau of Labor Statistics (BLS) Local Area Unemployment Statistics (LAUS) records. All rate and percent-change columns (`*_pct`) are stored on a `0–100` percentage scale, and all percentage-point difference columns (`*_pp`) represent arithmetic differences between two percentage rates.
+
+This file uses the standard `36counties.org` Oregon county spine (`fips` and `county_name`) so you can join it directly to other county-level datasets on the site. Companion time-series files in the [Oregon Unemployment project folder](https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-unemployment/clean) on GitHub include `oregon_laus_county_monthly.csv` (1990–Oct 2026 monthly county NSA series), `oregon_laus_county_annual.csv` (1990–2025 annual M13 series), `oregon_state_us_monthly.csv` (1990–Nov 2026 Oregon SA/NSA and U.S. FRED monthly benchmarks), and `oregon_u6_underutilization.csv` (2003 Q4–2026 Q3 Oregon and U.S. U-1 through U-6 measures).
+
+## Load Directly in R or Python
+
+::: {.panel-tabset}
+
+### R
+
+```r
+library(readr)
+
+unemp <- read_csv(
+  "https://36counties.org/data/oregon-unemployment/oregon-unemployment.csv",
+  col_types = cols(fips = col_character())
+)
+```
+
+### Python
+
+```python
+import pandas as pd
+
+unemp = pd.read_csv(
+    "https://36counties.org/data/oregon-unemployment/oregon-unemployment.csv",
+    dtype={"fips": str},
+)
+```
+
+:::
+
+## Data Dictionary
+
+```{r}
+#| label: dictionary
+dataset_dictionary("dictionary.csv")
+```
+
+::: {.callout-warning}
+### Known Limitations and Caveats
+
+- **October 2025 federal government shutdown gap:** No Current Population Survey household interviews were collected for October 2025 due to the lapse in federal appropriations. All monthly October 2025 LAUS observations remain blank (`NA`), `latest_yoy_pp` is `NA` for October 2026, and `unemp_2025_11mo_avg_pct` is an 11-month average excluding October 2025.
+- **Statewide vs. county timing offset:** Oregon statewide LAUS and FRED U.S. benchmarks run through November 2026, while county LAUS runs through preliminary October 2026 (subject to annual BLS benchmark revision).
+- **Not seasonally adjusted county data:** BLS publishes county-level LAUS series strictly without seasonal adjustment. Comparing single-month snapshots conflates economic conditions with winter-to-summer swings; use `latest_12mo_avg_pct` for county-to-county comparisons.
+- **Small-county volatility:** Eight of Oregon's 36 counties have populations under 15,000 (`small_county_flag == TRUE`), and small headcount shifts can move monthly rates sharply.
+:::
+
+## Changelog
+
+::: {.changelog}
+- **2026-12-31:** Initial cleaned 36-county Oregon unemployment dataset published on `36counties.org/data/`.
+:::
+
+```{r}
+#| label: citation
+dataset_citation_box(
+  title   = "Oregon Unemployment Rates, Underutilization & Seasonal Swings by County (BLS LAUS / FRED)",
+  sources = "U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics, 1990–2026; State Alternative Measures of Labor Underutilization, 2003–2026 Q3) and Federal Reserve Bank of St. Louis (FRED)",
+  date    = "2026-12-31"
+)
+```

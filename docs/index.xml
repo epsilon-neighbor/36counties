@@ -18,7 +18,16 @@
 <width>144</width>
 </image>
 <generator>quarto-1.10.19</generator>
-<lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 08:00:00 GMT</lastBuildDate>
+<item>
+  <title>Unemployment Across Oregon’s 36 Counties</title>
+  <link>https://36counties.org/projects/oregon-unemployment/</link>
+  <description><![CDATA[ Track monthly unemployment rates, broader U-6 underutilization, and seasonal swings across Oregon and all 36 counties from 1990 to 2026. ]]></description>
+  <category>Economy</category>
+  <guid>https://36counties.org/projects/oregon-unemployment/</guid>
+  <pubDate>Thu, 31 Dec 2026 08:00:00 GMT</pubDate>
+  <media:content url="https://36counties.org/assets/og/oregon-unemployment.png" medium="image" type="image/png" height="76" width="144"/>
+</item>
 <item>
   <title>SNAP Participation and Food Benefits Across Oregon’s 36 Counties</title>
   <link>https://36counties.org/projects/oregon-snap/</link>

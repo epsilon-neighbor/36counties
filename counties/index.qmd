@@ -1,6 +1,6 @@
 ---
 pagetitle: "Oregon County Hubs"
-description: "Browse evergreen public data hubs for all 36 Oregon counties: population, income, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts."
+description: "Browse evergreen public data hubs for all 36 Oregon counties: population, income, unemployment, SNAP, child care, kindergarten immunizations, juvenile referrals, state parks, shelter beds, and all 196 public school districts."
 image: ../assets/og/site-default.png
 page-layout: full
 toc: false
@@ -27,7 +27,7 @@ format:
     <div class="ch-dir-hero-stats">
       <div class="ch-hero-stat"><span class="ch-hs-val">36</span><span class="ch-hs-lbl">County hubs</span></div>
       <div class="ch-hero-stat"><span class="ch-hs-val">4,308,388</span><span class="ch-hs-lbl">Oregon population (PSU 2026)</span></div>
-      <div class="ch-hero-stat"><span class="ch-hs-val">7</span><span class="ch-hs-lbl">Integrated datasets</span></div>
+      <div class="ch-hero-stat"><span class="ch-hs-val">8</span><span class="ch-hs-lbl">Integrated datasets</span></div>
       <div class="ch-hero-stat"><span class="ch-hs-val">196</span><span class="ch-hs-lbl">Public school districts</span></div>
     </div>
   </header>

@@ -72,6 +72,33 @@ DOMAIN_BY_SLUG = {d["slug"]: d for d in DOMAINS}
 # Any new dataset can declare `domain`, `subtopic`, `hub_tier` in its YAML front matter,
 # or add a full County Hub benchmark/card spec here.
 COUNTY_HUB_SPECS: dict[str, dict[str, object]] = {
+    "oregon-unemployment": {
+        "domain": "economy",
+        "subtopic": "Unemployment & Labor Force",
+        "hub_tier": "flagship",
+        "hub_mode": "county",
+        "deep_link_param": "county",
+        "county_hub_benchmark": {
+            "id": "unemp_12mo_avg_pct",
+            "label": "Unemployment Rate (12-Mo Avg)",
+            "short_label": "Unemployment",
+            "column": "latest_12mo_avg_pct",
+            "format": "pct_1",
+            "low_label": "Lower rate",
+            "high_label": "Higher rate",
+            "unit": "% of labor force",
+            "vintage": "Nov 2025–Oct 2026",
+        },
+        "county_hub_metrics": [
+            "latest_12mo_avg_pct",
+            "latest_unemp_rate_pct",
+            "latest_labor_force",
+            "unemp_2019_avg",
+            "chg_2019_to_latest12mo_pp",
+            "typical_seasonal_swing_pp",
+            "lf_10yr_pct_chg_2015_2025",
+        ],
+    },
     "oregon-snap": {
         "domain": "housing",
         "subtopic": "Food Security & SNAP",

@@ -90,7 +90,7 @@ ul.task-list li input[type="checkbox"] {
     const options = {
       valueNames: ['listing-title','listing-date','listing-topic','listing-domain','listing-subtopic','listing-geography','listing-so_what','listing-highlight','listing-cta','listing-track','listing-path','listing-description','listing-lead_summary','listing-featured','listing-evergreen','listing-evergreen_order','listing-evergreen_label','listing-evergreen_scope','listing-evergreen_cadence',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-track","listing-domain","listing-subtopic","listing-geography","listing-evergreen","listing-so_what","listing-description","listing-lead_summary","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-evergreen_order","listing-evergreen_label","listing-evergreen_scope","listing-evergreen_cadence","listing-featured","listing-body-classes"],
+      searchColumns: ["listing-project","listing-execute","listing-website","listing-format","listing-engines","listing-language","listing-filters","listing-title","listing-pagetitle","listing-date","listing-categories","listing-topic","listing-track","listing-domain","listing-subtopic","listing-geography","listing-evergreen","listing-so_what","listing-description","listing-lead_summary","listing-image","listing-highlight","listing-cta","listing-page-layout","listing-resources","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-evergreen_order","listing-evergreen_label","listing-evergreen_scope","listing-evergreen_cadence","listing-body-classes","listing-featured"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -256,27 +256,41 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 </div>
 <div id="listing-statement-cards" class="quarto-listing quarto-listing-container-custom">
 
-<a class="statement-card statement-lead" href="./projects/oregon-snap/" aria-label="SNAP Participation and Food Benefits Across Oregon's 36 Counties">
+<a class="statement-card statement-lead" href="./projects/oregon-unemployment/" aria-label="Unemployment Across Oregon's 36 Counties">
 <div class="sl-main">
 <div class="sl-meta-row">
 <span class="sl-badges">
 <span class="sl-badge">Featured Brief</span>
 <span class="sc-tracker-badge">Core Tracker</span>
 </span>
-<span class="sc-topic">Families &amp; Food Security · ODHS / USDA FNS</span>
+<span class="sc-topic">Economy · BLS LAUS &amp; U-6</span>
 </div>
-<p class="sc-statement"><span class="sc-hl">Nearly 1 in 4 Oregon children</span> receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26.</p>
+<p class="sc-statement">Oregon's unemployment rate has run above the U.S. mark in <span class="sc-hl">70% of months since 1990</span>, standing at 4.7% versus 4.0% nationally in November 2026.</p>
 </div>
 <div class="sl-aside">
-<p class="sl-deck">Eight years of federal and state SNAP records trace two distinct contractions across all 36 Oregon counties, from the March 2023 Emergency Allotment expiration to 2025–26 work rules. Look up your county's rates and trends.</p>
+<p class="sl-deck">Thirty-five years of federal labor statistics track how Oregon's unemployment rate runs above the U.S. in 70% of months, how broader U-6 underemployment tracks 4 points higher, and why rural seasonal swings complicate single-month county comparisons.</p>
 <div class="sc-footer">
-<span class="sc-date">Dec 26, 2026</span>
+<span class="sc-date">Dec 31, 2026</span>
 <span class="sc-cta">Explore your county →</span>
 </div>
 </div>
 </a>
 
 <div class="statement-grid has-expand" data-sc-grid="">
+
+<a class="statement-card" href="./projects/oregon-snap/" aria-label="SNAP Participation and Food Benefits Across Oregon's 36 Counties">
+<div>
+<div class="sc-meta-row">
+<span class="sc-tracker-badge">Core Tracker</span>
+<span class="sc-topic">Families &amp; Food Security · ODHS / USDA FNS</span>
+</div>
+<p class="sc-statement"><span class="sc-hl">Nearly 1 in 4 Oregon children</span> receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26.</p>
+</div>
+<div class="sc-footer">
+<span class="sc-date">Dec 26, 2026</span>
+<span class="sc-cta">Explore your county →</span>
+</div>
+</a>
 
 <a class="statement-card track-b" href="./projects/oregon-state-parks-map/" aria-label="Mapping All 342 Oregon State Park Sites">
 <div>
@@ -348,7 +362,7 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 </div>
 </a>
 
-<a class="statement-card" href="./projects/juvenile-referrals/" aria-label="Demographic Breakdown of Oregon's Juvenile Referrals by County">
+<a class="statement-card sc-hidden" data-sc-overflow="true" href="./projects/juvenile-referrals/" aria-label="Demographic Breakdown of Oregon's Juvenile Referrals by County">
 <div>
 <div class="sc-meta-row">
 
@@ -378,9 +392,9 @@ Interactive dashboards, visual summaries, and cleaned datasets built directly fr
 
 </div>
 
-<div class="sc-expand-bar" data-sc-expand-bar="" data-initial="6" data-batch="6" data-total-all="8">
-<button type="button" class="sc-expand-btn" data-sc-expand-btn="" aria-expanded="false">Show 1 more brief</button>
-<span class="sc-expand-count" data-sc-expand-count="">Showing 7 of 8 briefs</span>
+<div class="sc-expand-bar" data-sc-expand-bar="" data-initial="6" data-batch="6" data-total-all="9">
+<button type="button" class="sc-expand-btn" data-sc-expand-btn="" aria-expanded="false">Show all 2 remaining briefs</button>
+<span class="sc-expand-count" data-sc-expand-count="">Showing 7 of 9 briefs</span>
 </div>
 <script>
 (function () {
@@ -426,7 +440,7 @@ sync();
 <span class="eyebrow-title">Core Oregon Trackers</span>
 <span class="eyebrow-meta">Updated on agency release schedules</span>
 </div>
-<div class="tracker-list tracker-count-2">
+<div class="tracker-list tracker-count-3">
 
 <a class="tracker-card tracker-hue-navy" href="./projects/oregon-school-enrollment/" aria-label="K–12 School Enrollment">
 <div class="tc-top">
@@ -450,6 +464,19 @@ sync();
 <div class="tc-meta">
 <span class="tc-scope">36 counties · Nov 2026</span>
 <span class="tc-cadence">Quarterly / Annual (ODHS &amp; FNS)</span>
+</div>
+
+</a>
+
+<a class="tracker-card tracker-hue-teal" href="./projects/oregon-unemployment/" aria-label="Unemployment">
+<div class="tc-top">
+<span class="tc-title">Unemployment</span>
+<span class="tc-arrow" aria-hidden="true">→</span>
+</div>
+
+<div class="tc-meta">
+<span class="tc-scope">36 counties · Oct 2026</span>
+<span class="tc-cadence">Quarterly / Annual (BLS)</span>
 </div>
 
 </a>

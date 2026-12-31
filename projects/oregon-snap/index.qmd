@@ -14,7 +14,6 @@ evergreen_order: 2
 evergreen_label: "SNAP Participation"
 evergreen_scope: "36 counties · Nov 2026"
 evergreen_cadence: "Quarterly / Annual (ODHS & FNS)"
-featured: true
 so_what: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."
 description: "Nearly 1 in 4 Oregon children receive SNAP after a $73.5M monthly benefit drop in 2023 and a 15% caseload drop in 2025–26."
 lead_summary: "Eight years of federal and state SNAP records trace two distinct contractions across all 36 Oregon counties, from the March 2023 Emergency Allotment expiration to 2025–26 work rules. Look up your county's rates and trends."

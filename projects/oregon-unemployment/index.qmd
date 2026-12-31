@@ -1,0 +1,453 @@
+---
+title: "Unemployment Across Oregon's 36 Counties"
+pagetitle: "Oregon Unemployment by County"
+date: 2026-12-31
+categories:
+  - Economy
+topic: "Economy · BLS LAUS & U-6"
+track: a
+domain: economy
+subtopic: "Unemployment & Labor Force"
+geography: county
+evergreen: true
+evergreen_order: 3
+evergreen_label: "Unemployment"
+evergreen_scope: "36 counties · Oct 2026"
+evergreen_cadence: "Quarterly / Annual (BLS)"
+featured: true
+so_what: "Oregon's unemployment rate has run above the U.S. mark in 70% of months since 1990, standing at 4.7% versus 4.0% nationally in November 2026."
+description: "Track monthly unemployment rates, broader U-6 underutilization, and seasonal swings across Oregon and all 36 counties from 1990 to 2026."
+lead_summary: "Thirty-five years of federal labor statistics track how Oregon's unemployment rate runs above the U.S. in 70% of months, how broader U-6 underemployment tracks 4 points higher, and why rural seasonal swings complicate single-month county comparisons."
+image: ../../assets/og/oregon-unemployment.png
+highlight: "70% of months since 1990"
+cta: "Explore your county →"
+page-layout: full
+resources:
+  - clean/oregon_county_summary.csv
+  - clean/oregon_laus_county_monthly.csv
+  - clean/oregon_state_us_monthly.csv
+  - clean/oregon_u6_underutilization.csv
+  - unemp_bundle.js
+  - dashboard.js
+  - dashboard.css
+---
+
+```{r}
+#| label: setup
+#| include: false
+source("../../R/setup.R")
+source("build_data_bundle.R")
+
+if (!file.exists("unemp_bundle.js") ||
+    file.mtime("clean/oregon_county_summary.csv") > file.mtime("unemp_bundle.js") ||
+    file.mtime("build_data_bundle.R") > file.mtime("unemp_bundle.js")) {
+  build_unemp_bundle()
+}
+
+cty_s <- readr::read_csv("clean/oregon_county_summary.csv",
+                         col_types = readr::cols(fips = readr::col_character()),
+                         show_col_types = FALSE)
+st_m  <- readr::read_csv("clean/oregon_state_us_monthly.csv", show_col_types = FALSE)
+u6    <- readr::read_csv("clean/oregon_u6_underutilization.csv", show_col_types = FALSE)
+
+st_latest <- st_m |> dplyr::filter(!is.na(or_sa_unemp_rate_pct)) |> dplyr::slice_tail(n = 1)
+u6_or     <- u6 |> dplyr::filter(geography == "Oregon")
+u6_latest <- u6_or |> dplyr::slice_tail(n = 1)
+u6_min_gap   <- min(u6_or$u6_minus_u3_pp, na.rm = TRUE)
+u6_max_gap   <- max(u6_or$u6_minus_u3_pp, na.rm = TRUE)
+u6_min_ratio <- min(u6_or$u6_pct / u6_or$u3_pct, na.rm = TRUE)
+u6_max_ratio <- max(u6_or$u6_pct / u6_or$u3_pct, na.rm = TRUE)
+st_gap    <- st_m |> dplyr::filter(!is.na(or_minus_us_unemp_sa_pp)) |>
+  dplyr::summarise(mean_gap = mean(or_minus_us_unemp_sa_pp), pct_above = mean(or_minus_us_unemp_sa_pp > 0) * 100)
+metro_chg <- median(cty_s$chg_2019_to_latest12mo_pp[cty_s$peer_tier == "Urban (Metropolitan)"])
+front_chg <- median(cty_s$chg_2019_to_latest12mo_pp[cty_s$peer_tier == "Rural-Frontier"])
+grant_sw  <- cty_s$typical_seasonal_swing_pp[cty_s$county_name == "Grant"]
+wash_sw   <- cty_s$typical_seasonal_swing_pp[cty_s$county_name == "Washington"]
+```
+
+```{r}
+#| label: banner
+#| echo: false
+source_banner(
+  snapshot     = "Nov 2026 Oregon SA · Oct 2026 (prelim) Counties · 2026 Q3 U-6",
+  sources      = paste0(
+    'U.S. Bureau of Labor Statistics <a href="https://www.bls.gov/lau/" target="_blank">Local Area Unemployment Statistics (LAUS)</a> &amp; ',
+    '<a href="https://www.bls.gov/lau/stalt.htm" target="_blank">State Alternative Measures (U-1 to U-6)</a>; ',
+    'Federal Reserve Bank of St. Louis <a href="https://fred.stlouisfed.org/" target="_blank">FRED</a>'
+  ),
+  csv          = "clean/oregon_county_summary.csv",
+  data_slug    = "oregon-unemployment",
+  short_source = "U.S. Bureau of Labor Statistics LAUS & State Alternative Measures (1990–2026)"
+)
+```
+
+Since 1990, Oregon's seasonally adjusted unemployment rate has run higher than the U.S. rate in **`r sprintf("%.0f%%", st_gap$pct_above)` of months**, standing at **`r sprintf("%.1f%%", st_latest$or_sa_unemp_rate_pct)`** in November 2026 compared with **`r sprintf("%.1f%%", st_latest$us_unemp_sa_pct)`** nationally and **`r sprintf("%.1f%%", u6_latest$u6_pct)`** under the broader U-6 measure that adds involuntary part-time and marginally attached workers. Across Oregon's 36 counties, raw monthly rates are not seasonally adjusted, so normal-year winter-to-summer swings span from less than one point in Washington County to nearly seven points in Grant County. This tracker pairs trailing 12-month county averages with a 35-year monthly history so local communities can compare like with like.
+
+::: {.takeaways}
+In Plain Language
+
+<div class="takeaway-grid cols-2">
+<div class="takeaway-card">
+<div class="tk-title">Moderate Cooling in 35-Year Context, With Urban Areas Up Most Since 2019.</div>
+<p class="tk-detail">Since 1990, Oregon's unemployment rate has averaged <strong>`r sprintf("+%.2f", st_gap$mean_gap)` percentage points</strong> above the United States, running higher in <strong>`r sprintf("%.0f%%", st_gap$pct_above)` of months</strong>. The 2025 to 2026 uptick eased to <strong>`r sprintf("%.1f%%", st_latest$or_sa_unemp_rate_pct)`</strong> in November 2026, well below the 2009 peak of 11.1 percent and the 2020 peak of 13.7 percent. Broader U-6 underutilization sits <strong>`r sprintf("%.1f", u6_latest$u6_minus_u3_pp)` percentage points</strong> above U-3. Across peer tiers, median county rates are now tightly clustered near 5 percent because urban metro counties rose <strong>`r sprintf("+%.1f", metro_chg)` points</strong> from 2019, compared with <strong>`r sprintf("+%.1f", front_chg)` points</strong> in rural frontier counties.</p>
+</div>
+
+<div class="takeaway-card">
+<div class="tk-title">Rural Seasonality Makes Single-Month County Headlines Easy to Misread.</div>
+<p class="tk-detail">County unemployment rates from BLS are not seasonally adjusted. In typical non-recession years, Grant County swings <strong>`r sprintf("%.1f", grant_sw)` percentage points</strong> from its January peak to its September trough, while Washington County moves just <strong>`r sprintf("%.1f", wash_sw)` percentage points</strong>. Defaulting comparisons to trailing 12-month averages puts agricultural, timber, coastal, and metropolitan counties on an equal footing. Note that October 2025 is blank across all BLS labor force series because no household survey occurred during the federal government shutdown.</p>
+</div>
+</div>
+:::
+
+<details class="acronyms-box">
+<summary>Abbreviations &amp; Acronyms</summary>
+
+- **BLS** U.S. Bureau of Labor Statistics
+- **CPS** Current Population Survey (monthly federal household survey)
+- **FRED** Federal Reserve Economic Data (St. Louis Fed)
+- **LAUS** Local Area Unemployment Statistics
+- **LF** Civilian labor force (employed plus unemployed residents)
+- **MSA** Metropolitan Statistical Area
+- **NBER** National Bureau of Economic Research (official U.S. recession dates)
+- **NSA** Not Seasonally Adjusted
+- **OMB** U.S. Office of Management and Budget (peer-tier classifications)
+- **(P)** Preliminary monthly estimate subject to BLS benchmark revision
+- **pct. pts. / pts** Percentage points (arithmetic difference between two percentage rates)
+- **PSU PRC** Portland State University Population Research Center
+- **SA** Seasonally Adjusted
+- **U-3** Official headline unemployment rate (jobless and actively looking in the past four weeks)
+- **U-6** Broadest labor underutilization rate (U-3 plus marginally attached workers and people working part-time for economic reasons)
+
+</details>
+
+```{=html}
+<link rel="stylesheet" href="dashboard.css" />
+
+<div class="ue-app" id="ue-top">
+  <div class="ue-tabs-eyebrow">Explore 3 views of this data</div>
+  <div class="ue-tabs" role="tablist" aria-label="Oregon unemployment dashboard views">
+    <button type="button" class="ue-tab-btn active" data-tab="v1" role="tab" aria-selected="true" aria-controls="panel-v1">
+      <span class="tab-title">County Dashboard</span>
+      <span class="tab-sub">My county first · Tile map &amp; all 36 counties</span>
+    </button>
+    <button type="button" class="ue-tab-btn" data-tab="v2" role="tab" aria-selected="false" aria-controls="panel-v2">
+      <span class="tab-title">Statewide Trends</span>
+      <span class="tab-sub">Oregon vs. U.S. · Post-2019 county shifts</span>
+    </button>
+    <button type="button" class="ue-tab-btn" data-tab="v3" role="tab" aria-selected="false" aria-controls="panel-v3">
+      <span class="tab-title">Rural Seasonality</span>
+      <span class="tab-sub">Winter-to-summer swings &amp; 35-year shift</span>
+    </button>
+  </div>
+
+  <!-- VIEW 1: MY COUNTY -->
+  <section id="panel-v1" class="ue-panel active" role="tabpanel">
+    <div class="ue-controls" data-deep-link-controls="1">
+      <div class="ue-ctrl-group">
+        <label class="ue-ctrl-label" for="ue-county-select">County</label>
+        <select id="ue-county-select" class="ue-select" data-param="county" aria-label="Select Oregon county"></select>
+        <span id="ue-peer-badge" class="ue-peer-badge"></span>
+      </div>
+      <span id="ue-county-meta" class="ue-meta-note"></span>
+    </div>
+
+    <div id="ue-county-kpis" class="ue-kpi-grid"></div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title" id="ue-hist-title">County Unemployment Rate (1990–2026)</h3>
+          <p class="ue-card-sub" id="ue-hist-sub"></p>
+        </div>
+        <div class="ue-seg-group" role="group" aria-label="Time window">
+          <button type="button" class="ue-seg-btn active" data-cty-range="1990">1990–2026</button>
+          <button type="button" class="ue-seg-btn" data-cty-range="2007">2007–2026</button>
+          <button type="button" class="ue-seg-btn" data-cty-range="2019">2019–2026</button>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#C05621;"></span>Selected county 12-mo avg</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#E2875E; height:2px;"></span>Selected county monthly NSA</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#94A3B8;"></span>Oregon statewide NSA</span>
+      </div>
+      <div id="ue-cty-history" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon County Unemployment History"></div>
+      <div class="how-to-read">
+        The thin apricot line traces raw monthly unemployment (not seasonally adjusted), so winter peaks and summer troughs stand out clearly. The bold apricot line shows the trailing 12-month average, smoothing seasonal swings for fairer comparison against Oregon statewide (gray line). The dashed vertical line marks October 2025, permanently blank due to the federal government shutdown.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Typical Seasonal Rhythm (Jan–Dec)</h3>
+          <p class="ue-card-sub" id="ue-seas-sub"></p>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#C05621;"></span>Selected county</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#94A3B8;"></span>Oregon median</span>
+      </div>
+      <div id="ue-cty-seasonal" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon County Typical Seasonal Rhythm"></div>
+      <div class="how-to-read">
+        Shows the median monthly unemployment rate during normal, non-shock years (2015–2019 and 2022–2024), excluding 2020–2021 pandemic swings and the 2025 shutdown gap.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Historical Cycle Milestones</h3>
+          <p class="ue-card-sub">Monthly NSA peaks and lows compared with the current 12-month average.</p>
+        </div>
+      </div>
+      <div id="ue-cty-cycles" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon County Cycle Milestones"></div>
+      <div class="how-to-read">
+        Places today's trailing 12-month average alongside the county's 2008–2011 Great Recession peak, 2019 annual average, April 2020 shock peak, and 2021–2024 post-pandemic low.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">36-County Oregon Tile Map</h3>
+          <p class="ue-card-sub">Each equal-size tile prints its exact county value. Click any county tile to update the county profile above.</p>
+        </div>
+        <div class="ue-seg-group" role="group" aria-label="Tile map metric">
+          <button type="button" class="ue-seg-btn active" data-map-metric="rate_12mo">12-Mo Avg Rate</button>
+          <button type="button" class="ue-seg-btn" data-map-metric="swing_pp">Seasonal Swing</button>
+          <button type="button" class="ue-seg-btn" data-map-metric="chg_2019_pp">vs. 2019 (pct. pts.)</button>
+          <button type="button" class="ue-seg-btn" data-map-metric="lf_10yr_pct">10-Yr LF (%)</button>
+        </div>
+      </div>
+      <div class="ue-chart-wrap">
+        <div id="ue-tile-grid" class="ue-tile-grid" role="group" aria-label="Oregon county tile cartogram"></div>
+        <div id="ue-tile-scale" class="ue-tile-scale"></div>
+      </div>
+      <div class="how-to-read">
+        Equal-area tiles prevent large frontier counties from visually dominating smaller metro counties. Every tile pairs shading with its exact numeric value so the map remains readable in grayscale.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">36-County Master Comparison Table</h3>
+          <p class="ue-card-sub">Click any column header to sort, or click a county name to update the county profile above.</p>
+        </div>
+      </div>
+      <div class="ue-table-tools">
+        <input id="ue-table-search" class="ue-search-input" type="text" placeholder="Search county, region, or tier..." />
+        <div class="ue-seg-group" role="group" aria-label="Filter by OMB peer tier">
+          <button type="button" class="ue-seg-btn active" data-tier-filter="all">All 36</button>
+          <button type="button" class="ue-seg-btn" data-tier-filter="Urban (Metropolitan)">Metro (15)</button>
+          <button type="button" class="ue-seg-btn" data-tier-filter="Micropolitan">Micro (13)</button>
+          <button type="button" class="ue-seg-btn" data-tier-filter="Rural-Frontier">Frontier (8)</button>
+        </div>
+      </div>
+      <div class="ue-table-scroll" data-export-table="1" data-export-title="Oregon 36 Counties Unemployment">
+        <table class="ue-table" id="ue-table">
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="name">County</th>
+              <th class="sortable" data-sort="peer">Tier</th>
+              <th class="sortable num" data-sort="rate_12mo">12-Mo Avg</th>
+              <th class="sortable num" data-sort="rank_12mo">Rank</th>
+              <th class="sortable num" data-sort="latest_rate">Oct 2026 (P)</th>
+              <th class="sortable num" data-sort="swing_pp">Swing (pct. pts.)</th>
+              <th class="sortable num" data-sort="chg_2019_pp">vs. 2019 (pct. pts.)</th>
+              <th class="sortable num" data-sort="lf_2025">2025 LF</th>
+              <th class="sortable num" data-sort="lf_10yr_pct">10-Yr LF</th>
+            </tr>
+          </thead>
+          <tbody id="ue-table-body"></tbody>
+        </table>
+      </div>
+      <p class="ue-table-note">(P) Preliminary BLS monthly estimate, not seasonally adjusted. Historical trailing 12-month windows overlapping October 2025 contain 11 months because no federal household survey was collected during the shutdown; the current Nov 2025–Oct 2026 window contains all 12 months.</p>
+    </div>
+  </section>
+
+  <!-- VIEW 2: STATEWIDE TRENDS -->
+  <section id="panel-v2" class="ue-panel" role="tabpanel">
+    <div id="ue-state-kpis" class="ue-kpi-grid"></div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Official Unemployment Rate (U-3): Oregon vs. U.S.</h3>
+          <p class="ue-card-sub">U-3 is the official baseline rate agencies use to benchmark unemployment; the softer U-6 lines add people working part-time for economic reasons or marginally attached to the labor force.</p>
+        </div>
+        <div class="ue-seg-group" role="group" aria-label="U-3 time window">
+          <button type="button" class="ue-seg-btn active" data-sw-u3-range="1990">1990–2026</button>
+          <button type="button" class="ue-seg-btn" data-sw-u3-range="2003">2003–2026</button>
+          <button type="button" class="ue-seg-btn" data-sw-u3-range="2019">2019–2026</button>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#C05621;"></span>Oregon U-3 (SA)</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="border-top:2.5px dashed #64748B; height:0;"></span>U.S. U-3 (SA)</span>
+        <span class="ue-leg-item" style="opacity:0.65;"><span class="ue-leg-line" style="background:#94A3B8; height:2px;"></span>Oregon U-6 (4-qtr / 11-mo avg)</span>
+        <span class="ue-leg-item" style="opacity:0.65;"><span class="ue-leg-line" style="border-top:2px dotted #94A3B8; height:0;"></span>U.S. U-6 (4-qtr avg)</span>
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#EFECE4; border:1px solid #D8D3C6;"></span>U.S. recession (NBER)</span>
+      </div>
+      <div id="ue-state-u3-chart" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon vs US Official Unemployment U-3"></div>
+      <p class="ue-chart-caption"><strong>Expanded U-6 note:</strong> The greyed-out lines show U-6 (solid for Oregon, dotted for the U.S.), which adds marginally attached and involuntary part-time workers. Oregon's U-6 rate follows the same 2003–2026 trend closely, running between <strong>`r sprintf("%.1f", u6_min_gap)` and `r sprintf("%.1f", u6_max_gap)` percentage points</strong> (`r sprintf("%.1f", u6_min_ratio)`× to `r sprintf("%.1f", u6_max_ratio)`×) higher than U-3.</p>
+      <div class="how-to-read">
+        U-3 is the standard headline unemployment rate that federal and state agencies use as their primary benchmark. It counts residents who are out of work, available to take a job, and actively looked for work in the past four weeks. U-6 is a broader measure of labor underutilization shown in softer gray: it starts with U-3 and adds workers who want full-time work but are working part-time for economic reasons, plus marginally attached workers who looked within the past year. Both U-3 lines are seasonally adjusted so month-to-month shifts reflect real economic changes rather than predictable calendar swings. Shaded bands mark official U.S. recessions from NBER. Historically, Oregon's gap above the national rate widens during economic downturns, such as 2001–2003 and 2008–2011, and narrows or disappears late in expansions, such as 2016–2019. The dashed vertical line marks October 2025, permanently blank due to the federal government shutdown.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Post-2019 Unemployment Shift Across All 36 Counties</h3>
+          <p class="ue-card-sub">Change in percentage points from each county's 2019 annual average to its trailing 12-month average. Click any county to open the county profile.</p>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#1E293B;"></span>Urban (Metropolitan)</span>
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#3D6B7E;"></span>Micropolitan</span>
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#E2875E;"></span>Rural-Frontier</span>
+      </div>
+      <div id="ue-chg2019-chart" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon 36 Counties Post-2019 Unemployment Shift"></div>
+      <div class="ue-table-scroll" style="margin-top:0.9rem;" data-export-table="1" data-export-title="Oregon Post-2019 Unemployment Shift by County">
+        <table class="ue-table" id="ue-chg2019-table">
+          <thead>
+            <tr>
+              <th class="num">#</th>
+              <th class="sortable" data-sort="name">Peer Tier / County</th>
+              <th class="sortable" data-sort="region">Region</th>
+              <th class="sortable num" data-sort="rate_2019">2019 Avg</th>
+              <th class="sortable num" data-sort="rate_12mo">Current 12-Mo</th>
+              <th class="sortable num" data-sort="chg_2019_pp">Shift (pct. pts.)</th>
+              <th class="sortable num" data-sort="lf_19_25_pct">2019–25 LF</th>
+            </tr>
+          </thead>
+          <tbody id="ue-chg2019-table-body"></tbody>
+        </table>
+      </div>
+      <div class="how-to-read">
+        Positive values mean a county's trailing 12-month average is higher than its 2019 annual average; negative values mean it is lower. Counties are grouped and indented under their OMB peer tier with tier medians on each header row. Click any column header to sort counties within each group. Urban metro counties saw the largest median rise (+1.2 pct. pts.), led by Portland Metro, while Eastern Oregon's rural frontier counties saw the smallest (+0.2 pct. pts.), compressing the urban-rural gap. Keep the starting baseline in mind: metro counties started near historic lows in 2019, whereas Eastern Oregon counties started higher.
+      </div>
+    </div>
+  </section>
+
+  <!-- VIEW 3: RURAL SEASONALITY -->
+  <section id="panel-v3" class="ue-panel" role="tabpanel">
+    <div id="ue-seas-kpis" class="ue-kpi-grid"></div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Monthly Calendar Cycle by Peer Tier (Jan–Dec)</h3>
+          <p class="ue-card-sub">Winter slowdowns in logging, farming, construction, and tourism push rural rates up in January, while summer hiring brings them close to metro levels by September.</p>
+        </div>
+        <div class="ue-seg-group" role="group" aria-label="Spotlight county overlay">
+          <button type="button" class="ue-seg-btn active" data-seas-overlay="none">Peer Tiers Only</button>
+          <button type="button" class="ue-seg-btn" data-seas-overlay="benton">+ Benton (July peak)</button>
+          <button type="button" class="ue-seg-btn" data-seas-overlay="grant">+ Grant (6.8 pct. pts. swing)</button>
+        </div>
+      </div>
+      <div id="ue-seas-cal-legend" class="ue-legend"></div>
+      <div id="ue-seas-calendar-chart" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon Monthly Unemployment Seasonality by Peer Tier"></div>
+      <div class="how-to-read">
+        Each line plots the median monthly unemployment rate during normal, non-shock years (2015–2019 and 2022–2024). Metro counties (soft dotted line) stay relatively flat because health care, tech, finance, and government jobs run year-round. Rural-frontier counties (bold apricot line) rise sharply in winter and drop steeply from May through September during wildfire, harvest, and tourism seasons. Use the toggle to overlay Benton County, Oregon's only county peaking in July around Oregon State University's summer break, or Grant County, Oregon's widest seasonal swing.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Normal-Year Seasonal Swing Across All 36 Counties</h3>
+          <p class="ue-card-sub">Median gap in percentage points between each county's highest and lowest month (2015–2019 and 2022–2024). Click any county to open the county profile.</p>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#C05621;"></span>Rural-Frontier (8)</span>
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#94A3B8;"></span>Micropolitan (13)</span>
+        <span class="ue-leg-item"><span class="ue-leg-swatch" style="background:#CBD5E1;"></span>Urban Metro (15)</span>
+      </div>
+      <div id="ue-seas-rank-chart" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon 36 Counties Normal-Year Seasonal Swings"></div>
+      <div class="how-to-read">
+        Longer bars indicate wider winter-to-summer swings in raw monthly unemployment. Because single-month county headlines capture these calendar swings directly, trailing 12-month averages provide a fairer county-to-county comparison.
+      </div>
+    </div>
+
+    <div class="ue-card">
+      <div class="ue-card-head">
+        <div>
+          <h3 class="ue-card-title">Rural Seasonality Has Cut in Half Since the 1990s (1990–2024)</h3>
+          <p class="ue-card-sub">Annual median within-year unemployment swing by OMB peer tier. Rural swings remain more than twice metro swings, yet far milder than a generation ago.</p>
+        </div>
+      </div>
+      <div class="ue-legend">
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#C05621;"></span>Rural-Frontier (8 counties)</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="background:#94A3B8; height:2px;"></span>Micropolitan (13 counties)</span>
+        <span class="ue-leg-item"><span class="ue-leg-line" style="border-top:2px dotted #94A3B8; height:0;"></span>Urban Metro (15 counties)</span>
+      </div>
+      <div id="ue-seas-era-chart" class="ue-chart-wrap" data-export-chart="1" data-export-title="Oregon Annual Seasonal Unemployment Swings 1990-2024"></div>
+      <div class="ue-table-scroll" style="margin-top:0.85rem;" data-export-table="1" data-export-title="Oregon Rural-Frontier Seasonal Unemployment Swing by Era">
+        <table class="ue-table" id="ue-seas-era-table">
+          <thead>
+            <tr>
+              <th>Rural-Frontier County</th>
+              <th class="num">1990s Median</th>
+              <th class="num">2000–2007</th>
+              <th class="num">2015–19 &amp; 2022–24</th>
+              <th class="num">2024</th>
+              <th class="num">Change (90s to Recent)</th>
+            </tr>
+          </thead>
+          <tbody id="ue-seas-era-table-body"></tbody>
+        </table>
+      </div>
+      <p class="ue-table-note">Annual swings are shown in percentage points (pts). Calendar year 2025 is excluded because October 2025 is missing from BLS LAUS data.</p>
+      <div class="how-to-read">
+        Each point measures the median peak-minus-trough gap across counties in that tier for a given calendar year. Shaded bands mark 2008–2009 and 2020, when national recession and pandemic shocks drove large within-year swings. Over the long arc, gradual shifts from winter-shutdown logging and seasonal wood products toward year-round health care, local government, retail, and service work cut rural seasonality roughly in half. The table lists all 8 Rural-Frontier counties sorted by recent normal-year swing.
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="unemp_bundle.js"></script>
+<script src="dashboard.js"></script>
+```
+
+#### Notes and Data Limitations
+
+::: {style="font-size: 0.85em;"}
+- **October 2025 federal government shutdown gap:** No Current Population Survey household interviews were collected for October 2025 due to the lapse in federal appropriations. BLS cannot collect October 2025 retroactively; all monthly October 2025 LAUS observations remain blank (`NA`). Official 2025 annual averages are 11-month averages excluding October 2025, and trailing 12-month county windows overlapping October 2025 contain 11 months.
+- **Statewide vs. county timing offset:** Oregon statewide LAUS (`area_type_code = A`) and FRED U.S. benchmarks run through November 2026, while county LAUS (`area_type_code = F`) runs through preliminary October 2026. Across 440 historical months from January 1990 through September 2026, summed county labor force totals match statewide NSA totals within a median of 3 workers and maximum of 16 workers. In preliminary October 2026, the county sum differs from the revised statewide total by 853 workers.
+- **Small-county volatility:** Eight of Oregon's 36 counties have populations under 15,000, and several have labor forces near or below 1,000 workers. In a county with 1,000 workers, just 10 people entering or leaving unemployment shifts the monthly rate by a full percentage point. Small counties are flagged in the County Dashboard header, and trailing 12-month averages are recommended over single-month snapshots.
+- **Not seasonally adjusted county data:** BLS publishes county-level LAUS series strictly without seasonal adjustment. Comparing single-month snapshots across counties conflates economic conditions with seasonal tourism, harvest, and winter timber cycles.
+- **Broader labor market participation and group quarters:** Working-age labor force participation rates (overall 16+ vs. prime-age 25–54), age structure effects, educational attainment gradients, and Census correctional group-quarters denominator flags are tracked separately in a planned companion brief using annual Census ACS 5-Year data.
+- **Downloads:** [County Summary CSV](/data/oregon-unemployment/oregon-unemployment.csv) · [County Monthly CSV (1990–2026)](clean/oregon_laus_county_monthly.csv) · [Statewide Monthly CSV](clean/oregon_state_us_monthly.csv) · [Oregon & U.S. U-6 CSV](clean/oregon_u6_underutilization.csv)
+:::
+
+```{r}
+#| label: data-repo-callout
+#| echo: false
+data_repo_box(
+  slug        = "oregon-unemployment",
+  title       = "Oregon Unemployment Rates, Underutilization & Seasonal Swings by County (BLS LAUS / FRED)",
+  grain       = "County (36 counties)",
+  coverage    = "1990–2026 (Oct 2026 prelim counties · Nov 2026 Oregon SA)",
+  description = "Master 36-county BLS LAUS unemployment summary with trailing 12-month averages, 1990–2026 cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts on the standard Oregon county FIPS spine."
+)
+```
+
+#### Changelog
+
+::: {style="font-size: 0.85em;"}
+- **2026-12-31:** First published on 36 Counties as a Core Oregon Tracker covering BLS LAUS (1990–Nov 2026 statewide; 1990–Oct 2026 counties), BLS State Alternative Measures U-1 through U-6 (2003 Q1–2026 Q3), and FRED U.S. benchmarks.
+:::
+
+```{r}
+#| label: citation
+#| echo: false
+citation_box(
+  title   = "Unemployment Across Oregon's 36 Counties",
+  sources = "U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics, 1990–2026; State Alternative Measures of Labor Underutilization, 2003–2026 Q3) and Federal Reserve Bank of St. Louis (FRED)",
+  date    = "2026-12-31",
+  slug    = "oregon-unemployment"
+)
+```

@@ -1,0 +1,60 @@
+column_name,type,plain_language_description,notes_or_caveats
+fips,character,5-digit Oregon county FIPS code,Zero-padded text code from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve standard formatting.
+county_name,character,Oregon county name,Title Case county name across all 36 Oregon counties.
+slug,character,URL-safe lowercase county slug,Matches /counties/<slug>/ hub URLs on 36counties.org.
+abbr,character,4-character county abbreviation,Used for compact labels on the 36-county equal-area tile cartogram.
+tile_x,integer,Horizontal grid coordinate for tile cartogram,Column position (1 to 8) on the Oregon 8x6 equal-area tile map.
+tile_y,integer,Vertical grid coordinate for tile cartogram,Row position (1 to 6) on the Oregon 8x6 equal-area tile map.
+region,character,Oregon geographic region label,Grouped into 7 regional buckets for dashboard summaries.
+peer_tier,character,County population density tier,"One of: Urban (Metropolitan), Micropolitan, or Rural-Frontier based on OMB Bulletin No. 23-01."
+small_county_flag,logical,Small-population county flag,TRUE when pop_psu_2026 is under 15000 residents. Monthly unemployment rates in small counties shift sharply with small headcount changes.
+pop_psu_2016,integer,Certified county population in July 2016,Portland State University Population Research Center (PSU PRC) certified estimate.
+pop_psu_2026,integer,Certified county population in July 2026,Portland State University Population Research Center (PSU PRC) statutory certified estimate.
+pop_10yr_pct_chg_pct,numeric,10-year population percent change (2016 to 2026),Percentage on a 0-100 scale (e.g. 5.2 means +5.2%). Derived from PSU PRC certified estimates.
+latest_month,date,Latest monthly county BLS LAUS observation date,ISO date (YYYY-MM-DD) for the first day of the latest county release month (2026-10-01).
+latest_is_prelim,logical,Preliminary BLS monthly estimate flag,TRUE when latest_month is a preliminary estimate subject to subsequent BLS benchmark revision.
+latest_labor_force,integer,Civilian labor force in latest_month,Employed plus unemployed residents age 16+ from BLS LAUS (not seasonally adjusted).
+latest_employed,integer,Employed residents in latest_month,BLS LAUS county employment estimate (not seasonally adjusted).
+latest_unemployed,integer,Unemployed residents in latest_month,BLS LAUS residents without work who are available and actively looking (not seasonally adjusted).
+latest_unemp_rate_pct,numeric,Monthly unemployment rate in latest_month,Percentage on a 0-100 scale (e.g. 4.4 means 4.4%). Not seasonally adjusted; prefer latest_12mo_avg_pct for county-to-county comparisons.
+latest_yoy_pp,numeric,Year-over-year unemployment rate change in percentage points,Arithmetic difference versus the same month one year earlier. NA for October 2026 because October 2025 was not collected during the federal government shutdown.
+latest_12mo_avg_pct,numeric,Trailing 12-month average unemployment rate,Percentage on a 0-100 scale (e.g. 5.32 means 5.32%). Smooths normal seasonal swings for fairer county-to-county comparison.
+latest_n_months_12mo,integer,Number of valid months in trailing 12-month average,12 for the Nov 2025-Oct 2026 window; historical windows overlapping October 2025 contain 11 months.
+latest_gap_vs_state_pp,numeric,Latest monthly county minus Oregon statewide NSA rate in percentage points,Arithmetic difference between county latest_unemp_rate_pct and Oregon statewide not-seasonally-adjusted rate in the same month.
+rank_latest_12mo_avg,integer,County rank on trailing 12-month average unemployment rate,Rank 1 to 36 across Oregon counties (1 = highest unemployment rate).
+lf_1990_avg,integer,1990 annual average civilian labor force,BLS LAUS annual average (period M13).
+lf_2000_avg,integer,2000 annual average civilian labor force,BLS LAUS annual average (period M13).
+lf_2015_avg,integer,2015 annual average civilian labor force,BLS LAUS annual average (period M13).
+lf_2019_avg,integer,2019 annual average civilian labor force,BLS LAUS annual average (period M13); pre-pandemic baseline.
+lf_2024_avg,integer,2024 annual average civilian labor force,BLS LAUS annual average (period M13).
+lf_2025_avg,integer,2025 annual average civilian labor force,BLS LAUS 11-month average excluding October 2025 due to the federal government shutdown.
+unemp_1990_avg,numeric,1990 annual average unemployment rate,Percentage on a 0-100 scale from BLS LAUS period M13.
+unemp_2000_avg,numeric,2000 annual average unemployment rate,Percentage on a 0-100 scale from BLS LAUS period M13.
+unemp_2015_avg,numeric,2015 annual average unemployment rate,Percentage on a 0-100 scale from BLS LAUS period M13.
+unemp_2019_avg,numeric,2019 annual average unemployment rate,Percentage on a 0-100 scale from BLS LAUS period M13; pre-pandemic baseline.
+unemp_2024_avg,numeric,2024 annual average unemployment rate,Percentage on a 0-100 scale from BLS LAUS period M13.
+unemp_2025_11mo_avg_pct,numeric,2025 unemployment rate 11-month average,Percentage on a 0-100 scale excluding October 2025 because no federal household survey occurred during the shutdown.
+lf_10yr_pct_chg_2015_2025,numeric,10-year labor force percent change (2015 to 2025),Percentage on a 0-100 scale (e.g. 2.7 means +2.7%).
+lf_pct_chg_2019_2025,numeric,Post-2019 labor force percent change (2019 to 2025),Percentage on a 0-100 scale comparing 2025 11-month average to 2019 annual average.
+gr_peak_pct,numeric,Great Recession peak monthly unemployment rate (2008-2011),Percentage on a 0-100 scale; highest not-seasonally-adjusted monthly rate between 2008 and 2011.
+gr_peak_date,date,Date of Great Recession peak monthly rate,ISO date (YYYY-MM-DD) for the county's 2008-2011 peak month.
+covid_peak_pct,numeric,COVID-19 shock peak monthly unemployment rate (2020),Percentage on a 0-100 scale; highest not-seasonally-adjusted monthly rate in calendar year 2020.
+covid_peak_date,date,Date of COVID-19 shock peak monthly rate,ISO date (YYYY-MM-DD) for the county's 2020 peak month.
+postcovid_trough_pct,numeric,Post-pandemic low monthly unemployment rate (2021-2024),Percentage on a 0-100 scale; lowest not-seasonally-adjusted monthly rate between 2021 and 2024.
+postcovid_trough_date,date,Date of post-pandemic low monthly rate,ISO date (YYYY-MM-DD) for the county's 2021-2024 trough month.
+typical_seasonal_swing_pp,numeric,Typical normal-year seasonal unemployment swing in percentage points,Median within-year peak-minus-trough gap across non-shock years (2015-2019 and 2022-2024).
+typical_peak_month,integer,Typical highest unemployment month (1 to 12),Modal peak month across normal non-shock years (2015-2019 and 2022-2024); 1 = January.
+typical_trough_month,integer,Typical lowest unemployment month (1 to 12),Modal trough month across normal non-shock years (2015-2019 and 2022-2024).
+seas_m01,numeric,Normal-year median unemployment rate in January,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m02,numeric,Normal-year median unemployment rate in February,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m03,numeric,Normal-year median unemployment rate in March,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m04,numeric,Normal-year median unemployment rate in April,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m05,numeric,Normal-year median unemployment rate in May,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m06,numeric,Normal-year median unemployment rate in June,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m07,numeric,Normal-year median unemployment rate in July,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m08,numeric,Normal-year median unemployment rate in August,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m09,numeric,Normal-year median unemployment rate in September,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m10,numeric,Normal-year median unemployment rate in October,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m11,numeric,Normal-year median unemployment rate in November,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+seas_m12,numeric,Normal-year median unemployment rate in December,Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).
+chg_2019_to_latest12mo_pp,numeric,Change from 2019 annual average to current trailing 12-month average in percentage points,Arithmetic difference (latest_12mo_avg_pct minus unemp_2019_avg). Positive values indicate higher unemployment than in 2019.

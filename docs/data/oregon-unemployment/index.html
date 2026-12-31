@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.19">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-12-31">
+<meta name="description" content="Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts.">
+
+<title>Oregon Unemployment Rates, Underutilization &amp; Seasonal Swings by County (BLS LAUS / FRED) – 36 Counties</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../">
+<link href="../../assets/favicon.svg" rel="icon" type="image/svg+xml">
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-1ff33f6f0a21a1123e00f4c72d1a3566.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../site_libs/bootstrap/bootstrap-bd9aadd1e90005c8fb4da326f7b032ac.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+<link rel="apple-touch-icon" sizes="180x180" href="../../assets/favicon-180.png">
+
+
+<meta property="og:title" content="Oregon Unemployment Rates, Underutilization &amp; Seasonal Swings by County (BLS LAUS / FRED) – 36 Counties">
+<meta property="og:description" content="Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts.">
+<meta property="og:image" content="https://36counties.org/assets/og/oregon-unemployment.png">
+<meta property="og:site_name" content="36 Counties">
+<meta property="og:image:height" content="630">
+<meta property="og:image:width" content="1200">
+<meta name="twitter:title" content="Oregon Unemployment Rates, Underutilization &amp; Seasonal Swings by County (BLS LAUS / FRED) – 36 Counties">
+<meta name="twitter:description" content="Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts.">
+<meta name="twitter:image" content="https://36counties.org/assets/og/oregon-unemployment.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image-height" content="630">
+<meta name="twitter:image-width" content="1200">
+<link rel="canonical" href="https://36counties.org/data/oregon-unemployment/">
+<script type="application/ld+json" data-36c-jsonld="1">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "Oregon Unemployment Rates, Underutilization & Seasonal Swings by County (BLS LAUS / FRED)",
+  "description": "Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts.",
+  "url": "https://36counties.org/data/oregon-unemployment/",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "isAccessibleForFree": true,
+  "creator": {
+    "@type": "Organization",
+    "name": "36 Counties",
+    "url": "https://36counties.org"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "Oregon"
+  },
+  "dateModified": "2026-12-31",
+  "temporalCoverage": "1990–2026 (Oct 2026 prelim counties)",
+  "keywords": [
+    "Economy",
+    "U.S. Bureau of Labor Statistics",
+    "FRED",
+    "County"
+  ],
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://36counties.org/data/oregon-unemployment/oregon-unemployment.csv"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/csv",
+      "contentUrl": "https://36counties.org/data/oregon-unemployment/dictionary.csv"
+    }
+  ]
+}
+</script>
+</head>
+
+<body class="nav-fixed quarto-light">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a href="../../" class="navbar-brand navbar-brand-logo">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo light-content">
+    <img src="../../assets/favicon.svg" alt="" class="navbar-logo dark-content">
+    </a>
+    <a class="navbar-brand" href="../../">
+    <span class="navbar-title">36 Counties</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../"> 
+<span class="menu-text">Reports</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../data/"> 
+<span class="menu-text">Datasets</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../counties/"> 
+<span class="menu-text">County Hubs</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="../../rss.html"> <i class="bi bi-rss" role="img" aria-label="RSS Feed">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/epsilon-neighbor/36counties"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Oregon Unemployment Rates, Underutilization &amp; Seasonal Swings by County (BLS LAUS / FRED)</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">Economy</div>
+    <div class="quarto-category">U.S. Bureau of Labor Statistics</div>
+    <div class="quarto-category">FRED</div>
+    <div class="quarto-category">County</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Master 36-county Oregon unemployment dataset with trailing 12-month averages, 1990–2026 historical cycle milestones, normal-year Jan–Dec seasonal profiles, and post-2019 shifts.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta column-page">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 31, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-meta-bar">
+<div class="dm-cell">
+<div class="dm-label">Source Agency</div>
+<div class="dm-value">U.S. Bureau of Labor Statistics &amp; FRED</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Time Coverage</div>
+<div class="dm-value">1990–2026 (Oct 2026 prelim counties)</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Geographic Grain</div>
+<div class="dm-value">County (36 Oregon counties)</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Last Updated</div>
+<div class="dm-value">2026-12-31</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">Dimensions</div>
+<div class="dm-value">36 rows × 59 cols</div>
+</div>
+<div class="dm-cell">
+<div class="dm-label">File Size</div>
+<div class="dm-value">12.0 KB</div>
+</div>
+</div>
+<div class="data-download-row">
+<a href="oregon-unemployment.csv" download="" class="btn btn-primary data-dl-btn">⬇ Download CSV</a>
+<span class="data-spine-badge">Standard Oregon County Spine: <code>fips</code>, <code>county_name</code></span>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-links-box">
+<div class="dl-head">Provenance &amp; Linked Briefs</div>
+<ul class="dl-list">
+<li>
+<strong>Used in 36 Counties brief(s): </strong>
+<a href="../../projects/oregon-unemployment/">Unemployment Across Oregon's 36 Counties</a>
+
+</li>
+<li>
+<strong>Cleaning scripts: </strong>
+<a href="https://github.com/epsilon-neighbor/36counties/blob/main/projects/oregon-unemployment/01_download_data.R" target="_blank">
+<code>projects/oregon-unemployment/01_download_data.R</code>
+ ↗
+</a>
+ · 
+<a href="https://github.com/epsilon-neighbor/36counties/blob/main/projects/oregon-unemployment/data_prep.R" target="_blank">
+<code>projects/oregon-unemployment/data_prep.R</code>
+ ↗
+</a>
+
+</li>
+<li>
+<strong>Original agency source: </strong>
+<a href="https://www.bls.gov/lau/" target="_blank">U.S. Bureau of Labor Statistics (LAUS &amp; State Alternative Measures) &amp; Federal Reserve Bank of St. Louis (FRED) ↗</a>
+<span class="dl-muted"> (Nov 2026 Oregon SA · Oct 2026 prelim counties · 2026 Q3 U-6)</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<section id="overview" class="level2">
+<h2 class="anchored" data-anchor-id="overview">Overview</h2>
+<p>This master 36-county dataset compiles Oregon county unemployment rates, trailing 12-month averages, labor force totals, 1990–2026 historical cycle milestones, normal-year January-through-December seasonal curves, and post-2019 shifts from U.S. Bureau of Labor Statistics (BLS) Local Area Unemployment Statistics (LAUS) records. All rate and percent-change columns (<code>*_pct</code>) are stored on a <code>0–100</code> percentage scale, and all percentage-point difference columns (<code>*_pp</code>) represent arithmetic differences between two percentage rates.</p>
+<p>This file uses the standard <code>36counties.org</code> Oregon county spine (<code>fips</code> and <code>county_name</code>) so you can join it directly to other county-level datasets on the site. Companion time-series files in the <a href="https://github.com/epsilon-neighbor/36counties/tree/main/projects/oregon-unemployment/clean">Oregon Unemployment project folder</a> on GitHub include <code>oregon_laus_county_monthly.csv</code> (1990–Oct 2026 monthly county NSA series), <code>oregon_laus_county_annual.csv</code> (1990–2025 annual M13 series), <code>oregon_state_us_monthly.csv</code> (1990–Nov 2026 Oregon SA/NSA and U.S. FRED monthly benchmarks), and <code>oregon_u6_underutilization.csv</code> (2003 Q4–2026 Q3 Oregon and U.S. U-1 through U-6 measures).</p>
+</section>
+<section id="load-directly-in-r-or-python" class="level2">
+<h2 class="anchored" data-anchor-id="load-directly-in-r-or-python">Load Directly in R or Python</h2>
+<div class="tabset-margin-container"></div><div class="panel-tabset">
+<ul class="nav nav-tabs" role="tablist"><li class="nav-item" role="presentation"><a class="nav-link active" id="tabset-1-1-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-1" role="tab" aria-controls="tabset-1-1" aria-selected="true" href="">R</a></li><li class="nav-item" role="presentation"><a class="nav-link" id="tabset-1-2-tab" data-bs-toggle="tab" data-bs-target="#tabset-1-2" role="tab" aria-controls="tabset-1-2" aria-selected="false" href="">Python</a></li></ul>
+<div class="tab-content">
+<div id="tabset-1-1" class="tab-pane active" role="tabpanel" aria-labelledby="tabset-1-1-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>unemp <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://36counties.org/data/oregon-unemployment/oregon-unemployment.csv"</span>,</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col_types =</span> <span class="fu">cols</span>(<span class="at">fips =</span> <span class="fu">col_character</span>())</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="tabset-1-2" class="tab-pane" role="tabpanel" aria-labelledby="tabset-1-2-tab">
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>unemp <span class="op">=</span> pd.read_csv(</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="st">"https://36counties.org/data/oregon-unemployment/oregon-unemployment.csv"</span>,</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    dtype<span class="op">=</span>{<span class="st">"fips"</span>: <span class="bu">str</span>},</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</div>
+</div>
+</section>
+<section id="data-dictionary" class="level2">
+<h2 class="anchored" data-anchor-id="data-dictionary">Data Dictionary</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div class="data-dict-wrap">
+
+<table class="data-dict-table caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th">Column Name</th>
+<th data-quarto-table-cell-role="th">Type</th>
+<th data-quarto-table-cell-role="th">Plain-Language Description</th>
+<th data-quarto-table-cell-role="th">Notes or Caveats</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td class="dd-col"><code>fips</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">5-digit Oregon county FIPS code</td>
+<td class="dd-notes">Zero-padded text code from 41001 (Baker) through 41071 (Yamhill). Read as text to preserve standard formatting.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>county_name</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Oregon county name</td>
+<td class="dd-notes">Title Case county name across all 36 Oregon counties.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>slug</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">URL-safe lowercase county slug</td>
+<td class="dd-notes">Matches /counties/&lt;slug&gt;/ hub URLs on 36counties.org.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>abbr</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">4-character county abbreviation</td>
+<td class="dd-notes">Used for compact labels on the 36-county equal-area tile cartogram.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>tile_x</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Horizontal grid coordinate for tile cartogram</td>
+<td class="dd-notes">Column position (1 to 8) on the Oregon 8x6 equal-area tile map.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>tile_y</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Vertical grid coordinate for tile cartogram</td>
+<td class="dd-notes">Row position (1 to 6) on the Oregon 8x6 equal-area tile map.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>region</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">Oregon geographic region label</td>
+<td class="dd-notes">Grouped into 7 regional buckets for dashboard summaries.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>peer_tier</code></td>
+<td class="dd-type"><code>character</code></td>
+<td class="dd-desc">County population density tier</td>
+<td class="dd-notes">One of: Urban (Metropolitan), Micropolitan, or Rural-Frontier based on OMB Bulletin No. 23-01.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>small_county_flag</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Small-population county flag</td>
+<td class="dd-notes">TRUE when pop_psu_2026 is under 15000 residents. Monthly unemployment rates in small counties shift sharply with small headcount changes.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>pop_psu_2016</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Certified county population in July 2016</td>
+<td class="dd-notes">Portland State University Population Research Center (PSU PRC) certified estimate.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>pop_psu_2026</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Certified county population in July 2026</td>
+<td class="dd-notes">Portland State University Population Research Center (PSU PRC) statutory certified estimate.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>pop_10yr_pct_chg_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">10-year population percent change (2016 to 2026)</td>
+<td class="dd-notes">Percentage on a 0-100 scale (e.g. 5.2 means +5.2%). Derived from PSU PRC certified estimates.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>latest_month</code></td>
+<td class="dd-type"><code>date</code></td>
+<td class="dd-desc">Latest monthly county BLS LAUS observation date</td>
+<td class="dd-notes">ISO date (YYYY-MM-DD) for the first day of the latest county release month (2026-10-01).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>latest_is_prelim</code></td>
+<td class="dd-type"><code>logical</code></td>
+<td class="dd-desc">Preliminary BLS monthly estimate flag</td>
+<td class="dd-notes">TRUE when latest_month is a preliminary estimate subject to subsequent BLS benchmark revision.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>latest_labor_force</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Civilian labor force in latest_month</td>
+<td class="dd-notes">Employed plus unemployed residents age 16+ from BLS LAUS (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>latest_employed</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Employed residents in latest_month</td>
+<td class="dd-notes">BLS LAUS county employment estimate (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>latest_unemployed</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Unemployed residents in latest_month</td>
+<td class="dd-notes">BLS LAUS residents without work who are available and actively looking (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>latest_unemp_rate_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Monthly unemployment rate in latest_month</td>
+<td class="dd-notes">Percentage on a 0-100 scale (e.g. 4.4 means 4.4%). Not seasonally adjusted; prefer latest_12mo_avg_pct for county-to-county comparisons.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>latest_yoy_pp</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Year-over-year unemployment rate change in percentage points</td>
+<td class="dd-notes">Arithmetic difference versus the same month one year earlier. NA for October 2026 because October 2025 was not collected during the federal government shutdown.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>latest_12mo_avg_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Trailing 12-month average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale (e.g. 5.32 means 5.32%). Smooths normal seasonal swings for fairer county-to-county comparison.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>latest_n_months_12mo</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Number of valid months in trailing 12-month average</td>
+<td class="dd-notes">12 for the Nov 2025-Oct 2026 window; historical windows overlapping October 2025 contain 11 months.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>latest_gap_vs_state_pp</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Latest monthly county minus Oregon statewide NSA rate in percentage points</td>
+<td class="dd-notes">Arithmetic difference between county latest_unemp_rate_pct and Oregon statewide not-seasonally-adjusted rate in the same month.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>rank_latest_12mo_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">County rank on trailing 12-month average unemployment rate</td>
+<td class="dd-notes">Rank 1 to 36 across Oregon counties (1 = highest unemployment rate).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>lf_1990_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">1990 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS annual average (period M13).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>lf_2000_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">2000 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS annual average (period M13).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>lf_2015_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">2015 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS annual average (period M13).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>lf_2019_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">2019 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS annual average (period M13); pre-pandemic baseline.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>lf_2024_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">2024 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS annual average (period M13).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>lf_2025_avg</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">2025 annual average civilian labor force</td>
+<td class="dd-notes">BLS LAUS 11-month average excluding October 2025 due to the federal government shutdown.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>unemp_1990_avg</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">1990 annual average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale from BLS LAUS period M13.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>unemp_2000_avg</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">2000 annual average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale from BLS LAUS period M13.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>unemp_2015_avg</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">2015 annual average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale from BLS LAUS period M13.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>unemp_2019_avg</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">2019 annual average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale from BLS LAUS period M13; pre-pandemic baseline.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>unemp_2024_avg</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">2024 annual average unemployment rate</td>
+<td class="dd-notes">Percentage on a 0-100 scale from BLS LAUS period M13.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>unemp_2025_11mo_avg_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">2025 unemployment rate 11-month average</td>
+<td class="dd-notes">Percentage on a 0-100 scale excluding October 2025 because no federal household survey occurred during the shutdown.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>lf_10yr_pct_chg_2015_2025</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">10-year labor force percent change (2015 to 2025)</td>
+<td class="dd-notes">Percentage on a 0-100 scale (e.g. 2.7 means +2.7%).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>lf_pct_chg_2019_2025</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Post-2019 labor force percent change (2019 to 2025)</td>
+<td class="dd-notes">Percentage on a 0-100 scale comparing 2025 11-month average to 2019 annual average.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>gr_peak_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Great Recession peak monthly unemployment rate (2008-2011)</td>
+<td class="dd-notes">Percentage on a 0-100 scale; highest not-seasonally-adjusted monthly rate between 2008 and 2011.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>gr_peak_date</code></td>
+<td class="dd-type"><code>date</code></td>
+<td class="dd-desc">Date of Great Recession peak monthly rate</td>
+<td class="dd-notes">ISO date (YYYY-MM-DD) for the county's 2008-2011 peak month.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>covid_peak_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">COVID-19 shock peak monthly unemployment rate (2020)</td>
+<td class="dd-notes">Percentage on a 0-100 scale; highest not-seasonally-adjusted monthly rate in calendar year 2020.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>covid_peak_date</code></td>
+<td class="dd-type"><code>date</code></td>
+<td class="dd-desc">Date of COVID-19 shock peak monthly rate</td>
+<td class="dd-notes">ISO date (YYYY-MM-DD) for the county's 2020 peak month.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>postcovid_trough_pct</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Post-pandemic low monthly unemployment rate (2021-2024)</td>
+<td class="dd-notes">Percentage on a 0-100 scale; lowest not-seasonally-adjusted monthly rate between 2021 and 2024.</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>postcovid_trough_date</code></td>
+<td class="dd-type"><code>date</code></td>
+<td class="dd-desc">Date of post-pandemic low monthly rate</td>
+<td class="dd-notes">ISO date (YYYY-MM-DD) for the county's 2021-2024 trough month.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>typical_seasonal_swing_pp</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Typical normal-year seasonal unemployment swing in percentage points</td>
+<td class="dd-notes">Median within-year peak-minus-trough gap across non-shock years (2015-2019 and 2022-2024).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>typical_peak_month</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Typical highest unemployment month (1 to 12)</td>
+<td class="dd-notes">Modal peak month across normal non-shock years (2015-2019 and 2022-2024); 1 = January.</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>typical_trough_month</code></td>
+<td class="dd-type"><code>integer</code></td>
+<td class="dd-desc">Typical lowest unemployment month (1 to 12)</td>
+<td class="dd-notes">Modal trough month across normal non-shock years (2015-2019 and 2022-2024).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m01</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in January</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m02</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in February</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m03</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in March</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m04</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in April</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m05</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in May</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m06</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in June</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m07</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in July</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m08</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in August</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m09</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in September</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m10</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in October</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>seas_m11</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in November</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="even">
+<td class="dd-col"><code>seas_m12</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Normal-year median unemployment rate in December</td>
+<td class="dd-notes">Percentage on a 0-100 scale across 2015-2019 and 2022-2024 (not seasonally adjusted).</td>
+</tr>
+<tr class="odd">
+<td class="dd-col"><code>chg_2019_to_latest12mo_pp</code></td>
+<td class="dd-type"><code>numeric</code></td>
+<td class="dd-desc">Change from 2019 annual average to current trailing 12-month average in percentage points</td>
+<td class="dd-notes">Arithmetic difference (latest_12mo_avg_pct minus unemp_2019_avg). Positive values indicate higher unemployment than in 2019.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-warning callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Warning</span>Known Limitations and Caveats
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<ul>
+<li><strong>October 2025 federal government shutdown gap:</strong> No Current Population Survey household interviews were collected for October 2025 due to the lapse in federal appropriations. All monthly October 2025 LAUS observations remain blank (<code>NA</code>), <code>latest_yoy_pp</code> is <code>NA</code> for October 2026, and <code>unemp_2025_11mo_avg_pct</code> is an 11-month average excluding October 2025.</li>
+<li><strong>Statewide vs.&nbsp;county timing offset:</strong> Oregon statewide LAUS and FRED U.S. benchmarks run through November 2026, while county LAUS runs through preliminary October 2026 (subject to annual BLS benchmark revision).</li>
+<li><strong>Not seasonally adjusted county data:</strong> BLS publishes county-level LAUS series strictly without seasonal adjustment. Comparing single-month snapshots conflates economic conditions with winter-to-summer swings; use <code>latest_12mo_avg_pct</code> for county-to-county comparisons.</li>
+<li><strong>Small-county volatility:</strong> Eight of Oregon’s 36 counties have populations under 15,000 (<code>small_county_flag == TRUE</code>), and small headcount shifts can move monthly rates sharply.</li>
+</ul>
+</div>
+</div>
+</section>
+<section id="changelog" class="level2">
+<h2 class="anchored" data-anchor-id="changelog">Changelog</h2>
+<div class="changelog">
+<ul>
+<li><strong>2026-12-31:</strong> Initial cleaned 36-county Oregon unemployment dataset published on <code>36counties.org/data/</code>.</li>
+</ul>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div class="citation-box">
+<div class="cite-head">
+<span class="cite-label">Cite this dataset</span>
+<button type="button" class="export-btn cite-copy-btn" data-copy-citation="1">Copy citation</button>
+</div>
+<p class="cite-text">36 Counties (2026). "Oregon Unemployment Rates, Underutilization &amp; Seasonal Swings by County (BLS LAUS / FRED)" [Dataset]. Cleaned from U.S. Bureau of Labor Statistics (Local Area Unemployment Statistics, 1990–2026; State Alternative Measures of Labor Underutilization, 2003–2026 Q3) and Federal Reserve Bank of St. Louis (FRED). https://36counties.org/data/oregon-unemployment/<span data-access-date="1">.</span></p>
+<p class="cite-license">Cleaned datasets and documentation are licensed under CC-BY 4.0 with attribution to 36counties.org.</p>
+</div>
+</div>
+</div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/36counties\.org");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>36counties.org · Public data for every Oregon community</p>
+</div>   
+    <div class="nav-footer-center">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="../../data/">
+<p>Datasets</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../counties/">
+<p>County Hubs</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html">
+<p>About</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../about.html#corrections-policy">
+<p>Corrections</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="../../rss.html">
+<p>RSS</p>
+</a>
+  </li>  
+    <li class="nav-item">
+    <a class="nav-link" href="mailto:contact@36counties.org">
+<p>Contact</p>
+</a>
+  </li>  
+</ul>
+    </div>
+    <div class="nav-footer-right">
+<p>Built with Quarto &amp; R · Data CC-BY 4.0</p>
+</div>
+  </div>
+</footer>
+<script src="../../assets/deep-link.js"></script>
+<script src="../../assets/export-helpers.js"></script>
+<!-- Cloudflare Web Analytics --><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon="{&quot;token&quot;: &quot;4db2f705f7e543ddaee580e57759f67d&quot;}"></script><!-- End Cloudflare Web Analytics -->
+
+
+
+
+<script src="../../site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

@@ -362,6 +362,7 @@
         { key: "peer_tier", label: "Peer Tier", num: false, get: (c) => c.peer_tier },
         { key: "pop_psu_2026", label: "Pop (2026)", num: true, fmt: "integer", get: (c) => c.pop_psu_2026 },
         { key: "median_hh_income", label: "Med. Income", num: true, fmt: "currency_0", get: (c) => c.median_hh_income },
+        { key: "unemp_12mo_avg_pct", label: "Unemp. %", num: true, fmt: "pct_1", get: (c) => c.metrics.unemp_12mo_avg_pct },
         { key: "snap_pop_pct", label: "SNAP %", num: true, fmt: "pct_1", get: (c) => c.metrics.snap_pop_pct },
         { key: "child_care_access_0_2", label: "Care 0-2", num: true, fmt: "pct_0", get: (c) => c.metrics.child_care_access_0_2 },
         { key: "kinder_mmr2_pct", label: "MMR2 %", num: true, fmt: "pct_1", get: (c) => c.metrics.kinder_mmr2_pct },
@@ -395,6 +396,7 @@
             <td>${esc(tierLabel(c.peer_tier))}</td>
             <td class="num">${esc(fmt(c.pop_psu_2026, "integer"))}</td>
             <td class="num">${esc(fmt(c.median_hh_income, "currency_0"))}</td>
+            <td class="num">${esc(fmt(c.metrics.unemp_12mo_avg_pct, "pct_1"))}</td>
             <td class="num">${esc(fmt(c.metrics.snap_pop_pct, "pct_1"))}</td>
             <td class="num">${esc(fmt(c.metrics.child_care_access_0_2, "pct_0"))}</td>
             <td class="num">${esc(fmt(c.metrics.kinder_mmr2_pct, "pct_1"))}</td>
@@ -450,13 +452,13 @@
         const headers = [
           "fips", "county", "region", "peer_tier", "county_seat",
           "pop_psu_2026", "pop_10yr_pct_chg", "acs_median_hh_income_2024", "saipe_poverty_pct_2025",
-          "pep_pct_65plus_2025", "bls_unemp_rate_2025", "snap_pop_pct", "child_care_access_0_2",
+          "pep_pct_65plus_2025", "bls_unemp_rate_2025", "unemp_12mo_avg_pct", "snap_pop_pct", "child_care_access_0_2",
           "kinder_mmr2_pct", "juvenile_referral_rate", "state_parks_total_acres", "school_districts_serving"
         ];
         const rows = filteredCounties().map((c) => [
           c.fips, c.county, c.region, c.peer_tier, c.county_seat,
           c.pop_psu_2026, c.pop_10yr_pct_chg, c.median_hh_income, c.poverty_pct,
-          c.pct_65plus, c.unemp_rate, c.metrics.snap_pop_pct, c.metrics.child_care_access_0_2,
+          c.pct_65plus, c.unemp_rate, c.metrics.unemp_12mo_avg_pct, c.metrics.snap_pop_pct, c.metrics.child_care_access_0_2,
           c.metrics.kinder_mmr2_pct, c.metrics.juvenile_referral_rate, c.metrics.state_parks_total_acres, c.total_districts
         ]);
         downloadBlob(toCsv(headers, rows), "36counties-oregon-county-hubs.csv", "text/csv;charset=utf-8");
@@ -983,6 +985,7 @@
             <td><a href="/counties/${esc(c.slug)}/" style="color:${COLORS.navy};text-decoration:none;font-weight:${c.slug === slug || cmpIdx >= 0 ? "700" : "500"}">${esc(c.county)}</a>${tag}</td>
             <td class="num">${esc(fmt(c.pop_psu_2026, "integer"))}</td>
             <td class="num">${esc(fmt(c.median_hh_income, "currency_0"))}</td>
+            <td class="num">${esc(fmt(c.metrics.unemp_12mo_avg_pct, "pct_1"))}</td>
             <td class="num">${esc(fmt(c.metrics.snap_pop_pct, "pct_1"))}</td>
             <td class="num">${esc(fmt(c.metrics.child_care_access_0_2, "pct_0"))}</td>
             <td class="num">${esc(fmt(c.metrics.kinder_mmr2_pct, "pct_1"))}</td>
@@ -998,6 +1001,7 @@
             <th>County</th>
             <th class="num">Pop (2026)</th>
             <th class="num">Med. Income</th>
+            <th class="num">Unemp. %</th>
             <th class="num">SNAP %</th>
             <th class="num">Care 0-2</th>
             <th class="num">MMR2 %</th>
@@ -1073,10 +1077,10 @@
     const btnPeerCsv = document.getElementById("ch-btn-peer-csv");
     if (btnPeerCsv) {
       btnPeerCsv.addEventListener("click", () => {
-        const headers = ["fips", "county", "peer_tier", "pop_psu_2026", "median_hh_income", "snap_pop_pct", "child_care_access_0_2", "kinder_mmr2_pct", "juvenile_referral_rate", "state_parks_total_acres"];
+        const headers = ["fips", "county", "peer_tier", "pop_psu_2026", "median_hh_income", "unemp_12mo_avg_pct", "snap_pop_pct", "child_care_access_0_2", "kinder_mmr2_pct", "juvenile_referral_rate", "state_parks_total_acres"];
         const rows = getPeerRows().map((c) => [
           c.fips, c.county, c.peer_tier, c.pop_psu_2026, c.median_hh_income,
-          c.metrics.snap_pop_pct, c.metrics.child_care_access_0_2, c.metrics.kinder_mmr2_pct,
+          c.metrics.unemp_12mo_avg_pct, c.metrics.snap_pop_pct, c.metrics.child_care_access_0_2, c.metrics.kinder_mmr2_pct,
           c.metrics.juvenile_referral_rate, c.metrics.state_parks_total_acres
         ]);
         downloadBlob(toCsv(headers, rows), `36counties-${slug}-peers-${peerScope}.csv`, "text/csv;charset=utf-8");
