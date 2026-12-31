@@ -17,7 +17,22 @@ const isEvergreen = (item) =>
   item.evergreen === true || String(item.evergreen ?? "").trim().toLowerCase() === "true";
 const hrefFor = (item) => String(item.path ?? "").replace(/index\.html$/, "");
 const trackerLabel = (item) => String(item.evergreen_label ?? item.title ?? "").trim();
-const trackerKicker = (item) => String(item.subtopic ?? item.topic ?? "").trim();
+const TRACKER_HUES = ["navy", "apricot", "teal", "indigo", "ochre", "pine", "plum", "slate"];
+const trackerHue = (item, idx) => {
+  const override = String(item.evergreen_color ?? "").trim().toLowerCase();
+  if (override && TRACKER_HUES.includes(override)) return override;
+  const domain = String(item.domain ?? "").trim().toLowerCase();
+  const sub = String(item.subtopic ?? item.topic ?? "").trim().toLowerCase();
+  if (trackClassFor(item) === " track-b" || domain === "land-place") return "pine";
+  if (sub.includes("snap") || sub.includes("food")) return "apricot";
+  if (domain === "education") return "navy";
+  if (domain === "economy") return "teal";
+  if (domain === "demographics") return "indigo";
+  if (sub.includes("shelter") || sub.includes("homeless") || domain === "safety-justice") return "plum";
+  if (domain === "housing") return "ochre";
+  if (domain === "health") return "slate";
+  return TRACKER_HUES[idx % TRACKER_HUES.length];
+};
 const leadDeck = (item) => {
   const ls = String(item.lead_summary ?? "").trim();
   if (ls) return ls;
@@ -137,23 +152,21 @@ sync();
 <span class="eyebrow-title">Core Oregon Trackers</span>
 <span class="eyebrow-meta">Updated on agency release schedules</span>
 </div>
-<div class="tracker-list">
-<% for (const t of trackers) { %>
-<a class="tracker-card<%= trackClassFor(t) %>" href="<%= hrefFor(t) %>" aria-label="<%- trackerLabel(t) %>">
-<div class="tc-main">
-<div class="tc-kicker-row">
-<span class="tc-domain"><%- trackerKicker(t) %></span>
-<% if (t.evergreen_cadence) { %><span class="tc-sep" aria-hidden="true">·</span><span class="tc-cadence"><%- t.evergreen_cadence %></span><% } %>
+<div class="tracker-list tracker-count-<%= trackers.length %>">
+<% trackers.forEach((t, idx) => { %>
+<a class="tracker-card tracker-hue-<%= trackerHue(t, idx) %>" href="<%= hrefFor(t) %>" aria-label="<%- trackerLabel(t) %>">
+<div class="tc-top">
+<span class="tc-title"><%- trackerLabel(t) %></span>
+<span class="tc-arrow" aria-hidden="true">&rarr;</span>
 </div>
-<h3 class="tc-title"><%- trackerLabel(t) %></h3>
-</div>
-<% if (t.evergreen_scope) { %>
-<div class="tc-aside">
-<span class="tc-scope"><%- t.evergreen_scope %></span>
+<% if (t.evergreen_scope || t.evergreen_cadence) { %>
+<div class="tc-meta">
+<% if (t.evergreen_scope) { %><span class="tc-scope"><%- t.evergreen_scope %></span><% } %>
+<% if (t.evergreen_cadence) { %><span class="tc-cadence"><%- t.evergreen_cadence %></span><% } %>
 </div>
 <% } %>
 </a>
-<% } %>
+<% }); %>
 </div>
 <% } %>
 ```
